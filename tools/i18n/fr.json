@@ -248,7 +248,17 @@
   "fShort": "Visite courte (≤1 h)",
   "fNear": "Près de moi",
   "askTitle": "Demander à l’assistant · Traducteur",
-  "askSub": "Posez une question sur votre voyage ou traduisez vers et depuis le turc."
+  "askSub": "Posez une question sur votre voyage ou traduisez vers et depuis le turc.",
+  "photoBy": "Photo : {a} · {l}",
+  "photoBig": "Agrandir la photo",
+  "photoClose": "Fermer",
+  "dirTitle": "Comment aller à {p}",
+  "dirHonest": "Le métro, le tram, le Marmaray et les funiculaires sont pris en compte ; pas encore les bus ni les ferries. Les trajets à pied sont tracés en lignes droites pointillées, le vrai chemin dans les rues diffère un peu ; distances et durées sont des estimations.",
+  "dirGmaps": "Ouvrir dans Google Maps",
+  "dirNoPos": "Impossible d’obtenir ta position. Autorise la localisation ou choisis un lieu de départ dans « De ».",
+  "dirWalkSum": "Environ {m} min à pied",
+  "dirWalk": "🚶 Marche jusqu’à {to} (environ {m} m, {min} min)",
+  "dirFarNote": "La marche jusqu’à la station ou depuis celle-ci est longue : un taxi ou un bus peut être préférable pour cette partie."
  },
  "content": [
   "Musée",

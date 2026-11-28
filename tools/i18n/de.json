@@ -248,7 +248,17 @@
   "fShort": "Kurzer Besuch (≤1 Std.)",
   "fNear": "In meiner Nähe",
   "askTitle": "Assistent fragen · Übersetzer",
-  "askSub": "Frag zu deiner Reise oder übersetze in und aus dem Türkischen."
+  "askSub": "Frag zu deiner Reise oder übersetze in und aus dem Türkischen.",
+  "photoBy": "Foto: {a} · {l}",
+  "photoBig": "Foto vergrößern",
+  "photoClose": "Schließen",
+  "dirTitle": "So kommst du zu {p}",
+  "dirHonest": "Metro, Straßenbahn, Marmaray und Standseilbahnen sind berücksichtigt, Busse und Fähren noch nicht. Fußwege sind als gerade gestrichelte Linien eingezeichnet, der echte Weg durch die Straßen weicht etwas ab; Entfernungen und Zeiten sind Schätzungen.",
+  "dirGmaps": "In Google Maps öffnen",
+  "dirNoPos": "Dein Standort konnte nicht ermittelt werden. Erlaube den Standortzugriff oder wähle bei „Von“ einen Startort.",
+  "dirWalkSum": "Etwa {m} Min. zu Fuß",
+  "dirWalk": "🚶 Zu Fuß zu {to} (etwa {m} m, {min} Min.)",
+  "dirFarNote": "Der Fußweg zur oder von der Station ist lang: Für diesen Teil ist ein Taxi oder Bus vielleicht besser."
  },
  "content": [
   "Museum",

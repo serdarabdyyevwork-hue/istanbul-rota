@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v20';
+const CACHE = 'rota-v21';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -56,6 +56,8 @@ self.addEventListener('fetch', (event) => {
   // The map file is read in small pieces (Range requests). Let those go straight to the
   // network; when offline, the app reads the saved copy itself instead of asking for it.
   if (url.pathname.endsWith('.pmtiles')) return;
+  // Place photos come straight from Wikimedia Commons, online only; they are not stored on the phone.
+  if (url.hostname.endsWith('.wikimedia.org')) return;
 
   // The page, the app code and the city data: always from the network when online, so the
   // page and app.js can never come from two different versions. The saved copy is the offline fallback.

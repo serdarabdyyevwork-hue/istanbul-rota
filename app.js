@@ -257,6 +257,16 @@ var UI = {
   locateFail: { tr: 'Konum alınamadı. Telefon ayarlarından konum iznini aç.', en: 'Could not get your location. Allow location access in your phone settings.' },
   back: { tr: '← Geri', en: '← Back' },
   directions: { tr: 'Yol tarifi', en: 'Directions' },
+  photoBy: { tr: 'Fotoğraf: {a} · {l}', en: 'Photo: {a} · {l}' },
+  photoBig: { tr: 'Fotoğrafı büyüt', en: 'Show photo larger' },
+  photoClose: { tr: 'Kapat', en: 'Close' },
+  dirTitle: { tr: '{p}: nasıl giderim?', en: 'How to get to {p}' },
+  dirHonest: { tr: 'Metro, tramvay, Marmaray ve füniküler hesaba katılır; otobüs ve vapur henüz yok. Yürüme yolları haritada düz kesik çizgiyle gösterilir, gerçek sokak yolu biraz farklıdır; mesafe ve süre tahminidir.', en: 'Metro, tram, Marmaray and funiculars are included; buses and ferries are not yet. Walking legs are drawn as straight dashed lines, the real street path differs a little; distances and times are estimates.' },
+  dirGmaps: { tr: 'Google Haritalar’da aç', en: 'Open in Google Maps' },
+  dirNoPos: { tr: 'Konumun alınamadı. Konum iznini aç ya da "Nereden" listesinden bir yer seç.', en: 'Could not get your location. Allow location or pick a start place in "From".' },
+  dirWalkSum: { tr: 'Yürüyerek yaklaşık {m} dk', en: 'About {m} min on foot' },
+  dirWalk: { tr: '🚶 {to} yerine yürü (yaklaşık {m} m, {min} dk)', en: '🚶 Walk to {to} (about {m} m, {min} min)' },
+  dirFarNote: { tr: 'İstasyona yürüme uzun: o kısım için taksi veya otobüs daha iyi olabilir.', en: 'The walk to or from the station is long: a taxi or bus may be better for that part.' },
   fareHere: { tr: 'Buraya taksi ücreti', en: 'Taxi fare to here' },
   reportPlace: { tr: 'Bilgi yanlış mı?', en: 'Wrong info?' },
   inRoutes: { tr: 'Bu yer şu rotalarda:', en: 'Part of these routes:' },
@@ -463,11 +473,11 @@ function openPlace(id) {
   var inRoutes = DATA.routes.filter(function (r) { return r.stops.some(function (s) { return s.place === id; }); });
   var html = '<button type="button" class="back" id="place-back">' + esc(t('back')) + '</button>' +
     '<span class="cat" style="background:' + cat.color + '">' + esc(tx(cat)) + ' · ' + esc(p.district) + '</span>' +
-    '<div class="head"><h2>' + esc(tx(p.name)) + '</h2><p>' + esc(tx(p.note)) + '</p></div>' + factsHtml(p) +
+    '<div class="head"><h2>' + esc(tx(p.name)) + '</h2></div><div id="place-photos"></div><div class="head"><p>' + esc(tx(p.note)) + '</p></div>' + factsHtml(p) +
     (isVisited(id) ? '<p class="where" style="margin-top:8px">' + esc(t('visitedOn', { d: new Date(visits[id].date).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) })) + '</p>' : '') +
     '<div class="actions"><button type="button" class="btn" id="plan-toggle">' + esc(inPlan(id) ? t('inPlanRemove') : t('addToPlan')) + '</button>' +
     '<button type="button" class="btn ghost" id="visit-toggle">' + esc(isVisited(id) ? t('visitedBtn') : t('visitBtn')) + '</button>' +
-    '<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '">' + esc(t('directions')) + '</a>' +
+    '<button type="button" class="btn ghost" id="dir-here">' + esc(t('directions')) + '</button>' +
     // 360° street photos of the spot, opened in Google Maps (no key, no cost; needs internet).
     '<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + p.lat + ',' + p.lng + '">' + esc(t('streetView')) + '</a>' +
     '<button type="button" class="btn ghost" id="fare-here">' + esc(t('fareHere')) + '</button>' +
@@ -480,6 +490,7 @@ function openPlace(id) {
   showView('yer');
   if ($('sheet').dataset.size === 'peek') setSheet('half');
   $('place-back').addEventListener('click', function () { showView(currentTab); });
+  fillPhotos(p);
   $('plan-toggle').addEventListener('click', function () {
     togglePlan(id);
     $('plan-toggle').textContent = inPlan(id) ? t('inPlanRemove') : t('addToPlan');
@@ -488,6 +499,7 @@ function openPlace(id) {
     toggleVisit(id);
     $('visit-toggle').textContent = isVisited(id) ? t('visitedBtn') : t('visitBtn');
   });
+  $('dir-here').addEventListener('click', function () { openDirections(id, 'me'); });
   $('fare-here').addEventListener('click', function () { $('to').value = id; setDistanceFromSelection(); location.hash = '#ulasim'; show(); });
   $('report-place').addEventListener('click', function () {
     location.hash = '#ayarlar'; show();
@@ -504,6 +516,96 @@ function openPlace(id) {
     });
   });
   if (map) setTimeout(function () { map.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 15), padding: mapPadding() }); }, 260);
+}
+
+// ---------- Photos: free photos from Wikimedia Commons (data/photos.json, built by tools/build-photos.mjs) ----------
+// Shown only online; each photo names its author and licence and links to its Commons page.
+var PHOTOS = null, photosLoading = null;
+function loadPhotos() {
+  if (PHOTOS) return Promise.resolve(PHOTOS);
+  if (!photosLoading) photosLoading = fetch('data/photos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { PHOTOS = d.places || {}; return PHOTOS; }, function () { photosLoading = null; return {}; });
+  return photosLoading;
+}
+function fillPhotos(p) {
+  if (!navigator.onLine) return;
+  loadPhotos().then(function (all) {
+    var box = $('place-photos'), list = (all[p.id] || {}).photos || [];
+    if (!box || !list.length) return;
+    box.className = 'photos' + (list.length === 1 ? ' one' : '');
+    box.innerHTML = list.map(function (ph, i) {
+      return '<figure><button type="button" class="ph" data-ph="' + i + '" aria-label="' + esc(t('photoBig')) + '"><img loading="lazy" decoding="async" src="' + esc(ph.t) + '" alt="' + esc(tx(p.name)) + '" onerror="this.closest(\'figure\').remove()"></button>' +
+        '<figcaption><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(t('photoBy', { a: ph.author, l: ph.license })) + '</a></figcaption></figure>';
+    }).join('');
+    box.onclick = function (e) {
+      var b = e.target.closest('[data-ph]'); if (!b) return;
+      var ph = list[+b.getAttribute('data-ph')];
+      var lb = document.createElement('div');
+      lb.className = 'lightbox'; lb.setAttribute('role', 'dialog');
+      lb.innerHTML = '<img src="' + esc(ph.u) + '" alt="' + esc(tx(p.name)) + '"><p><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(t('photoBy', { a: ph.author, l: ph.license })) + ' · Wikimedia Commons</a></p><button type="button" class="btn">' + esc(t('photoClose')) + '</button>';
+      lb.addEventListener('click', function (ev) { if (ev.target.tagName !== 'A') lb.remove(); });
+      document.body.appendChild(lb);
+    };
+  });
+}
+
+// ---------- In-app directions to a place: walk + metro/tram/Marmaray, drawn on our own map ----------
+// Walking legs are straight lines with an estimated distance (x1.3 for streets); we have no street routing offline.
+var dirFrom = 'me';
+function openDirections(id, from) {
+  var p = place(id); if (!p) return;
+  dirFrom = from || dirFrom;
+  var opts = '<option value="me">' + esc(t('railMe')) + '</option>' + DATA.places.slice()
+    .sort(function (a, b) { return tx(a.name).localeCompare(tx(b.name), lang); })
+    .filter(function (x) { return x.id !== id; })
+    .map(function (x) { return '<option value="' + esc(x.id) + '"' + (dirFrom === x.id ? ' selected' : '') + '>' + esc(tx(x.name)) + '</option>'; }).join('');
+  $('view-yer').innerHTML = '<button type="button" class="back" id="dir-back">' + esc(t('back')) + '</button>' +
+    '<div class="head"><h2>' + esc(t('dirTitle', { p: tx(p.name) })) + '</h2></div>' +
+    '<div class="field"><label for="dir-from">' + esc(t('railFrom')) + '</label><select id="dir-from">' + opts + '</select></div>' +
+    '<div id="dir-result" aria-live="polite"><p class="where">' + esc(t('railLocating')) + '</p></div>' +
+    '<p class="where" style="margin-top:12px">' + esc(t('dirHonest')) + '</p>' +
+    '<p class="src"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '">' + esc(t('dirGmaps')) + '</a></p>';
+  showView('yer');
+  if ($('sheet').dataset.size === 'peek') setSheet('half');
+  $('dir-from').value = dirFrom;
+  $('dir-back').addEventListener('click', function () { clearRailRoute(); openPlace(id); });
+  $('dir-from').addEventListener('change', function () { dirFrom = $('dir-from').value; computeDirections(p); });
+  computeDirections(p);
+}
+function computeDirections(p) {
+  var box = $('dir-result'); if (!box) return;
+  var msg = function (k) { box.innerHTML = '<p class="msg note">' + esc(t(k)) + '</p>'; };
+  if (dirFrom === 'me' && !myPos) {
+    if (!navigator.geolocation) { msg('dirNoPos'); return; }
+    box.innerHTML = '<p class="where">' + esc(t('railLocating')) + '</p>';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude }; if (map) setMe(); computeDirections(p);
+    }, function () { msg('dirNoPos'); }, { enableHighAccuracy: true, timeout: 10000 });
+    return;
+  }
+  if (!RAIL || !railIdx) { msg('railLoading'); return; }
+  var startPlace = dirFrom === 'me' ? null : place(dirFrom);
+  var a = resolveChoice(startPlace ? { kind: 'place', place: startPlace } : { kind: 'me' });
+  var b = resolveChoice({ kind: 'place', place: p });
+  var direct = haversineKm(a.pt, { lat: p.lat, lng: p.lng }), walk = walkInfo(a.label, tx(p.name), direct);
+  var r = a.stop !== b.stop ? railRoute(a.stop, b.stop) : null;
+  if (r) {
+    r.startWalk = walkInfo(a.label, a.stop.n, a.walkKm);
+    r.endWalk = walkInfo(b.stop.n, b.label, b.walkKm);
+    r.total = r.min + r.startWalk.min + r.endWalk.min;
+    r.ends = { a: a, b: b };
+  }
+  // Walking is the answer when it is short, or when the train would not save time.
+  if (!r || direct <= 1.2 || walk.min <= r.total) {
+    var w = { steps: [], walkOnly: { a: a.pt, b: { lat: p.lat, lng: p.lng } } };
+    box.innerHTML = '<div class="rail-sum">' + esc(t('dirWalkSum', { m: walk.min })) + '</div><ol class="rail-steps"><li class="rstep walk">' +
+      esc(t('dirWalk', { to: tx(p.name), m: walk.m, min: walk.min })) + (walk.far ? ' <b>' + esc(t('railFar')) + '</b>' : '') + '</li></ol>' +
+      (!r && direct > 2 ? '<p class="msg note">' + esc(t('railNone')) + '</p>' : '');
+    drawRailRoute(w);
+    return;
+  }
+  box.innerHTML = railStepsHtml(r) + (r.startWalk.far || r.endWalk.far ? '<p class="msg note">' + esc(t('dirFarNote')) + '</p>' : '');
+  drawRailRoute(r);
 }
 
 function openMarketOnMap(id) {
@@ -592,7 +694,8 @@ function ensureMap() {
   overlaysReady = false;
   map = new maplibregl.Map({
     container: 'map', style: mapStyle(), center: [28.979, 41.012], zoom: 12.5,
-    minZoom: 9, maxZoom: 18, maxBounds: [[28.45, 40.78], [29.45, 41.32]], attributionControl: false
+    // maxBounds is wide enough for Şile, Ağva, Kilyos, Çilingoz and the Silivri beaches.
+    minZoom: 9, maxZoom: 18, maxBounds: [[28.0, 40.7], [30.1, 41.65]], attributionControl: false
   });
   map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-left');
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -653,19 +756,32 @@ function addOverlays() {
     paint: { 'text-color': tk['on-primary'] } });
   map.addSource('me', { type: 'geojson', data: emptyFC() });
   map.addLayer({ id: 'me', type: 'circle', source: 'me', paint: { 'circle-radius': 8, 'circle-color': '#E5484D', 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 3 } });
-  ['places', 'places-mark', 'route-stops'].forEach(function (layer) {
-    map.on('click', layer, function (e) {
-      var f = e.features[0];
-      if (layer === 'route-stops') {
-        var stopId = drawnStops[f.properties.n - 1];
-        if (stopId) openPlace(stopId);
-        return;
-      }
+  // One tap handler for everything we draw. A finger is wide, so look in a box around the tap and take the
+  // nearest marker: numbered stops first, then places, then markets, then rail stations (only when nothing else is there).
+  var TAP_LAYERS = ['route-stops', 'places', 'places-mark', 'rail-route-st', 'rail-st'];
+  map.on('click', function (e) {
+    var r = 16, layers = TAP_LAYERS.filter(function (l) { return map.getLayer(l); });
+    var feats = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: layers });
+    if (!feats.length) return;
+    var rank = function (f) {
+      var l = f.layer.id;
+      return l === 'route-stops' ? 0 : (l === 'places' || l === 'places-mark') ? (f.properties.kind === 'market' ? 2 : 1) : 3;
+    };
+    var dist = function (f) { var p = map.project(f.geometry.coordinates); return Math.hypot(p.x - e.point.x, p.y - e.point.y); };
+    feats.sort(function (a, b) { return rank(a) - rank(b) || dist(a) - dist(b); });
+    var f = feats[0], l = f.layer.id;
+    if (l === 'route-stops') { var stopId = drawnStops[f.properties.n - 1]; if (stopId) openPlace(stopId); return; }
+    if (l === 'places' || l === 'places-mark') {
       if (f.properties.kind === 'market') { location.hash = '#pazarlar'; show(); return; }
-      openPlace(f.properties.id);
-    });
-    map.on('mouseenter', layer, function () { map.getCanvas().style.cursor = 'pointer'; });
-    map.on('mouseleave', layer, function () { map.getCanvas().style.cursor = ''; });
+      openPlace(f.properties.id); return;
+    }
+    var n = f.properties.n || nearestStop({ lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }).stop.n;
+    showStationPopup(n);
+  });
+  map.on('mousemove', function (e) {
+    var layers = TAP_LAYERS.filter(function (l) { return map.getLayer(l); });
+    var hit = map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: layers }).length;
+    map.getCanvas().style.cursor = hit ? 'pointer' : '';
   });
   overlaysReady = true;
   if (myPos) setMe();
@@ -673,6 +789,9 @@ function addOverlays() {
 }
 
 function clearRoute() { drawnStops = []; pendingRoute = null; if (map && overlaysReady) map.getSource('route').setData(emptyFC()); }
+// easeTo/flyTo with padding leave that padding on the map, and fitBounds adds its own padding on top: with the
+// sheet open the two together are taller than the screen and fitBounds silently does nothing. Clear it first.
+function fitMap(b, opts) { map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); map.fitBounds(b, opts); }
 function fitAll() {
   if (!map) return;
   var b = new maplibregl.LngLatBounds([DATA.places[0].lng, DATA.places[0].lat], [DATA.places[0].lng, DATA.places[0].lat]);
@@ -680,7 +799,7 @@ function fitAll() {
   DATA.places.forEach(function (p) {
     if (p.district !== 'Sarıyer' && p.district !== 'Adalar' && p.lat > 40.95 && p.lat < 41.11 && p.lng > 28.83 && p.lng < 29.13) b.extend([p.lng, p.lat]);
   });
-  map.fitBounds(b, { padding: mapPadding(), maxZoom: 14 });
+  fitMap(b, { padding: mapPadding(), maxZoom: 14 });
 }
 var drawnStops = [];   // place ids of the numbered stops now on the map
 function drawRoute(r) {
@@ -694,7 +813,7 @@ function drawRoute(r) {
   map.getSource('route').setData({ type: 'FeatureCollection', features: feats });
   var b = new maplibregl.LngLatBounds(pts[0], pts[0]);
   pts.forEach(function (c) { b.extend(c); });
-  map.fitBounds(b, { padding: mapPadding(), maxZoom: 16 });
+  fitMap(b, { padding: mapPadding(), maxZoom: 16 });
 }
 function setMe() {
   if (!map || !overlaysReady || !myPos) return;
@@ -1677,6 +1796,10 @@ function renderRailResult() {
   var r = railResult;
   if (!r) { box.innerHTML = ''; return; }
   if (r.err) { box.innerHTML = '<p class="msg note" style="margin-top:12px">' + esc(t(r.err)) + '</p>'; return; }
+  box.innerHTML = railStepsHtml(r);
+}
+// Step cards of a rail trip (used by the Transport finder and by a place's in-app directions).
+function railStepsHtml(r) {
   var rides = r.steps.filter(function (s) { return s.ride; }).length;
   var html = '<div class="rail-sum">' + esc(t('railSummary', { m: r.total, n: Math.max(0, rides - 1) })) + '</div><ol class="rail-steps">';
   if (r.startWalk) html += '<li class="rstep walk">' + esc(t('railWalkTo', { from: r.startWalk.from, to: r.startWalk.to, m: r.startWalk.m, min: r.startWalk.min })) + (r.startWalk.far ? ' <b>' + esc(t('railFar')) + '</b>' : '') + '</li>';
@@ -1704,7 +1827,7 @@ function renderRailResult() {
   });
   if (r.endWalk) html += '<li class="rstep walk">' + esc(t('railWalkFrom', { from: r.endWalk.from, to: r.endWalk.to, m: r.endWalk.m, min: r.endWalk.min })) + (r.endWalk.far ? ' <b>' + esc(t('railFar')) + '</b>' : '') + '</li>';
   html += '</ol><p class="where">' + esc(t('railTip')) + '</p>';
-  box.innerHTML = html;
+  return html;
 }
 function walkInfo(from, to, k) { var m = Math.round(k * 1300 / 10) * 10; return { from: from, to: to, m: m, min: Math.max(1, Math.round(m / 75)), far: k > 2 }; }
 function railGo() {
@@ -1748,7 +1871,9 @@ function addRailLayers() {
   map.addLayer({ id: 'rail-lines', type: 'line', source: 'rail-lines', layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 4, 17, 6] } }, 'route-line');
   map.addSource('rail-route', { type: 'geojson', data: emptyFC() });
-  map.addLayer({ id: 'rail-route', type: 'line', source: 'rail-route', filter: ['==', ['geometry-type'], 'LineString'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+  map.addLayer({ id: 'rail-walk', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']], layout: { 'line-cap': 'round' },
+    paint: { 'line-color': isDark() ? '#E6F2F0' : '#33393D', 'line-width': 3, 'line-dasharray': [0.1, 2] } }, 'route-line');
+  map.addLayer({ id: 'rail-route', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]], layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 10], 'line-opacity': 0.95 } }, 'route-line');
   map.addSource('rail-stations', { type: 'geojson', data: railStationsGeoJSON() });
   map.addLayer({ id: 'rail-st', type: 'circle', source: 'rail-stations', minzoom: 12,
@@ -1757,21 +1882,20 @@ function addRailLayers() {
     layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 13.5, 11, 17, 15], 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true },
     paint: { 'text-color': '#1A1A1A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } }, 'route-line');
   map.addLayer({ id: 'rail-route-st', type: 'circle', source: 'rail-route', filter: ['==', ['geometry-type'], 'Point'],
-    paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } });
-  // Tap a station: which lines stop there.
-  map.on('click', 'rail-st', function (e) {
-    var n = e.features[0].properties.n, s = railIdx.stops[n];
-    var badges = s.nodes.map(function (k) { return railLine(k.split(':')[0]); }).filter(function (l, i, arr) { return arr.indexOf(l) === i; }).map(lineBadge).join(' ');
-    new maplibregl.Popup({ closeButton: true }).setLngLat(s.c).setHTML('<b>' + esc(n) + '</b><div style="margin-top:4px">' + badges + '</div>').addTo(map);
-  });
-  map.on('mouseenter', 'rail-st', function () { map.getCanvas().style.cursor = 'pointer'; });
-  map.on('mouseleave', 'rail-st', function () { map.getCanvas().style.cursor = ''; });
+    paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } }, 'places');
   if (railResult && railResult.steps) drawRailRoute(railResult);
 }
+// Tap a station: which lines stop there.
+function showStationPopup(n) {
+  var s = railIdx && railIdx.stops[n]; if (!s) return;
+  var badges = s.nodes.map(function (k) { return railLine(k.split(':')[0]); }).filter(function (l, i, arr) { return arr.indexOf(l) === i; }).map(lineBadge).join(' ');
+  new maplibregl.Popup({ closeButton: true }).setLngLat(s.c).setHTML('<b>' + esc(n) + '</b><div style="margin-top:4px">' + badges + '</div>').addTo(map);
+}
+function clearRailRoute() { if (map && map.getSource('rail-route')) map.getSource('rail-route').setData(emptyFC()); }
 function drawRailRoute(r) {
   if (!map || !overlaysReady || !map.getSource('rail-route')) return;
   var feats = [], pts = [];
-  r.steps.forEach(function (s) {
+  (r.steps || []).forEach(function (s) {
     if (!s.ride) return;
     var l = railLine(s.line), coords = [], st = s.from <= s.to ? 1 : -1;
     if (l.loop && s.to < s.from) { for (var i = s.from; i < l.stations.length; i++) coords.push(l.stations[i].c); for (i = 0; i <= s.to; i++) coords.push(l.stations[i].c); }
@@ -1780,13 +1904,25 @@ function drawRailRoute(r) {
     [l.stations[s.from], l.stations[s.to]].forEach(function (x) { feats.push({ type: 'Feature', properties: { color: l.color }, geometry: { type: 'Point', coordinates: x.c } }); });
     pts = pts.concat(coords);
   });
-  if (r.ends && r.ends.a.pt) pts.push([r.ends.a.pt.lng, r.ends.a.pt.lat]);
-  if (r.ends && r.ends.b.pt) pts.push([r.ends.b.pt.lng, r.ends.b.pt.lat]);
+  // Walking legs: straight dashed lines (we have no street-by-street walking routes offline).
+  var walk = function (a, b) { feats.push({ type: 'Feature', properties: { walk: true }, geometry: { type: 'LineString', coordinates: [a, b] } }); };
+  (r.steps || []).forEach(function (s) { if (s.walk) walk(nodeStation(s.from).c, nodeStation(s.to).c); });
+  var rides = (r.steps || []).filter(function (s) { return s.ride; });
+  if (r.ends && r.ends.a.pt) {
+    pts.push([r.ends.a.pt.lng, r.ends.a.pt.lat]);
+    if (rides.length) walk([r.ends.a.pt.lng, r.ends.a.pt.lat], railLine(rides[0].line).stations[rides[0].from].c);
+  }
+  if (r.ends && r.ends.b.pt) {
+    pts.push([r.ends.b.pt.lng, r.ends.b.pt.lat]);
+    var lr = rides[rides.length - 1];
+    if (lr) walk(railLine(lr.line).stations[lr.to].c, [r.ends.b.pt.lng, r.ends.b.pt.lat]);
+  }
+  if (r.walkOnly) { walk([r.walkOnly.a.lng, r.walkOnly.a.lat], [r.walkOnly.b.lng, r.walkOnly.b.lat]); pts.push([r.walkOnly.a.lng, r.walkOnly.a.lat], [r.walkOnly.b.lng, r.walkOnly.b.lat]); }
   map.getSource('rail-route').setData({ type: 'FeatureCollection', features: feats });
   if (pts.length) {
     var b = new maplibregl.LngLatBounds(pts[0], pts[0]);
     pts.forEach(function (p) { b.extend(p); });
-    map.fitBounds(b, { padding: mapPadding(), maxZoom: 15 });
+    fitMap(b, { padding: mapPadding(), maxZoom: 15 });
   }
 }
 function onRailClick(e) {

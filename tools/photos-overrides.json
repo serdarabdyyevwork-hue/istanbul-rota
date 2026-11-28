@@ -1,0 +1,63 @@
+{
+ "_note": "Hand-picked fixes for tools/build-photos.mjs. \"id\": \"Q123\" = the right Wikidata item; {\"files\": [...]} = exact Commons files; null = no photo (e.g. car rental desks, a generic boat trip).",
+ "suleymaniye": {
+  "qid": "Q178643",
+  "files": [
+   "SüleymaniyeMosqueIstanbul (cropped).jpg"
+  ]
+ },
+ "moda": "Q2700998",
+ "ortakoy": "Q2249546",
+ "bebek": "Q116303780",
+ "camlica": {
+  "qid": "Q18341384",
+  "files": [
+   "Camlica-2018-06-14.jpg",
+   "Camlica Mosque Bosporus Istanbul.jpg"
+  ]
+ },
+ "agva": "Q2816015",
+ "kilyos": "Q389921",
+ "kilyos-sorf": "Q389921",
+ "saw-kiralama": null,
+ "ist-kiralama": null,
+ "tekne-kiralama": null,
+ "balat": "Q985842",
+ "hidiv": "Q6401196",
+ "rumelikavagi-plaj": "Q133467991",
+ "salacak": "Q7403368",
+ "validebag": "Q6043105",
+ "kucukcamlica": "Q6047027",
+ "kumkapi": {
+  "qid": "Q2152551",
+  "files": [
+   "Kumkapı-night.JPG"
+  ]
+ },
+ "kanlica": "Q6645927",
+ "fenerbahce": "Q6035259",
+ "rumelifeneri": "Q1891764",
+ "bagdat": "Q2873544",
+ "kalamis": "Q31187689",
+ "gulhane": {
+  "qid": "Q1560106",
+  "files": [
+   "Autumn in Gülhane Park.jpg",
+   "Bird nests at Gülhane Park.jpg"
+  ]
+ },
+ "samatya": {
+  "qid": "Q3946429",
+  "files": [
+   "Samatya, İstanbul (12966675513).jpg",
+   "Samatya04.JPG"
+  ]
+ },
+ "miniaturk": {
+  "qid": "Q1085952",
+  "files": [
+   "Istanbul, Miniaturk - Стамбул, Миниатюрк (17061847384).jpg",
+   "Miniaturk - Zafer Müzesi.JPG"
+  ]
+ }
+}
