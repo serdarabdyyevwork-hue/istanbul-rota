@@ -258,7 +258,10 @@
   "dirNoPos": "No se pudo obtener tu ubicación. Permite la ubicación o elige un lugar de salida en «Desde».",
   "dirWalkSum": "Unos {m} min a pie",
   "dirWalk": "🚶 Camina hasta {to} (unos {m} m, {min} min)",
-  "dirFarNote": "El camino a pie hasta la estación o desde ella es largo: para ese tramo puede ser mejor un taxi o un autobús."
+  "dirFarNote": "El camino a pie hasta la estación o desde ella es largo: para ese tramo puede ser mejor un taxi o un autobús.",
+  "noVoiceLang": "Este dispositivo no tiene voz en {l}. La voz de otro idioma lo leería con un acento equivocado, así que no se lee en voz alta. Puedes añadir una voz en {l} en los ajustes de texto a voz del teléfono.",
+  "pickPlace": "Aquí hay {n} lugares, elige uno",
+  "planFar": "Estas paradas están muy lejos entre sí: unos {km} km de carretera, y el día termina a las {t}. Usa «{opt}» para acortar el orden, o deja los lugares lejanos (Şile, Ağva, Kilyos) para otro día."
  },
  "content": [
   "Museo",

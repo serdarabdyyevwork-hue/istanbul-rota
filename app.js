@@ -132,6 +132,9 @@ var UI = {
   listen: { tr: 'Dinle', en: 'Listen' },
   showBig: { tr: 'Göster', en: 'Show' },
   noVoice: { tr: 'Bu telefonda Türkçe ses yok; Göster düğmesini kullan.', en: 'No Turkish voice on this phone; use Show instead.' },
+  noVoiceLang: { tr: 'Bu cihazda {l} ses yok. Başka dilin sesiyle okursa yanlış aksanla okur, bu yüzden okumuyoruz. Telefonun ayarlarında "Metin okuma" bölümünden {l} sesini ekleyebilirsin.', en: 'This device has no {l} voice. Another language\'s voice would read it with the wrong accent, so it is not read aloud. You can add a {l} voice in your phone\'s text-to-speech settings.' },
+  pickPlace: { tr: 'Burada {n} yer var, birini seç', en: '{n} places here, pick one' },
+  planFar: { tr: 'Bu plandaki yerler birbirinden çok uzak: yaklaşık {km} km yol, gün {t} saatinde bitiyor. "{opt}" düğmesiyle sırayı kısalt veya uzak yerleri (Şile, Ağva, Kilyos gibi) ayrı bir güne bırak.', en: 'These stops are far apart: about {km} km on the road, and the day ends at {t}. Use "{opt}" to shorten the order, or keep far places (like Şile, Ağva, Kilyos) for another day.' },
   micLabel: { tr: 'Konuşarak yaz', en: 'Speak instead of typing' },
   micHint: { tr: 'Mikrofona basıp konuş; yazı kendisi dolar. Ses, telefonun ses tanıma hizmetine (Google veya Apple) gider.', en: 'Tap the microphone and speak; the text fills in. Your voice goes to the phone\'s speech service (Google or Apple).' },
   micDenied: { tr: 'Mikrofon izni yok. Tarayıcı ayarlarından mikrofona izin ver.', en: 'No microphone permission. Allow the microphone in your browser settings.' },
@@ -518,6 +521,29 @@ function openPlace(id) {
   if (map) setTimeout(function () { map.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 15), padding: mapPadding() }); }, 260);
 }
 
+// Several markers under one tap: a short list in the sheet, each line opens its place (or the markets tab).
+function showPlaceChooser(feats) {
+  var items = feats.slice(0, 12).map(function (f) {
+    var id = f.properties.id;
+    if (f.properties.kind === 'market') { var m = market(id); return m ? { id: id, kind: 'market', name: tx(m.name), where: t('tabPazarlar') + ' · ' + m.district } : null; }
+    var p = place(id); return p ? { id: id, kind: 'place', name: tx(p.name), where: tx(DATA.categories[p.cat]) + ' · ' + p.district } : null;
+  }).filter(Boolean);
+  $('view-yer').innerHTML = '<button type="button" class="back" id="place-back">' + esc(t('back')) + '</button>' +
+    '<p class="label" style="margin:6px 0 10px">' + esc(t('pickPlace', { n: items.length })) + '</p><div class="plist">' +
+    items.map(function (it) {
+      return '<div class="pitem"><button type="button" class="open" data-pick="' + esc(it.id) + '" data-kind="' + it.kind + '"><h3>' + esc(it.name) + '</h3><span class="where">' + esc(it.where) + '</span></button></div>';
+    }).join('') + '</div>';
+  showView('yer');
+  if ($('sheet').dataset.size === 'peek') setSheet('half');
+  $('place-back').addEventListener('click', function () { showView(currentTab); });
+  Array.prototype.forEach.call(document.querySelectorAll('#view-yer [data-pick]'), function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-kind') === 'market') { location.hash = '#pazarlar'; show(); }
+      else openPlace(b.getAttribute('data-pick'));
+    });
+  });
+}
+
 // ---------- Photos: free photos from Wikimedia Commons (data/photos.json, built by tools/build-photos.mjs) ----------
 // Shown only online; each photo names its author and licence and links to its Commons page.
 var PHOTOS = null, photosLoading = null;
@@ -695,7 +721,9 @@ function ensureMap() {
   map = new maplibregl.Map({
     container: 'map', style: mapStyle(), center: [28.979, 41.012], zoom: 12.5,
     // maxBounds is wide enough for Şile, Ağva, Kilyos, Çilingoz and the Silivri beaches.
-    minZoom: 9, maxZoom: 18, maxBounds: [[28.0, 40.7], [30.1, 41.65]], attributionControl: false
+    minZoom: 9, maxZoom: 18, maxBounds: [[28.0, 40.7], [30.1, 41.65]], attributionControl: false,
+    // A finger moves a little while tapping; the default (3 px) turned many taps into tiny drags that opened nothing.
+    clickTolerance: 10
   });
   map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-left');
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -740,7 +768,7 @@ function addOverlays() {
   map.addSource('places', { type: 'geojson', data: placesGeoJSON() });
   // Each place is a coloured circle with a white "!" in it: tap it for the info card.
   map.addLayer({ id: 'places', type: 'circle', source: 'places', paint: {
-    'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 11],
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 7, 15, 12],
     'circle-color': ['case', ['==', ['get', 'kind'], 'market'], '#FFFFFF', ['==', ['get', 'visited'], true], '#2E8B3A', ['get', 'color']],
     'circle-stroke-color': ['case', ['==', ['get', 'kind'], 'market'], '#C77D1E', '#FFFFFF'],
     'circle-stroke-width': ['case', ['==', ['get', 'kind'], 'market'], 3, 2] } });
@@ -760,7 +788,7 @@ function addOverlays() {
   // nearest marker: numbered stops first, then places, then markets, then rail stations (only when nothing else is there).
   var TAP_LAYERS = ['route-stops', 'places', 'places-mark', 'rail-route-st', 'rail-st'];
   map.on('click', function (e) {
-    var r = 16, layers = TAP_LAYERS.filter(function (l) { return map.getLayer(l); });
+    var r = 18, layers = TAP_LAYERS.filter(function (l) { return map.getLayer(l); });
     var feats = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: layers });
     if (!feats.length) return;
     var rank = function (f) {
@@ -772,6 +800,14 @@ function addOverlays() {
     var f = feats[0], l = f.layer.id;
     if (l === 'route-stops') { var stopId = drawnStops[f.properties.n - 1]; if (stopId) openPlace(stopId); return; }
     if (l === 'places' || l === 'places-mark') {
+      // In the centre many markers lie on top of each other, so the one underneath could never be tapped.
+      // When the finger covers several places and none is clearly the one meant, list them all.
+      var seen = {}, near = feats.filter(function (x) {
+        var k = x.properties.kind + ':' + x.properties.id;
+        if ((x.layer.id !== 'places' && x.layer.id !== 'places-mark') || seen[k]) return false;
+        seen[k] = 1; return true;
+      });
+      if (near.length > 1 && dist(near[1]) - dist(near[0]) < 10) { showPlaceChooser(near); return; }
       if (f.properties.kind === 'market') { location.hash = '#pazarlar'; show(); return; }
       openPlace(f.properties.id); return;
     }
@@ -995,8 +1031,12 @@ function renderPlan() {
   }
   var s = schedule();
   var html = '<div class="summary"><div><b>' + s.items.length + '</b><span>' + esc(t('sumStops')) + '</span></div>' +
-    '<div><b>' + hhmm(s.start) + '–' + hhmm(s.end) + '</b><span>' + esc(fmtDay(s.start)) + '</span></div>' +
+    // "(+1)" when the plan runs into the next day, so 09:00–14:26 is not read as a five-hour day.
+    '<div><b>' + hhmm(s.start) + '–' + hhmm(s.end) + (function () { var d = Math.round((new Date(s.end).setHours(0, 0, 0, 0) - new Date(s.start).setHours(0, 0, 0, 0)) / 864e5); return d > 0 ? ' (+' + d + ')' : ''; })() + '</b><span>' + esc(fmtDay(s.start)) + '</span></div>' +
     '<div><b>' + num(s.walkKm, 1) + ' km</b><span>' + esc(t('sumWalk')) + '</span></div></div>';
+  // Far-apart stops (e.g. Sarıyer, then Ağva, then Pendik) make a day of driving: say so plainly.
+  var roadKm = s.items.reduce(function (a, it) { return a + (it.leg ? it.leg.km : 0); }, 0);
+  if (roadKm > 60 || s.end - s.start > 12 * 3600000) html += '<p class="warn" style="margin:10px 0 0">' + esc(t('planFar', { km: Math.round(roadKm), t: (s.end.toDateString() === s.start.toDateString() ? '' : fmtDay(s.end) + ' ') + hhmm(s.end), opt: t('planOptimize') })) + '</p>';
   s.items.forEach(function (it, i) {
     if (it.leg) html += '<p class="pleg">' + esc(it.leg.walk ? t('legWalk', { m: it.leg.min, km: num(it.leg.km, 1) }) : t('legRide', { m: it.leg.min, km: num(it.leg.km, 1), taxi: money(it.leg.taxi) })) + '</p>';
     html += '<div class="pstop"><div class="time">' + hhmm(it.arrive) + '<small>' + esc(t('leave', { t: hhmm(it.leave) })) + '</small></div>' +
@@ -1401,14 +1441,29 @@ function renderPhraseList() {
     list.map(phraseRow).join('');
 }
 // Reads text aloud with the phone's own voices (works offline when the phone has the voice).
+// Only a voice of the right language is used: when the device has none, the browser used to read the text
+// with its default (often English) voice, which sounds like a strong foreign accent. Then we say so instead.
+var VOICES = [];
+var VOICE_TAGS = { tr: 'tr-TR', en: 'en-US', ru: 'ru-RU', de: 'de-DE', ar: 'ar-SA', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', fa: 'fa-IR', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', uk: 'uk-UA', az: 'az-AZ', nl: 'nl-NL', pt: 'pt-BR' };
+function loadVoices() { try { VOICES = window.speechSynthesis.getVoices() || []; } catch (e) { VOICES = []; } }
+function pickVoice(code) {
+  var base = String(code).split('-')[0].toLowerCase(), want = (VOICE_TAGS[base] || '').toLowerCase();
+  var same = VOICES.filter(function (v) { return String(v.lang).replace('_', '-').toLowerCase().split('-')[0] === base; });
+  // Prefer the clearer network voices (Google, Microsoft "Natural/Online"), then the main country of the language.
+  var score = function (v) { return (/natural|neural|online|google|enhanced|premium/i.test(v.name) ? 2 : 0) + (String(v.lang).replace('_', '-').toLowerCase() === want ? 1 : 0); };
+  return same.sort(function (a, b) { return score(b) - score(a); })[0] || null;
+}
+// Returns false when it cannot read the text in that language.
 function sayIn(text, code) {
   if (!('speechSynthesis' in window)) return false;
+  if (!VOICES.length) loadVoices();
+  var v = pickVoice(code);
+  // The voice list is known and has no voice for this language: reading would come out in the wrong accent.
+  if (!v && VOICES.length) return false;
   var u = new SpeechSynthesisUtterance(text);
-  u.lang = code === 'tr' ? 'tr-TR' : code;
-  u.rate = 0.9;
-  var re = new RegExp('^' + code, 'i');
-  var v = window.speechSynthesis.getVoices().filter(function (x) { return re.test(x.lang); })[0];
+  u.lang = v ? v.lang : (VOICE_TAGS[code] || code);
   if (v) u.voice = v;
+  u.rate = 0.9;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
   return true;
@@ -1601,7 +1656,11 @@ function onAsstClick(e) {
   if (el.hasAttribute('data-sug')) { $('asst-q').value = t(el.getAttribute('data-sug')); $('asst-q').focus(); return; }
   if (el.hasAttribute('data-dir')) { asst.dir = el.getAttribute('data-dir'); asst.tr = null; renderAssistant(); return; }
   if (el.hasAttribute('data-aclear')) { asst.msgs = []; renderAssistant(); return; }
-  if (el.hasAttribute('data-trsay')) { if (!sayIn(asst.tr.result, asst.tr.to)) alertSheet(t('noVoice')); return; }
+  if (el.hasAttribute('data-trsay')) {
+    var to = asst.tr.to;
+    if (!sayIn(asst.tr.result, to)) alertSheet(t('noVoiceLang', { l: to === 'tr' ? 'Türkçe' : langName(to) }));
+    return;
+  }
   var p = phraseByKey(el.getAttribute('data-say') || el.getAttribute('data-big'));
   if (!p) return;
   if (el.hasAttribute('data-say')) { if (!sayTurkish(p.tr)) alertSheet(t('noVoice')); return; }
@@ -2197,6 +2256,8 @@ function start() {
   renderText();
   updateOnline();
   show();
+  // The browser fills the voice list a moment after the page opens.
+  if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
   // Map first: open it right away (from the saved offline copy when the phone has one).
   loadSavedMap().then(ensureMap, ensureMap);
   loadRail();

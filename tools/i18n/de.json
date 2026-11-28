@@ -258,7 +258,10 @@
   "dirNoPos": "Dein Standort konnte nicht ermittelt werden. Erlaube den Standortzugriff oder wähle bei „Von“ einen Startort.",
   "dirWalkSum": "Etwa {m} Min. zu Fuß",
   "dirWalk": "🚶 Zu Fuß zu {to} (etwa {m} m, {min} Min.)",
-  "dirFarNote": "Der Fußweg zur oder von der Station ist lang: Für diesen Teil ist ein Taxi oder Bus vielleicht besser."
+  "dirFarNote": "Der Fußweg zur oder von der Station ist lang: Für diesen Teil ist ein Taxi oder Bus vielleicht besser.",
+  "noVoiceLang": "Dieses Gerät hat keine Stimme für {l}. Eine Stimme einer anderen Sprache würde mit falschem Akzent vorlesen, deshalb wird nicht vorgelesen. Eine Stimme für {l} kannst du in den Sprachausgabe-Einstellungen des Telefons hinzufügen.",
+  "pickPlace": "Hier sind {n} Orte, wähle einen",
+  "planFar": "Die Stopps liegen weit auseinander: etwa {km} km Fahrt, der Tag endet um {t}. Mit „{opt}“ die Reihenfolge verkürzen oder entfernte Orte (wie Şile, Ağva, Kilyos) für einen anderen Tag aufheben."
  },
  "content": [
   "Museum",
