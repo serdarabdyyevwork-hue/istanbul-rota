@@ -43,6 +43,15 @@ export async function handle(request, env, client) {
   const path = new URL(request.url).pathname;
   // "Report missing or wrong info": visitors send, only the app owner (with ADMIN_TOKEN) reads.
   if (path === '/report' || path === '/reports' || path === '/reports/delete') return reports(request, env, path, cors);
+  // Spoken text and street routes.
+  // The text and the positions travel in the request body, never in the address (addresses end up in logs).
+  if (path === '/tts' || path === '/route') {
+    if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return json({ error: 'too_big' }, 413, cors);
+    let b; try { b = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
+    return path === '/tts' ? tts(b || {}, request, env, cors) : route(b || {}, request, env, cors);
+  }
   if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
   if (path !== '/chat' && path !== '/translate') return json({ error: 'not_found' }, 404, cors);
   if (!client) {   // the ANTHROPIC_API_KEY secret has not been added yet
@@ -115,6 +124,100 @@ async function reports(request, env, path, cors) {
   }
   return json({ error: 'method' }, 405, cors);
 }
+// ---------- Shared: cache and a per-device limit for speech and routes ----------
+// Kept in Workers KV (the Cache API does nothing on workers.dev), under keys that start with "c:".
+// Only fixed content is kept (keep: true: phrasebook sentences, trips between places of the app); text a visitor
+// typed and a visitor's own position are never stored. Only a miss costs an API call, so only misses are limited.
+function deviceOf(request) {
+  return String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) ||
+    'ip-' + (request.headers.get('CF-Connecting-IP') || 'unknown');
+}
+const CACHE_TTL = 30 * 24 * 3600;
+async function cachedCall(cacheKey, keep, request, env, cors, make) {
+  const store = keep && env.REPORTS && env.REPORTS.getWithMetadata ? env.REPORTS : null;
+  if (store) {
+    const hit = await store.getWithMetadata('c:' + cacheKey, { type: 'arrayBuffer' });
+    if (hit && hit.value) return new Response(hit.value, { status: 200, headers: { 'Content-Type': (hit.metadata && hit.metadata.type) || 'application/octet-stream', ...cors } });
+  }
+  if (env.GET_LIMITER && !(await env.GET_LIMITER.limit({ key: new URL(request.url).pathname + ':' + deviceOf(request) })).success) return json({ error: 'limit' }, 429, cors);
+  let out;
+  try { out = await make(); } catch (e) { console.log(JSON.stringify({ path: cacheKey.split('/')[0], error: String(e && e.name) })); return json({ error: 'upstream' }, 502, cors); }
+  if (!out.bytes) return json(out.body, out.status, cors);   // an error to pass on, not kept
+  if (store) { try { await store.put('c:' + cacheKey, out.bytes, { expirationTtl: CACHE_TTL, metadata: { type: out.type } }); } catch (e) { /* daily write limit reached: just answer */ } }
+  return new Response(out.bytes, { status: 200, headers: { 'Content-Type': out.type, ...cors } });
+}
+async function sha(text) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---------- Speech: Google Cloud Text-to-Speech ----------
+// POST /tts { l: 'tr', t: 'Merhaba' } -> audio/mpeg. Each language is read by a voice of that language, so a Turkish
+// sentence sounds like a Turkish speaker and an English one like an English speaker, whatever the phone has.
+// Key: wrangler secret put GOOGLE_TTS_KEY (a Google Cloud API key limited to the Text-to-Speech API).
+const TTS_MAX = 400;
+// Language code for Google, then the preferred voice. If Google does not know that voice name, the
+// language's default voice is used instead.
+export const TTS_VOICES = {
+  tr: ['tr-TR', 'tr-TR-Wavenet-A'], en: ['en-US', 'en-US-Wavenet-F'], ru: ['ru-RU', 'ru-RU-Wavenet-A'], de: ['de-DE', 'de-DE-Wavenet-A'],
+  ar: ['ar-XA', 'ar-XA-Wavenet-A'], fr: ['fr-FR', 'fr-FR-Wavenet-A'], es: ['es-ES', 'es-ES-Wavenet-B'], it: ['it-IT', 'it-IT-Wavenet-A'],
+  uk: ['uk-UA', 'uk-UA-Wavenet-A'], zh: ['cmn-CN', 'cmn-CN-Wavenet-A'], ja: ['ja-JP', 'ja-JP-Wavenet-A'], ko: ['ko-KR', 'ko-KR-Wavenet-A']
+};
+async function tts(body, request, env, cors) {
+  const l = typeof body.l === 'string' ? body.l : '', text = typeof body.t === 'string' ? body.t.trim() : '';
+  if (!Object.hasOwn(TTS_VOICES, l)) return json({ error: 'no_voice' }, 404, cors);
+  if (!text || text.length > TTS_MAX) return json({ error: 'bad_text' }, 400, cors);
+  if (!env.GOOGLE_TTS_KEY) return json({ error: 'no_key' }, 503, cors);
+  return cachedCall('tts/' + l + '/' + (await sha(text)), body.keep === true, request, env, cors, async () => {
+    const [code, name] = TTS_VOICES[l];
+    const call = (voice) => fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env.GOOGLE_TTS_KEY },
+      body: JSON.stringify({ input: { text }, voice, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.95 } })
+    });
+    let r = await call({ languageCode: code, name });
+    if (r.status === 400) r = await call({ languageCode: code });   // voice name not available: use the default one
+    if (!r.ok) { console.log(JSON.stringify({ path: '/tts', error: r.status })); return { status: 502, body: { error: 'upstream' } }; }
+    const d = await r.json();
+    const bin = Uint8Array.from(atob(d.audioContent || ''), (c) => c.charCodeAt(0));
+    console.log(JSON.stringify({ path: '/tts', lang: l, chars: text.length }));   // character count only, for watching the free quota
+    return { bytes: bin.buffer, type: 'audio/mpeg' };
+  });
+}
+
+// ---------- Street routes: openrouteservice ----------
+// POST /route { m: 'foot'|'car', a: [lng, lat], b: [lng, lat] } -> { km, min, line: [[lng, lat], ...] } following real streets.
+// Key: wrangler secret put ORS_KEY (free account at account.heigit.org). Only points inside Istanbul.
+// Their terms forbid sending personal data: the app only asks for trips between its own places and stations,
+// never from a visitor's position.
+const ROUTE_PROFILES = { foot: 'foot-walking', car: 'driving-car' };
+function point(v) {
+  if (!Array.isArray(v) || v.length !== 2 || !v.every(Number.isFinite)) return null;
+  const lng = Math.round(v[0] * 1e4) / 1e4, lat = Math.round(v[1] * 1e4) / 1e4;   // about 10 m: nearby taps share the cache
+  return lng > 28.3 && lng < 29.6 && lat > 40.7 && lat < 41.4 ? [lng, lat] : null;
+}
+async function route(body, request, env, cors) {
+  const m = body.m === 'foot' || body.m === 'car' ? body.m : null;
+  const profile = m && ROUTE_PROFILES[m], a = point(body.a), b = point(body.b);
+  if (!profile || !a || !b) return json({ error: 'bad_route' }, 400, cors);
+  if (!env.ORS_KEY) return json({ error: 'no_key' }, 503, cors);
+  return cachedCall('route/' + m + '/' + a.join(',') + '/' + b.join(','), body.keep === true, request, env, cors, async () => {
+    const r = await fetch('https://api.heigit.org/openrouteservice/v2/directions/' + profile + '/geojson', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: env.ORS_KEY },
+      body: JSON.stringify({ coordinates: [a, b], instructions: false })
+    });
+    if (r.status === 404) return { status: 404, body: { error: 'no_route' } };   // e.g. a point in the sea
+    if (!r.ok) { console.log(JSON.stringify({ path: '/route', error: r.status })); return { status: 502, body: { error: 'upstream' } }; }
+    const f = ((await r.json()).features || [])[0];
+    if (!f) return { status: 404, body: { error: 'no_route' } };
+    const s = f.properties.summary || {};
+    const line = f.geometry.coordinates.map((c) => [Math.round(c[0] * 1e5) / 1e5, Math.round(c[1] * 1e5) / 1e5]);
+    const out = { km: Math.round((s.distance || 0) / 100) / 10, min: Math.max(1, Math.round((s.duration || 0) / 60)), line };
+    return { bytes: new TextEncoder().encode(JSON.stringify(out)).buffer, type: 'application/json; charset=utf-8' };
+  });
+}
+
 // Compares without stopping at the first different character.
 function sameText(a, b) {
   if (a.length !== b.length) return false;

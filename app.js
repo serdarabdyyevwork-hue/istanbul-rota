@@ -131,8 +131,7 @@ var UI = {
   phraseHint: { tr: 'Dinle düğmesi cümleyi Türkçe okur. Göster düğmesi büyük yazıyla ekrana getirir; karşındakine göster.', en: 'Listen reads the phrase aloud in Turkish. Show puts it on screen in big letters so you can show it to someone.' },
   listen: { tr: 'Dinle', en: 'Listen' },
   showBig: { tr: 'Göster', en: 'Show' },
-  noVoice: { tr: 'Bu telefonda Türkçe ses yok; Göster düğmesini kullan.', en: 'No Turkish voice on this phone; use Show instead.' },
-  noVoiceLang: { tr: 'Bu cihazda {l} ses yok. Başka dilin sesiyle okursa yanlış aksanla okur, bu yüzden okumuyoruz. Telefonun ayarlarında "Metin okuma" bölümünden {l} sesini ekleyebilirsin.', en: 'This device has no {l} voice. Another language\'s voice would read it with the wrong accent, so it is not read aloud. You can add a {l} voice in your phone\'s text-to-speech settings.' },
+  noVoiceLang: { tr: '{l} sesli okuma şu an açılamadı. Biraz sonra tekrar dene; metni ekranda gösterebilirsin.', en: 'Reading aloud in {l} is not available right now. Try again shortly, or show the text on screen.' },
   pickPlace: { tr: 'Burada {n} yer var, birini seç', en: '{n} places here, pick one' },
   planFar: { tr: 'Bu plandaki yerler birbirinden çok uzak: yaklaşık {km} km yol, gün {t} saatinde bitiyor. "{opt}" düğmesiyle sırayı kısalt veya uzak yerleri ayrı bir güne bırak.', en: 'These stops are far apart: about {km} km on the road, and the day ends at {t}. Use "{opt}" to shorten the order, or keep the far places for another day.' },
   micLabel: { tr: 'Konuşarak yaz', en: 'Speak instead of typing' },
@@ -236,8 +235,24 @@ var UI = {
   planExplore: { tr: 'Yerleri keşfet', en: 'Explore places' },
   sumStops: { tr: 'durak', en: 'stops' },
   sumWalk: { tr: 'yürüyüş', en: 'walking' },
-  legWalk: { tr: 'Yürüme {m} dk · {km} km', en: 'Walk {m} min · {km} km' },
-  legRide: { tr: 'Toplu taşıma ya da taksi ~{m} dk · {km} km (taksi ≈ {taxi})', en: 'Transit or taxi ~{m} min · {km} km (taxi ≈ {taxi})' },
+  waysH: { tr: 'Nasıl gidebilirim?', en: 'How can I get there?' },
+  wWalk: { tr: 'Yürüyerek', en: 'On foot' },
+  wRail: { tr: 'Metro / tramvay', en: 'Metro / tram' },
+  wTaxi: { tr: 'Taksi', en: 'Taxi' },
+  wCar: { tr: 'Kiralık araba', en: 'Rental car' },
+  wMoto: { tr: 'Motosiklet', en: 'Motorcycle' },
+  wFerry: { tr: 'Vapur', en: 'Ferry' },
+  wBus: { tr: 'Otobüs ve minibüs', en: 'Bus and minibus' },
+  wSum: { tr: '{m} dk · {km} km', en: '{m} min · {km} km' },
+  wFuel: { tr: 'yakıt ≈ {p}; kira, köprü ve otopark hariç', en: 'fuel ≈ {p}; rental, tolls and parking not included' },
+  wMotoNote: { tr: 'uygun ehliyet ve kask gerekir', en: 'a suitable licence and a helmet are required' },
+  wDirect: { tr: 'aktarmasız', en: 'no change' },
+  wChanges: { tr: '{n} aktarma', en: '{n} change(s)' },
+  wBusNote: { tr: 'Hatları ve saatleri Google Haritalar’da aç (internet gerekir)', en: 'Open lines and times in Google Maps (needs internet)' },
+  wFerryNote: { tr: 'süre tahminidir, saatler için iskeleye bak', en: 'the time is an estimate, check departures at the pier' },
+  wFromMe: { tr: 'Konumumdan ilk durağa', en: 'From my location to the first stop' },
+  mineOff: { tr: 'Gizlilik için konumun dış servise gönderilmez; bu yüzden konumundan başlayan sokak yolu çizilmez.', en: 'For privacy your location is not sent to an outside service, so the street route from your location is not drawn.' },
+  streetOff: { tr: 'Sokak yolu şu an alınamadı. Numaralar durak sırasını gösterir.', en: 'Street directions are not available right now. The numbers show the order of the stops.' },
   leave: { tr: 'çıkış {t}', en: 'leave {t}' },
   stayMin: { tr: '~{m} dk', en: '~{m} min' },
   closedWarn: { tr: 'Bu yer {d} günleri kapalı. Başka bir güne al ya da plandan çıkar.', en: 'This place is closed on {d}. Move it to another day or remove it.' },
@@ -264,7 +279,7 @@ var UI = {
   photoBig: { tr: 'Fotoğrafı büyüt', en: 'Show photo larger' },
   photoClose: { tr: 'Kapat', en: 'Close' },
   dirTitle: { tr: '{p}: nasıl giderim?', en: 'How to get to {p}' },
-  dirHonest: { tr: 'Metro, tramvay, Marmaray ve füniküler hesaba katılır; otobüs ve vapur henüz yok. Yürüme yolları haritada düz kesik çizgiyle gösterilir, gerçek sokak yolu biraz farklıdır; mesafe ve süre tahminidir.', en: 'Metro, tram, Marmaray and funiculars are included; buses and ferries are not yet. Walking legs are drawn as straight dashed lines, the real street path differs a little; distances and times are estimates.' },
+  dirHonest: { tr: 'Süreler ve ücretler tahminidir. Yürüme ve araç yolları gerçek sokaklardan çizilir; internet yoksa çizgi görünmez. Otobüs ve minibüs için Google Haritalar açılır.', en: 'Times and prices are estimates. Walking and driving lines follow real streets; without internet no line is drawn. Buses and minibuses open in Google Maps.' },
   dirGmaps: { tr: 'Google Haritalar’da aç', en: 'Open in Google Maps' },
   dirNoPos: { tr: 'Konumun alınamadı. Konum iznini aç ya da "Nereden" listesinden bir yer seç.', en: 'Could not get your location. Allow location or pick a start place in "From".' },
   dirWalkSum: { tr: 'Yürüyerek yaklaşık {m} dk', en: 'About {m} min on foot' },
@@ -576,7 +591,6 @@ function fillPhotos(p) {
 }
 
 // ---------- In-app directions to a place: walk + metro/tram/Marmaray, drawn on our own map ----------
-// Walking legs are straight lines with an estimated distance (x1.3 for streets); we have no street routing offline.
 var dirFrom = 'me';
 function openDirections(id, from) {
   var p = place(id); if (!p) return;
@@ -610,28 +624,32 @@ function computeDirections(p) {
     return;
   }
   if (!RAIL || !railIdx) { msg('railLoading'); return; }
-  var startPlace = dirFrom === 'me' ? null : place(dirFrom);
-  var a = resolveChoice(startPlace ? { kind: 'place', place: startPlace } : { kind: 'me' });
-  var b = resolveChoice({ kind: 'place', place: p });
-  var direct = haversineKm(a.pt, { lat: p.lat, lng: p.lng }), walk = walkInfo(a.label, tx(p.name), direct);
-  var r = a.stop !== b.stop ? railRoute(a.stop, b.stop) : null;
-  if (r) {
-    r.startWalk = walkInfo(a.label, a.stop.n, a.walkKm);
-    r.endWalk = walkInfo(b.stop.n, b.label, b.walkKm);
-    r.total = r.min + r.startWalk.min + r.endWalk.min;
-    r.ends = { a: a, b: b };
+  var a = dirFrom === 'me' ? myPos : place(dirFrom), way = chosenWay(a, p);
+  var html = waysHtml(a, p, way.mode);
+  if (way.mode === 'rail') {
+    way.rail.startWalk.from = dirFrom === 'me' ? t('railMe') : tx(a.name);
+    way.rail.endWalk.to = tx(p.name);
+    html += railStepsHtml(way.rail);
   }
-  // Walking is the answer when it is short, or when the train would not save time.
-  if (!r || direct <= 1.2 || walk.min <= r.total) {
-    var w = { steps: [], walkOnly: { a: a.pt, b: { lat: p.lat, lng: p.lng } } };
-    box.innerHTML = '<div class="rail-sum">' + esc(t('dirWalkSum', { m: walk.min })) + '</div><ol class="rail-steps"><li class="rstep walk">' +
-      esc(t('dirWalk', { to: tx(p.name), m: walk.m, min: walk.min })) + (walk.far ? ' <b>' + esc(t('railFar')) + '</b>' : '') + '</li></ol>' +
-      (!r && direct > 2 ? '<p class="msg note">' + esc(t('railNone')) + '</p>' : '');
-    drawRailRoute(w);
-    return;
-  }
-  box.innerHTML = railStepsHtml(r) + (r.startWalk.far || r.endWalk.far ? '<p class="msg note">' + esc(t('dirFarNote')) + '</p>' : '');
-  drawRailRoute(r);
+  box.innerHTML = '<p class="label">' + esc(t('waysH')) + '</p>' + html;
+  box.onclick = function (e) {
+    var b = e.target.closest('[data-way]'); if (!b) return;
+    plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); savePlan(); renderPlan(); computeDirections(p);
+  };
+  drawWay(a, p, way);
+}
+// One trip on the map: streets and tracks, plus its two ends in view.
+function drawWay(a, b, way) {
+  if (!map || !overlaysReady || !map.getSource('rail-route')) return;
+  var turn = ++railTurn;
+  clearRailFeatures();
+  wayFeatures(a, b, way).then(function (fs) {
+    if (turn !== railTurn || !map || !map.getSource('rail-route')) return;
+    map.getSource('rail-route').setData({ type: 'FeatureCollection', features: fs });
+    if (way.mode !== 'ferry' && !isPublic(a)) toast(t('mineOff'));
+    else if (!fs.length && way.mode !== 'ferry') toast(t('streetOff'));
+  });
+  fitMap(new maplibregl.LngLatBounds([a.lng, a.lat], [a.lng, a.lat]).extend([b.lng, b.lat]), { padding: mapPadding(), maxZoom: 15 });
 }
 
 function openMarketOnMap(id) {
@@ -763,8 +781,10 @@ function placesGeoJSON() {
 
 function addOverlays() {
   var tk = tokens();
-  map.addSource('route', { type: 'geojson', data: emptyFC() });
-  map.addLayer({ id: 'route-line', type: 'line', source: 'route', filter: ['==', ['geometry-type'], 'LineString'],
+  map.addSource('route', { type: 'geojson', data: emptyFC(), attribution: ORS_CREDIT });
+  map.addLayer({ id: 'route-ride', type: 'line', source: 'route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]],
+    layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 5, 'line-opacity': 0.9 } });
+  map.addLayer({ id: 'route-line', type: 'line', source: 'route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']],
     layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': tk.primary, 'line-width': 4, 'line-dasharray': [0.6, 1.8] } });
   map.addSource('places', { type: 'geojson', data: placesGeoJSON() });
   // Each place is a coloured circle with a white "!" in it: tap it for the info card.
@@ -825,7 +845,7 @@ function addOverlays() {
   addRailLayers();
 }
 
-function clearRoute() { drawnStops = []; pendingRoute = null; if (map && overlaysReady) map.getSource('route').setData(emptyFC()); }
+function clearRoute() { drawnStops = []; pendingRoute = null; routeTurn++; if (map && overlaysReady) map.getSource('route').setData(emptyFC()); }
 // easeTo/flyTo with padding leave that padding on the map, and fitBounds adds its own padding on top: with the
 // sheet open the two together are taller than the screen and fitBounds silently does nothing. Clear it first.
 function fitMap(b, opts) { map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); map.fitBounds(b, opts); }
@@ -838,6 +858,155 @@ function fitAll() {
   });
   fitMap(b, { padding: mapPadding(), maxZoom: 14 });
 }
+// ---------- Ways to travel between two points ----------
+// Street lines come from our server (openrouteservice, real streets); trips between places are kept on the phone.
+var ORS_CREDIT = '© <a href="https://openrouteservice.org" target="_blank" rel="noopener">openrouteservice</a> by HeiGIT | Data from OpenStreetMap (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)';
+var routeTurn = 0, streetNoted = false, streetDown = 0, streetWait = {}, STREETS = {};
+try { STREETS = JSON.parse(localStorage.getItem('rota-streets') || '{}') || {}; } catch (e) { STREETS = {}; }
+function streetKey(m, a, b) { return m + '|' + a.lng.toFixed(4) + ',' + a.lat.toFixed(4) + '|' + b.lng.toFixed(4) + ',' + b.lat.toFixed(4); }
+function isPublic(p) { return !!(p && (p.id || p.station)); }
+function isMine(p) { return !!myPos && p.lat === myPos.lat && p.lng === myPos.lng; }
+function knownStreet(m, a, b) { return STREETS[streetKey(m, a, b)] || null; }
+function street(m, a, b) {
+  // Only places of the app and stations are sent (the service forbids personal data): never the visitor's position.
+  if (!isPublic(a) || !isPublic(b)) return Promise.resolve(null);
+  var key = streetKey(m, a, b);
+  if (STREETS[key]) return Promise.resolve(STREETS[key]);
+  if (streetWait[key]) return streetWait[key];
+  if (!ASSIST_URL || !navigator.onLine || Date.now() < streetDown) return Promise.resolve(null);
+  streetWait[key] = serverPost('/route', { m: m, a: [a.lng, a.lat], b: [b.lng, b.lat], keep: true }).then(function (r) { return r.json(); }).then(function (d) {
+    delete streetWait[key];
+    if (!d || !d.line || d.line.length < 2) return null;
+    STREETS[key] = d;
+    saveStreets();
+    return d;
+  }).catch(function (e) {
+    delete streetWait[key];
+    if (e.status !== 404) streetDown = Date.now() + 60000;   // server busy, off or not set up: do not keep asking
+    return null;
+  });
+  return streetWait[key];
+}
+function saveStreets() {
+  var keys = Object.keys(STREETS);
+  while (keys.length > 120) delete STREETS[keys.shift()];
+  try { localStorage.setItem('rota-streets', JSON.stringify(STREETS)); } catch (e) {}
+}
+// Real track geometry between two neighbouring stations, or just the two stations when it is not known.
+function trackBetween(l, p, q) {
+  var best = null;
+  (l.geom || []).forEach(function (part) {
+    var near = function (c) {
+      var bi = 0, bd = Infinity;
+      part.forEach(function (x, i) { var d = haversineKm({ lat: c[1], lng: c[0] }, { lat: x[1], lng: x[0] }); if (d < bd) { bd = d; bi = i; } });
+      return { i: bi, d: bd };
+    };
+    var a = near(p), b = near(q);
+    if (a.d > 0.4 || b.d > 0.4 || a.i === b.i) return;
+    var seg = part.slice(Math.min(a.i, b.i), Math.max(a.i, b.i) + 1), len = 0;
+    for (var i = 1; i < seg.length; i++) len += haversineKm({ lat: seg[i - 1][1], lng: seg[i - 1][0] }, { lat: seg[i][1], lng: seg[i][0] });
+    if (len > 2.5 * haversineKm({ lat: p[1], lng: p[0] }, { lat: q[1], lng: q[0] }) + 0.3) return;
+    if (!best || a.d + b.d < best.d) best = { d: a.d + b.d, seg: a.i > b.i ? seg.slice().reverse() : seg };
+  });
+  return best ? [p].concat(best.seg, [q]) : [p, q];
+}
+function rideStations(step) {
+  var l = railLine(step.line), out = [], i;
+  if (l.loop && step.to < step.from) { for (i = step.from; i < l.stations.length; i++) out.push(l.stations[i].c); for (i = 0; i <= step.to; i++) out.push(l.stations[i].c); return out; }
+  var d = step.from <= step.to ? 1 : -1;
+  for (i = step.from; i !== step.to + d; i += d) out.push(l.stations[i].c);
+  return out;
+}
+function rideCoords(step) {
+  var l = railLine(step.line), st = rideStations(step), out = [st[0]];
+  for (var i = 1; i < st.length; i++) out = out.concat(trackBetween(l, st[i - 1], st[i]).slice(1));
+  return out;
+}
+function ptOf(c) { return { lng: c[0], lat: c[1], station: true }; }
+function lineFeature(coords, props) { return { type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: coords } }; }
+function footFeature(a, b) {
+  if (haversineKm(a, b) < 0.03) return Promise.resolve([]);
+  return street('foot', a, b).then(function (d) { return d ? [lineFeature(d.line, { walk: true })] : []; });
+}
+// The walks around and between the rides of a rail trip.
+function railWalks(r, a, b) {
+  var rides = r.steps.filter(function (x) { return x.ride; }), out = [];
+  if (!rides.length) return [];
+  var first = rides[0], last = rides[rides.length - 1];
+  if (a) out.push([a, ptOf(railLine(first.line).stations[first.from].c)]);
+  r.steps.forEach(function (x) { if (x.walk) out.push([ptOf(nodeStation(x.from).c), ptOf(nodeStation(x.to).c)]); });
+  if (b) out.push([ptOf(railLine(last.line).stations[last.to].c), b]);
+  return out;
+}
+var WAY_COLORS = { taxi: '#E0A100', car: '#7A5AF8', moto: '#D9480F' };
+function wayFeatures(a, b, way) {
+  if (!way || way.mode === 'ferry') return Promise.resolve([]);
+  if (way.mode === 'walk') return footFeature(a, b);
+  if (way.mode === 'rail') {
+    var rides = way.rail.steps.filter(function (x) { return x.ride; }).map(function (x) { return lineFeature(rideCoords(x), { color: railLine(x.line).color }); });
+    return Promise.all(railWalks(way.rail, a, b).map(function (w) { return footFeature(w[0], w[1]); }))
+      .then(function (ws) { return rides.concat.apply(rides, ws); });
+  }
+  return street('car', a, b).then(function (d) { return d ? [lineFeature(d.line, { color: WAY_COLORS[way.mode] })] : []; });
+}
+var railMemo = {};
+function railWay(a, b) {
+  if (!RAIL || !railIdx) return null;
+  var x = nearestStop(a), y = nearestStop(b);
+  if (!x.stop || !y.stop || x.stop === y.stop || x.km > 1.5 || y.km > 1.5) return null;
+  var key = x.stop.n + '>' + y.stop.n, base = key in railMemo ? railMemo[key] : (railMemo[key] = railRoute(x.stop, y.stop));
+  if (!base) return null;
+  var r = { steps: base.steps, min: base.min, startWalk: walkInfo('', x.stop.n, x.km), endWalk: walkInfo(y.stop.n, '', y.km) };
+  r.total = r.min + r.startWalk.min + r.endWalk.min;
+  return r;
+}
+function onIsland(p) { return p.district === 'Adalar'; }
+// Every sensible way from a to b, with estimated time (and price where the app has the tariff).
+function wayOptions(a, b) {
+  var hav = haversineKm(a, b), f = knownStreet('foot', a, b), c = knownStreet('car', a, b), out = [];
+  var wkm = f ? f.km : hav * 1.3, ckm = c ? c.km : hav * DATA.fares.roadFactor;
+  var ia = onIsland(a), ib = onIsland(b), sea = ia !== ib || (ia && ib && hav > 4);
+  if (!sea && wkm <= 6) out.push({ mode: 'walk', km: wkm, min: f ? f.min : Math.max(3, Math.round(wkm / 4.5 * 60)) });
+  if (sea) { out.push({ mode: 'ferry', km: hav, min: Math.round(hav / 25 * 60) + 30 }); return out; }
+  if (ia) { if (!out.length) out.push({ mode: 'ferry', km: hav, min: Math.round(hav / 25 * 60) + 30 }); return out; }   // no taxis or cars on the islands
+  var r = railWay(a, b);
+  if (r) out.push({ mode: 'rail', km: hav * 1.2, min: r.total, rail: r });
+  var tx0 = DATA.fares.taxi, fuel = DATA.fares.car, drive = Math.round(ckm / 18 * 60 + 8);
+  out.push({ mode: 'taxi', km: ckm, min: drive, price: Math.max(tx0.min, tx0.start + ckm * tx0.perKm) });
+  out.push({ mode: 'car', km: ckm, min: drive + 7, price: ckm * fuel.litersPer100km / 100 * fuel.fuelPriceExample });
+  out.push({ mode: 'moto', km: ckm, min: Math.round(ckm / 25 * 60 + 5) });
+  return out;
+}
+function legKey(a, b) { return (a.id || 'me') + '>' + (b.id || 'me'); }
+// What the traveller picked for this leg, or a sensible default: a short walk, else rail when it is not much slower.
+function chosenWay(a, b) {
+  var opts = wayOptions(a, b), pick = plan.modes[legKey(a, b)];
+  var by = function (m) { return opts.filter(function (o) { return o.mode === m; })[0]; };
+  if (pick && by(pick)) return by(pick);
+  var walk = by('walk'), rail = by('rail'), taxi = by('taxi');
+  if (walk && walk.km <= 2) return walk;
+  if (rail && (!taxi || rail.min <= taxi.min * 1.8 + 10)) return rail;
+  return taxi || walk || opts[0];
+}
+var WAY_NAMES = { walk: 'wWalk', rail: 'wRail', taxi: 'wTaxi', car: 'wCar', moto: 'wMoto', ferry: 'wFerry' };
+function waySum(o) { return t('wSum', { m: o.min, km: num(o.km, 1) }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : ''); }
+function wayNote(o) {
+  if (o.mode === 'car') return esc(t('wFuel', { p: money(o.price) }));
+  if (o.mode === 'moto') return esc(t('wMotoNote'));
+  if (o.mode === 'ferry') return esc(t('wFerryNote'));
+  if (o.mode !== 'rail') return '';
+  var rides = o.rail.steps.filter(function (x) { return x.ride; });
+  return rides.map(function (x) { return lineBadge(railLine(x.line)); }).join(' → ') + ' ' + esc(rides.length > 1 ? t('wChanges', { n: rides.length - 1 }) : t('wDirect'));
+}
+// The list of ways, as buttons. attr names the data attribute the caller listens to.
+function waysHtml(a, b, current) {
+  var html = wayOptions(a, b).map(function (o) {
+    var note = wayNote(o);
+    return '<button type="button" class="wayb" data-way="' + o.mode + '" data-leg="' + esc(legKey(a, b)) + '" aria-pressed="' + (o.mode === current ? 'true' : 'false') + '"><b>' + esc(t(WAY_NAMES[o.mode])) + '</b><span>' + esc(waySum(o)) + '</span>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
+  }).join('');
+  if (!onIsland(a) || !onIsland(b)) html += '<a class="wayb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + b.lat + ',' + b.lng + (isMine(a) ? '' : '&origin=' + a.lat + ',' + a.lng) + '"><b>' + esc(t('wBus')) + '</b><small>' + esc(t('wBusNote')) + '</small></a>';
+  return '<div class="ways">' + html + '</div>';
+}
 var drawnStops = [];   // place ids of the numbered stops now on the map
 function drawRoute(r) {
   // The map is created once at start-up (so it can use the saved offline copy); until then, remember the request.
@@ -846,8 +1015,19 @@ function drawRoute(r) {
   if (!drawnStops.length) { clearRoute(); return; }
   var pts = drawnStops.map(function (id) { var p = place(id); return [p.lng, p.lat]; });
   var feats = pts.map(function (c, i) { return { type: 'Feature', properties: { n: i + 1 }, geometry: { type: 'Point', coordinates: c } }; });
-  if (pts.length > 1) feats.unshift({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } });
   map.getSource('route').setData({ type: 'FeatureCollection', features: feats });
+  // Lines follow real streets or tracks, so they arrive one by one; a leg without a known street line stays undrawn.
+  var turn = ++routeTurn, ids = drawnStops.slice(), lines = [], missing = 0, waiting = ids.length - 1;
+  ids.slice(1).forEach(function (id, i) {
+    var a = place(ids[i]), b = place(id);
+    wayFeatures(a, b, chosenWay(a, b)).then(function (fs) {
+      if (turn !== routeTurn || !map || !overlaysReady) return;
+      if (!fs.length) missing++;
+      lines = lines.concat(fs);
+      map.getSource('route').setData({ type: 'FeatureCollection', features: lines.concat(feats) });
+      if (--waiting === 0 && missing && !streetNoted) { streetNoted = true; toast(t('streetOff')); }
+    });
+  });
   var b = new maplibregl.LngLatBounds(pts[0], pts[0]);
   pts.forEach(function (c) { b.extend(c); });
   fitMap(b, { padding: mapPadding(), maxZoom: 16 });
@@ -966,10 +1146,10 @@ function renderExplore() {
 
 // ---------- Planner ----------
 var VISIT_MIN = { muze: 90, cami: 30, tarihi: 60, carsi: 60, doga: 90, tiyatro: 120, semt: 45, iskele: 15, plaj: 180, aktivite: 180, yemek: 90, kiralama: 120, sakin: 60 };
-var plan = { stops: [], start: 'tomorrow' };
+var plan = { stops: [], start: 'tomorrow', modes: {} };   // modes: the way picked for a leg, 'fromId>toId' -> mode
 try {
   var savedPlan = JSON.parse(localStorage.getItem('rota-plan') || 'null');
-  if (savedPlan && Array.isArray(savedPlan.stops)) plan = { stops: savedPlan.stops, start: savedPlan.start || 'tomorrow' };
+  if (savedPlan && Array.isArray(savedPlan.stops)) plan = { stops: savedPlan.stops, start: savedPlan.start || 'tomorrow', modes: savedPlan.modes && typeof savedPlan.modes === 'object' ? savedPlan.modes : {} };
 } catch (e) {}
 function savePlan() { try { localStorage.setItem('rota-plan', JSON.stringify(plan)); } catch (e) {} }
 function inPlan(id) { return plan.stops.indexOf(id) >= 0; }
@@ -992,12 +1172,6 @@ function planStartDate() {
   var c = new Date(plan.start);
   return isNaN(c.getTime()) ? d : c;
 }
-function legInfo(a, b) {
-  var km = haversineKm(a, b) * DATA.fares.roadFactor;
-  if (km <= 2) return { km: km, min: Math.max(3, Math.round(km / 4.5 * 60)), walk: true };
-  var f = DATA.fares.taxi;
-  return { km: km, min: Math.round(km / 18 * 60 + 8), walk: false, taxi: Math.max(f.min, f.start + km * f.perKm) };
-}
 function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 function fmtDay(d) { return d.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }); }
 function schedule() {
@@ -1005,9 +1179,10 @@ function schedule() {
   plan.stops.forEach(function (id, i) {
     var p = place(id), leg = null;
     if (i > 0) {
-      leg = legInfo(place(plan.stops[i - 1]), p);
+      var from = place(plan.stops[i - 1]);
+      leg = chosenWay(from, p); leg.from = from;
       cur = new Date(cur.getTime() + leg.min * 60000);
-      if (leg.walk) walkKm += leg.km;
+      if (leg.mode === 'walk') walkKm += leg.km;
     }
     var arrive = new Date(cur), leave = new Date(cur.getTime() + visitMin(p) * 60000);
     items.push({ p: p, leg: leg, arrive: arrive, leave: leave, closed: (p.closedDays || []).indexOf(arrive.getDay()) >= 0 });
@@ -1038,8 +1213,11 @@ function renderPlan() {
   // Far-apart stops (e.g. Sarıyer, then Pendik, then Florya) make a day of driving: say so plainly.
   var roadKm = s.items.reduce(function (a, it) { return a + (it.leg ? it.leg.km : 0); }, 0);
   if (roadKm > 60 || s.end - s.start > 12 * 3600000) html += '<p class="warn" style="margin:10px 0 0">' + esc(t('planFar', { km: Math.round(roadKm), t: (s.end.toDateString() === s.start.toDateString() ? '' : fmtDay(s.end) + ' ') + hhmm(s.end), opt: t('planOptimize') })) + '</p>';
+  var first = s.items[0].p;
+  if (myPos) html += wayDetails(myPos, first, chosenWay(myPos, first), t('wFromMe'));
+  else html += '<button type="button" class="btn ghost small" data-act="mepos" style="margin:10px 0">' + esc(t('wFromMe')) + '</button>';
   s.items.forEach(function (it, i) {
-    if (it.leg) html += '<p class="pleg">' + esc(it.leg.walk ? t('legWalk', { m: it.leg.min, km: num(it.leg.km, 1) }) : t('legRide', { m: it.leg.min, km: num(it.leg.km, 1), taxi: money(it.leg.taxi) })) + '</p>';
+    if (it.leg) html += wayDetails(it.leg.from, it.p, it.leg);
     html += '<div class="pstop"><div class="time">' + hhmm(it.arrive) + '<small>' + esc(t('leave', { t: hhmm(it.leave) })) + '</small></div>' +
       '<button type="button" class="open" data-open="' + esc(it.p.id) + '" style="border:0;background:transparent;text-align:left;padding:0;cursor:pointer;min-width:0;color:inherit">' +
       '<h3>' + esc(tx(it.p.name)) + '</h3><span class="where">' + esc(tx(DATA.categories[it.p.cat])) + ' · ' + esc(it.p.district) + ' · ' + esc(t('stayMin', { m: visitMin(it.p) })) + '</span>' +
@@ -1055,6 +1233,10 @@ function renderPlan() {
     '<button type="button" class="btn ghost" data-act="clear">' + esc(t('planClear')) + '</button></div>' +
     '<p class="where" style="margin-top:10px">' + esc(t('planNote')) + '</p>';
   $('plan-body').innerHTML = html;
+}
+// One leg: the picked way, opening into all the others.
+function wayDetails(a, b, way, title) {
+  return '<details class="wayd"><summary>' + (title ? '<b>' + esc(title) + '</b><br>' : '') + esc(t(WAY_NAMES[way.mode])) + ' · ' + esc(waySum(way)) + '<span>' + esc(t('waysH')) + '</span></summary>' + waysHtml(a, b, way.mode) + '</details>';
 }
 function drawPlan() {
   if (!plan.stops.length) { clearRoute(); return; }
@@ -1102,6 +1284,13 @@ function onPlanClick(e) {
   if (b.hasAttribute('data-down')) { i = +b.getAttribute('data-down'); if (i < plan.stops.length - 1) { plan.stops.splice(i + 1, 0, plan.stops.splice(i, 1)[0]); planChanged(); } return; }
   if (b.hasAttribute('data-del')) { plan.stops.splice(+b.getAttribute('data-del'), 1); planChanged(); return; }
   var act = b.getAttribute('data-act');
+  if (b.hasAttribute('data-way')) { plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); planChanged(); return; }
+  if (act === 'mepos') {
+    if (!navigator.geolocation) { toast(t('locateFail')); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) { myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude }; if (map) setMe(); renderPlan(); },
+      function () { toast(t('locateFail')); }, { enableHighAccuracy: true, timeout: 10000 });
+    return;
+  }
   if (act === 'map') { drawPlan(); setSheet('peek'); }
   else if (act === 'opt') optimizePlan();
   else if (act === 'ics') downloadIcs();
@@ -1469,7 +1658,43 @@ function sayIn(text, code) {
   window.speechSynthesis.speak(u);
   return true;
 }
-function sayTurkish(text) { return sayIn(text, 'tr'); }
+// Our server reads the text with a voice of that very language (Turkish by a Turkish voice, English by an English
+// one ...), whatever this phone has installed. The phone's own voice is only the fallback (e.g. without internet).
+// keep: fixed app text (phrasebook) that the server may store; text the visitor typed is never stored.
+var speechAudio = null, speechUrl = null, speechTurn = 0;
+var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function say(text, code, keep) {
+  text = String(text || '').trim(); if (!text) return;
+  var turn = ++speechTurn;
+  var fallback = function () {
+    if (turn !== speechTurn) return;
+    if (!sayIn(text, code)) toast(t('noVoiceLang', { l: code === 'tr' ? 'Türkçe' : langName(code) }));
+  };
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (speechAudio) speechAudio.pause();
+  if (!ASSIST_URL || !navigator.onLine || text.length > 400) { fallback(); return; }
+  // Phones allow sound only during the tap itself: start a silent clip now, then swap in the real one.
+  if (!speechAudio) speechAudio = new Audio();
+  speechAudio.src = SILENT;
+  var unlock = speechAudio.play(); if (unlock && unlock.catch) unlock.catch(function () {});
+  serverPost('/tts', { l: code, t: text, keep: !!keep }).then(function (r) { return r.blob(); }).then(function (b) {
+    if (turn !== speechTurn) return;
+    if (speechUrl) URL.revokeObjectURL(speechUrl);
+    speechUrl = URL.createObjectURL(b);
+    speechAudio.src = speechUrl;
+    return speechAudio.play();
+  }).catch(fallback);
+}
+// A plain POST to the app's server; an answer other than 200 becomes an error with its status.
+function serverPost(path, body) {
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+  var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
+  if (dev) headers['X-Device'] = dev;
+  return fetch(ASSIST_URL.replace(/\/$/, '') + path, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+    .then(function (r) { clearTimeout(timer); if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; } return r; },
+      function (e) { clearTimeout(timer); throw e; });
+}
 function onHelpClick(e) {
   var g = e.target.closest('[data-pgroup]');
   if (g) { phraseGroup = g.getAttribute('data-pgroup'); phraseQ = ''; bigPhrase = null; renderHelp(); return; }
@@ -1477,7 +1702,7 @@ function onHelpClick(e) {
   if (!b) return;
   var k = b.getAttribute('data-say') || b.getAttribute('data-big'), p = phraseByKey(k);
   if (!p) return;
-  if (b.hasAttribute('data-say')) { if (!sayTurkish(p.tr)) alertSheet(t('noVoice')); return; }
+  if (b.hasAttribute('data-say')) { say(p.tr, 'tr', true); return; }
   bigPhrase = bigPhrase === k ? null : k;
   renderPhraseList();
   var box = $('phrase-list').querySelector('.show-big');
@@ -1657,14 +1882,10 @@ function onAsstClick(e) {
   if (el.hasAttribute('data-sug')) { $('asst-q').value = t(el.getAttribute('data-sug')); $('asst-q').focus(); return; }
   if (el.hasAttribute('data-dir')) { asst.dir = el.getAttribute('data-dir'); asst.tr = null; renderAssistant(); return; }
   if (el.hasAttribute('data-aclear')) { asst.msgs = []; renderAssistant(); return; }
-  if (el.hasAttribute('data-trsay')) {
-    var to = asst.tr.to;
-    if (!sayIn(asst.tr.result, to)) alertSheet(t('noVoiceLang', { l: to === 'tr' ? 'Türkçe' : langName(to) }));
-    return;
-  }
+  if (el.hasAttribute('data-trsay')) { say(asst.tr.result, asst.tr.to, false); return; }
   var p = phraseByKey(el.getAttribute('data-say') || el.getAttribute('data-big'));
   if (!p) return;
-  if (el.hasAttribute('data-say')) { if (!sayTurkish(p.tr)) alertSheet(t('noVoice')); return; }
+  if (el.hasAttribute('data-say')) { say(p.tr, 'tr', true); return; }
   // "Show" from the translator opens the same big card in the phrasebook.
   bigPhrase = el.getAttribute('data-big'); phraseQ = ''; phraseGroup = bigPhrase.split(':')[0];
   location.hash = '#yardim';
@@ -1694,7 +1915,7 @@ function onAsstKey(e) {
 var RAIL = null, railIdx = null, railSel = { from: '', to: '' }, railResult = null;
 function loadRail() {
   return fetch('data/rail.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { RAIL = d; buildRailIndex(); renderRail(); if (overlaysReady) addRailLayers(); })
+    .then(function (d) { RAIL = d; buildRailIndex(); renderRail(); if (overlaysReady) addRailLayers(); renderPlan(); if (currentTab === 'plan') drawPlan(); })
     .catch(function () { RAIL = null; renderRail(); });
 }
 function railLine(id) { return railIdx.lines[id]; }
@@ -1827,7 +2048,7 @@ function findChoice(text) {
 function resolveChoice(c) {
   if (!c) return null;
   if (c.kind === 'stop') return { stop: c.stop, label: c.stop.n };
-  var pt = c.kind === 'place' ? { lat: c.place.lat, lng: c.place.lng } : myPos;
+  var pt = c.kind === 'place' ? { id: c.place.id, lat: c.place.lat, lng: c.place.lng } : myPos;
   if (!pt) return null;
   var near = nearestStop(pt);
   return { stop: near.stop, walkKm: near.km, label: c.kind === 'place' ? tx(c.place.name) : t('railMe'), pt: pt };
@@ -1930,7 +2151,7 @@ function addRailLayers() {
   map.addSource('rail-lines', { type: 'geojson', data: railLinesGeoJSON() });
   map.addLayer({ id: 'rail-lines', type: 'line', source: 'rail-lines', layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 4, 17, 6] } }, 'route-line');
-  map.addSource('rail-route', { type: 'geojson', data: emptyFC() });
+  map.addSource('rail-route', { type: 'geojson', data: emptyFC(), attribution: ORS_CREDIT });
   map.addLayer({ id: 'rail-walk', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']], layout: { 'line-cap': 'round' },
     paint: { 'line-color': isDark() ? '#E6F2F0' : '#33393D', 'line-width': 3, 'line-dasharray': [0.1, 2] } }, 'route-line');
   map.addLayer({ id: 'rail-route', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]], layout: { 'line-cap': 'round', 'line-join': 'round' },
@@ -1951,38 +2172,31 @@ function showStationPopup(n) {
   var badges = s.nodes.map(function (k) { return railLine(k.split(':')[0]); }).filter(function (l, i, arr) { return arr.indexOf(l) === i; }).map(lineBadge).join(' ');
   new maplibregl.Popup({ closeButton: true }).setLngLat(s.c).setHTML('<b>' + esc(n) + '</b><div style="margin-top:4px">' + badges + '</div>').addTo(map);
 }
-function clearRailRoute() { if (map && map.getSource('rail-route')) map.getSource('rail-route').setData(emptyFC()); }
+var railTurn = 0;
+function clearRailFeatures() { if (map && map.getSource('rail-route')) map.getSource('rail-route').setData(emptyFC()); }
+function clearRailRoute() { railTurn++; clearRailFeatures(); }
 function drawRailRoute(r) {
   if (!map || !overlaysReady || !map.getSource('rail-route')) return;
-  var feats = [], pts = [];
+  var turn = ++railTurn, feats = [], pts = [];
   (r.steps || []).forEach(function (s) {
     if (!s.ride) return;
-    var l = railLine(s.line), coords = [], st = s.from <= s.to ? 1 : -1;
-    if (l.loop && s.to < s.from) { for (var i = s.from; i < l.stations.length; i++) coords.push(l.stations[i].c); for (i = 0; i <= s.to; i++) coords.push(l.stations[i].c); }
-    else for (var j = s.from; j !== s.to + st; j += st) coords.push(l.stations[j].c);
-    feats.push({ type: 'Feature', properties: { color: l.color }, geometry: { type: 'LineString', coordinates: coords } });
+    var l = railLine(s.line), coords = rideCoords(s);
+    feats.push(lineFeature(coords, { color: l.color }));
     [l.stations[s.from], l.stations[s.to]].forEach(function (x) { feats.push({ type: 'Feature', properties: { color: l.color }, geometry: { type: 'Point', coordinates: x.c } }); });
     pts = pts.concat(coords);
   });
-  // Walking legs: straight dashed lines (we have no street-by-street walking routes offline).
-  var walk = function (a, b) { feats.push({ type: 'Feature', properties: { walk: true }, geometry: { type: 'LineString', coordinates: [a, b] } }); };
-  (r.steps || []).forEach(function (s) { if (s.walk) walk(nodeStation(s.from).c, nodeStation(s.to).c); });
-  var rides = (r.steps || []).filter(function (s) { return s.ride; });
-  if (r.ends && r.ends.a.pt) {
-    pts.push([r.ends.a.pt.lng, r.ends.a.pt.lat]);
-    if (rides.length) walk([r.ends.a.pt.lng, r.ends.a.pt.lat], railLine(rides[0].line).stations[rides[0].from].c);
-  }
-  if (r.ends && r.ends.b.pt) {
-    pts.push([r.ends.b.pt.lng, r.ends.b.pt.lat]);
-    var lr = rides[rides.length - 1];
-    if (lr) walk(railLine(lr.line).stations[lr.to].c, [r.ends.b.pt.lng, r.ends.b.pt.lat]);
-  }
-  if (r.walkOnly) { walk([r.walkOnly.a.lng, r.walkOnly.a.lat], [r.walkOnly.b.lng, r.walkOnly.b.lat]); pts.push([r.walkOnly.a.lng, r.walkOnly.a.lat], [r.walkOnly.b.lng, r.walkOnly.b.lat]); }
+  var a = r.ends && r.ends.a.pt, b = r.ends && r.ends.b.pt;
+  [a, b].forEach(function (p) { if (p) pts.push([p.lng, p.lat]); });
   map.getSource('rail-route').setData({ type: 'FeatureCollection', features: feats });
+  // Walks follow the streets; they are added when the server answers.
+  Promise.all(railWalks(r, a, b).map(function (w) { return footFeature(w[0], w[1]); })).then(function (ws) {
+    if (turn !== railTurn || !map || !map.getSource('rail-route')) return;
+    map.getSource('rail-route').setData({ type: 'FeatureCollection', features: feats.concat.apply(feats, ws) });
+  });
   if (pts.length) {
-    var b = new maplibregl.LngLatBounds(pts[0], pts[0]);
-    pts.forEach(function (p) { b.extend(p); });
-    fitMap(b, { padding: mapPadding(), maxZoom: 15 });
+    var bd = new maplibregl.LngLatBounds(pts[0], pts[0]);
+    pts.forEach(function (p) { bd.extend(p); });
+    fitMap(bd, { padding: mapPadding(), maxZoom: 15 });
   }
 }
 function onRailClick(e) {

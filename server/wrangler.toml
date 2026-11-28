@@ -35,3 +35,11 @@ namespace_id = "7102"
   [ratelimits.simple]
   limit = 60
   period = 60
+
+# Speech and street routes: at most 40 NEW texts or trips per phone per minute (repeats come from the cache).
+[[ratelimits]]
+name = "GET_LIMITER"
+namespace_id = "7103"
+  [ratelimits.simple]
+  limit = 40
+  period = 60

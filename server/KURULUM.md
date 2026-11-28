@@ -47,6 +47,39 @@ npx wrangler secret put ANTHROPIC_API_KEY
 
 Bu kadar. Adresi bana gönderdiğinde uygulamaya bağlarım, deneriz ve yayına almadan önce sana sorarım.
 
+## Sesli okuma ve sokak yolları (iki ek anahtar)
+
+Anahtarları **sohbete yazma**; yalnızca aşağıdaki komutların sorduğu yere yapıştır.
+
+### A. Sokak yolları: openrouteservice (ücretsiz, kart istemez)
+
+1. https://account.heigit.org adresinde hesap aç (kişi başı tek hesap) ve **Standard** planın API anahtarını kopyala. 28.11.2026 itibarıyla: yol tarifi günde 2000, dakikada 40. Servisin şartları kişisel veri göndermeyi yasaklar (uygulama kullanıcının konumunu göndermez) ve kaynak gösterimi ister (haritanın köşesinde yazar).
+2. Bu klasörde çalıştır ve sorunca anahtarı yapıştır:
+
+```powershell
+npx wrangler secret put ORS_KEY
+```
+
+### B. Sesli okuma: Google Cloud Text-to-Speech (kart ister)
+
+1. https://console.cloud.google.com adresinde hesap ve proje aç, faturalandırmayı kendin etkinleştir.
+2. **Cloud Text-to-Speech API**'yi etkinleştir. Güncel ücretsiz kotayı fiyat sayfasından kontrol et.
+3. **Billing → Budgets & alerts** bölümünden bütçe uyarısı koy. Uyarı harcamayı durdurmaz; **APIs & Services → Quotas** bölümünden günlük sınır da koy.
+4. **APIs & Services → Credentials** bölümünden API anahtarı oluştur ve yalnızca **Cloud Text-to-Speech API** için sınırla.
+5. Bu klasörde çalıştır ve sorunca anahtarı yapıştır:
+
+```powershell
+npx wrangler secret put GOOGLE_TTS_KEY
+```
+
+### C. Yeni sunucu kodunu yükle
+
+```powershell
+npx wrangler deploy
+```
+
+Sözlük cümlelerinin sesi ve yerler arası yollar 30 gün saklanır (kota az harcanır). Kullanıcının yazdığı metin ve konumu saklanmaz.
+
 ## Sonradan
 
 - **Modeli değiştirmek:** `wrangler.toml` içinde `MODEL` (sohbet) ve `TRANSLATE_MODEL` (çeviri) satırları var. Örneğin çeviriyi ucuzlatmak için `claude-haiku-5-5` yaz, sonra `npx wrangler deploy` çalıştır.

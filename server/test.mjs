@@ -180,5 +180,96 @@ await test('missing API key gives a clear 503, not a crash', async () => {
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), ORIGIN);
 });
 
+// ---------- Speech and street routes (the Google and openrouteservice calls are replaced by stand-ins) ----------
+const say = (l, t, opts) => req('/tts', { l, t }, opts);
+const way = (m, a, b) => req('/route', { m, a, b });
+async function withFetch(fn, run) {
+  const calls = [], old = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init, body: JSON.parse(init.body) }); return fn(calls.length, calls[calls.length - 1]); };
+  try { await run(calls); } finally { globalThis.fetch = old; }
+}
+const okTts = () => new Response(JSON.stringify({ audioContent: btoa('mp3-bytes') }));
+
+await test('speech: each language is read by a voice of that language', async () => {
+  for (const [l, code] of [['tr', 'tr-TR'], ['en', 'en-US'], ['ru', 'ru-RU'], ['de', 'de-DE'], ['ar', 'ar-XA'], ['fr', 'fr-FR'], ['es', 'es-ES']]) {
+    await withFetch(okTts, async (calls) => {
+      const r = await handle(say(l, 'Merhaba'), { ...env, GOOGLE_TTS_KEY: 'k' }, null);
+      assert.equal(r.status, 200);
+      assert.equal(r.headers.get('Content-Type'), 'audio/mpeg');
+      assert.equal(r.headers.get('Access-Control-Allow-Origin'), ORIGIN);
+      assert.equal(await r.text(), 'mp3-bytes');
+      assert.equal(calls[0].body.voice.languageCode, code);
+      assert.equal(calls[0].body.input.text, 'Merhaba');
+      assert.doesNotMatch(calls[0].url, /key=/);                    // the key travels in a header, never in the address
+      assert.equal(calls[0].init.headers['X-Goog-Api-Key'], 'k');
+    });
+  }
+});
+await test('speech: an unknown voice name falls back to the default voice of the same language', async () => {
+  await withFetch((n2) => n2 === 1 ? new Response('{}', { status: 400 }) : okTts(), async (calls) => {
+    const r = await handle(say('tr', 'Selam'), { ...env, GOOGLE_TTS_KEY: 'k' }, null);
+    assert.equal(r.status, 200);
+    assert.equal(calls.length, 2);
+    assert.deepEqual(calls[1].body.voice, { languageCode: 'tr-TR' });
+  });
+});
+await test('speech: bad input, no key, upstream error and wrong site are refused', async () => {
+  assert.equal((await handle(say('xx', 'a'), { ...env, GOOGLE_TTS_KEY: 'k' }, null)).status, 404);
+  assert.equal((await handle(say('tr', ''), { ...env, GOOGLE_TTS_KEY: 'k' }, null)).status, 400);
+  assert.equal((await handle(say('tr', 'a'.repeat(401)), { ...env, GOOGLE_TTS_KEY: 'k' }, null)).status, 400);
+  assert.equal((await handle(say('tr', 'a'), env, null)).status, 503);
+  assert.equal((await handle(say('tr', 'a', { origin: 'https://evil.test' }), { ...env, GOOGLE_TTS_KEY: 'k' }, null)).status, 403);
+  await withFetch(() => new Response('', { status: 403 }), async () => {
+    assert.equal((await handle(say('tr', 'a'), { ...env, GOOGLE_TTS_KEY: 'k' }, null)).status, 502);
+  });
+});
+await test('routes: street line, distance and time come back, with the right profile', async () => {
+  const ors = { features: [{ properties: { summary: { distance: 2345, duration: 1830 } }, geometry: { coordinates: [[28.977123, 41.008456], [28.98, 41.0125]] } }] };
+  for (const [m, profile] of [['foot', 'foot-walking'], ['car', 'driving-car']]) {
+    await withFetch(() => new Response(JSON.stringify(ors)), async (calls) => {
+      const r = await handle(way(m, [28.97712, 41.00846], [28.98, 41.0125]), { ...env, ORS_KEY: 'k' }, null);
+      assert.equal(r.status, 200);
+      assert.deepEqual(await r.json(), { km: 2.3, min: 31, line: [[28.97712, 41.00846], [28.98, 41.0125]] });
+      assert.match(calls[0].url, new RegExp('/' + profile + '/geojson$'));
+      assert.deepEqual(calls[0].body.coordinates, [[28.9771, 41.0085], [28.98, 41.0125]]);
+      assert.match(calls[0].url, /^https:\/\/api\.heigit\.org\/openrouteservice\/v2\/directions\//);   // the old address was removed on 24.11.2026
+      assert.equal(calls[0].init.headers.Authorization, 'k');
+    });
+  }
+});
+await test('routes: points outside Istanbul, bad input, no key and no road are refused', async () => {
+  const e2 = { ...env, ORS_KEY: 'k' };
+  assert.equal((await handle(way('foot', [32.8, 39.9], [28.98, 41.01]), e2, null)).status, 400);   // Ankara
+  assert.equal((await handle(way('plane', [28.97, 41.01], [28.98, 41.01]), e2, null)).status, 400);
+  assert.equal((await handle(way('foot', 'x', [28.98, 41.01]), e2, null)).status, 400);
+  assert.equal((await handle(way('foot', [28.97, 41.01], [28.98, 41.01]), env, null)).status, 503);
+  await withFetch(() => new Response('{}', { status: 404 }), async () => {
+    assert.equal((await handle(way('foot', [28.97, 41.01], [28.98, 41.01]), e2, null)).status, 404);
+  });
+});
+
+await test('only fixed content is kept; typed text and positions are not stored', async () => {
+  const kv = new Map();
+  const REPORTS = {
+    getWithMetadata: async (k) => kv.has(k) ? { value: kv.get(k).v, metadata: kv.get(k).m } : { value: null, metadata: null },
+    put: async (k, v, o) => { kv.set(k, { v, m: o.metadata }); }
+  };
+  const e2 = { ...env, GOOGLE_TTS_KEY: 'k', REPORTS };
+  await withFetch(okTts, async (calls) => {
+    await handle(req('/tts', { l: 'tr', t: 'gizli metin' }), e2, null);
+    assert.equal(kv.size, 0);
+    await handle(req('/tts', { l: 'tr', t: 'Merhaba', keep: true }), e2, null);
+    const again = await handle(req('/tts', { l: 'tr', t: 'Merhaba', keep: true }), e2, null);
+    assert.equal(await again.text(), 'mp3-bytes');
+    assert.equal(again.headers.get('Content-Type'), 'audio/mpeg');
+    assert.equal(calls.length, 2);                       // the second "Merhaba" came from the store
+    assert.ok([...kv.keys()].every((k) => k.startsWith('c:tts/tr/') && !k.includes('Merhaba')));
+  });
+});
+await test('too many new texts answer 429', async () => {
+  const deny = { limit: async () => ({ success: false }) };
+  assert.equal((await handle(say('tr', 'a'), { ...env, GOOGLE_TTS_KEY: 'k', GET_LIMITER: deny }, null)).status, 429);
+});
+
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;
 silence(n + ' tests passed. Turkish data block ≈ ' + size + ' characters.');
