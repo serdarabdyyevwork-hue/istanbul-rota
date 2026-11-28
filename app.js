@@ -131,6 +131,7 @@ var UI = {
   phraseHint: { tr: 'Dinle düğmesi cümleyi Türkçe okur. Göster düğmesi büyük yazıyla ekrana getirir; karşındakine göster.', en: 'Listen reads the phrase aloud in Turkish. Show puts it on screen in big letters so you can show it to someone.' },
   listen: { tr: 'Dinle', en: 'Listen' },
   showBig: { tr: 'Göster', en: 'Show' },
+  aiVoice: { tr: 'Türkçe cümlelerin sesi yapay zekâ ile üretildi.', en: 'The Turkish phrases are spoken by a machine-generated voice.' },
   noVoiceLang: { tr: '{l} sesli okuma şu an açılamadı. Biraz sonra tekrar dene; metni ekranda gösterebilirsin.', en: 'Reading aloud in {l} is not available right now. Try again shortly, or show the text on screen.' },
   pickPlace: { tr: 'Burada {n} yer var, birini seç', en: '{n} places here, pick one' },
   planFar: { tr: 'Bu plandaki yerler birbirinden çok uzak: yaklaşık {km} km yol, gün {t} saatinde bitiyor. "{opt}" düğmesiyle sırayı kısalt veya uzak yerleri ayrı bir güne bırak.', en: 'These stops are far apart: about {km} km on the road, and the day ends at {t}. Use "{opt}" to shorten the order, or keep the far places for another day.' },
@@ -1582,7 +1583,7 @@ function renderHelp() {
     html += '</details>';
   });
   html += '<a class="asst-link" href="#asistan"><b>' + esc(t('asstTitle')) + '</b><span>' + esc(t(asstState() === 'ready' ? 'asstReadyShort' : 'asstNoBackendShort')) + '</span></a>';
-  html += '<details class="hsec" id="phrasebook" open><summary>' + esc(t('phrasebook')) + '</summary><div class="hitem"><p class="where">' + esc(t('phraseHint')) + '</p>' +
+  html += '<details class="hsec" id="phrasebook" open><summary>' + esc(t('phrasebook')) + '</summary><div class="hitem"><p class="where">' + esc(t('phraseHint')) + ' ' + esc(t('aiVoice')) + '</p>' +
     '<div class="row"><input type="search" id="phrase-q" placeholder="' + esc(t('phraseSearch')) + '" aria-label="' + esc(t('phraseSearch')) + '" value="' + esc(phraseQ) + '">' + micBtn('phrase-q', 'app') + '</div>' +
     '<div class="chips" id="phrase-groups" role="group" style="margin-bottom:0">' + H.phraseGroups.map(function (g) {
       return '<button type="button" class="chip small" data-pgroup="' + esc(g.id) + '" aria-pressed="' + (!phraseQ && g.id === phraseGroup) + '">' + esc(tx(g.title)) + '</button>';
@@ -1663,6 +1664,13 @@ function sayIn(text, code) {
 // keep: fixed app text (phrasebook) that the server may store; text the visitor typed is never stored.
 var speechAudio = null, speechUrl = null, speechTurn = 0;
 var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+// Fixed Turkish sentences are recorded files (audio/tr, made by tools/build-audio.mjs), so they need no voice on the
+// phone, no server and, once saved, no internet. The name is a hash of the sentence.
+function audioName(text) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ('0000000' + h.toString(16)).slice(-8);
+}
 function say(text, code, keep) {
   text = String(text || '').trim(); if (!text) return;
   var turn = ++speechTurn;
@@ -1672,12 +1680,17 @@ function say(text, code, keep) {
   };
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (speechAudio) speechAudio.pause();
-  if (!ASSIST_URL || !navigator.onLine || text.length > 400) { fallback(); return; }
+  var recorded = keep && code === 'tr', online = ASSIST_URL && navigator.onLine && text.length <= 400;
+  // The server voice is asked only for texts the recordings do not cover.
+  if (!recorded && !online) { fallback(); return; }
   // Phones allow sound only during the tap itself: start a silent clip now, then swap in the real one.
   if (!speechAudio) speechAudio = new Audio();
   speechAudio.src = SILENT;
   var unlock = speechAudio.play(); if (unlock && unlock.catch) unlock.catch(function () {});
-  serverPost('/tts', { l: code, t: text, keep: !!keep }).then(function (r) { return r.blob(); }).then(function (b) {
+  var server = function () { return serverPost('/tts', { l: code, t: text, keep: !!keep }); };
+  var get = !recorded ? server() : fetch('audio/tr/' + audioName(text) + '.mp3').then(function (r) { if (!r.ok) throw new Error('audio'); return r; })
+    .catch(function (e) { if (online) return server(); throw e; });
+  get.then(function (r) { return r.blob(); }).then(function (b) {
     if (turn !== speechTurn) return;
     if (speechUrl) URL.revokeObjectURL(speechUrl);
     speechUrl = URL.createObjectURL(b);

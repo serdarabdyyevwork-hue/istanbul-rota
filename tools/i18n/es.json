@@ -276,7 +276,8 @@
   "wFerryNote": "tiempo estimado, mira las salidas en el muelle",
   "wFromMe": "Desde mi ubicación a la primera parada",
   "streetOff": "La ruta por calles no está disponible ahora. Los números muestran el orden.",
-  "mineOff": "Por privacidad, tu ubicación no se envía a un servicio externo; por eso no se dibuja la ruta desde tu ubicación."
+  "mineOff": "Por privacidad, tu ubicación no se envía a un servicio externo; por eso no se dibuja la ruta desde tu ubicación.",
+  "aiVoice": "Las frases en turco las lee una voz generada por IA."
  },
  "content": [
   "Museo",

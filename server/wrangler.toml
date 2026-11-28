@@ -14,6 +14,10 @@ ALLOWED_ORIGINS = "https://serdarabdyyevwork-hue.github.io,http://localhost:8080
 # The app's own city data, read by the assistant.
 DATA_URL = "https://serdarabdyyevwork-hue.github.io/istanbul-rota/data/istanbul.json"
 
+# Speech: at most this many new characters a month. Google's free amount for WaveNet voices was 4 million a month
+# on 28.11.2026 (then 4 USD per million, charged automatically). Half of it, to stay on the safe side.
+TTS_MONTHLY_CHARS = "2000000"
+
 # Storage for "report missing or wrong info" (created with: npx wrangler kv namespace create REPORTS).
 # Read them at /yonetim.html with the ADMIN_TOKEN secret.
 [[kv_namespaces]]

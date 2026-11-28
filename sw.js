@@ -1,12 +1,15 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v24';
+const CACHE = 'rota-v25';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
 const FONTS = ['Noto Sans Regular', 'Noto Sans Medium', 'Noto Sans Italic'];
 const RANGES = ['0-255', '256-511', '768-1023', '8192-8447'];
+// Spoken phrasebook sentences (audio/tr/<name>.mp3). The list is written by tools/build-audio.mjs.
+const AUDIO = ['03dd4cb9', '0552e2c6', '05ede5ac', '0724b493', '0e4a368e', '19198a5c', '1af1bbb9', '1c6665f2', '2526ab6d', '25aac1e4', '26949bfb', '27b98ca4', '2e1e0ed6', '2e4c6264', '35fb2ea2', '3b9d3bdc', '4d385e9b', '4d47d13d', '549a1c4a', '5862c4f7', '596aa816', '5f5fa1b6', '6302b60e', '63d6488f', '645af8e3', '69b0596b', '6a4d9719', '6d8a54d5', '6e2770ec', '7210ac1f', '77da22b4', '7d575e66', '804e6436', '80f42830', '81b3280c', '826321cc', '839734aa', '86a164aa', '95b5adf1', '9bcb2d7f', '9f8e3aba', 'a4c15c60', 'a7d3894f', 'ac1c96be', 'af5c6f9a', 'b2b630b1', 'b316857a', 'b4011bdd', 'b4287238', 'ba0bde9d', 'ba7f6c8e', 'c3d28244', 'cb0a3040', 'cb6638ca', 'd79253e0', 'd93ba763', 'd9edec19', 'dfaec8d5', 'e045217e', 'eb46f1e3', 'f10dece2', 'f644238d', 'fa7d080e', 'fb6b59c4'];
 const SHELL = [
+  ...AUDIO.map((n) => `audio/tr/${n}.mp3`),
   './',
   'index.html',
   'app.js',

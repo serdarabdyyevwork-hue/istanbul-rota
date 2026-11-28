@@ -276,7 +276,8 @@
   "wFerryNote": "Zeit geschätzt, Abfahrten am Anleger prüfen",
   "wFromMe": "Von meinem Standort zum ersten Stopp",
   "streetOff": "Der Straßenweg ist gerade nicht verfügbar. Die Zahlen zeigen die Reihenfolge.",
-  "mineOff": "Zum Schutz deiner Daten wird dein Standort nicht an einen fremden Dienst gesendet; der Straßenweg ab deinem Standort wird deshalb nicht gezeichnet."
+  "mineOff": "Zum Schutz deiner Daten wird dein Standort nicht an einen fremden Dienst gesendet; der Straßenweg ab deinem Standort wird deshalb nicht gezeichnet.",
+  "aiVoice": "Die türkischen Sätze spricht eine KI-Stimme."
  },
  "content": [
   "Museum",

@@ -63,8 +63,8 @@ npx wrangler secret put ORS_KEY
 ### B. Sesli okuma: Google Cloud Text-to-Speech (kart ister)
 
 1. https://console.cloud.google.com adresinde hesap ve proje aç, faturalandırmayı kendin etkinleştir.
-2. **Cloud Text-to-Speech API**'yi etkinleştir. Güncel ücretsiz kotayı fiyat sayfasından kontrol et.
-3. **Billing → Budgets & alerts** bölümünden bütçe uyarısı koy. Uyarı harcamayı durdurmaz; **APIs & Services → Quotas** bölümünden günlük sınır da koy.
+2. **Cloud Text-to-Speech API**'yi etkinleştir. 28.11.2026'da WaveNet sesleri için ayda 4 milyon harf ücretsizdi, sonrası milyon harf başına 4 dolar ve **otomatik** çekiliyordu.
+3. **Billing → Budgets & alerts** bölümünden bütçe uyarısı koy (uyarı harcamayı durdurmaz). Asıl sınırı sunucu koyar: `wrangler.toml` içinde `TTS_MONTHLY_CHARS` (ayda 2 milyon harf). Dolunca ses durur, telefonun kendi sesi kullanılır.
 4. **APIs & Services → Credentials** bölümünden API anahtarı oluştur ve yalnızca **Cloud Text-to-Speech API** için sınırla.
 5. Bu klasörde çalıştır ve sorunca anahtarı yapıştır:
 

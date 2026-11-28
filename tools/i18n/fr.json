@@ -276,7 +276,8 @@
   "wFerryNote": "durée estimée, vérifiez les départs à l’embarcadère",
   "wFromMe": "De ma position au premier arrêt",
   "streetOff": "Le trajet par les rues est indisponible. Les numéros indiquent l’ordre des arrêts.",
-  "mineOff": "Par confidentialité, votre position n’est pas envoyée à un service externe ; le trajet depuis votre position n’est donc pas tracé."
+  "mineOff": "Par confidentialité, votre position n’est pas envoyée à un service externe ; le trajet depuis votre position n’est donc pas tracé.",
+  "aiVoice": "Les phrases turques sont lues par une voix générée par IA."
  },
  "content": [
   "Musée",

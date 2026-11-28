@@ -156,13 +156,27 @@ async function sha(text) {
 // sentence sounds like a Turkish speaker and an English one like an English speaker, whatever the phone has.
 // Key: wrangler secret put GOOGLE_TTS_KEY (a Google Cloud API key limited to the Text-to-Speech API).
 const TTS_MAX = 400;
-// Language code for Google, then the preferred voice. If Google does not know that voice name, the
-// language's default voice is used instead.
+// Language code for Google, then the voice (WaveNet only: the price class the monthly cap is set for; an unnamed
+// voice could be a dearer class, so there is no fallback to one).
 export const TTS_VOICES = {
-  tr: ['tr-TR', 'tr-TR-Wavenet-A'], en: ['en-US', 'en-US-Wavenet-F'], ru: ['ru-RU', 'ru-RU-Wavenet-A'], de: ['de-DE', 'de-DE-Wavenet-A'],
-  ar: ['ar-XA', 'ar-XA-Wavenet-A'], fr: ['fr-FR', 'fr-FR-Wavenet-A'], es: ['es-ES', 'es-ES-Wavenet-B'], it: ['it-IT', 'it-IT-Wavenet-A'],
-  uk: ['uk-UA', 'uk-UA-Wavenet-A'], zh: ['cmn-CN', 'cmn-CN-Wavenet-A'], ja: ['ja-JP', 'ja-JP-Wavenet-A'], ko: ['ko-KR', 'ko-KR-Wavenet-A']
+  tr: ['tr-TR', 'tr-TR-Wavenet-A'], en: ['en-US', 'en-US-Wavenet-F'], ru: ['ru-RU', 'ru-RU-Wavenet-A'], de: ['de-DE', 'de-DE-Wavenet-G'],
+  ar: ['ar-XA', 'ar-XA-Wavenet-A'], fr: ['fr-FR', 'fr-FR-Wavenet-F'], es: ['es-ES', 'es-ES-Wavenet-F'], it: ['it-IT', 'it-IT-Wavenet-E'],
+  uk: ['uk-UA', 'uk-UA-Wavenet-B'], zh: ['cmn-CN', 'cmn-CN-Wavenet-A'], ja: ['ja-JP', 'ja-JP-Wavenet-A'], ko: ['ko-KR', 'ko-KR-Wavenet-A']
 };
+// Money guard: Google has no daily limit of its own and charges automatically above the free monthly characters.
+// Characters are counted BEFORE each call, in KV; without the counter nothing is sent. KV counts a little late when
+// many requests come at once, so the cap (TTS_MONTHLY_CHARS) is set well below Google's free amount.
+async function underCap(env, chars) {
+  const cap = Number(env.TTS_MONTHLY_CHARS);
+  if (!env.REPORTS || !(cap > 0)) return false;
+  const key = 'n:tts:' + new Date().toISOString().slice(0, 7);
+  try {
+    const used = Number(await env.REPORTS.get(key)) || 0;
+    if (used + chars > cap) return false;
+    await env.REPORTS.put(key, String(used + chars), { expirationTtl: 62 * 24 * 3600 });
+    return true;
+  } catch (e) { return false; }
+}
 async function tts(body, request, env, cors) {
   const l = typeof body.l === 'string' ? body.l : '', text = typeof body.t === 'string' ? body.t.trim() : '';
   if (!Object.hasOwn(TTS_VOICES, l)) return json({ error: 'no_voice' }, 404, cors);
@@ -170,13 +184,12 @@ async function tts(body, request, env, cors) {
   if (!env.GOOGLE_TTS_KEY) return json({ error: 'no_key' }, 503, cors);
   return cachedCall('tts/' + l + '/' + (await sha(text)), body.keep === true, request, env, cors, async () => {
     const [code, name] = TTS_VOICES[l];
-    const call = (voice) => fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+    if (!(await underCap(env, text.length))) return { status: 503, body: { error: 'cap' } };
+    const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env.GOOGLE_TTS_KEY },
-      body: JSON.stringify({ input: { text }, voice, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.95 } })
+      body: JSON.stringify({ input: { text }, voice: { languageCode: code, name }, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.95 } })
     });
-    let r = await call({ languageCode: code, name });
-    if (r.status === 400) r = await call({ languageCode: code });   // voice name not available: use the default one
     if (!r.ok) { console.log(JSON.stringify({ path: '/tts', error: r.status })); return { status: 502, body: { error: 'upstream' } }; }
     const d = await r.json();
     const bin = Uint8Array.from(atob(d.audioContent || ''), (c) => c.charCodeAt(0));

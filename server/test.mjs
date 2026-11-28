@@ -189,11 +189,19 @@ async function withFetch(fn, run) {
   try { await run(calls); } finally { globalThis.fetch = old; }
 }
 const okTts = () => new Response(JSON.stringify({ audioContent: btoa('mp3-bytes') }));
+function speechEnv(cap) {
+  const kv = new Map();
+  return { ...env, GOOGLE_TTS_KEY: 'k', TTS_MONTHLY_CHARS: cap || '1000', kv, REPORTS: {
+    get: async (k) => kv.has(k) ? kv.get(k).v : null,
+    getWithMetadata: async (k) => kv.has(k) ? { value: kv.get(k).v, metadata: kv.get(k).m } : { value: null, metadata: null },
+    put: async (k, v, o) => { kv.set(k, { v, m: o.metadata }); }
+  } };
+}
 
 await test('speech: each language is read by a voice of that language', async () => {
   for (const [l, code] of [['tr', 'tr-TR'], ['en', 'en-US'], ['ru', 'ru-RU'], ['de', 'de-DE'], ['ar', 'ar-XA'], ['fr', 'fr-FR'], ['es', 'es-ES']]) {
     await withFetch(okTts, async (calls) => {
-      const r = await handle(say(l, 'Merhaba'), { ...env, GOOGLE_TTS_KEY: 'k' }, null);
+      const r = await handle(say(l, 'Merhaba'), speechEnv(), null);
       assert.equal(r.status, 200);
       assert.equal(r.headers.get('Content-Type'), 'audio/mpeg');
       assert.equal(r.headers.get('Access-Control-Allow-Origin'), ORIGIN);
@@ -205,12 +213,21 @@ await test('speech: each language is read by a voice of that language', async ()
     });
   }
 });
-await test('speech: an unknown voice name falls back to the default voice of the same language', async () => {
-  await withFetch((n2) => n2 === 1 ? new Response('{}', { status: 400 }) : okTts(), async (calls) => {
-    const r = await handle(say('tr', 'Selam'), { ...env, GOOGLE_TTS_KEY: 'k' }, null);
-    assert.equal(r.status, 200);
-    assert.equal(calls.length, 2);
-    assert.deepEqual(calls[1].body.voice, { languageCode: 'tr-TR' });
+await test('speech: only named WaveNet voices are used; a refusal from Google is not retried with another voice', async () => {
+  await withFetch(() => new Response('{}', { status: 400 }), async (calls) => {
+    assert.equal((await handle(say('de', 'Hallo'), speechEnv(), null)).status, 502);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].body.voice.name, 'de-DE-Wavenet-G');
+  });
+});
+await test('speech: the monthly character cap stops new texts and fails closed', async () => {
+  await withFetch(okTts, async (calls) => {
+    const e3 = speechEnv('10');
+    assert.equal((await handle(say('tr', '12345678'), e3, null)).status, 200);
+    assert.equal((await handle(say('tr', '123'), e3, null)).status, 503);
+    assert.equal((await handle(say('tr', 'a'), { ...env, GOOGLE_TTS_KEY: 'k', TTS_MONTHLY_CHARS: '10' }, null)).status, 503);
+    assert.equal((await handle(say('tr', 'a'), { ...speechEnv(), TTS_MONTHLY_CHARS: undefined }, null)).status, 503);
+    assert.equal(calls.length, 1);
   });
 });
 await test('speech: bad input, no key, upstream error and wrong site are refused', async () => {
@@ -220,7 +237,7 @@ await test('speech: bad input, no key, upstream error and wrong site are refused
   assert.equal((await handle(say('tr', 'a'), env, null)).status, 503);
   assert.equal((await handle(say('tr', 'a', { origin: 'https://evil.test' }), { ...env, GOOGLE_TTS_KEY: 'k' }, null)).status, 403);
   await withFetch(() => new Response('', { status: 403 }), async () => {
-    assert.equal((await handle(say('tr', 'a'), { ...env, GOOGLE_TTS_KEY: 'k' }, null)).status, 502);
+    assert.equal((await handle(say('tr', 'a'), speechEnv(), null)).status, 502);
   });
 });
 await test('routes: street line, distance and time come back, with the right profile', async () => {
@@ -249,21 +266,16 @@ await test('routes: points outside Istanbul, bad input, no key and no road are r
 });
 
 await test('only fixed content is kept; typed text and positions are not stored', async () => {
-  const kv = new Map();
-  const REPORTS = {
-    getWithMetadata: async (k) => kv.has(k) ? { value: kv.get(k).v, metadata: kv.get(k).m } : { value: null, metadata: null },
-    put: async (k, v, o) => { kv.set(k, { v, m: o.metadata }); }
-  };
-  const e2 = { ...env, GOOGLE_TTS_KEY: 'k', REPORTS };
+  const e2 = speechEnv(), kept = () => [...e2.kv.keys()].filter((k) => k.startsWith('c:'));
   await withFetch(okTts, async (calls) => {
     await handle(req('/tts', { l: 'tr', t: 'gizli metin' }), e2, null);
-    assert.equal(kv.size, 0);
+    assert.equal(kept().length, 0);
     await handle(req('/tts', { l: 'tr', t: 'Merhaba', keep: true }), e2, null);
     const again = await handle(req('/tts', { l: 'tr', t: 'Merhaba', keep: true }), e2, null);
     assert.equal(await again.text(), 'mp3-bytes');
     assert.equal(again.headers.get('Content-Type'), 'audio/mpeg');
     assert.equal(calls.length, 2);                       // the second "Merhaba" came from the store
-    assert.ok([...kv.keys()].every((k) => k.startsWith('c:tts/tr/') && !k.includes('Merhaba')));
+    assert.ok(kept().length === 1 && kept().every((k) => k.startsWith('c:tts/tr/') && !k.includes('Merhaba')));
   });
 });
 await test('too many new texts answer 429', async () => {
