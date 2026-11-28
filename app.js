@@ -134,7 +134,7 @@ var UI = {
   noVoice: { tr: 'Bu telefonda Türkçe ses yok; Göster düğmesini kullan.', en: 'No Turkish voice on this phone; use Show instead.' },
   noVoiceLang: { tr: 'Bu cihazda {l} ses yok. Başka dilin sesiyle okursa yanlış aksanla okur, bu yüzden okumuyoruz. Telefonun ayarlarında "Metin okuma" bölümünden {l} sesini ekleyebilirsin.', en: 'This device has no {l} voice. Another language\'s voice would read it with the wrong accent, so it is not read aloud. You can add a {l} voice in your phone\'s text-to-speech settings.' },
   pickPlace: { tr: 'Burada {n} yer var, birini seç', en: '{n} places here, pick one' },
-  planFar: { tr: 'Bu plandaki yerler birbirinden çok uzak: yaklaşık {km} km yol, gün {t} saatinde bitiyor. "{opt}" düğmesiyle sırayı kısalt veya uzak yerleri (Şile, Ağva, Kilyos gibi) ayrı bir güne bırak.', en: 'These stops are far apart: about {km} km on the road, and the day ends at {t}. Use "{opt}" to shorten the order, or keep far places (like Şile, Ağva, Kilyos) for another day.' },
+  planFar: { tr: 'Bu plandaki yerler birbirinden çok uzak: yaklaşık {km} km yol, gün {t} saatinde bitiyor. "{opt}" düğmesiyle sırayı kısalt veya uzak yerleri ayrı bir güne bırak.', en: 'These stops are far apart: about {km} km on the road, and the day ends at {t}. Use "{opt}" to shorten the order, or keep the far places for another day.' },
   micLabel: { tr: 'Konuşarak yaz', en: 'Speak instead of typing' },
   micHint: { tr: 'Mikrofona basıp konuş; yazı kendisi dolar. Ses, telefonun ses tanıma hizmetine (Google veya Apple) gider.', en: 'Tap the microphone and speak; the text fills in. Your voice goes to the phone\'s speech service (Google or Apple).' },
   micDenied: { tr: 'Mikrofon izni yok. Tarayıcı ayarlarından mikrofona izin ver.', en: 'No microphone permission. Allow the microphone in your browser settings.' },
@@ -720,8 +720,9 @@ function ensureMap() {
   overlaysReady = false;
   map = new maplibregl.Map({
     container: 'map', style: mapStyle(), center: [28.979, 41.012], zoom: 12.5,
-    // maxBounds is wide enough for Şile, Ağva, Kilyos, Çilingoz and the Silivri beaches.
-    minZoom: 9, maxZoom: 18, maxBounds: [[28.0, 40.7], [30.1, 41.65]], attributionControl: false,
+    // The app covers only the area of the offline map file (lng 28.55–29.35, lat 40.85–41.25), with a small
+    // margin, so the map cannot be scrolled out into the empty dark area around it.
+    minZoom: 9, maxZoom: 18, maxBounds: [[28.45, 40.8], [29.45, 41.3]], attributionControl: false,
     // A finger moves a little while tapping; the default (3 px) turned many taps into tiny drags that opened nothing.
     clickTolerance: 10
   });
@@ -1034,7 +1035,7 @@ function renderPlan() {
     // "(+1)" when the plan runs into the next day, so 09:00–14:26 is not read as a five-hour day.
     '<div><b>' + hhmm(s.start) + '–' + hhmm(s.end) + (function () { var d = Math.round((new Date(s.end).setHours(0, 0, 0, 0) - new Date(s.start).setHours(0, 0, 0, 0)) / 864e5); return d > 0 ? ' (+' + d + ')' : ''; })() + '</b><span>' + esc(fmtDay(s.start)) + '</span></div>' +
     '<div><b>' + num(s.walkKm, 1) + ' km</b><span>' + esc(t('sumWalk')) + '</span></div></div>';
-  // Far-apart stops (e.g. Sarıyer, then Ağva, then Pendik) make a day of driving: say so plainly.
+  // Far-apart stops (e.g. Sarıyer, then Pendik, then Florya) make a day of driving: say so plainly.
   var roadKm = s.items.reduce(function (a, it) { return a + (it.leg ? it.leg.km : 0); }, 0);
   if (roadKm > 60 || s.end - s.start > 12 * 3600000) html += '<p class="warn" style="margin:10px 0 0">' + esc(t('planFar', { km: Math.round(roadKm), t: (s.end.toDateString() === s.start.toDateString() ? '' : fmtDay(s.end) + ' ') + hhmm(s.end), opt: t('planOptimize') })) + '</p>';
   s.items.forEach(function (it, i) {
