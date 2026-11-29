@@ -1,0 +1,55 @@
+{
+ "v": 1,
+ "files": [
+  [
+   "voice/duration_predictor.bin",
+   1185632,
+   "+InHIqLefxFuMDu/61Soewc3ZtSYkeNMePcHN5iKaaA="
+  ],
+  [
+   "voice/text_encoder.bin",
+   10100133,
+   "6j2scLtEQQXSiOjLhCk3kLOxv2pxm2EDBhzbZjs01RY="
+  ],
+  [
+   "voice/vocoder.bin",
+   27247450,
+   "KFGiPUtJV9bXGqjttctQCkQrZJhsUtxdtTQfL0MFGyA="
+  ],
+  [
+   "voice/vector_estimator.bin",
+   69158012,
+   "KEtevU/xvNrNUuZile27VW6qX5BobcPVdN7OKLeR12k="
+  ],
+  [
+   "voice/tts.json",
+   8253,
+   "QgeNOu8c1Dq0MCHzxU9H0tdc60519ifxGIkBKLBqDQk="
+  ],
+  [
+   "voice/unicode_indexer.json",
+   277676,
+   "m/c0bkOIOoH4ZFyBIk94bUPFtX82QfbnZxp9bEk8sk8="
+  ],
+  [
+   "voice/F2.json",
+   292423,
+   "fHIsanJwexp38DXWfw0TUboYdzjgb3aD6McrHfNHf8Y="
+  ],
+  [
+   "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.wasm.min.js",
+   50196,
+   "+uzgfoT6qQAfUQS75OXHCGHQbLI3ag3qH6CtM6Z63IE="
+  ],
+  [
+   "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort-wasm-simd-threaded.mjs",
+   24381,
+   "4T9/lPxRtMpysS+use6V9Kzm37yJObxxiqvcCifEKZs="
+  ],
+  [
+   "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort-wasm-simd-threaded.wasm",
+   14239897,
+   "M5jBDQfSKb2Rs2RUjhMODlGo5XBLiMfAg+u+t4hC3uI="
+  ]
+ ]
+}

@@ -81,7 +81,7 @@ npx wrangler secret put GOOGLE_TTS_KEY
 npx.cmd wrangler secret put GEMINI_API_KEY
 ```
 
-Ücretsiz katmanın kuralları (29.11.2026): AEA, Birleşik Krallık ve İsviçre'deki kullanıcılara sunulamaz (sunucu bunu engeller, orada telefonun sesi kullanılır); Google gönderilen metni ürünlerini geliştirmek için kullanabilir; uygulama 18 yaş altına yönelik olmamalı. Ücretli katmana geçersen `wrangler.toml` içine `GEMINI_PAID = "1"` ekle.
+Ücretsiz katmanın kuralları (29.11.2026): günde yalnızca 10 seslendirme (asıl ses, uygulamadaki ses paketidir); AEA, Birleşik Krallık ve İsviçre'deki kullanıcılara sunulamaz (sunucu bunu engeller, orada telefonun sesi kullanılır); Google gönderilen metni ürünlerini geliştirmek için kullanabilir; uygulama 18 yaş altına yönelik olmamalı. Ücretli katmana geçersen `wrangler.toml` içine `GEMINI_PAID = "1"` ekle.
 
 ### C. Yeni sunucu kodunu yükle
 

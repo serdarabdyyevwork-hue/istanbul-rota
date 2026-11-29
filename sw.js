@@ -1,9 +1,11 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v30';
+const CACHE = 'rota-v31';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
+// The cat's voice pack (voice/ and its library) is saved by cat.js in its own cache, also only on request.
+const VOICE_CACHE = 'rota-voice-v1';
 const FONTS = ['Noto Sans Regular', 'Noto Sans Medium', 'Noto Sans Italic'];
 const RANGES = ['0-255', '256-511', '768-1023', '8192-8447'];
 // Spoken phrasebook sentences (audio/tr/<name>.mp3). The list is written by tools/build-audio.mjs.
@@ -14,6 +16,7 @@ const SHELL = [
   'index.html',
   'app.js',
   'cat.js',
+  'voice-worker.js',
   'data/cat.json',
   'manifest.webmanifest',
   'data/istanbul.json',
@@ -52,7 +55,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== MAP_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== MAP_CACHE && k !== VOICE_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -65,6 +68,7 @@ self.addEventListener('fetch', (event) => {
   // The map file is read in small pieces (Range requests). Let those go straight to the
   // network; when offline, the app reads the saved copy itself instead of asking for it.
   if (url.pathname.endsWith('.pmtiles')) return;
+  if (url.pathname.includes('/voice/') || url.hostname === 'cdn.jsdelivr.net') return;
   // Place photos come straight from Wikimedia Commons, online only; they are not stored on the phone.
   if (url.hostname.endsWith('.wikimedia.org')) return;
 

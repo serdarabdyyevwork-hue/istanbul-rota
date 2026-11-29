@@ -1,7 +1,8 @@
 // The guide cat: lives on the map, hops between corners, purrs when stroked, sleeps while held, and talks.
 // It uses functions of app.js (t, esc, askServer, pickVoice ...). app.js tells it what happens through cat(event, data).
 // Its own lines (data/cat.json) are recorded in audio/cat/<lang>/ by tools/build-cat-audio.mjs, so they need no
-// internet. Free answers come from the assistant server and are read by the phone's own voice, a little higher.
+// internet. Free answers come from the assistant server; they are spoken by the voice pack (voice-worker.js, made on
+// this device, no limit) when it is saved, else by our server's voice, else by the phone's own.
 (function () {
   'use strict';
   var prefs = { on: true, sound: true };
@@ -53,7 +54,7 @@
     '#cat-bubble{position:fixed;z-index:17;max-width:min(250px,60vw);background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}#cat-bubble[hidden]{display:none}' +
     '#cat-panel{position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:20px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:10px}' +
     '#cat-panel .cp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-left:' + (SIZE + 4) + 'px}#cat-panel .cp-log{max-height:34vh;overflow:auto;display:grid;gap:8px;font-size:15px}#cat-panel .cp-log p{margin:0;padding:8px 11px;border-radius:13px;background:var(--bg);white-space:pre-wrap}#cat-panel .cp-log p.me{justify-self:end;background:var(--primary);color:var(--on-primary)}' +
-    '#cat-panel form{display:flex;gap:8px}#cat-panel input{flex:1;min-width:0}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
+    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
 
   function el(tag, id, html) { var e = document.createElement(tag); e.id = id; e.innerHTML = html || ''; document.body.appendChild(e); return e; }
   var bubble, bubbleTimer = null;
@@ -139,7 +140,7 @@
     } catch (e) { purrStop = null; }
   }
   function hush() {
-    talkTurn++;
+    talkTurn++; if (vw) vw.postMessage({ id: 0 });
     if (audio) { audio.pause(); audio.onended = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (mood === 'talk') set('');
@@ -155,7 +156,121 @@
     set('talk');
     if (p && p.catch) p.catch(function () { setTimeout(done, 1400); });       // sound is blocked until the first tap
   }
-  // Free text: first our server's voice (the same on every device), else the phone's own.
+  // ---------- The voice pack: the same cat voice as the recorded lines, made on this device ----------
+  var VOICE_CACHE = 'rota-voice-v1', pack = { state: 'none', p: 0 }, vw = null, job = null, restTimer = null;
+  function full(u) { return new URL(u, location.href).href; }
+  function packTry(n) { try { if (n === 0) localStorage.removeItem('rota-voice-try'); else localStorage.setItem('rota-voice-try', String(n)); } catch (e) {} }
+  function packTries() { try { return Number(localStorage.getItem('rota-voice-try')) || 0; } catch (e) { return 0; } }
+  function packSet(s, p) { pack.state = s; pack.p = p || 0; packDraw(); }
+  function packCheck() {
+    if (!('caches' in window) || !window.Worker || !window.WebAssembly) { packSet('na'); return; }
+    caches.open(VOICE_CACHE).then(function (c) { return c.match(full('voice/pack.json')); }).then(function (r) {
+      if (pack.state === 'load') return;
+      // Two starts in a row that never finished: the page most likely ran out of memory. Do not try a third time.
+      packSet(!r ? 'none' : packTries() >= 2 ? 'broken' : 'ready');
+    }).catch(function () { packSet('na'); });
+  }
+  function packGet() {
+    if (pack.state === 'load') return;
+    packTry(0); packSet('load', 0);
+    var cache, list, got = 0, total = 0;
+    Promise.all([caches.open(VOICE_CACHE), fetch('voice/pack.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })]).then(function (x) {
+      cache = x[0]; list = x[1].files; list.forEach(function (f) { total += f[1]; });
+      return list.reduce(function (p, f) { return p.then(function () { return one(f); }); }, Promise.resolve())
+        .then(function () { return cache.put(full('voice/pack.json'), new Response(JSON.stringify(x[1]))); });      // last: marks it complete
+    }).then(function () {
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+      packSet('ready'); warm();
+    }).catch(function (e) { console.warn('voice pack', e); packSet('fail'); });
+    function one(f) {
+      return cache.match(full(f[0])).then(function (have) {
+        if (have) { got += f[1]; return; }                       // a broken-off download goes on where it stopped
+        return fetch(f[0]).then(function (r) {
+          if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
+          var reader = r.body.getReader(), chunks = [];
+          return (function pump() {
+            return reader.read().then(function (x) {
+              if (x.done) return new Blob(chunks).arrayBuffer();
+              chunks.push(x.value); got += x.value.length;
+              var p = Math.min(99, Math.floor(got / total * 100)); if (p !== pack.p) packSet('load', p);
+              return pump();
+            });
+          })();
+        }).then(function (b) {
+          return crypto.subtle.digest('SHA-256', b).then(function (d) {
+            var h = btoa(String.fromCharCode.apply(null, new Uint8Array(d)));
+            if (b.byteLength !== f[1] || h !== f[2]) throw new Error('bad file ' + f[0]);
+            return cache.put(full(f[0]), new Response(b));
+          });
+        });
+      });
+    }
+  }
+  function packDel() { rest(); packTry(0); caches.delete(VOICE_CACHE).then(function () { packSet('none'); }); }
+  function rest() { if (vw) { vw.terminate(); vw = null; job = null; packTry(0); } }
+  function packText() { return { none: t('catPackAsk'), fail: t('catPackFail'), load: t('catPackLoad', { p: pack.p }), ready: t('catPackOk'), broken: t('catPackBroken') }[pack.state] || ''; }
+  // Where it is shown: in the talk panel until it is saved, and in the settings (app.js calls packRow).
+  var rows = [];
+  function packRow(node, all) { rows = rows.filter(function (r) { return r.node.isConnected && r.node !== node; }); rows.push({ node: node, all: all }); packDraw(); }
+  function packDraw() {
+    rows.forEach(function (r) {
+      var s = pack.state, btn = s === 'none' ? ['get', 'catPackGet'] : s === 'fail' || s === 'broken' ? ['get', 'catPackRetry'] : s === 'ready' && r.all ? ['del', 'catPackDel'] : null;
+      r.node.hidden = s === 'na' || (!r.all && s === 'ready') || (!r.all && !prefs.sound);
+      r.node.innerHTML = '<span>' + esc(packText()) + '</span>' + (btn ? ' <button type="button" class="btn ghost small" data-pack="' + btn[0] + '">' + esc(t(btn[1])) + '</button>' : '');
+      var b = r.node.querySelector('button'); if (b) b.addEventListener('click', function () { if (b.getAttribute('data-pack') === 'del') packDel(); else packGet(); });
+    });
+    if (panel && !panel.hidden) placePanel();
+  }
+  function warm() {
+    clearTimeout(restTimer);
+    if (vw || pack.state !== 'ready' || !prefs.sound) return;
+    packTry(packTries() + 1);
+    try { vw = new Worker('voice-worker.js'); } catch (e) { packSet('broken'); return; }
+    var w = vw;
+    w.onmessage = function (e) {
+      var m = e.data; if (w !== vw) return;
+      if (m.ready) { packTry(0); return; }
+      if (m.fatal) { console.warn('voice', m.fatal); failed(); return; }
+      if (!job || m.id !== job.id) return;
+      if (m.wav) { job.q.push(wavUrl(m.wav, m.rate)); job.pump(); }
+      else if (m.end) { job.over = true; job.pump(); }
+      else if (m.error) { console.warn('voice', m.error); job.over = true; if (job.played) job.pump(); else { var j = job; job = null; j.fallback(); } }
+    };
+    w.onerror = function (e) { if (w === vw) { console.warn('voice', e.message); failed(); } };
+    function failed() { w.terminate(); vw = null; packTry(2); packSet('broken'); var j = job; job = null; if (j) j.fallback(); }
+  }
+  // 16-bit wav; the rate is written 2 semitones higher, which gives the soft, childlike tone.
+  function wavUrl(a, rate) {
+    var n = a.length, b = new DataView(new ArrayBuffer(44 + n * 2)), sr = Math.round(rate * Math.pow(2, 2 / 12)), peak = 0.05, i;
+    for (i = 0; i < n; i++) peak = Math.max(peak, Math.abs(a[i]));
+    var g = 0.85 / peak * 32767, str = function (o, s) { for (var k = 0; k < s.length; k++) b.setUint8(o + k, s.charCodeAt(k)); };
+    str(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+    b.setUint32(24, sr, true); b.setUint32(28, sr * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); str(36, 'data'); b.setUint32(40, n * 2, true);
+    for (i = 0; i < n; i++) b.setInt16(44 + i * 2, a[i] * g, true);
+    return URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }));
+  }
+  function speakLocal(text, then) {
+    warm();
+    if (!vw) { speakServer(text, then); return; }
+    var turn = ++talkTurn, playing = null, j = job = { id: turn, q: [], over: false, played: false };
+    set('think'); status('catThinking');
+    function finish() { if (turn !== talkTurn) return; if (mood === 'talk' || mood === 'think') set(''); status(''); if (job === j) job = null; if (then) then(); }
+    j.fallback = function () { if (turn !== talkTurn) return; set(''); status(''); speakServer(text, then); };
+    j.pump = function () {
+      if (turn !== talkTurn) { j.q.forEach(function (u) { URL.revokeObjectURL(u); }); j.q = []; return; }
+      if (playing) return;
+      if (!j.q.length) { if (j.over) finish(); return; }
+      var url = playing = j.q.shift(), past = false, next = function () { if (past) return; past = true; URL.revokeObjectURL(url); playing = null; if (turn === talkTurn) { if (!j.q.length && !j.over && mood === 'talk') set('think'); j.pump(); } };
+      if (!audio) audio = new Audio();
+      audio.src = url; audio.onended = next; audio.onerror = next;
+      set('talk'); status(''); j.played = true;
+      var p = audio.play();
+      // Sound refused (no tap yet): stop here instead of failing once per sentence.
+      if (p && p.catch) p.catch(function (e) { if (turn !== talkTurn || past) return; if (e && e.name === 'NotAllowedError') { past = true; if (vw) vw.postMessage({ id: 0 }); speakPhone(text, then); } else next(); });
+    };
+    vw.postMessage({ id: turn, text: text.slice(0, 1200), lang: lang });
+  }
+  // Free text: the voice pack, else our server's voice (the same on every device), else the phone's own.
   var serverOff = 0, SILENT1 = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   // Phones allow sound only after it was started inside a tap: do that once, silently, when the talk opens.
   function unlock() {
@@ -166,6 +281,9 @@
   }
   function speakFree(text, then) {
     if (!prefs.sound) { if (then) then(); return; }
+    if (pack.state === 'ready') speakLocal(text, then); else speakServer(text, then);
+  }
+  function speakServer(text, then) {
     if (!ASSIST_URL || !navigator.onLine || Date.now() < serverOff) { speakPhone(text, then); return; }
     var turn = ++talkTurn, plain = text.replace(/[*_#`]/g, '').slice(0, 690);
     set('think'); status('catThinking');
@@ -238,46 +356,60 @@
   }
 
   // ---------- Conversation, on top of the map ----------
-  var rec = null, about = null, waiting = false, loops = 0;
+  var rec = null, about = null, waiting = false;
   function note(text) { var p = document.createElement('small'); p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); }
   function log() { return panel.querySelector('.cp-log'); }
   function add(cls, text) { var p = document.createElement('p'); p.className = cls; p.dir = 'auto'; p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); return p; }
   function status(k) { var s = panel.querySelector('.cp-st'); if (s) s.textContent = k ? t(k) : ''; }
   function open(place0) {
-    about = place0 || null; hush(); bubble.hidden = true; purr(false);
+    about = place0 || null; hush(); warm(); bubble.hidden = true; purr(false);
     panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
-      '<div class="cp-log" aria-live="polite"></div><small class="cp-st"></small>' +
-      '<form><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button class="btn small" aria-label="→">➤</button></form>';
-    panel.hidden = false; box.hidden = false; unlock();
+      '<div class="cp-log" aria-live="polite"></div><small class="cp-st"></small><div class="cp-pack" hidden></div>' +
+      '<form><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><button class="btn small cp-send">' + esc(t('catSendBtn')) + ' ➤</button></form>';
+    panel.hidden = false; box.hidden = false; unlock(); packRow(panel.querySelector('.cp-pack'), false);
+    panel.querySelector('input').addEventListener('input', function () { if (rec) { stopMic(); status('catSend'); } });      // typing takes over from the microphone
     panel.querySelector('.cp-x').addEventListener('click', close);
-    panel.querySelector('.cp-mic').addEventListener('click', function () { if (rec) stopMic(); else { hush(); loops = 0; listen(); } });
-    panel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var i = panel.querySelector('input'); var v = i.value; i.value = ''; stopMic(); hush(); ask(v); });
-    settle(); loops = 0;
+    panel.querySelector('.cp-mic').addEventListener('click', micTap);
+    panel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var i = panel.querySelector('input'), v = i.value.trim(); if (!v || waiting) return; stopMic(); i.value = ''; hush(); ask(v); });
+    settle();
     if (!navigator.onLine) { add('', line('offline')); playLine(line('offline')); return; }
     // The microphone opens by itself, inside the same tap.
     listen();
   }
-  function close() { stopMic(); hush(); panel.hidden = true; about = null; box.style.zIndex = ''; set(''); settle(); idle(); }
+  function close() { stopMic(); hush(); panel.hidden = true; about = null; box.style.zIndex = ''; set(''); settle(); idle(); clearTimeout(restTimer); restTimer = setTimeout(rest, 180000); }
   function stopMic() { if (rec) { var r = rec; rec = null; try { r.abort(); } catch (e) {} } var b = panel.querySelector('.cp-mic'); if (b) b.classList.remove('on'); if (mood === 'listen') set(''); status(''); }
+  function micTap() { if (rec) { stopMic(); status(panel.querySelector('input').value.trim() ? 'catSend' : ''); } else { hush(); listen(); } }
+  // Writes down what is said until the visitor presses Send: pauses do not end it. Phones stop listening at every pause,
+  // so it is started again and goes on after the words already there; 40 seconds of silence switch it off.
+  var QUIET = 40000;
   function listen() {
     if (rec || waiting || panel.hidden) return;
     if (typeof SpeechRec === 'undefined' || !SpeechRec) { note(t('catNoMic')); panel.querySelector('input').focus(); return; }
-    var r = new SpeechRec(), said = '', b = panel.querySelector('.cp-mic'), input = panel.querySelector('input');
-    r.lang = SPEECH_LANG[lang] || 'tr-TR'; r.interimResults = true; r.maxAlternatives = 1;
-    r.onresult = function (e) { said = ''; for (var i = 0; i < e.results.length; i++) said += e.results[i][0].transcript; input.value = said; };
-    r.onerror = function (e) {
-      if (rec !== r) return;
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') note(t('micDenied'));
-      else if (e.error !== 'no-speech' && e.error !== 'aborted') note(t('micFail'));
-    };
-    r.onend = function () {
-      if (rec !== r) return;
-      rec = null; b.classList.remove('on'); status(''); if (mood === 'listen') set('');
-      var text = said.trim(); input.value = '';
-      if (text) ask(text); else if (loops++ === 0 && !panel.hidden) status('catHint');
-    };
-    rec = r; b.classList.add('on'); set('listen'); status('catListening');
-    try { r.start(); } catch (e) { stopMic(); }
+    var b = panel.querySelector('.cp-mic'), input = panel.querySelector('input'), heard = Date.now(), quick = 0;
+    (function cycle() {
+      var r = new SpeechRec(), base = input.value.trim(), began = Date.now(), stop = false;
+      r.lang = SPEECH_LANG[lang] || 'tr-TR'; r.interimResults = true; r.maxAlternatives = 1;
+      r.continuous = !/android/i.test(navigator.userAgent);        // Android repeats words in this mode
+      r.onresult = function (e) {
+        if (rec !== r) return;
+        var said = ''; for (var i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+        heard = Date.now(); quick = 0;
+        input.value = ((base ? base + ' ' : '') + said.trim()).slice(0, 400); input.scrollLeft = input.scrollWidth;
+        status('catSend');
+      };
+      r.onerror = function (e) {
+        if (rec !== r || e.error === 'no-speech' || e.error === 'aborted') return;
+        stop = true; note(t(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'micDenied' : 'micFail'));
+      };
+      r.onend = function () {
+        if (rec !== r) return;
+        if (Date.now() - began < 700) quick++;
+        if (!stop && quick < 4 && !panel.hidden && Date.now() - heard < QUIET) { setTimeout(function () { if (rec === r) cycle(); }, 150); return; }
+        stopMic(); status(input.value.trim() ? 'catSend' : 'catHint');
+      };
+      rec = r; b.classList.add('on'); set('listen'); status(base ? 'catSend' : 'catListening');
+      try { r.start(); } catch (e) { stopMic(); }
+    })();
   }
   function ask(text) {
     text = (text || '').trim(); if (!text || waiting) return;
@@ -293,13 +425,13 @@
     asst.msgs.push({ role: 'user', text: q });
     var history = asst.msgs.filter(function (m) { return m.role === 'user' || m.role === 'assistant'; }).slice(-8).map(function (m) { return { role: m.role, content: m.text }; });
     // Spoken answers must be short.
-    history[history.length - 1] = { role: 'user', content: (q + ' (' + t('catShort') + ')').slice(0, 590) };
+    history[history.length - 1] = { role: 'user', content: (q.slice(0, 500) + ' (' + t('catShort') + ')').slice(0, 590) };
     askServer('/chat', { messages: history, context: asstContext() }).then(function (r) {
       var a = String(r.reply || ''); asst.msgs.push({ role: 'assistant', text: a }); waiting = false; status('');
       if (panel.hidden) { set(''); return; }
       set(''); add('', a);
       // After answering it listens again, so the talk goes on without tapping.
-      speakFree(a, function () { if (!panel.hidden && !rec) { loops = 0; listen(); } });
+      speakFree(a, function () { if (!panel.hidden && !rec) listen(); });
     }, function (err) { asst.msgs.pop(); waiting = false; set(''); status(''); if (!panel.hidden) note(t(asstErrKey(err))); });
   }
 
@@ -323,7 +455,7 @@
       clearTimeout(held); var d = down; down = null;
       if (d.stroke) { calmTimer = setTimeout(function () { purr(false); if (mood === 'purr') { set(''); if (once('pet', 20000)) tell('pet', true); } }, 900); return; }
       if (d.slept) { busyTill = Date.now() + 14000; sleepTimer = setTimeout(function () { if (mood === 'sleep') { set(''); tell('wake', true); } }, 9000); return; }
-      if (e.type === 'pointerup') { if (panel.hidden) open(); else if (rec) stopMic(); else { hush(); loops = 0; listen(); } }
+      if (e.type === 'pointerup') { if (panel.hidden) open(); else micTap(); }
     };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     box.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -336,7 +468,7 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     box = el('div', 'cat', SVG.replace(' aria-hidden="true"', '')); bubble = el('div', 'cat-bubble'); panel = el('div', 'cat-panel');
     bubble.hidden = true; panel.hidden = true; panel.setAttribute('role', 'dialog');
-    bindTouch(); relabel(); settle();
+    bindTouch(); relabel(); settle(); packCheck();
     window.addEventListener('resize', settle);
     new MutationObserver(function () { settle(); setTimeout(settle, 420); }).observe($('sheet'), { attributes: true });
     if (window.ResizeObserver) new ResizeObserver(settle).observe($('sheet'));
@@ -351,8 +483,8 @@
   }
   window.RotaCat = {
     start: start, on: function (e, d) { try { on(e, d); } catch (err) { console.warn('cat', err); } }, ask: function (p) { if (!box) return false; open(p); return true; },
-    prefs: prefs, relabel: relabel,
-    toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
-    _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
+    prefs: prefs, relabel: relabel, packRow: packRow,
+    toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); rest(); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
+    _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
   };
 })();

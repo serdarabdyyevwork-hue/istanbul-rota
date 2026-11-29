@@ -267,7 +267,7 @@ var UI = {
   stayMin: { tr: '~{m} dk', en: '~{m} min' },
   closedWarn: { tr: 'Bu yer {d} günleri kapalı. Başka bir güne al ya da plandan çıkar.', en: 'This place is closed on {d}. Move it to another day or remove it.' },
   catAsk: { tr: 'Kediye sor', en: 'Ask the cat' },
-  catListening: { tr: 'Seni dinliyorum…', en: 'I am listening…' },
+  catListening: { tr: 'Seni dinliyorum… Bitirince Gönder’e bas.', en: 'I am listening… Press Send when you are done.' },
   catThinking: { tr: 'Bir bakayım…', en: 'Let me see…' },
   catMic: { tr: 'Konuş', en: 'Talk' },
   catType: { tr: 'Konuş veya yaz', en: 'Speak or type' },
@@ -278,8 +278,18 @@ var UI = {
   catSetH: { tr: 'Rehber kedi', en: 'Guide cat' },
   catShow: { tr: 'Haritada görünsün', en: 'Show on the map' },
   catSound: { tr: 'Sesli konuşsun', en: 'Speak aloud' },
-  catNoVoice: { tr: 'Bu cihazda bu dilin sesi yok ve sunucu sesi şu an kapalı; bu yüzden yalnızca yazıyorum.', en: 'This device has no voice for this language and the server voice is off now, so I can only write.' },
-  catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza, kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server, and the cat’s answer may go to Google to be spoken.' },
+  catNoVoice: { tr: 'Bu cihazda bu dilin sesi yok, sunucu sesi de şu an kapalı. Ses paketini indirirsen her cevabı sesli söylerim.', en: 'This device has no voice for this language and the server voice is off now. With the voice pack I can speak every answer.' },
+  catSend: { tr: 'Acele etme. Bitirince Gönder’e bas.', en: 'Take your time. Press Send when you are done.' },
+  catSendBtn: { tr: 'Gönder', en: 'Send' },
+  catPackAsk: { tr: 'Her cevabımı sesli duymak için ses paketini indir: 123 MB, bir kez. Wi-Fi önerilir. Ücretsizdir.', en: 'To hear every answer, download the voice pack: 123 MB, once. Wi-Fi recommended. Free.' },
+  catPackGet: { tr: 'İndir', en: 'Download' },
+  catPackLoad: { tr: 'Ses paketi iniyor: %{p}. Uygulamayı kapatma.', en: 'Downloading the voice pack: {p}%. Keep the app open.' },
+  catPackFail: { tr: 'İndirme yarıda kaldı. Kaldığı yerden devam edebilirsin.', en: 'The download stopped. You can continue where it left off.' },
+  catPackRetry: { tr: 'Tekrar dene', en: 'Try again' },
+  catPackOk: { tr: 'Ses paketi hazır: cevaplar bu cihazda seslendirilir.', en: 'Voice pack ready: answers are spoken on this device.' },
+  catPackDel: { tr: 'Sil', en: 'Delete' },
+  catPackBroken: { tr: 'Ses paketi bu cihazda açılamadı (hafıza yetmemiş olabilir). Başka sesler kullanılıyor.', en: 'The voice pack could not start on this device (maybe too little memory). Other voices are used.' },
+  catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider. Ses paketi yoksa kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server. Without the voice pack the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
   sfFrom: { tr: 'Nerenin yakınında?', en: 'Near which place?' },
@@ -2671,7 +2681,8 @@ function renderSettings() {
   if (window.RotaCat) {
     $('cat-set').innerHTML = '<p class="label">' + esc(t('catSetH')) + '</p>' + [['on', 'catShow'], ['sound', 'catSound']].map(function (x) {
       return '<label class="catopt"><input type="checkbox" data-cat="' + x[0] + '"' + (window.RotaCat.prefs[x[0]] ? ' checked' : '') + '> ' + esc(t(x[1])) + '</label>';
-    }).join('') + '<p class="where">' + esc(t('catTip')) + '</p>';
+    }).join('') + '<p class="where" id="cat-pack"></p><p class="where">' + esc(t('catTip')) + '</p>';
+    window.RotaCat.packRow($('cat-pack'), true);
     $('cat-set').onchange = function (e) { var k = e.target.getAttribute('data-cat'); if (k && k !== 'x') window.RotaCat.toggle(k, e.target.checked); };
     window.RotaCat.relabel();
   }
