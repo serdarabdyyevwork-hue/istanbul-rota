@@ -266,6 +266,31 @@ var UI = {
   leave: { tr: 'çıkış {t}', en: 'leave {t}' },
   stayMin: { tr: '~{m} dk', en: '~{m} min' },
   closedWarn: { tr: 'Bu yer {d} günleri kapalı. Başka bir güne al ya da plandan çıkar.', en: 'This place is closed on {d}. Move it to another day or remove it.' },
+  sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
+  sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
+  sfFrom: { tr: 'Nerenin yakınında?', en: 'Near which place?' },
+  sf_tourist: { tr: 'Turizm polisi', en: 'Tourist police' },
+  sf_police: { tr: 'Polis', en: 'Police' },
+  sf_gendarme: { tr: 'Jandarma', en: 'Gendarmerie' },
+  sf_hospital: { tr: 'Hastane', en: 'Hospital' },
+  sf_pharmacy: { tr: 'Eczane', en: 'Pharmacy' },
+  sf_toilet: { tr: 'Tuvalet', en: 'Toilet' },
+  sfGo: { tr: 'Yol tarifi', en: 'Directions' },
+  sfMap: { tr: 'Haritada göster', en: 'Show on map' },
+  sfNote: { tr: 'Yerler haritadan alındı ({d}). Açık olduğunu veya acil servisi olduğunu garanti etmez. Acil durumda 112’yi ara.', en: 'Places come from the map ({d}). It does not guarantee they are open or have an emergency room. In an emergency call 112.' },
+  sfSay: { tr: 'Türkçe söylet', en: 'Say it in Turkish' },
+  sfHere: { tr: 'Konumumu paylaş', en: 'Share my location' },
+  sfCopied: { tr: 'Konum kopyalandı.', en: 'Location copied.' },
+  sfDuty: { tr: 'Nöbetçi eczaneler', en: 'Pharmacies on duty' },
+  sfNone: { tr: 'Bu çevrede haritada kayıt yok.', en: 'Nothing on the map around here.' },
+  inMore: { tr: 'Daha fazla bilgi', en: 'More information' },
+  inSite: { tr: 'Web sitesi', en: 'Website' },
+  inWiki: { tr: 'Vikipedi’de oku', en: 'Read on Wikipedia' },
+  inAsk: { tr: 'Rehbere sor', en: 'Ask the guide' },
+  inAskQ: { tr: '{p} hakkında neler bilmeliyim?', en: 'What should I know about {p}?' },
+  inSearch: { tr: 'İnternette ara', en: 'Search the web' },
+  inCredit: { tr: 'Metin: Vikipedi, CC BY-SA 4.0', en: 'Text: Wikipedia, CC BY-SA 4.0' },
+  inNet: { tr: 'Daha uzun bilgi için internet gerekir.', en: 'More text needs internet.' },
   sortH: { tr: 'Sırayı değiştir', en: 'Change the order' },
   sortHint: { tr: '≡ işaretinden tutup yukarı ya da aşağı sürükle.', en: 'Hold ≡ and drag up or down.' },
   sortGrip: { tr: '{p}: sırasını değiştir', en: '{p}: change its place in the order' },
@@ -513,6 +538,7 @@ function openPlace(id) {
     '<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + p.lat + ',' + p.lng + '">' + esc(t('streetView')) + '</a>' +
     '<button type="button" class="btn ghost" id="fare-here">' + esc(t('fareHere')) + '</button>' +
     '<button type="button" class="btn ghost" id="report-place">' + esc(t('reportPlace')) + '</button></div>';
+  html += infoHtml(p);
   if (inRoutes.length) {
     html += '<p class="label" style="margin-top:16px">' + esc(t('inRoutes')) + '</p><div class="chips" style="margin-top:8px">' +
       inRoutes.map(function (r) { return '<button type="button" class="chip" data-route="' + esc(r.id) + '">' + esc(tx(r.name)) + '</button>'; }).join('') + '</div>';
@@ -522,6 +548,7 @@ function openPlace(id) {
   if ($('sheet').dataset.size === 'peek') setSheet('half');
   $('place-back').addEventListener('click', function () { showView(currentTab); });
   fillPhotos(p);
+  bindInfo(p);
   $('plan-toggle').addEventListener('click', function () {
     togglePlan(id);
     $('plan-toggle').textContent = inPlan(id) ? t('inPlanRemove') : t('addToPlan');
@@ -1790,13 +1817,104 @@ function renderTripForm(lineId) {
 
 // ---------- Help: tourist first aid kit (content lives in DATA.help) ----------
 var bigPhrase = null;
+// ---------- Safety: nearest tourist police, police, gendarmerie, hospital, pharmacy, toilet (data/safety.json, from the map) ----------
+var SAFETY = null, safetyKind = 'tourist', safetyAt = '', SF_KINDS = ['tourist', 'police', 'gendarme', 'hospital', 'pharmacy', 'toilet'];
+function loadSafety() {
+  if (SAFETY) return Promise.resolve(SAFETY);
+  return fetch('data/safety.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { SAFETY = d; return d; }, function () { return null; });
+}
+function safetyPoint() { return safetyAt ? place(safetyAt) : myPos || place(plan.stops[0]) || place('sultanahmet'); }
+function renderSafety() {
+  var box = $('safety'); if (!box) return;
+  if (!SAFETY) { loadSafety().then(function (d) { if (d) renderSafety(); }); return; }
+  var at = safetyPoint(); if (!at) return;
+  var list = SAFETY.points.filter(function (x) { return x[0] === safetyKind; }).map(function (x) { return { n: x[1], lng: x[2], lat: x[3], km: haversineKm(at, { lng: x[2], lat: x[3] }) }; })
+    .sort(function (a, b) { return a.km - b.km; }).slice(0, 4);
+  var opts = '<option value="">' + esc(myPos ? t('myLocation') : t('sfFrom')) + '</option>' + DATA.places.slice().sort(function (a, b) { return tx(a.name).localeCompare(tx(b.name), lang); })
+    .map(function (p) { return '<option value="' + esc(p.id) + '"' + (safetyAt === p.id || (!safetyAt && !myPos && at.id === p.id) ? ' selected' : '') + '>' + esc(tx(p.name)) + '</option>'; }).join('');
+  var cries = ['Yardım edin!', 'Polis çağırın!', 'Ambulans çağırın!', 'Kayboldum'];
+  box.innerHTML = '<div class="sf"><h2>' + esc(t('sfTitle')) + '</h2><div class="chips">' + SF_KINDS.map(function (k) {
+    return '<button type="button" class="chip small" data-sf="' + k + '" aria-pressed="' + (k === safetyKind) + '">' + esc(t('sf_' + k)) + '</button>';
+  }).join('') + '</div><div class="row"><select id="sf-at" aria-label="' + esc(t('sfFrom')) + '">' + opts + '</select><button type="button" class="btn ghost small" data-sfme="1">' + esc(t('sfMe')) + '</button></div>' +
+    (list.length ? list.map(function (x, i) {
+      return '<div class="sfrow"><div><b>' + esc(x.n || t('sf_' + safetyKind)) + '</b><small>' + (x.km < 1 ? Math.round(x.km * 100) * 10 + ' m' : num(x.km, 1) + ' km') + '</small></div><div class="hactions">' +
+        '<a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + x.lat + ',' + x.lng + '">' + esc(t('sfGo')) + '</a>' +
+        '<button type="button" class="btn ghost small" data-sfmap="' + x.lng + ',' + x.lat + '" data-sfname="' + esc(x.n || t('sf_' + safetyKind)) + '">' + esc(t('sfMap')) + '</button></div></div>';
+    }).join('') : '<p class="where">' + esc(t('sfNone')) + '</p>') +
+    (safetyKind === 'pharmacy' ? '<p><a class="link" target="_blank" rel="noopener" href="https://istanbuleczaciodasi.org.tr/nobetci-eczane">' + esc(t('sfDuty')) + '</a></p>' : '') +
+    '<p class="where">' + esc(t('sfNote', { d: fmtDate(SAFETY.updated) })) + '</p>' +
+    '<p class="label">' + esc(t('sfSay')) + '</p><div class="chips">' + cries.map(function (c) {
+      var ph = allPhrases().filter(function (x) { return x.p.tr === c; })[0];
+      return ph ? '<button type="button" class="chip small" data-cry="' + esc(c) + '">▶ ' + esc(lang === 'tr' ? c : meaning(ph.p)) + '</button>' : '';
+    }).join('') + '</div><button type="button" class="btn ghost" data-sfshare="1">' + esc(t('sfHere')) + '</button></div>';
+  $('sf-at').addEventListener('change', function () { safetyAt = this.value; renderSafety(); });
+}
+function withPos(then) {
+  if (!navigator.geolocation) { toast(t('locateFail')); return; }
+  navigator.geolocation.getCurrentPosition(function (p) { myPos = { lat: p.coords.latitude, lng: p.coords.longitude }; if (map) setMe(); then(); },
+    function () { toast(t('locateFail')); }, { enableHighAccuracy: true, timeout: 10000 });
+}
+function onSafetyClick(e) {
+  var b = e.target.closest('[data-sf],[data-sfme],[data-sfmap],[data-cry],[data-sfshare]'); if (!b) return false;
+  if (b.hasAttribute('data-sf')) { safetyKind = b.getAttribute('data-sf'); renderSafety(); }
+  else if (b.hasAttribute('data-cry')) say(b.getAttribute('data-cry'), 'tr', true);
+  else if (b.hasAttribute('data-sfme')) withPos(function () { safetyAt = ''; renderSafety(); });
+  else if (b.hasAttribute('data-sfmap')) {
+    var c = b.getAttribute('data-sfmap').split(',').map(Number);
+    setSheet('peek');
+    if (map) { map.easeTo({ center: c, zoom: 16, padding: mapPadding() }); new maplibregl.Popup({ closeButton: true }).setLngLat(c).setText(b.getAttribute('data-sfname')).addTo(map); }
+  } else withPos(function () {
+    // Only when the traveller taps it, and only to whom they choose.
+    var url = 'https://maps.google.com/?q=' + myPos.lat.toFixed(5) + ',' + myPos.lng.toFixed(5);
+    if (navigator.share) navigator.share({ text: url }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(t('sfCopied')); }, function () { toast(url); });
+    else toast(url);
+  });
+  return true;
+}
+// ---------- More about a place: website, a short Wikipedia text (online), the guide ----------
+var INFO = null, wikiMemo = {};
+function loadInfo() {
+  if (INFO) return Promise.resolve(INFO);
+  return fetch('data/info.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { INFO = d; return d; }, function () { return {}; });
+}
+function infoHtml(p) {
+  return '<details class="more" id="place-more"><summary>' + esc(t('inMore')) + '</summary><div id="more-text"></div><div class="actions" id="more-links"></div></details>' +
+    '<button type="button" class="btn ghost" id="ask-guide">' + esc(t('inAsk')) + '</button>';
+}
+function bindInfo(p) {
+  $('ask-guide').addEventListener('click', function () {
+    asst.mode = 'chat'; location.hash = '#asistan';
+    setTimeout(function () { renderAssistant(); var el = $('asst-q'); if (el) { el.value = t('inAskQ', { p: tx(p.name) }).replace(/[\u2066-\u2069]/g, ''); el.focus(); } }, 60);
+  });
+  var opened = false;
+  $('place-more').addEventListener('toggle', function () {
+    if (opened) return; opened = true;
+    loadInfo().then(function (all) {
+      var x = all[p.id] || {}, w = x.w || {}, l = w[lang] ? lang : w.en && lang !== 'tr' ? 'en' : w.tr ? 'tr' : w.en ? 'en' : null, links = '';
+      var a = function (href, txt) { return '<a class="btn ghost small" target="_blank" rel="noopener" href="' + esc(href) + '">' + esc(txt) + '</a>'; };
+      if (x.s) links += a(x.s, t('inSite'));
+      var page = l ? 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(w[l].replace(/ /g, '_')) : null;
+      if (page) links += a(page, t('inWiki'));
+      links += a('https://www.google.com/search?q=' + encodeURIComponent(tx(p.name) + ' İstanbul'), t('inSearch'));
+      if (!$('more-links')) return;
+      $('more-links').innerHTML = links;
+      if (!l) return;
+      if (!navigator.onLine) { $('more-text').innerHTML = '<p class="where">' + esc(t('inNet')) + '</p>'; return; }
+      var key = l + w[l];
+      (wikiMemo[key] = wikiMemo[key] || fetch('https://' + l + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(w[l].replace(/ /g, '_'))).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }))
+        .then(function (d) { var box = $('more-text'); if (box && d.extract) box.innerHTML = '<p lang="' + l + '" dir="auto">' + esc(d.extract) + '</p><p class="where">' + esc(t('inCredit')) + '</p>'; },
+          function () { delete wikiMemo[key]; });
+    });
+  });
+}
 function renderHelp() {
   var H = DATA.help;
   if (!H) { $('view-yardim').innerHTML = ''; return; }
   var tagHtml = function (k) {
     return k === 'verified' ? '<span class="tag ok">' + esc(t('tagOk')) + '</span>' : k === 'unverified' ? '<span class="tag no">' + esc(t('tagNo')) + '</span>' : '<span class="tag tip">' + esc(t('tagTip')) + '</span>';
   };
-  var html = '<div class="sos"><h2>' + esc(t('sosTitle')) + '</h2><p>' + esc(t('sosText')) + '</p><a href="tel:112">' + esc(t('sosCall')) + ' 112</a></div>';
+  var html = '<div class="sos"><h2>' + esc(t('sosTitle')) + '</h2><p>' + esc(t('sosText')) + '</p><a href="tel:112">' + esc(t('sosCall')) + ' 112</a></div><div id="safety"></div>';
   H.sections.forEach(function (s, si) {
     html += '<details class="hsec"' + (si === 0 ? ' open' : '') + '><summary>' + esc(tx(s.title)) + '</summary>';
     s.items.forEach(function (it) {
@@ -1814,6 +1932,7 @@ function renderHelp() {
       return '<button type="button" class="chip small" data-pgroup="' + esc(g.id) + '" aria-pressed="' + (!phraseQ && g.id === phraseGroup) + '">' + esc(tx(g.title)) + '</button>';
     }).join('') + '</div></div><div id="phrase-list"></div></details>';
   $('view-yardim').innerHTML = html;
+  renderSafety();
   var row = $('phrase-groups'), on = row.querySelector('[aria-pressed="true"]');
   if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 16;   // keep the chosen category in view
   renderPhraseList();
@@ -1934,6 +2053,7 @@ function serverPost(path, body) {
       function (e) { clearTimeout(timer); throw e; });
 }
 function onHelpClick(e) {
+  if (onSafetyClick(e)) return;
   var g = e.target.closest('[data-pgroup]');
   if (g) { phraseGroup = g.getAttribute('data-pgroup'); phraseQ = ''; bigPhrase = null; renderHelp(); return; }
   var b = e.target.closest('[data-say],[data-big]');

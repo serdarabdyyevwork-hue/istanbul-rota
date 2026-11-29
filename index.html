@@ -169,6 +169,15 @@ textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid va
 .wayb { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: left; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-decoration: none; font: inherit; font-size: 14px; }
 .wayb small { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; }
 .wayb[aria-pressed="true"] { border: 2px solid var(--primary); }
+.sf { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; display: grid; gap: 10px; background: var(--bg); }
+.sf h2 { font-size: 17px; }
+.sf .chips { flex-wrap: wrap; margin: 0; }
+.sf select { min-width: 0; flex: 1; }
+.sfrow { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+.sfrow small { color: var(--muted); margin-left: 8px; }
+.more { margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.more summary { cursor: pointer; font-weight: 700; }
+.more p { margin: 8px 0 0; font-size: 14.5px; }
 .sorter { border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 12px 0; }
 .sorter p { margin: 0 0 8px; }
 .srow { position: relative; display: grid; grid-template-columns: 44px 26px 1fr; align-items: center; min-height: 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; transition: transform .12s; }
