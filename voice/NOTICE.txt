@@ -1,4 +1,5 @@
 The .bin files here are a modified copy of the Supertonic 3 speech model by Supertone Inc.
-Changes: the large float32 weights were stored as int8 in blocks of 64 (tools/build-voice-pack.mjs) and are restored in the browser.
+Changes: the large float32 weights were stored as int8 in blocks of 64 (tools/build-voice-pack.mjs) and are restored in the browser;
+style-2.json is a mix of the model's voices F5 and F2.
 Licence: BigScience Open RAIL-M, see LICENSE in this folder. Anyone who uses or passes on these files must follow its use
 restrictions (Attachment A) and pass them on. Speech made with it is machine generated and is labelled so in the app.

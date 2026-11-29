@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v31';
+const CACHE = 'rota-v32';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -16,6 +16,7 @@ const SHELL = [
   'index.html',
   'app.js',
   'cat.js',
+  'walk.js',
   'voice-worker.js',
   'data/cat.json',
   'manifest.webmanifest',
@@ -43,6 +44,14 @@ const SHELL = [
   'https://unpkg.com/@protomaps/basemaps@5.7.2/dist/basemaps.js'
 ];
 
+// With these two headers the browser lets the voice pack use several processor cores. Browsers that do not know
+// "credentialless" (Safari) ignore it and the voice uses one core.
+function isolated(res) {
+  if (!res || res.type === 'opaque' || res.type === 'opaqueredirect' || res.status === 0) return res;
+  const h = new Headers(res.headers);
+  h.set('Cross-Origin-Opener-Policy', 'same-origin'); h.set('Cross-Origin-Embedder-Policy', 'credentialless');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
 self.addEventListener('install', (event) => {
   // cache: 'reload' skips the browser's own HTTP cache, so a new version never saves old files.
   event.waitUntil(
@@ -84,10 +93,10 @@ self.addEventListener('fetch', (event) => {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy));
           }
-          return res;
+          return isolated(res);
         })
         .catch(() => caches.match(req, { ignoreSearch: true })
-          .then((cached) => cached || (req.mode === 'navigate' ? caches.match('index.html') : undefined)))
+          .then((cached) => cached || (req.mode === 'navigate' ? caches.match('index.html') : undefined)).then(isolated))
     );
     return;
   }

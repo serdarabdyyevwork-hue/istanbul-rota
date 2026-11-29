@@ -54,7 +54,7 @@
     '#cat-bubble{position:fixed;z-index:17;max-width:min(250px,60vw);background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}#cat-bubble[hidden]{display:none}' +
     '#cat-panel{position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:20px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:10px}' +
     '#cat-panel .cp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-left:' + (SIZE + 4) + 'px}#cat-panel .cp-log{max-height:34vh;overflow:auto;display:grid;gap:8px;font-size:15px}#cat-panel .cp-log p{margin:0;padding:8px 11px;border-radius:13px;background:var(--bg);white-space:pre-wrap}#cat-panel .cp-log p.me{justify-self:end;background:var(--primary);color:var(--on-primary)}' +
-    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
+    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:88px;font-size:14px}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-left:auto}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
 
   function el(tag, id, html) { var e = document.createElement(tag); e.id = id; e.innerHTML = html || ''; document.body.appendChild(e); return e; }
   var bubble, bubbleTimer = null;
@@ -83,7 +83,7 @@
     bubble.style.right = left ? (innerWidth - x + 4) + 'px' : 'auto';
   }
   function placePanel() {
-    var top = sheetTop(), h = panel.offsetHeight, py = Math.max(74 + SIZE * .55, Math.min(top - h - 10, innerHeight - h - 12));
+    var top = sheetTop(), h = panel.offsetHeight, py = Math.max(74 + SIZE * .55, panel.classList.contains('mini') ? innerHeight - h - 10 : Math.min(top - h - 10, innerHeight - h - 12));
     panel.style.top = py + 'px';
     var r = panel.getBoundingClientRect();
     put(r.left + 8, py - SIZE * .56);
@@ -140,13 +140,14 @@
     } catch (e) { purrStop = null; }
   }
   function hush() {
-    talkTurn++; if (vw) vw.postMessage({ id: 0 });
+    talkTurn++; filler = false; if (vw) vw.postMessage({ id: 0 });
     if (audio) { audio.pause(); audio.onended = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (mood === 'talk') set('');
   }
   // A recorded line. then() runs when it is over (or could not play).
   function playLine(text, then) {
+    filler = false;
     var turn = ++talkTurn, over = false, done = function () { if (over || turn !== talkTurn) return; over = true; if (mood === 'talk') set(''); if (then) then(); };
     if (!prefs.sound) { setTimeout(done, 1200); return; }
     if (!audio) audio = new Audio();
@@ -157,7 +158,7 @@
     if (p && p.catch) p.catch(function () { setTimeout(done, 1400); });       // sound is blocked until the first tap
   }
   // ---------- The voice pack: the same cat voice as the recorded lines, made on this device ----------
-  var VOICE_CACHE = 'rota-voice-v1', pack = { state: 'none', p: 0 }, vw = null, job = null, restTimer = null;
+  var VOICE_CACHE = 'rota-voice-v1', PACK_V = 2, pack = { state: 'none', p: 0 }, vw = null, job = null, restTimer = null;
   function full(u) { return new URL(u, location.href).href; }
   function packTry(n) { try { if (n === 0) localStorage.removeItem('rota-voice-try'); else localStorage.setItem('rota-voice-try', String(n)); } catch (e) {} }
   function packTries() { try { return Number(localStorage.getItem('rota-voice-try')) || 0; } catch (e) { return 0; } }
@@ -167,7 +168,12 @@
     caches.open(VOICE_CACHE).then(function (c) { return c.match(full('voice/pack.json')); }).then(function (r) {
       if (pack.state === 'load') return;
       // Two starts in a row that never finished: the page most likely ran out of memory. Do not try a third time.
-      packSet(!r ? 'none' : packTries() >= 2 ? 'broken' : 'ready');
+      if (!r) { packSet('none'); return; }
+      return r.json().then(function (old) {
+        if (old.v >= PACK_V) { packSet(packTries() >= 2 ? 'broken' : 'ready'); return; }
+        // A newer pack (a small voice file): only what is missing is fetched, by itself.
+        packSet('none'); if (navigator.onLine) packGet();
+      });
     }).catch(function () { packSet('na'); });
   }
   function packGet() {
@@ -180,7 +186,7 @@
         .then(function () { return cache.put(full('voice/pack.json'), new Response(JSON.stringify(x[1]))); });      // last: marks it complete
     }).then(function () {
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-      packSet('ready'); warm();
+      packSet('ready'); if (!panel.hidden) warm();
     }).catch(function (e) { console.warn('voice pack', e); packSet('fail'); });
     function one(f) {
       return cache.match(full(f[0])).then(function (have) {
@@ -225,40 +231,42 @@
     clearTimeout(restTimer);
     if (vw || pack.state !== 'ready' || !prefs.sound) return;
     packTry(packTries() + 1);
-    try { vw = new Worker('voice-worker.js'); } catch (e) { packSet('broken'); return; }
+    try { vw = new Worker('voice-worker.js', { name: localStorage.getItem('rota-voice-steps') || '' }); } catch (e) { packSet('broken'); return; }
     var w = vw;
     w.onmessage = function (e) {
       var m = e.data; if (w !== vw) return;
       if (m.ready) { packTry(0); return; }
       if (m.fatal) { console.warn('voice', m.fatal); failed(); return; }
       if (!job || m.id !== job.id) return;
-      if (m.wav) { job.q.push(wavUrl(m.wav, m.rate)); job.pump(); }
+      if (m.wav) { try { localStorage.setItem('rota-voice-steps', m.steps); } catch (e1) {} job.q.push(wavUrl(m.wav, m.rate)); job.pump(); }
       else if (m.end) { job.over = true; job.pump(); }
       else if (m.error) { console.warn('voice', m.error); job.over = true; if (job.played) job.pump(); else { var j = job; job = null; j.fallback(); } }
     };
     w.onerror = function (e) { if (w === vw) { console.warn('voice', e.message); failed(); } };
     function failed() { w.terminate(); vw = null; packTry(2); packSet('broken'); var j = job; job = null; if (j) j.fallback(); }
   }
-  // 16-bit wav; the rate is written 2 semitones higher, which gives the soft, childlike tone.
+  // 16-bit wav; the rate is written 1.5 semitones higher, which gives the soft, childlike tone.
   function wavUrl(a, rate) {
-    var n = a.length, b = new DataView(new ArrayBuffer(44 + n * 2)), sr = Math.round(rate * Math.pow(2, 2 / 12)), peak = 0.05, i;
+    var n = a.length, b = new DataView(new ArrayBuffer(44 + n * 2)), sr = Math.round(rate * Math.pow(2, 1.5 / 12)), peak = 0.05, i, y = 0;
+    for (i = 0; i < n; i++) { y += 0.45 * (a[i] - y); a[i] = a[i] * 0.45 + y * 0.55; }        // takes the edge off the highest tones
     for (i = 0; i < n; i++) peak = Math.max(peak, Math.abs(a[i]));
-    var g = 0.85 / peak * 32767, str = function (o, s) { for (var k = 0; k < s.length; k++) b.setUint8(o + k, s.charCodeAt(k)); };
+    var g = 0.62 / peak * 32767, str = function (o, s) { for (var k = 0; k < s.length; k++) b.setUint8(o + k, s.charCodeAt(k)); };
     str(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
     b.setUint32(24, sr, true); b.setUint32(28, sr * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); str(36, 'data'); b.setUint32(40, n * 2, true);
     for (i = 0; i < n; i++) b.setInt16(44 + i * 2, a[i] * g, true);
     return URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }));
   }
+  // text null: pieces follow with add(text) and end().
   function speakLocal(text, then) {
     warm();
-    if (!vw) { speakServer(text, then); return; }
-    var turn = ++talkTurn, playing = null, j = job = { id: turn, q: [], over: false, played: false };
-    set('think'); status('catThinking');
+    if (!vw) { if (text !== null) speakServer(text, then); return; }
+    var all = text || '', turn = ++talkTurn, playing = null, j = job = { id: turn, q: [], over: false, played: false };
+    if (!filler) { set('think'); status('catThinking'); }
     function finish() { if (turn !== talkTurn) return; if (mood === 'talk' || mood === 'think') set(''); status(''); if (job === j) job = null; if (then) then(); }
-    j.fallback = function () { if (turn !== talkTurn) return; set(''); status(''); speakServer(text, then); };
+    j.fallback = function () { if (turn !== talkTurn) return; set(''); status(''); speakServer(all, then); };
     j.pump = function () {
       if (turn !== talkTurn) { j.q.forEach(function (u) { URL.revokeObjectURL(u); }); j.q = []; return; }
-      if (playing) return;
+      if (playing || filler) return;
       if (!j.q.length) { if (j.over) finish(); return; }
       var url = playing = j.q.shift(), past = false, next = function () { if (past) return; past = true; URL.revokeObjectURL(url); playing = null; if (turn === talkTurn) { if (!j.q.length && !j.over && mood === 'talk') set('think'); j.pump(); } };
       if (!audio) audio = new Audio();
@@ -266,9 +274,24 @@
       set('talk'); status(''); j.played = true;
       var p = audio.play();
       // Sound refused (no tap yet): stop here instead of failing once per sentence.
-      if (p && p.catch) p.catch(function (e) { if (turn !== talkTurn || past) return; if (e && e.name === 'NotAllowedError') { past = true; if (vw) vw.postMessage({ id: 0 }); speakPhone(text, then); } else next(); });
+      if (p && p.catch) p.catch(function (e) { if (turn !== talkTurn || past) return; if (e && e.name === 'NotAllowedError') { past = true; if (vw) vw.postMessage({ id: 0 }); speakPhone(all, then); } else next(); });
     };
-    vw.postMessage({ id: turn, text: text.slice(0, 1200), lang: lang });
+    if (text !== null) { vw.postMessage({ id: turn, text: text.slice(0, 1200), lang: lang }); return; }
+    return {
+      add: function (s) { all += s; if (turn === talkTurn && vw) vw.postMessage({ id: turn, text: s, lang: lang, more: true }); },
+      end: function () { if (turn === talkTurn && vw) vw.postMessage({ id: turn, close: true, lang: lang }); }
+    };
+  }
+  // A short recorded word at once, so nobody waits in silence while the answer is being made.
+  var filler = false;
+  function fill(id) {
+    var text = line(id); if (!text || !prefs.sound) return;
+    if (!audio) audio = new Audio();
+    var over = function () { if (filler !== over) return; filler = false; if (mood === 'talk') set('think'); if (job) job.pump(); };
+    filler = over; audio.src = 'audio/cat/' + lang + '/' + audioName(text) + '.mp3'; audio.onended = over; audio.onerror = over;
+    set('talk');
+    var p = audio.play(); if (p && p.catch) p.catch(over);
+    setTimeout(over, 4500);
   }
   // Free text: the voice pack, else our server's voice (the same on every device), else the phone's own.
   var serverOff = 0, SILENT1 = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -280,10 +303,12 @@
     if ('speechSynthesis' in window) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
   }
   function speakFree(text, then) {
+    text = text.replace(/[⁦-⁩]/g, '');
     if (!prefs.sound) { if (then) then(); return; }
     if (pack.state === 'ready') speakLocal(text, then); else speakServer(text, then);
   }
   function speakServer(text, then) {
+    filler = false;
     if (!ASSIST_URL || !navigator.onLine || Date.now() < serverOff) { speakPhone(text, then); return; }
     var turn = ++talkTurn, plain = text.replace(/[*_#`]/g, '').slice(0, 690);
     set('think'); status('catThinking');
@@ -304,6 +329,7 @@
   }
   // The phone's own voice in this language, a little higher and softer.
   function speakPhone(text, then) {
+    filler = false;
     var turn = ++talkTurn, done = function () { if (turn !== talkTurn) return; if (mood === 'talk') set(''); if (then) then(); };
     if (!prefs.sound || !('speechSynthesis' in window)) { done(); return; }
     if (!VOICES.length) loadVoices();
@@ -343,12 +369,13 @@
   function on(ev, d) {
     if (!box || !LINES) return;
     if (ev === 'start') { seen = {}; tell('start', true); }
-    else if (ev === 'stop') tell('done', true);
+    else if (ev === 'stop') { tour = null; tell('done', true); }
     else if (ev === 'near') tell(d.cat === 'cami' ? 'mosque' : d.cat === 'carsi' ? 'crowd' : d.cat === 'muze' || d.cat === 'tarihi' ? 'near' : 'photo', true);
     else if (ev === 'visit') { tell('visited', true); }
     else if (ev === 'way' && WAY[d]) tell(WAY[d]);
     else if (ev === 'closed') { if (once('closed', 300000)) tell('closed', true); }
     else if (ev === 'add') { if (once('add', 60000)) tell('plan'); }
+    else if (ev === 'pos') onTour(d);
     else if (ev === 'tick') {
       if (d.ms > 1500000 && once('water', 1800000)) tell('water');
       else if (d.meters > 2000 && once('rest' + Math.floor(d.meters / 2000), 1e12)) tell('rest');
@@ -362,9 +389,9 @@
   function add(cls, text) { var p = document.createElement('p'); p.className = cls; p.dir = 'auto'; p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); return p; }
   function status(k) { var s = panel.querySelector('.cp-st'); if (s) s.textContent = k ? t(k) : ''; }
   function open(place0) {
-    about = place0 || null; hush(); warm(); bubble.hidden = true; purr(false);
+    about = place0 || null; hush(); warm(); panel.classList.remove('mini'); bubble.hidden = true; purr(false);
     panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
-      '<div class="cp-log" aria-live="polite"></div><small class="cp-st"></small><div class="cp-pack" hidden></div>' +
+      '<div class="cp-log" aria-live="polite"></div><div class="cp-chips"></div><small class="cp-st"></small><div class="cp-pack" hidden></div>' +
       '<form><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><button class="btn small cp-send">' + esc(t('catSendBtn')) + ' ➤</button></form>';
     panel.hidden = false; box.hidden = false; unlock(); packRow(panel.querySelector('.cp-pack'), false);
     panel.querySelector('input').addEventListener('input', function () { if (rec) { stopMic(); status('catSend'); } });      // typing takes over from the microphone
@@ -376,7 +403,7 @@
     // The microphone opens by itself, inside the same tap.
     listen();
   }
-  function close() { stopMic(); hush(); panel.hidden = true; about = null; box.style.zIndex = ''; set(''); settle(); idle(); clearTimeout(restTimer); restTimer = setTimeout(rest, 180000); }
+  function close() { stopMic(); hush(); panel.hidden = true; about = null; box.style.zIndex = ''; set(''); settle(); idle(); clearTimeout(restTimer); restTimer = setTimeout(function () { if (!tour) rest(); }, 180000); }
   function stopMic() { if (rec) { var r = rec; rec = null; try { r.abort(); } catch (e) {} } var b = panel.querySelector('.cp-mic'); if (b) b.classList.remove('on'); if (mood === 'listen') set(''); status(''); }
   function micTap() { if (rec) { stopMic(); status(panel.querySelector('input').value.trim() ? 'catSend' : ''); } else { hush(); listen(); } }
   // Writes down what is said until the visitor presses Send: pauses do not end it. Phones stop listening at every pause,
@@ -411,14 +438,26 @@
       try { r.start(); } catch (e) { stopMic(); }
     })();
   }
+  function chips(list) {
+    var box0 = panel.querySelector('.cp-chips'); if (!box0) return;
+    box0.innerHTML = '';
+    (list || []).forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; if (!i) b.className = 'hot'; b.addEventListener('click', function () { stopMic(); hush(); unlock(); chips(); c[1](); }); box0.appendChild(b); });
+    placePanel();
+  }
   function ask(text) {
     text = (text || '').trim(); if (!text || waiting) return;
-    add('me', text);
+    add('me', text); chips();
+    // "Take me to ..." with a place the app knows needs no AI: faster, and it works without internet.
+    var id = wantsPlace(text);
+    if (id) { asst.msgs.push({ role: 'user', text: text }); go(id); return; }
     if (asstState() !== 'ready') { add('', line('offline')); playLine(line('offline')); return; }
     waiting = true; set('think'); status('catThinking');
     // Two questions too close together: the second one waits instead of failing.
     setTimeout(function () { send(text); }, Math.max(0, ASSIST_COOLDOWN_MS - (Date.now() - asst.last)));
   }
+  function again() { if (!panel.hidden && !rec && !panel.classList.contains('mini')) listen(); }
+  // While the route is shown the panel is small; talking makes it big again.
+  function grow() { panel.classList.remove('mini'); chips(); hush(); listen(); placePanel(); }
   function send(text) {
     asst.last = Date.now();
     var q = about && text.toLocaleLowerCase(lang).indexOf(tx(about.name).toLocaleLowerCase(lang)) < 0 ? tx(about.name) + ': ' + text : text;
@@ -426,13 +465,137 @@
     var history = asst.msgs.filter(function (m) { return m.role === 'user' || m.role === 'assistant'; }).slice(-8).map(function (m) { return { role: m.role, content: m.text }; });
     // Spoken answers must be short.
     history[history.length - 1] = { role: 'user', content: (q.slice(0, 500) + ' (' + t('catShort') + ')').slice(0, 590) };
-    askServer('/chat', { messages: history, context: asstContext() }).then(function (r) {
-      var a = String(r.reply || ''); asst.msgs.push({ role: 'assistant', text: a }); waiting = false; status('');
-      if (panel.hidden) { set(''); return; }
-      set(''); add('', a);
-      // After answering it listens again, so the talk goes on without tapping.
-      speakFree(a, function () { if (!panel.hidden && !rec) listen(); });
-    }, function (err) { asst.msgs.pop(); waiting = false; set(''); status(''); if (!panel.hidden) note(t(asstErrKey(err))); });
+    var all = '', spoken = 0, bub = null, voice = null, acts = [], mine = talkTurn, live = pack.state === 'ready' && prefs.sound;
+    var wait = setTimeout(function () { if (waiting && !all && mine === talkTurn && !panel.hidden) fill('hmm'); }, 350);
+    function done() { acts.forEach(run); if (!acts.some(function (a) { return a.act === 'guide_to'; })) again(); }
+    // Complete sentences go to the voice while the rest is still being written.
+    function flush(last) {
+      if (!live || panel.hidden) return;
+      var rest = all.slice(spoken), cut = last ? rest.length : Math.max(rest.lastIndexOf('. '), rest.lastIndexOf('? '), rest.lastIndexOf('! '), rest.lastIndexOf('؟ ')) + 1;
+      if (cut < 1 || !rest.slice(0, cut).trim()) return;
+      if (!voice) { voice = speakLocal(null, done); if (!voice) { live = false; return; } }
+      voice.add(rest.slice(0, cut)); spoken += cut;
+    }
+    askStream({ messages: history, context: asstContext(), stream: true, guide: true }, function (o) {
+      if (o.act) { acts.push(o); return; }
+      if (o.reset) { all = ''; spoken = 0; return; }
+      all += o.t || '';
+      if (panel.hidden || !all.trim()) return;
+      if (!bub) bub = add('', ''); bub.textContent = all.replace(/[*_#`]/g, '').trim(); log().scrollTop = 1e6; placePanel();
+      flush(false);
+    }).then(function () {
+      clearTimeout(wait); waiting = false;
+      var g = acts.filter(function (a) { return a.act === 'guide_to' && place(a.input.place_id); })[0], a = all.trim();
+      asst.msgs.push({ role: 'assistant', text: a || (g ? t('cgGo', { p: tx(place(g.input.place_id).name) }) : '…') });
+      if (panel.hidden) { set(''); status(''); return; }
+      if (!a) { if (!filler) set(''); status(''); done(); return; }
+      if (live) { flush(true); if (voice) { voice.end(); return; } }
+      status(''); if (!filler) set('');
+      speakFree(a, done);
+    }, function (err) { clearTimeout(wait); asst.msgs.pop(); waiting = false; hush(); set(''); status(''); if (!panel.hidden) note(t(asstErrKey(err))); });
+  }
+  // What the answer asked the app to do.
+  function run(a) {
+    var ids = (a.input && (a.input.place_ids || [a.input.place_id]) || []).filter(function (x) { return typeof x === 'string' && place(x); });
+    if (!ids.length) return;
+    if (a.act === 'guide_to') go(ids[0], a.input.way);
+    else if (a.act === 'offer_places') chips(ids.slice(0, 3).map(function (id) { return [t('cgTake', { p: tx(place(id).name) }), function () { go(id); }]; }));
+    else if (a.act === 'add_to_plan') { ids.forEach(function (id) { if (!inPlan(id)) plan.stops.push(id); }); planChanged(); note(t('cgAdded', { p: ids.map(function (id) { return tx(place(id).name); }).join(', ') })); }
+  }
+  // ---------- Leading the way ----------
+  // "Take me to X" in the app's languages, and exactly one place of the app fits: its id, else ''.
+  var GO = /g[oö]t[uü]r|yol tarif|nas[ıi]l gid|rota (c|ç)iz|rotay[ıi] (c|ç)iz|take me|bring me|lead me|guide me|directions? to|how (do|can) i get|how to get|navigate|отвези|проведи|веди меня|как (до|про)|маршрут|bring mich|f[uü]hr mich|wie komme ich|emm[eè]ne|am[eè]ne-moi|comment aller|itin[eé]raire|ll[eé]vame|c[oó]mo (llego|ir|voy)|خذني|اوصلني|أوصلني|كيف (أصل|اصل|أذهب|اذهب)/i;
+  function plainText(s) { return String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+  function wantsPlace(text) {
+    if (!GO.test(text) || /istemiyorum|götürme|don't|do not|не надо/i.test(text)) return '';
+    var words = plainText(text).split(' '), names = {}, df = {};
+    DATA.places.forEach(function (p) {
+      var own = {}; (plainText(tx(p.name)) + ' ' + plainText(p.name.tr) + ' ' + plainText(p.name.en)).split(' ').forEach(function (w) { if (w.length >= 4) own[w] = 1; });
+      names[p.id] = Object.keys(own); names[p.id].forEach(function (w) { df[w] = (df[w] || 0) + 1; });
+    });
+    var found = DATA.places.map(function (p) {
+      var s = 0, own = false;
+      names[p.id].forEach(function (w) { if (words.some(function (x) { return x.indexOf(w) === 0; })) { s += 1 / df[w]; if (df[w] === 1) own = true; } });
+      return { id: p.id, s: s, own: own };
+    }).filter(function (x) { return x.own; }).sort(function (x, y) { return y.s - x.s; });
+    if (!found.length) return about && text.length < 40 ? about.id : '';
+    return found.length === 1 || found[0].s > found[1].s * 1.4 ? found[0].id : '';
+  }
+  function dist(km) { return km < 1 ? t('cgM', { n: num(Math.round(km * 20) * 50) }) : t('cgK', { n: num(km, 1) }); }
+  function wayText(r) {
+    var w = r.way, out = [];
+    if (w.mode === 'walk') {
+      out.push(t('cgWalk', { m: w.min, k: dist(w.km) }));
+      var s = r.walk && r.walk.steps.filter(function (x) { return x.name && x.m >= 60; })[0]; if (s) out.push(t('cgFirst', { s: s.name }));
+    } else if (w.mode === 'rail') {
+      out.push(t('cgFoot', { a: w.rail.startWalk.to, m: w.rail.startWalk.min }));
+      w.rail.steps.forEach(function (x) {
+        if (!x.ride) return; var l = railLine(x.line), d = rideDirection(l, x.from, x.to);
+        out.push(t(d ? 'cgRide' : 'cgRide0', { l: lineLabel(l), a: l.stations[x.from].n, b: l.stations[x.to].n, d: d }));
+      });
+      out.push(t('cgTotal', { m: w.min }));
+    } else if (w.legs) {
+      w.legs.forEach(function (g) { out.push(t('cgRide0', { l: g.l.no || t(WAY_NAMES[w.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]) })); });
+      out.push(t('cgTotal', { m: w.min }));
+    } else out.push(t('cgOther', { w: t(WAY_NAMES[w.mode]), m: w.min, k: dist(w.km) }));
+    return out.join(' ');
+  }
+  var goTurn = 0;
+  function go(id, mode) {
+    var p = place(id); if (!p) return;
+    panel.classList.add('mini'); stopMic(); setSheet('peek'); set('think'); status('catThinking'); chips();
+    if (mode === undefined) fill('go');
+    var mine = ++goTurn;
+    guideTo(id, mode).then(function (r) {
+      if (mine !== goTurn) return;
+      status('');
+      if (panel.hidden) return;
+      var near = DATA.places.filter(function (x) { return x.id !== id && !inPlan(x.id) && !isVisited(x.id) && haversineKm(x, p) < 1.2 && onIsland(x) === onIsland(p); }).sort(function (x, y) { return haversineKm(x, p) - haversineKm(y, p); })[0];
+      var text = t('cgGo', { p: tx(p.name) }) + ' ' + wayText(r), q = t(near ? 'cgAsk2' : 'cgAsk', { p: near ? tx(near.name) : '' });
+      add('', text + ' ' + q); asst.msgs.push({ role: 'assistant', text: text + ' ' + q });
+      chips([[t('cgStart'), function () { begin(id); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]
+        .concat(near ? [['+ ' + tx(near.name), function () { plan.stops.splice(1, 0, near.id); planChanged(); note(t('cgAdded', { p: tx(near.name) })); chips([[t('cgStart'), function () { begin(id); }]]); }]] : [])
+        .concat(r.opts.length > 1 ? [[t('cgWays'), function () { chips(r.opts.map(function (o) { return [t(WAY_NAMES[o.mode]) + ' · ' + t('cgMin', { m: o.min }), function () { go(id, o.mode); }]; })); }]] : []).concat([[t('catMic'), grow]]));
+      setTimeout(function () { if (!panel.hidden) fitGuide(r.a, p, guide && guide.line); }, 500);      // when the panel and the sheet have settled
+      storyOf(id);
+      speakFree(text + ' ' + q, again);
+    }, function (e) {
+      if (mine !== goTurn) return;
+      status(''); if (panel.hidden) return;
+      var msg = t(e.message === 'far' ? 'cgFar' : 'cgNoPos'); add('', msg);
+      if (e.message !== 'far' && e.message !== 'nopos') console.warn('guide', e);
+      chips([[t('cgRetry'), function () { go(id, mode); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]);
+      if (!inPlan(id)) { plan.stops.push(id); planChanged(); }
+      speakFree(msg);
+    });
+  }
+  // ---------- On the way: cheerful little stories about the goal and what is passed ----------
+  var tour = null;
+  function begin(id) {
+    tour = { id: id, told: {}, last: Date.now(), busy: false };
+    close(); setSheet('peek');
+    if (!trip.on) startTrip();
+    setTimeout(function () { tale(id); }, 5500);
+  }
+  function tale(id) {
+    var tr = tour; if (!tr || tr.busy || !prefs.on || !panel.hidden || mood === 'sleep') return;
+    tr.busy = true;
+    storyOf(id).then(function (bits) {
+      tr.busy = false;
+      var n = tr.told[id] || 0;
+      if (tour !== tr || n >= bits.length || !panel.hidden) return;
+      tr.told[id] = n + 1; tr.last = Date.now(); lastAuto = Date.now(); busyTill = Date.now() + 15000;
+      var text = (id !== tr.id && !n ? t('cgPass', { p: tx(place(id).name) }) + ' ' : '') + bits[n];
+      show(text, 12000); speakFree(text);
+    });
+  }
+  function onTour(p) {
+    if (!tour) return;
+    if (!trip.on) { tour = null; return; }
+    if (Date.now() - tour.last < 40000) return;
+    var by = DATA.places.filter(function (x) { return x.id !== tour.id && !tour.told[x.id] && haversineKm(p, x) < 0.2; }).sort(function (x, y) { return haversineKm(p, x) - haversineKm(p, y); })[0];
+    if (by) tale(by.id);
+    else if (Date.now() - tour.last > 150000 && (tour.told[tour.id] || 0) < 3) tale(tour.id);
   }
 
   // ---------- Touch: tap = talk, hold = sleep, stroke = purr ----------
@@ -455,7 +618,7 @@
       clearTimeout(held); var d = down; down = null;
       if (d.stroke) { calmTimer = setTimeout(function () { purr(false); if (mood === 'purr') { set(''); if (once('pet', 20000)) tell('pet', true); } }, 900); return; }
       if (d.slept) { busyTill = Date.now() + 14000; sleepTimer = setTimeout(function () { if (mood === 'sleep') { set(''); tell('wake', true); } }, 9000); return; }
-      if (e.type === 'pointerup') { if (panel.hidden) open(); else micTap(); }
+      if (e.type === 'pointerup') { if (panel.hidden) open(); else if (panel.classList.contains('mini')) grow(); else micTap(); }
     };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     box.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -485,6 +648,6 @@
     start: start, on: function (e, d) { try { on(e, d); } catch (err) { console.warn('cat', err); } }, ask: function (p) { if (!box) return false; open(p); return true; },
     prefs: prefs, relabel: relabel, packRow: packRow,
     toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); rest(); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
-    _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
+    _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, wants: wantsPlace, go: go, begin: begin, onTour: onTour, tour: function () { return tour; }, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
   };
 })();

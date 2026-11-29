@@ -196,5 +196,23 @@
   "ar": "استيقظت! هل نكمل؟",
   "fr": "Je suis réveillé ! On continue ?",
   "es": "¡Ya desperté! ¿Seguimos?"
+ },
+ "hmm": {
+  "tr": "Hmm, bir bakayım.",
+  "en": "Hmm, let me have a look.",
+  "ru": "Хм, сейчас посмотрю.",
+  "de": "Hm, ich schaue mal.",
+  "ar": "همم، دعني أرى.",
+  "fr": "Hmm, je regarde.",
+  "es": "Mmm, déjame ver."
+ },
+ "go": {
+  "tr": "Tamam, hemen yolu çiziyorum.",
+  "en": "Okay, I am drawing the way.",
+  "ru": "Хорошо, сейчас нарисую путь.",
+  "de": "Gut, ich zeichne dir den Weg.",
+  "ar": "حسنًا، سأرسم الطريق الآن.",
+  "fr": "D’accord, je trace le chemin.",
+  "es": "Vale, ahora dibujo el camino."
  }
 }

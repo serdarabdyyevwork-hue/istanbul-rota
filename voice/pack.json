@@ -1,5 +1,5 @@
 {
- "v": 1,
+ "v": 2,
  "files": [
   [
    "voice/duration_predictor.bin",
@@ -32,9 +32,9 @@
    "m/c0bkOIOoH4ZFyBIk94bUPFtX82QfbnZxp9bEk8sk8="
   ],
   [
-   "voice/F2.json",
-   292423,
-   "fHIsanJwexp38DXWfw0TUboYdzjgb3aD6McrHfNHf8Y="
+   "voice/style-2.json",
+   108797,
+   "m2mBjKIGajk8bMUq828ms517W/jBIJNF/FGTOBhFen0="
   ],
   [
    "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.wasm.min.js",

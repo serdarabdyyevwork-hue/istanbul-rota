@@ -308,5 +308,45 @@ await test('the cat: no key, too long, busy, and regions the free tier may not s
   await withFetch(() => new Response(JSON.stringify({ steps: [] })), async () => { assert.equal((await cat({ ...e5, GEMINI_PAID: '1' }, 'a', 'DE')).status, 502); });
 });
 
+// A stand-in for the streaming API: gives back the listed events.
+function streamClient(events) {
+  const calls = [], create = async (p) => { calls.push(p); return (async function* () { for (const e of events) { if (e instanceof Error) throw e; yield e; } })(); };
+  return { calls, messages: { create }, beta: { messages: { create } } };
+}
+const lines = async (r) => (await r.text()).trim().split('\n').map((x) => JSON.parse(x));
+const guideBody = { messages: [{ role: 'user', content: 'Kumkapı restoranına götür' }], context: { lang: 'tr', nearby: [{ id: 'ayasofya', m: 300 }, { id: 'BAD id', m: 1 }] }, guide: true, stream: true };
+await test('the guide cat streams text and tool calls, and has the tools and the no-directions rule', async () => {
+  const c = streamClient([{ type: 'message_start', message: { model: 'm', usage: { input_tokens: 1 } } }, { type: 'content_block_start', index: 0, content_block: { type: 'text' } }, { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Tamam ' } },
+    { type: 'content_block_start', index: 1, content_block: { type: 'tool_use', name: 'guide_to' } }, { type: 'content_block_delta', index: 1, delta: { type: 'input_json_delta', partial_json: '{"place_id":' } }, { type: 'content_block_delta', index: 1, delta: { type: 'input_json_delta', partial_json: '"kumkapi"}' } }, { type: 'content_block_stop', index: 1 },
+    { type: 'message_delta', delta: { stop_reason: 'tool_use' }, usage: { output_tokens: 3 } }]);
+  const r = await handle(req('/chat', guideBody), env, c);
+  assert.match(r.headers.get('Content-Type'), /ndjson/);
+  assert.deepEqual(await lines(r), [{ t: 'Tamam ' }, { act: 'guide_to', input: { place_id: 'kumkapi' } }, { end: 1 }]);
+  assert.equal(c.calls[0].stream, true);
+  assert.deepEqual(c.calls[0].tools.map((x) => x.name), ['guide_to', 'offer_places', 'add_to_plan']);
+  assert.match(c.calls[0].system[0].text, /NEVER say how to get somewhere yourself/);
+  assert.match(c.calls[0].system[1].text, /ayasofya 300\./);
+  assert.doesNotMatch(c.calls[0].system[1].text, /BAD/);
+});
+await test('the guide cat: a failure, a refusal and a restart in the middle are told; the plain chat has no tools', async () => {
+  assert.deepEqual(await lines(await handle(req('/chat', guideBody), env, streamClient([new Error('x')]))), [{ err: 'upstream' }]);
+  assert.deepEqual(await lines(await handle(req('/chat', guideBody), env, streamClient([{ type: 'message_delta', delta: { stop_reason: 'refusal' }, usage: {} }]))), [{ err: 'refusal' }]);
+  assert.deepEqual((await lines(await handle(req('/chat', guideBody), env, streamClient([{ type: 'content_block_start', index: 0, content_block: { type: 'fallback' } }]))))[0], { reset: 1 });
+  const c = fakeClient('ok'); await handle(req('/chat', chatBody), env, c);
+  assert.equal(c.calls[0].tools, undefined); assert.equal(c.calls[0].stream, undefined);
+});
+await test('stories: made once, then kept; bad ids and unknown places are refused without a paid call', async () => {
+  const kv = new Map(), e6 = { ...env, REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
+  const c = fakeClient('Bir.\nİki.\n\nÜç.\nDört.');
+  const r = await handle(req('/story', { id: 'kumkapi', l: 'tr' }), e6, c);
+  assert.deepEqual(await r.json(), { bits: ['Bir.', 'İki.', 'Üç.'] });
+  assert.deepEqual(await (await handle(req('/story', { id: 'kumkapi', l: 'tr' }), e6, c)).json(), { bits: ['Bir.', 'İki.', 'Üç.'] });
+  assert.equal(c.calls.length, 1);
+  assert.equal((await handle(req('/story', { id: 'kumkapi', l: 'xx' }), e6, c)).status, 400);
+  assert.equal((await handle(req('/story', { id: 'yok-boyle', l: 'tr' }), e6, c)).status, 404);
+  assert.equal((await handle(req('/story', { id: 'ayasofya', l: 'tr' }), e6, fakeClient('tek satır'))).status, 502);
+  assert.equal(c.calls.length, 1); assert.equal(kv.size, 1);
+});
+
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;
 silence(n + ' tests passed. Turkish data block ≈ ' + size + ' characters.');

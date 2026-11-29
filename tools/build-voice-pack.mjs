@@ -82,21 +82,26 @@ for (const n of ['duration_predictor', 'text_encoder', 'vector_estimator', 'voco
   console.log(n, (b.length / 1e6).toFixed(1) + ' MB ->', (buf.length / 1e6).toFixed(1) + ' MB', 'weights ' + (floats / b.length * 100).toFixed(0) + '%');
   if (check) fs.writeFileSync(path.join(check, 'onnx', n + '.onnx'), unpack(buf));
 }
-for (const f of ['onnx/tts.json', 'onnx/unicode_indexer.json', 'voice_styles/F2.json', 'LICENSE']) {
+for (const f of ['onnx/tts.json', 'onnx/unicode_indexer.json', 'LICENSE']) {
   if (!fs.existsSync(path.join(model, f))) { console.log('missing: ' + f); continue; }
   fs.copyFileSync(path.join(model, f), path.join(out, path.basename(f)));
   if (check && f.startsWith('onnx/')) fs.copyFileSync(path.join(model, f), path.join(check, f));
 }
+// The cat's voice: the calm, gentle F5 with some of the lively F2.
+const style = (n) => JSON.parse(fs.readFileSync(path.join(model, 'voice_styles', n + '.json'), 'utf8')), A = style('F5'), B = style('F2');
+const mix = (a, b) => Array.isArray(a) ? a.map((x, i) => mix(x, b[i])) : Math.round((a * 0.65 + b * 0.35) * 1e5) / 1e5;
+fs.writeFileSync(path.join(out, 'style-2.json'), JSON.stringify({ style_ttl: { dims: A.style_ttl.dims, data: mix(A.style_ttl.data, B.style_ttl.data) }, style_dp: { dims: A.style_dp.dims, data: mix(A.style_dp.data, B.style_dp.data) } }));
 fs.writeFileSync(path.join(out, 'NOTICE.txt'), `The .bin files here are a modified copy of the Supertonic 3 speech model by Supertone Inc.
-Changes: the large float32 weights were stored as int8 in blocks of 64 (tools/build-voice-pack.mjs) and are restored in the browser.
+Changes: the large float32 weights were stored as int8 in blocks of 64 (tools/build-voice-pack.mjs) and are restored in the browser;
+style-2.json is a mix of the model's voices F5 and F2.
 Licence: BigScience Open RAIL-M, see LICENSE in this folder. Anyone who uses or passes on these files must follow its use
 restrictions (Attachment A) and pass them on. Speech made with it is machine generated and is labelled so in the app.
 `);
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('base64');
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/';      // MIT; the hashes are jsDelivr's published ones
 fs.writeFileSync(path.join(out, 'pack.json'), JSON.stringify({
-  v: 1,
-  files: ['duration_predictor.bin', 'text_encoder.bin', 'vocoder.bin', 'vector_estimator.bin', 'tts.json', 'unicode_indexer.json', 'F2.json'].map((n) => ['voice/' + n, fs.statSync(path.join(out, n)).size, sha(path.join(out, n))]).concat([
+  v: 2,
+  files: ['duration_predictor.bin', 'text_encoder.bin', 'vocoder.bin', 'vector_estimator.bin', 'tts.json', 'unicode_indexer.json', 'style-2.json'].map((n) => ['voice/' + n, fs.statSync(path.join(out, n)).size, sha(path.join(out, n))]).concat([
     [ORT + 'ort.wasm.min.js', 50196, '+uzgfoT6qQAfUQS75OXHCGHQbLI3ag3qH6CtM6Z63IE='],
     [ORT + 'ort-wasm-simd-threaded.mjs', 24381, '4T9/lPxRtMpysS+use6V9Kzm37yJObxxiqvcCifEKZs='],
     [ORT + 'ort-wasm-simd-threaded.wasm', 14239897, 'M5jBDQfSKb2Rs2RUjhMODlGo5XBLiMfAg+u+t4hC3uI=']])

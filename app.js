@@ -289,6 +289,32 @@ var UI = {
   catPackOk: { tr: 'Ses paketi hazır: cevaplar bu cihazda seslendirilir.', en: 'Voice pack ready: answers are spoken on this device.' },
   catPackDel: { tr: 'Sil', en: 'Delete' },
   catPackBroken: { tr: 'Ses paketi bu cihazda açılamadı (hafıza yetmemiş olabilir). Başka sesler kullanılıyor.', en: 'The voice pack could not start on this device (maybe too little memory). Other voices are used.' },
+  cgGo: { tr: '{p} için yolu haritada çizdim, planına da ekledim.', en: 'I drew the way to {p} on the map and added it to your plan.' },
+  cgWalk: { tr: 'Yürüyerek yaklaşık {m} dakika, {k}.', en: 'About {m} minutes on foot, {k}.' },
+  cgFirst: { tr: 'Önce {s} boyunca yürüyoruz.', en: 'First we follow {s}.' },
+  cgFoot: { tr: '{a} durağına yaklaşık {m} dakika yürüyoruz.', en: 'We walk about {m} minutes to {a}.' },
+  cgRide: { tr: '{a} durağından {d} yönüne {l} hattına biniyoruz, {b} durağında iniyoruz.', en: 'At {a} we take {l} towards {d} and get off at {b}.' },
+  cgRide0: { tr: '{a} durağından {l} hattına biniyoruz, {b} durağında iniyoruz.', en: 'At {a} we take {l} and get off at {b}.' },
+  cgTotal: { tr: 'Toplam yaklaşık {m} dakika.', en: 'About {m} minutes in all.' },
+  cgOther: { tr: '{w} ile yaklaşık {m} dakika, {k}.', en: '{w}: about {m} minutes, {k}.' },
+  cgM: { tr: '{n} metre', en: '{n} metres' },
+  cgK: { tr: '{n} kilometre', en: '{n} kilometres' },
+  cgMin: { tr: '{m} dk', en: '{m} min' },
+  cgAsk: { tr: 'Yolculuğu başlatayım mı?', en: 'Shall I start the trip?' },
+  cgAsk2: { tr: 'Yolculuğu başlatayım mı? İstersen yakınındaki {p} durağını da ekleyelim.', en: 'Shall I start the trip? If you like, we can add {p} nearby.' },
+  cgStart: { tr: 'Yolculuğu başlat', en: 'Start the trip' },
+  cgSteps: { tr: 'Adım adım', en: 'Step by step' },
+  cgWays: { tr: 'Başka yol', en: 'Other ways' },
+  cgTake: { tr: 'Götür: {p}', en: 'Take me: {p}' },
+  cgAdded: { tr: 'Planına eklendi: {p}', en: 'Added to your plan: {p}' },
+  cgNoPos: { tr: 'Konumunu göremiyorum. Konum iznini açarsan yolu hemen çizerim. Şimdilik planına ekledim.', en: 'I cannot see where you are. Allow location and I will draw the way. For now it is in your plan.' },
+  cgFar: { tr: 'Şu an İstanbul haritamızın dışındasın. Planına ekledim, yaklaşınca yolu çizerim.', en: 'You are outside our Istanbul map now. It is in your plan; I will draw the way when you are closer.' },
+  cgRetry: { tr: 'Tekrar dene', en: 'Try again' },
+  cgPass: { tr: 'Bak, şu yakınımızdaki {p}.', en: 'Look, {p} is close by.' },
+  wt_left: { tr: 'Sola dön', en: 'Turn left' },
+  wt_right: { tr: 'Sağa dön', en: 'Turn right' },
+  wt_straight: { tr: 'Düz devam et', en: 'Go straight on' },
+  wtNote: { tr: 'Yürüyüş telefonunda, OpenStreetMap sokaklarından hesaplandı; konumun gönderilmedi. Merdiven ve kapalı geçitleri yerinde kontrol et.', en: 'Worked out on your phone from OpenStreetMap streets; your position was not sent. Check stairs and closed passages on the spot.' },
   catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider. Ses paketi yoksa kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server. Without the voice pack the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
@@ -695,12 +721,98 @@ function computeDirections(p) {
     way.rail.endWalk.to = tx(p.name);
     html += railStepsHtml(way.rail);
   }
-  box.innerHTML = '<p class="label">' + esc(t('waysH')) + '</p>' + html;
+  box.innerHTML = '<p class="label">' + esc(t('waysH')) + '</p><div id="dir-steps"></div>' + html;
+  if (way.mode === 'walk') localWalk(a, p).then(function (w) { if (w && $('dir-steps')) $('dir-steps').innerHTML = walkStepsHtml(w); });
   box.onclick = function (e) {
     var b = e.target.closest('[data-way]'); if (!b) return;
     plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); savePlan(); renderPlan(); computeDirections(p);
   };
   drawWay(a, p, way);
+}
+function walkStepText(s) {
+  var d = s.m < 1000 ? t('cgM', { n: num(s.m) }) : t('cgK', { n: num(s.m / 1000, 1) });
+  return (s.turn ? t('wt_' + s.turn) + ': ' : '') + (s.name ? s.name + ', ' : '') + d;
+}
+function walkStepsHtml(w) {
+  return '<ol class="rail-steps">' + w.steps.map(function (s) { return '<li class="rstep walk">' + esc(walkStepText(s)) + '</li>'; }).join('') + '</ol><p class="where">' + esc(t('wtNote')) + '</p>';
+}
+// ---------- Led by the cat: position, best way, plan, route on the map ----------
+var guide = null;   // { id, way, line, at }: where the traveller is being led now
+function exactPos() {
+  return new Promise(function (ok, no) {
+    if (!navigator.geolocation) { no(new Error('nopos')); return; }
+    if (trip.on && trip.fix && myPos && myPos.acc < 60) { ok(myPos); return; }
+    navigator.geolocation.getCurrentPosition(function (g) { myPos = { lat: g.coords.latitude, lng: g.coords.longitude, acc: g.coords.accuracy || 999 }; setMe(); ok(myPos); },
+      function () { no(new Error('nopos')); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 10000 });
+  });
+}
+function inMapArea(p) { return p.lat > 40.8 && p.lat < 41.3 && p.lng > 28.5 && p.lng < 29.45; }
+function guideTo(id, mode) {
+  var p = place(id);
+  if (!p) return Promise.reject(new Error('noplace'));
+  return exactPos().then(function (a) {
+    if (!inMapArea(a)) throw new Error('far');
+    return Promise.all([street('foot', a, p), TRANSIT ? null : loadTransit()]).then(function () {
+      var key = legKey(a, p), opts = wayOptions(a, p);
+      if (mode && opts.some(function (o) { return o.mode === mode; })) plan.modes[key] = mode; else delete plan.modes[key];
+      var way = chosenWay(a, p), was = plan.stops.length;
+      plan.stops = [id].concat(plan.stops.filter(function (x) { return x !== id; }));
+      if (!was) plan.start = 'now';
+      planChanged();
+      guide = { id: id, way: way, line: null, at: Date.now() };
+      return drawGuide(a).then(function () { return { p: p, a: a, way: way, opts: opts, walk: walkMemo[streetKey('foot', a, p)] || null }; });
+    });
+  });
+}
+function drawGuide(a, quiet) {
+  if (!guide || !map || !overlaysReady || !map.getSource('rail-route')) return Promise.resolve();
+  var p = place(guide.id), turn = ++railTurn, g = guide;
+  clearRoute();
+  return wayFeatures(a, p, guide.way).then(function (fs) {
+    if (turn !== railTurn || !map || !map.getSource('rail-route')) return;
+    g.line = [];
+    fs.forEach(function (f) { g.line = g.line.concat(f.geometry.coordinates); });
+    map.getSource('rail-route').setData({ type: 'FeatureCollection', features: fs.concat([{ type: 'Feature', properties: { color: '#D93025' }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } }]) });
+    if (!quiet) fitGuide(a, p, g.line);
+  });
+}
+function fitGuide(a, p, line) {
+  if (!map) return;
+  var b = new maplibregl.LngLatBounds([a.lng, a.lat], [a.lng, a.lat]).extend([p.lng, p.lat]);
+  (line || []).forEach(function (c) { b.extend(c); });
+  // Keep the route above the cat's panel and the sheet.
+  var low = sheetPx(), cp = $('cat-panel');
+  if (cp && !cp.hidden) low = Math.max(low, innerHeight - cp.getBoundingClientRect().top);
+  fitMap(b, { padding: { top: 96, bottom: Math.max(16, Math.min(Math.round(low) + 20, innerHeight - 240)), left: 40, right: 60 }, maxZoom: 16 });
+}
+// While walking: leave the drawn line behind by more than 50 m and the rest is worked out again.
+function guideMoved(p) {
+  if (!guide) return;
+  var d = place(guide.id);
+  if (!d || haversineKm(p, d) < 0.06) { guide = null; return; }
+  if (guide.way.mode !== 'walk' || !guide.line || guide.line.length < 2 || p.acc > 40 || Date.now() - guide.at < 15000) return;
+  var off = Infinity, k = Math.cos(p.lat * Math.PI / 180);
+  for (var i = 1; i < guide.line.length; i++) {
+    var ax = (guide.line[i - 1][0] - p.lng) * k, ay = guide.line[i - 1][1] - p.lat, bx = (guide.line[i][0] - p.lng) * k, by = guide.line[i][1] - p.lat, dx = bx - ax, dy = by - ay;
+    var u = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    off = Math.min(off, Math.hypot(ax + u * dx, ay + u * dy) * 111320);
+  }
+  if (off < 50) return;
+  guide.at = Date.now();
+  localWalk(p, d).then(function (w) { if (w && guide) drawGuide(p, true); });
+}
+// Three short spoken pieces about a place (server, made once per place and language), kept on the phone.
+function storyOf(id) {
+  var key = 'rota-story-1-' + lang + '-' + id, kept = null;
+  try { kept = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+  if (kept) return Promise.resolve(kept);
+  var note = String(tx(place(id).note)), plain = [(note.match(/^[^]*?[.!?](?=\s|$)/) || [note])[0]];
+  if (!ASSIST_URL || !navigator.onLine) return Promise.resolve(plain);
+  return askServer('/story', { id: id, l: lang }).then(function (r) {
+    if (!r.bits || !r.bits.length) return plain;
+    try { localStorage.setItem(key, JSON.stringify(r.bits)); } catch (e) {}
+    return r.bits;
+  }, function () { return plain; });
 }
 // One trip on the map: streets and tracks, plus its two ends in view.
 function drawWay(a, b, way) {
@@ -710,8 +822,7 @@ function drawWay(a, b, way) {
   wayFeatures(a, b, way).then(function (fs) {
     if (turn !== railTurn || !map || !map.getSource('rail-route')) return;
     map.getSource('rail-route').setData({ type: 'FeatureCollection', features: fs });
-    if (way.mode !== 'ferry' && !isPublic(a)) toast(t('mineOff'));
-    else if (!fs.length && way.mode !== 'ferry') toast(t('streetOff'));
+    if (!fs.length && way.mode !== 'ferry') toast(t(isPublic(a) ? 'streetOff' : 'mineOff'));
   });
   fitMap(new maplibregl.LngLatBounds([a.lng, a.lat], [a.lng, a.lat]).extend([b.lng, b.lat]), { padding: mapPadding(), maxZoom: 15 });
 }
@@ -930,14 +1041,40 @@ try { STREETS = JSON.parse(localStorage.getItem('rota-streets') || '{}') || {}; 
 function streetKey(m, a, b) { return m + '|' + a.lng.toFixed(4) + ',' + a.lat.toFixed(4) + '|' + b.lng.toFixed(4) + ',' + b.lat.toFixed(4); }
 function isPublic(p) { return !!(p && (p.id || p.station)); }
 function isMine(p) { return !!myPos && p.lat === myPos.lat && p.lng === myPos.lng; }
-function knownStreet(m, a, b) { return STREETS[streetKey(m, a, b)] || null; }
+function knownStreet(m, a, b) { return STREETS[streetKey(m, a, b)] || (m === 'foot' && walkMemo[streetKey(m, a, b)]) || null; }
+// Walks from the streets in our own map file (walk.js): nothing leaves the phone.
+var walkMemo = {}, walkTiles = null, walkTilesOf = null;
+function walkTile(z, x, y) {
+  if (!walkTiles || walkTilesOf !== mapFile) {
+    walkTilesOf = mapFile;
+    walkTiles = new pmtiles.PMTiles(mapFile ? new pmtiles.FileSource(new File([mapFile], 'istanbul.pmtiles')) : absUrl(MAP_URL));
+  }
+  return walkTiles.getZxy(z, x, y).then(function (r) { return r ? r.data : null; });
+}
+function localWalk(a, b) {
+  var key = streetKey('foot', a, b);
+  if (walkMemo[key]) return Promise.resolve(walkMemo[key]);
+  if (!window.RotaWalk || typeof window.pmtiles === 'undefined' || haversineKm(a, b) > RotaWalk.MAX_KM) return Promise.resolve(null);
+  return RotaWalk.route(walkTile, a, b).then(function (r) { if (r) walkMemo[key] = r; return r; }).catch(function (e) { console.warn('walk', e); return null; });
+}
+function nearPublic(p) {
+  var best = null, bd = 1.2;
+  DATA.places.forEach(function (x) { var d = haversineKm(p, x); if (d < bd) { bd = d; best = x; } });
+  if (RAIL && railIdx) { var s = nearestStop(p); if (s.stop && s.km < bd) best = { lng: s.stop.c[0], lat: s.stop.c[1], station: true }; }
+  return best;
+}
 function street(m, a, b) {
   // Only places of the app and stations are sent (the service forbids personal data): never the visitor's position.
-  if (!isPublic(a) || !isPublic(b)) return Promise.resolve(null);
+  // From there the walk is worked out on this phone, and a drive is drawn from the closest station or place.
+  if (!isPublic(a) || !isPublic(b)) {
+    if (m === 'foot') return localWalk(a, b);
+    var pa = isPublic(a) ? a : nearPublic(a), pb = isPublic(b) ? b : nearPublic(b);
+    return pa && pb && haversineKm(pa, pb) > 0.3 ? street(m, pa, pb) : Promise.resolve(null);
+  }
   var key = streetKey(m, a, b);
   if (STREETS[key]) return Promise.resolve(STREETS[key]);
   if (streetWait[key]) return streetWait[key];
-  if (!ASSIST_URL || !navigator.onLine || Date.now() < streetDown) return Promise.resolve(null);
+  if (!ASSIST_URL || !navigator.onLine || Date.now() < streetDown) return m === 'foot' ? localWalk(a, b) : Promise.resolve(null);
   streetWait[key] = serverPost('/route', { m: m, a: [a.lng, a.lat], b: [b.lng, b.lat], keep: true }).then(function (r) { return r.json(); }).then(function (d) {
     delete streetWait[key];
     if (!d || !d.line || d.line.length < 2) return null;
@@ -947,7 +1084,7 @@ function street(m, a, b) {
   }).catch(function (e) {
     delete streetWait[key];
     if (e.status !== 404) streetDown = Date.now() + 60000;   // server busy, off or not set up: do not keep asking
-    return null;
+    return m === 'foot' ? localWalk(a, b) : null;
   });
   return streetWait[key];
 }
@@ -1730,7 +1867,7 @@ function startTrip() {
   renderTrip();
 }
 function stopTrip() {
-  trip.on = false;
+  trip.on = false; guide = null;
   if (trip.watchId !== null) navigator.geolocation.clearWatch(trip.watchId);
   trip.watchId = null; trip.metro = null; trip.metroForm = false;
   window.removeEventListener('devicemotion', onMotion);
@@ -1750,6 +1887,8 @@ function onTripPos(pos) {
   setMe();
   if (map && trip.follow) map.easeTo({ center: [p.lng, p.lat], padding: mapPadding(), duration: 600 });
   if (p.acc <= 60) checkNearby(p);
+  guideMoved(p);
+  cat('pos', p);
   renderTrip();
 }
 function checkNearby(p) {
@@ -2139,7 +2278,10 @@ function asstContext() {
     var s = schedule();
     ctx.plan = s.items.map(function (it) { return { id: it.p.id, arrive: hhmm(it.arrive), day: it.arrive.getDay() }; });
   }
-  if (asst.share.loc && myPos) ctx.near = { lat: Math.round(myPos.lat * 1000) / 1000, lng: Math.round(myPos.lng * 1000) / 1000 };
+  if (asst.share.loc && myPos) {
+    ctx.near = { lat: Math.round(myPos.lat * 1000) / 1000, lng: Math.round(myPos.lng * 1000) / 1000 };
+    ctx.nearby = DATA.places.map(function (p) { return { id: p.id, m: Math.round(haversineKm(myPos, p) * 10) * 100 }; }).sort(function (x, y) { return x.m - y.m; }).slice(0, 8);
+  }
   return ctx;
 }
 // A random id for this phone, so the server can limit how often one phone asks. It says nothing about the person.
@@ -2167,6 +2309,29 @@ function askServer(path, body) {
     if (!r.ok) throw new Error('error');
     return r.json();
   }, function () { clearTimeout(timer); throw new Error('error'); });
+}
+// The cat's question: the answer arrives in pieces. on(o) gets {t} text, {act, input}, {reset}.
+function askStream(body, on) {
+  var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 40000);
+  var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
+  if (dev) headers['X-Device'] = dev;
+  return fetch(ASSIST_URL.replace(/\/$/, '') + '/chat', { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+    if (r.status === 429) return r.json().catch(function () { return {}; }).then(function (b) { throw new Error(b.error === 'busy' ? 'busy' : 'limit'); });
+    if (!r.ok) throw new Error('error');
+    // An older server answers in one piece.
+    if (!/ndjson/.test(r.headers.get('Content-Type') || '') || !r.body) return r.json().then(function (d) { on({ t: String(d.reply || '') }); });
+    var reader = r.body.getReader(), td = new TextDecoder(), rest = '', ended = false;
+    function lines(last) {
+      var p = rest.split('\n'); rest = last ? '' : p.pop();
+      p.forEach(function (s) { if (!s.trim()) return; var o = JSON.parse(s); if (o.err) throw new Error('error'); if (o.end) ended = true; else on(o); });
+    }
+    return (function pump() {
+      return reader.read().then(function (x) {
+        if (x.done) { lines(true); if (!ended) throw new Error('error'); return; }
+        rest += td.decode(x.value, { stream: true }); lines(false); return pump();
+      });
+    })();
+  }).then(function () { clearTimeout(timer); }, function (e) { clearTimeout(timer); throw /^(busy|limit)$/.test(e.message) ? e : new Error('error'); });
 }
 function asstErrKey(err) { return err.message === 'limit' ? 'asstLimit' : err.message === 'busy' ? 'asstBusy' : 'asstError'; }
 function cooledDown() {
@@ -2544,7 +2709,7 @@ function addRailLayers() {
     paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 4, 17, 6] } }, 'route-line');
   map.addSource('rail-route', { type: 'geojson', data: emptyFC(), attribution: ORS_CREDIT });
   map.addLayer({ id: 'rail-walk', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']], layout: { 'line-cap': 'round' },
-    paint: { 'line-color': isDark() ? '#E6F2F0' : '#33393D', 'line-width': 3, 'line-dasharray': [0.1, 2] } }, 'route-line');
+    paint: { 'line-color': isDark() ? '#8AB4F8' : '#1A73E8', 'line-width': 7, 'line-dasharray': [0.1, 1.5] } }, 'route-line');
   map.addLayer({ id: 'rail-route', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]], layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 10], 'line-opacity': 0.95 } }, 'route-line');
   map.addSource('rail-stations', { type: 'geojson', data: railStationsGeoJSON() });
