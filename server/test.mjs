@@ -322,7 +322,7 @@ await test('the guide cat streams text and tool calls, and has the tools and the
     { type: 'message_delta', delta: { stop_reason: 'tool_use' }, usage: { output_tokens: 3 } }]);
   const r = await handle(req('/chat', guideBody), env, c);
   assert.match(r.headers.get('Content-Type'), /ndjson/);
-  assert.deepEqual(await lines(r), [{ t: 'Tamam ' }, { act: 'guide_to', input: { place_id: 'kumkapi' } }, { end: 1 }]);
+  assert.deepEqual(await lines(r), [{ act: 'guide_to', input: { place_id: 'kumkapi' } }, { end: 1 }]);
   assert.equal(c.calls[0].stream, true);
   assert.deepEqual(c.calls[0].tools.map((x) => x.name), ['guide_to', 'offer_places', 'add_to_plan']);
   assert.match(c.calls[0].system[0].text, /NEVER say how to get somewhere yourself/);
@@ -335,6 +335,13 @@ await test('the guide cat: a failure, a refusal and a restart in the middle are 
   assert.deepEqual((await lines(await handle(req('/chat', guideBody), env, streamClient([{ type: 'content_block_start', index: 0, content_block: { type: 'fallback' } }]))))[0], { reset: 1 });
   const c = fakeClient('ok'); await handle(req('/chat', chatBody), env, c);
   assert.equal(c.calls[0].tools, undefined); assert.equal(c.calls[0].stream, undefined);
+});
+await test('the guide cat: notes of the model to itself are never spoken, answers are', async () => {
+  const say = async (...parts) => lines(await handle(req('/chat', guideBody), env, streamClient(parts.map((text) => ({ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text } })))));
+  assert.deepEqual(await say('The traveller wants to go to ', 'a place. It is not in APP DATA, so I will pass the name and let the app find it.'), [{ end: 1 }]);
+  assert.deepEqual(await say('Kız Kulesi ', 'çok güzel.'), [{ t: 'Kız Kulesi çok güzel.' }, { end: 1 }]);
+  const long = await say('a'.repeat(60) + ' ', 'b'.repeat(60) + ' ', 'son.');
+  assert.equal(long.map((x) => x.t || '').join(''), 'a'.repeat(60) + ' ' + 'b'.repeat(60) + ' son.');
 });
 await test('stories: made once, then kept; bad ids and unknown places are refused without a paid call', async () => {
   const kv = new Map(), e6 = { ...env, REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };

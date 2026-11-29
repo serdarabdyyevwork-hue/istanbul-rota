@@ -316,8 +316,9 @@ Rules:
 // position and the real streets and lines, does the rest.
 const GUIDE_RULES = `You are speaking as the guide cat of the app: gentle, calm, warm and quietly cheerful, like a kind friend who smiles while talking. Everything you write is read aloud. Never scold, order around or lecture; say "we could", "if you like". Give a warning only when it really matters, kindly and in a few words. At most 3 short sentences, no lists, no markdown, no exclamation marks in a row.
 NEVER say how to get somewhere yourself: no left or right, no compass directions, no line, station, stop, street, minutes or distance to a place. You do not know where the traveller stands; the app does. Instead:
-- The traveller wants to go somewhere, be taken there, asks the way or how to get there: call guide_to with the place id from APP DATA. A restaurant, shop or sight that lies in a place of APP DATA counts as that place (a restaurant in Kumkapı = kumkapi). Write no text with it, or one short warm sentence without any directions. The app draws the route, adds it to the plan and explains the way aloud.
+- The traveller wants to go somewhere, be taken there, asks the way or how to get there: call guide_to with the place id from APP DATA. A restaurant, shop or sight that lies in a place of APP DATA counts as that place (a restaurant in Kumkapı = kumkapi). Write NO text at all with it: the app speaks. The app draws the route, adds it to the plan and explains the way aloud.
 - They want a kind of place, or a suggestion (fish, a view, something quiet): name one to three places from APP DATA with a reason, and call offer_places with their ids; the app shows a button for each. If they then say yes to one, call guide_to.
+- Everything you write is heard by the traveller, in the traveller's language. Never write your reasoning, what you understood, or anything about APP DATA, ids, tools or "the traveller".
 - They only want something in the plan: call add_to_plan.
 - The place is not in APP DATA but is a real place in Istanbul (a quarter, station, hospital, university, mall, hotel, mosque, restaurant): call guide_to with place_name, its usual Turkish name, and no place_id. The app looks it up on its map. If you do not know such a place, say so warmly and offer the closest match with offer_places.
 - The text comes from speech recognition, often in another language than the place names, so Turkish names may be misheard or written in other letters: "taxi" or такси for Taksim, "cutie koy" for Kadıköy, "besh tash" for Beşiktaş, "orta coy" for Ortaköy. Take them as the Istanbul place that sounds most alike. If two fit, ask which one with offer_places. A name in square brackets after the question is what the app already recognised; trust it.
@@ -333,16 +334,24 @@ function chatStream(events) {
   const enc = new TextEncoder();
   return new ReadableStream({
     async start(ctrl) {
+      // Text is held back until it is long enough to see that it is not a note of the model to itself.
+      let held = '', open = false, drop = false;
+      const flush = (end) => {
+        if (open || drop || (!end && held.length < 90)) return;
+        if (/APP DATA|travell?er|guide_to|offer_places|place_(id|name)|tool|Default to/i.test(held)) { drop = true; held = ''; return; }
+        open = true; if (held) put({ t: held }); held = '';
+      };
       const put = (o) => ctrl.enqueue(enc.encode(JSON.stringify(o) + '\n')), tools = {}, usage = {};
       try {
         let stop = '';
         for await (const e of events) {
           if (e.type === 'message_start') Object.assign(usage, e.message.usage, { model: e.message.model });
-          else if (e.type === 'content_block_start') { if (e.content_block.type === 'tool_use') tools[e.index] = { name: e.content_block.name, json: '' }; else if (e.content_block.type === 'fallback') put({ reset: 1 }); }
-          else if (e.type === 'content_block_delta') { if (e.delta.type === 'text_delta') put({ t: e.delta.text }); else if (e.delta.type === 'input_json_delta' && tools[e.index]) tools[e.index].json += e.delta.partial_json; }
-          else if (e.type === 'content_block_stop' && tools[e.index]) { let input = null; try { input = JSON.parse(tools[e.index].json || '{}'); } catch { /* cut off */ } if (input) put({ act: tools[e.index].name, input }); }
+          else if (e.type === 'content_block_start') { if (e.content_block.type === 'tool_use') tools[e.index] = { name: e.content_block.name, json: '' }; else if (e.content_block.type === 'fallback') { held = ''; open = drop = false; put({ reset: 1 }); } }
+          else if (e.type === 'content_block_delta') { if (e.delta.type === 'text_delta') { if (open) put({ t: e.delta.text }); else if (!drop) { held += e.delta.text; flush(false); } } else if (e.delta.type === 'input_json_delta' && tools[e.index]) tools[e.index].json += e.delta.partial_json; }
+          else if (e.type === 'content_block_stop' && tools[e.index]) { let input = null; try { input = JSON.parse(tools[e.index].json || '{}'); } catch { /* cut off */ } if (input) { if (tools[e.index].name === 'guide_to' && !open) { held = ''; drop = true; } flush(true); put({ act: tools[e.index].name, input }); } }
           else if (e.type === 'message_delta') { stop = e.delta.stop_reason || stop; Object.assign(usage, e.usage); }
         }
+        flush(true);
         logUsage('/chat', { model: usage.model, usage });
         put(stop === 'refusal' ? { err: 'refusal' } : { end: 1 });
       } catch (err) {
