@@ -266,6 +266,19 @@ var UI = {
   leave: { tr: 'çıkış {t}', en: 'leave {t}' },
   stayMin: { tr: '~{m} dk', en: '~{m} min' },
   closedWarn: { tr: 'Bu yer {d} günleri kapalı. Başka bir güne al ya da plandan çıkar.', en: 'This place is closed on {d}. Move it to another day or remove it.' },
+  catAsk: { tr: 'Kediye sor', en: 'Ask the cat' },
+  catListening: { tr: 'Seni dinliyorum…', en: 'I am listening…' },
+  catThinking: { tr: 'Bir bakayım…', en: 'Let me see…' },
+  catMic: { tr: 'Konuş', en: 'Talk' },
+  catType: { tr: 'Konuş veya yaz', en: 'Speak or type' },
+  catClose: { tr: 'Kapat', en: 'Close' },
+  catHint: { tr: 'Duyamadım. "Konuş"a bas veya kediye dokun.', en: 'I did not hear you. Press "Talk" or tap the cat.' },
+  catNoMic: { tr: 'Bu tarayıcıda ses tanıma yok; yazabilirsin.', en: 'This browser has no speech recognition; you can type.' },
+  catShort: { tr: 'sesli okunacak, en fazla 3 kısa cümle', en: 'will be read aloud, at most 3 short sentences' },
+  catSetH: { tr: 'Rehber kedi', en: 'Guide cat' },
+  catShow: { tr: 'Haritada görünsün', en: 'Show on the map' },
+  catSound: { tr: 'Sesli konuşsun', en: 'Speak aloud' },
+  catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi; konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated; your speech goes to your phone’s speech service and your question to our AI server.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
   sfFrom: { tr: 'Nerenin yakınında?', en: 'Near which place?' },
@@ -286,7 +299,7 @@ var UI = {
   inMore: { tr: 'Daha fazla bilgi', en: 'More information' },
   inSite: { tr: 'Web sitesi', en: 'Website' },
   inWiki: { tr: 'Vikipedi’de oku', en: 'Read on Wikipedia' },
-  inAsk: { tr: 'Rehbere sor', en: 'Ask the guide' },
+  inAsk: { tr: 'Kediye sor', en: 'Ask the cat' },
   inAskQ: { tr: '{p} hakkında neler bilmeliyim?', en: 'What should I know about {p}?' },
   inSearch: { tr: 'İnternette ara', en: 'Search the web' },
   inCredit: { tr: 'Metin: Vikipedi, CC BY-SA 4.0', en: 'Text: Wikipedia, CC BY-SA 4.0' },
@@ -1351,6 +1364,7 @@ function togglePlan(id) {
   var i = plan.stops.indexOf(id);
   if (i >= 0) plan.stops.splice(i, 1); else plan.stops.push(id);
   planChanged();
+  if (i < 0) { if (schedule().items.some(function (it) { return it.closed; })) cat('closed'); cat('add'); }
 }
 function addRouteToPlan(r) {
   r.stops.forEach(function (s) { if (s.place && !inPlan(s.place)) plan.stops.push(s.place); });
@@ -1537,7 +1551,7 @@ function onPlanClick(e) {
   if (b.hasAttribute('data-down')) { i = +b.getAttribute('data-down'); if (i < plan.stops.length - 1) { plan.stops.splice(i + 1, 0, plan.stops.splice(i, 1)[0]); planChanged(); } return; }
   if (b.hasAttribute('data-del')) { plan.stops.splice(+b.getAttribute('data-del'), 1); planChanged(); return; }
   var act = b.getAttribute('data-act');
-  if (b.hasAttribute('data-way')) { plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); planChanged(); return; }
+  if (b.hasAttribute('data-way')) { plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); planChanged(); cat('way', b.getAttribute('data-way')); return; }
   if (act === 'mepos') {
     if (!navigator.geolocation) { toast(t('locateFail')); return; }
     navigator.geolocation.getCurrentPosition(function (pos) { myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude }; if (map) setMe(); renderPlan(); },
@@ -1627,6 +1641,8 @@ function startMic(btn) {
   try { r.start(); } catch (err) { micOff(); }
 }
 
+// What happens in the app, for the guide cat (cat.js).
+function cat(ev, d) { if (window.RotaCat) window.RotaCat.on(ev, d); }
 var toastTimer = null;
 function toast(msg) {
   var el = $('toast');
@@ -1640,6 +1656,7 @@ function toggleVisit(id) {
   saveVisits();
   var after = memStats(), msgs = [];
   if (visits[id]) {
+    cat('visit');
     msgs.push(t('toastVisit', { name: tx(place(id).name) }));
     after.routes.forEach(function (rid) { if (before.routes.indexOf(rid) < 0) msgs.push(t('toastRoute', { name: tx(DATA.routes.filter(function (r) { return r.id === rid; })[0].name) })); });
     BADGES.forEach(function (b) { if (b.ok(after) && !b.ok(before)) msgs.push(t('toastBadge', { name: tx(b.name) })); });
@@ -1697,7 +1714,8 @@ function startTrip() {
   } else if (window.DeviceMotionEvent) window.addEventListener('devicemotion', onMotion);
   trip.watchId = navigator.geolocation.watchPosition(onTripPos, function () { toast(t('noGeo')); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { trip.wake = w; }).catch(function () {});
-  trip.timer = setInterval(renderTrip, 1000);
+  trip.timer = setInterval(function () { renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters }); }, 1000);
+  cat('start');
   renderTrip();
 }
 function stopTrip() {
@@ -1709,6 +1727,7 @@ function stopTrip() {
   clearInterval(trip.timer);
   $('nearby').hidden = true;
   renderTrip();
+  cat('stop');
 }
 function onTripPos(pos) {
   var p = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 999 };
@@ -1736,6 +1755,7 @@ function showNearby(c) {
   el.innerHTML = '<b>' + esc(t('nearbyQ', { name: tx(c.name) })) + '</b><div class="row"><button type="button" class="btn" data-nvisit="' + esc(c.id) + '">' + esc(t('nearbyVisit')) + '</button>' +
     '<button type="button" class="btn ghost" data-nlater="' + esc(c.id) + '">' + esc(t('later')) + '</button></div>';
   el.hidden = false;
+  cat('near', c);
 }
 function onNearbyClick(e) {
   var b = e.target.closest('button'); if (!b) return;
@@ -1884,6 +1904,8 @@ function infoHtml(p) {
 }
 function bindInfo(p) {
   $('ask-guide').addEventListener('click', function () {
+    // The cat answers on top of the map; without it, the assistant screen opens.
+    if (window.RotaCat && window.RotaCat.prefs.on && window.RotaCat.ask(p)) return;
     asst.mode = 'chat'; location.hash = '#asistan';
     setTimeout(function () { renderAssistant(); var el = $('asst-q'); if (el) { el.value = t('inAskQ', { p: tx(p.name) }).replace(/[\u2066-\u2069]/g, ''); el.focus(); } }, 60);
   });
@@ -2645,6 +2667,13 @@ function renderSettings() {
   var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   $('install').hidden = !installEvent || standalone;
   $('install-hint').textContent = standalone ? t('installed') : (installEvent ? '' : (isIos ? t('installIos') : t('installOther')));
+  if (window.RotaCat) {
+    $('cat-set').innerHTML = '<p class="label">' + esc(t('catSetH')) + '</p>' + [['on', 'catShow'], ['sound', 'catSound']].map(function (x) {
+      return '<label class="catopt"><input type="checkbox" data-cat="' + x[0] + '"' + (window.RotaCat.prefs[x[0]] ? ' checked' : '') + '> ' + esc(t(x[1])) + '</label>';
+    }).join('') + '<p class="where">' + esc(t('catTip')) + '</p>';
+    $('cat-set').onchange = function (e) { var k = e.target.getAttribute('data-cat'); if (k && k !== 'x') window.RotaCat.toggle(k, e.target.checked); };
+    window.RotaCat.relabel();
+  }
   $('about').textContent = t('about', { d: fmtDate(DATA.updated) });
 }
 function onThemeChange() {
@@ -2832,6 +2861,7 @@ function start() {
   updateOnline();
   show();
   // The browser fills the voice list a moment after the page opens.
+  if (window.RotaCat) window.RotaCat.start();
   loadTransit();
   if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
   // Map first: open it right away (from the saved offline copy when the phone has one).

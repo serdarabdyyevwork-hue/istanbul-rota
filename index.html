@@ -169,6 +169,8 @@ textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid va
 .wayb { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: left; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-decoration: none; font: inherit; font-size: 14px; }
 .wayb small { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; }
 .wayb[aria-pressed="true"] { border: 2px solid var(--primary); }
+.catopt { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; }
+.catopt input { width: 20px; height: 20px; }
 .sf { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; display: grid; gap: 10px; background: var(--bg); }
 .sf h2 { font-size: 17px; }
 .sf .chips { flex-wrap: wrap; margin: 0; }
@@ -441,6 +443,7 @@ details.hsec[open] > summary::after { content: "–"; }
           <button type="button" data-theme="light"></button>
           <button type="button" data-theme="dark"></button>
         </div>
+      <div id="cat-set"></div>
       </div>
       <div class="section">
         <h3 id="t-offline-map"></h3>
@@ -488,6 +491,7 @@ details.hsec[open] > summary::after { content: "–"; }
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@4.4.1/dist/pmtiles.js"></script>
 <script src="https://unpkg.com/@protomaps/basemaps@5.7.2/dist/basemaps.js"></script>
+<script src="cat.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

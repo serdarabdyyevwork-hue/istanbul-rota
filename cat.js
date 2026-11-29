@@ -1,0 +1,328 @@
+// The guide cat: lives on the map, hops between corners, purrs when stroked, sleeps while held, and talks.
+// It uses functions of app.js (t, esc, askServer, pickVoice ...). app.js tells it what happens through cat(event, data).
+// Its own lines (data/cat.json) are recorded in audio/cat/<lang>/ by tools/build-cat-audio.mjs, so they need no
+// internet. Free answers come from the assistant server and are read by the phone's own voice, a little higher.
+(function () {
+  'use strict';
+  var prefs = { on: true, sound: true };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem('rota-cat') || '{}')); } catch (e) {}
+  function savePrefs() { try { localStorage.setItem('rota-cat', JSON.stringify(prefs)); } catch (e) {} }
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LINES = null, box, panel, slot = 'br', x = 0, y = 0, mood = '', busyTill = 0, lastAuto = 0, idleTimer = null;
+  var SIZE = 92;
+
+  var SVG = '<svg viewBox="0 0 120 130" aria-hidden="true">' +
+    '<g class="k-all"><path class="k-tail" d="M84 108 Q116 112 108 78 Q104 66 96 72" fill="none" stroke="#E39A4F" stroke-width="10" stroke-linecap="round"/>' +
+    '<g class="k-body"><ellipse cx="60" cy="96" rx="31" ry="29" fill="#E39A4F"/><ellipse cx="60" cy="101" rx="18" ry="22" fill="#FFF3E0"/>' +
+    '<ellipse cx="44" cy="120" rx="13" ry="7" fill="#E39A4F"/><ellipse cx="76" cy="120" rx="13" ry="7" fill="#E39A4F"/>' +
+    '<g class="k-pawl"><ellipse cx="49" cy="112" rx="8" ry="10" fill="#F0B06C"/></g><g class="k-pawr"><ellipse cx="71" cy="112" rx="8" ry="10" fill="#F0B06C"/></g></g>' +
+    '<g class="k-head"><g class="k-earl"><path d="M28 34 L25 4 L50 22Z" fill="#E39A4F"/><path d="M31 28 L30 13 L43 22Z" fill="#F8C3C3"/></g>' +
+    '<g class="k-earr"><path d="M92 34 L95 4 L70 22Z" fill="#E39A4F"/><path d="M89 28 L90 13 L77 22Z" fill="#F8C3C3"/></g>' +
+    '<ellipse cx="60" cy="50" rx="37" ry="31" fill="#E39A4F"/><ellipse cx="60" cy="61" rx="21" ry="15" fill="#FFF3E0"/>' +
+    '<path d="M60 20 V32 M52 22 L54 31 M68 22 L66 31" stroke="#B86F2A" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+    '<g class="k-eo"><ellipse cx="46" cy="47" rx="6" ry="7.5" fill="#22313F"/><ellipse cx="74" cy="47" rx="6" ry="7.5" fill="#22313F"/><g class="k-pup"><circle cx="48" cy="44" r="2.4" fill="#fff"/><circle cx="76" cy="44" r="2.4" fill="#fff"/></g></g>' +
+    '<g class="k-ec"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
+    '<g class="k-eh"><path d="M39 50 Q46 41 53 50 M67 50 Q74 41 81 50" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
+    '<circle cx="36" cy="58" r="4.5" fill="#F3B08B"/><circle cx="84" cy="58" r="4.5" fill="#F3B08B"/><path d="M55.5 56 H64.5 L60 61Z" fill="#D9534F"/>' +
+    '<path class="k-m0" d="M60 61 Q56 67 51 64 M60 61 Q64 67 69 64" stroke="#7A4A20" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse class="k-m1" cx="60" cy="67" rx="5.5" ry="4.5" fill="#8E2F2B"/>' +
+    '<path d="M34 60 L16 57 M34 64 L16 67 M86 60 L104 57 M86 64 L104 67" stroke="#7A4A20" stroke-width="1.6" stroke-linecap="round"/></g>' +
+    '<rect x="39" y="77" width="42" height="8" rx="4" fill="#1F48A8"/><circle cx="60" cy="86" r="5.5" fill="#F2C14E"/>' +
+    '<g class="k-arm"><path d="M84 92 Q104 70 93 36" fill="none" stroke="#E39A4F" stroke-width="13" stroke-linecap="round"/><ellipse cx="92" cy="33" rx="9" ry="8" fill="#F0B06C"/></g></g>' +
+    '<g class="k-zzz" fill="#1F48A8" font-family="sans-serif" font-weight="700"><text x="92" y="30" font-size="13">z</text><text x="101" y="19" font-size="16">z</text><text x="110" y="8" font-size="11">z</text></g>' +
+    '<g class="k-love" fill="#E5484D"><path d="M16 34c-6-6 1-14 6-8 5-6 12 2 6 8l-6 6z"/><path d="M92 18c-5-5 1-11 5-6 4-5 10 1 5 6l-5 5z"/></g></svg>';
+
+  var CSS = '#cat{position:fixed;left:0;top:0;width:' + SIZE + 'px;height:' + SIZE + 'px;z-index:16;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+    '#cat svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28))}#cat .k-all{pointer-events:auto;cursor:pointer;touch-action:none;outline-offset:2px}' +
+    '#cat[hidden],#cat-panel[hidden]{display:none}#cat g,#cat path,#cat ellipse{transform-box:fill-box}' +
+    '#cat .k-ec,#cat .k-eh,#cat .k-m1,#cat .k-arm,#cat .k-zzz,#cat .k-love{opacity:0}#cat .k-arm,#cat .k-zzz,#cat .k-love{pointer-events:none}' +
+    '#cat .k-tail{transform-origin:10% 95%;animation:kTail 2.6s ease-in-out infinite}#cat .k-body{transform-origin:50% 100%;animation:kBreath 3s ease-in-out infinite}' +
+    '#cat .k-eo{transform-origin:50% 50%;animation:kBlink 4.6s infinite}#cat .k-head{transform-origin:50% 90%;transition:transform .35s}#cat .k-earl,#cat .k-earr{transform-origin:50% 100%}' +
+    '#cat .k-all{transform-origin:50% 100%;transition:transform .35s}#cat .k-pup{transition:transform .25s}' +
+    '#cat.sleep .k-eo,#cat.purr .k-eo{opacity:0;animation:none}#cat.sleep .k-ec,#cat.purr .k-eh,#cat.joy .k-eh{opacity:1}#cat.joy .k-eo{opacity:0;animation:none}' +
+    '#cat.sleep .k-all{transform:scale(1.08,.82)}#cat.sleep .k-head{transform:translateY(10px) rotate(-8deg)}#cat.sleep .k-zzz{opacity:1;animation:kFloat 2.2s ease-in-out infinite}' +
+    '#cat.purr .k-all{animation:kPurr .12s linear infinite}#cat.purr .k-love{opacity:1;animation:kFloat 1.2s ease-in-out infinite}' +
+    '#cat.talk .k-m0{opacity:0}#cat.talk .k-m1{opacity:1;transform-origin:50% 50%;animation:kMouth .26s ease-in-out infinite alternate}#cat.talk .k-head{animation:kNod 1.1s ease-in-out infinite}' +
+    '#cat.listen .k-all{transform:rotate(-9deg) scale(1.1)}#cat.listen .k-head{transform:rotate(-7deg)}#cat.listen .k-arm{opacity:1}#cat.listen .k-pawr{opacity:0}#cat.listen .k-earr{animation:kEar .7s ease-in-out infinite}#cat.listen .k-tail{animation-duration:1.1s}' +
+    '#cat.think .k-head{transform:rotate(10deg)}#cat.think .k-pup{transform:translate(2px,-3px)}' +
+    '#cat.lick .k-pawl{animation:kLick .5s ease-in-out infinite alternate;transform-origin:50% 100%}#cat.lick .k-head{transform:translateY(5px) rotate(-6deg)}#cat.look .k-pup{animation:kLook 1.8s ease-in-out}#cat.ear .k-earl,#cat.ear .k-earr{animation:kEar .35s ease-in-out 3}#cat.stretch .k-all{animation:kStretch 1.3s ease-in-out}' +
+    '@keyframes kTail{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}@keyframes kBreath{50%{transform:scale(1.02,1.035)}}@keyframes kBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}' +
+    '@keyframes kFloat{0%{transform:translateY(4px);opacity:.2}60%{opacity:1}100%{transform:translateY(-8px);opacity:0}}@keyframes kPurr{0%{transform:translateX(-.8px)}100%{transform:translateX(.8px)}}' +
+    '@keyframes kMouth{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}@keyframes kNod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(1px)}}@keyframes kEar{50%{transform:rotate(14deg)}}' +
+    '@keyframes kLick{from{transform:translateY(0)}to{transform:translateY(-24px)}}@keyframes kLook{0%,100%{transform:none}25%{transform:translateX(-4px)}65%{transform:translateX(3px)}}@keyframes kStretch{40%{transform:scale(1.18,.84)}70%{transform:scale(.94,1.1)}}' +
+    '@media (prefers-reduced-motion:reduce){#cat *{animation:none!important;transition:none!important}}' +
+    '#cat-bubble{position:fixed;z-index:17;max-width:min(250px,60vw);background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}#cat-bubble[hidden]{display:none}' +
+    '#cat-panel{position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:20px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:10px}' +
+    '#cat-panel .cp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-left:' + (SIZE + 4) + 'px}#cat-panel .cp-log{max-height:34vh;overflow:auto;display:grid;gap:8px;font-size:15px}#cat-panel .cp-log p{margin:0;padding:8px 11px;border-radius:13px;background:var(--bg);white-space:pre-wrap}#cat-panel .cp-log p.me{justify-self:end;background:var(--primary);color:var(--on-primary)}' +
+    '#cat-panel form{display:flex;gap:8px}#cat-panel input{flex:1;min-width:0}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
+
+  function el(tag, id, html) { var e = document.createElement(tag); e.id = id; e.innerHTML = html || ''; document.body.appendChild(e); return e; }
+  var bubble, bubbleTimer = null;
+
+  // ---------- Where it sits ----------
+  function sheetTop() { return $('sheet').getBoundingClientRect().top; }
+  function spot(s) {
+    var top = sheetTop(), right = innerWidth - SIZE - 8, bottom = Math.max(150, top - SIZE + 6);
+    var up = Math.min(170, bottom);
+    return { x: s.charAt(1) === 'l' ? 8 : right, y: s.charAt(0) === 't' ? up : bottom };
+  }
+  function put(nx, ny) { x = nx; y = ny; box.style.transform = 'translate(' + x + 'px,' + y + 'px)'; placeBubble(); }
+  function settle() {
+    if (!box) return;
+    var room = sheetTop() > 190, open = !panel.hidden;
+    box.hidden = !prefs.on || (!room && !open);
+    if (box.hidden) { bubble.hidden = true; return; }
+    if (open) { placePanel(); return; }
+    var p = spot(slot); put(p.x, p.y);
+  }
+  function placeBubble() {
+    if (bubble.hidden) return;
+    var left = x > innerWidth / 2;
+    bubble.style.top = Math.max(70, y - 6) + 'px';
+    bubble.style.left = left ? 'auto' : (x + SIZE + 4) + 'px';
+    bubble.style.right = left ? (innerWidth - x + 4) + 'px' : 'auto';
+  }
+  function placePanel() {
+    var top = sheetTop(), h = panel.offsetHeight, py = Math.max(74 + SIZE * .55, Math.min(top - h - 10, innerHeight - h - 12));
+    panel.style.top = py + 'px';
+    var r = panel.getBoundingClientRect();
+    put(r.left + 8, py - SIZE * .56);
+    box.style.zIndex = 31;
+  }
+  function hop(to) {
+    if (box.hidden || !panel.hidden) return;
+    slot = to;
+    var a = { x: x, y: y }, b = spot(to), lift = Math.min(150, 60 + Math.abs(b.x - a.x) * .25), dir = b.x < a.x ? -1 : 1;
+    if (calm || !box.animate) { put(b.x, b.y); return; }
+    set('hop');
+    var f = [];
+    for (var i = 0; i <= 12; i++) {
+      var u = i / 12, px = a.x + (b.x - a.x) * u, py = a.y + (b.y - a.y) * u - lift * 4 * u * (1 - u);
+      f.push({ transform: 'translate(' + px + 'px,' + py + 'px) rotate(' + (-14 * dir * Math.cos(Math.PI * u)) + 'deg) scale(' + (u > .05 && u < .95 ? '.95,1.06' : '1.1,.88') + ')' });
+    }
+    var an = box.animate(f, { duration: 900, easing: 'cubic-bezier(.35,.1,.35,1)' });
+    put(b.x, b.y); bubble.hidden = true;
+    an.onfinish = function () { if (mood === 'hop') set(''); };
+  }
+
+  // ---------- Moods ----------
+  var MOODS = ['sleep', 'purr', 'talk', 'listen', 'think', 'lick', 'look', 'ear', 'stretch', 'joy', 'hop'];
+  function set(m) { mood = m; MOODS.forEach(function (k) { box.classList.toggle(k, k === m); }); }
+  function brief(m, ms) { set(m); setTimeout(function () { if (mood === m) set(''); }, ms); }
+  function idle() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      idle();
+      if (document.hidden || !box || box.hidden || mood || !panel.hidden || Date.now() < busyTill) return;
+      var r = Math.random();
+      if (r < .3) { var all = ['bl', 'br', 'tl', 'tr'].filter(function (s) { return s !== slot && Math.abs(spot(s).y - spot(slot).y) + Math.abs(spot(s).x - spot(slot).x) > 60; }); if (all.length) hop(all[Math.floor(Math.random() * all.length)]); }
+      else if (r < .5) brief('lick', 2600);
+      else if (r < .68) brief('look', 1900);
+      else if (r < .84) brief('ear', 1200);
+      else brief('stretch', 1400);
+    }, 7000 + Math.random() * 9000);
+  }
+
+  // ---------- Sounds ----------
+  var audio = null, actx = null, purrStop = null, talkTurn = 0;
+  function purr(on) {
+    if (!on) { if (purrStop) { purrStop(); purrStop = null; } return; }
+    if (purrStop || !prefs.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      actx.resume();
+      var len = actx.sampleRate * 2, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      var src = actx.createBufferSource(), lp = actx.createBiquadFilter(), g = actx.createGain(), lfo = actx.createOscillator(), lg = actx.createGain();
+      src.buffer = buf; src.loop = true; lp.type = 'lowpass'; lp.frequency.value = 170; g.gain.value = .32; lfo.frequency.value = 25; lg.gain.value = .3;
+      lfo.connect(lg); lg.connect(g.gain); src.connect(lp); lp.connect(g); g.connect(actx.destination); src.start(); lfo.start();
+      purrStop = function () { g.gain.setTargetAtTime(0, actx.currentTime, .15); lg.gain.setTargetAtTime(0, actx.currentTime, .15); setTimeout(function () { try { src.stop(); lfo.stop(); } catch (e) {} }, 700); };
+    } catch (e) { purrStop = null; }
+  }
+  function hush() {
+    talkTurn++;
+    if (audio) { audio.pause(); audio.onended = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    if (mood === 'talk') set('');
+  }
+  // A recorded line. then() runs when it is over (or could not play).
+  function playLine(text, then) {
+    var turn = ++talkTurn, over = false, done = function () { if (over || turn !== talkTurn) return; over = true; if (mood === 'talk') set(''); if (then) then(); };
+    if (!prefs.sound) { setTimeout(done, 1200); return; }
+    if (!audio) audio = new Audio();
+    audio.src = 'audio/cat/' + lang + '/' + audioName(text) + '.mp3';
+    audio.onended = done; audio.onerror = done;
+    var p = audio.play();
+    set('talk');
+    if (p && p.catch) p.catch(function () { setTimeout(done, 1400); });       // sound is blocked until the first tap
+  }
+  // Free text: the phone's own voice in this language, a little higher and softer.
+  function speakFree(text, then) {
+    var turn = ++talkTurn, done = function () { if (turn !== talkTurn) return; if (mood === 'talk') set(''); if (then) then(); };
+    if (!prefs.sound || !('speechSynthesis' in window)) { done(); return; }
+    if (!VOICES.length) loadVoices();
+    var v = pickVoice(lang);
+    if (!v && VOICES.length) { note(t('noVoiceLang', { l: lang === 'tr' ? 'Türkçe' : langName(lang) })); done(); return; }
+    speechSynthesis.cancel(); set('talk');
+    // Long texts are cut into sentences: some phones stop in the middle of a long one.
+    var parts = text.replace(/[*_#`]/g, '').match(/[^.!?\n…]+[.!?…]*\s*/g) || [text], i = 0;
+    (function next() {
+      if (turn !== talkTurn) return;
+      if (i >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[i++]);
+      u.lang = v ? v.lang : (VOICE_TAGS[lang] || lang); if (v) u.voice = v;
+      u.pitch = 1.55; u.rate = 1; u.volume = .95; u.onend = next; u.onerror = next;
+      speechSynthesis.speak(u);
+    })();
+  }
+
+  // ---------- What it says by itself ----------
+  function line(id) { var l = LINES && LINES[id]; return l ? l[lang] || l.en : ''; }
+  function show(text, ms) {
+    bubble.textContent = text; bubble.hidden = box.hidden || !panel.hidden; placeBubble();
+    clearTimeout(bubbleTimer); bubbleTimer = setTimeout(function () { bubble.hidden = true; }, ms || 6000);
+  }
+  function tell(id, force) {
+    var text = line(id);
+    if (!text || !prefs.on || !box || box.hidden) return;
+    // Not more than one remark every 15 seconds, and never over a conversation.
+    if (!panel.hidden || (!force && (Date.now() - lastAuto < 15000 || mood === 'sleep' || mood === 'listen'))) return;
+    lastAuto = Date.now(); busyTill = Date.now() + 8000;
+    show(text); playLine(text);
+  }
+  var seen = {};
+  function once(key, ms) { var n = Date.now(); if (seen[key] && n - seen[key] < ms) return false; seen[key] = n; return true; }
+  var WAY = { walk: 'walk', rail: 'rail', bus: 'bus', mini: null, taxi: 'taxi', ferry: 'ferry', car: 'far', moto: 'helmet' };
+  function on(ev, d) {
+    if (!box || !LINES) return;
+    if (ev === 'start') { seen = {}; tell('start', true); }
+    else if (ev === 'stop') tell('done', true);
+    else if (ev === 'near') tell(d.cat === 'cami' ? 'mosque' : d.cat === 'carsi' ? 'crowd' : d.cat === 'muze' || d.cat === 'tarihi' ? 'near' : 'photo', true);
+    else if (ev === 'visit') { tell('visited', true); }
+    else if (ev === 'way' && WAY[d]) tell(WAY[d]);
+    else if (ev === 'closed') { if (once('closed', 300000)) tell('closed', true); }
+    else if (ev === 'add') { if (once('add', 60000)) tell('plan'); }
+    else if (ev === 'tick') {
+      if (d.ms > 1500000 && once('water', 1800000)) tell('water');
+      else if (d.meters > 2000 && once('rest' + Math.floor(d.meters / 2000), 1e12)) tell('rest');
+    }
+  }
+
+  // ---------- Conversation, on top of the map ----------
+  var rec = null, about = null, waiting = false, loops = 0;
+  function note(text) { var p = document.createElement('small'); p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); }
+  function log() { return panel.querySelector('.cp-log'); }
+  function add(cls, text) { var p = document.createElement('p'); p.className = cls; p.dir = 'auto'; p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); return p; }
+  function status(k) { var s = panel.querySelector('.cp-st'); if (s) s.textContent = k ? t(k) : ''; }
+  function open(place0) {
+    about = place0 || null; hush(); bubble.hidden = true; purr(false);
+    panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
+      '<div class="cp-log" aria-live="polite"></div><small class="cp-st"></small>' +
+      '<form><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button class="btn small" aria-label="→">➤</button></form>';
+    panel.hidden = false; box.hidden = false;
+    panel.querySelector('.cp-x').addEventListener('click', close);
+    panel.querySelector('.cp-mic').addEventListener('click', function () { if (rec) stopMic(); else { hush(); loops = 0; listen(); } });
+    panel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var i = panel.querySelector('input'); var v = i.value; i.value = ''; stopMic(); hush(); ask(v); });
+    settle(); loops = 0;
+    if (!navigator.onLine) { add('', line('offline')); playLine(line('offline')); return; }
+    // The microphone opens by itself, inside the same tap.
+    listen();
+  }
+  function close() { stopMic(); hush(); panel.hidden = true; about = null; box.style.zIndex = ''; set(''); settle(); idle(); }
+  function stopMic() { if (rec) { var r = rec; rec = null; try { r.abort(); } catch (e) {} } var b = panel.querySelector('.cp-mic'); if (b) b.classList.remove('on'); if (mood === 'listen') set(''); status(''); }
+  function listen() {
+    if (rec || waiting || panel.hidden) return;
+    if (typeof SpeechRec === 'undefined' || !SpeechRec) { note(t('catNoMic')); panel.querySelector('input').focus(); return; }
+    var r = new SpeechRec(), said = '', b = panel.querySelector('.cp-mic'), input = panel.querySelector('input');
+    r.lang = SPEECH_LANG[lang] || 'tr-TR'; r.interimResults = true; r.maxAlternatives = 1;
+    r.onresult = function (e) { said = ''; for (var i = 0; i < e.results.length; i++) said += e.results[i][0].transcript; input.value = said; };
+    r.onerror = function (e) {
+      if (rec !== r) return;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') note(t('micDenied'));
+      else if (e.error !== 'no-speech' && e.error !== 'aborted') note(t('micFail'));
+    };
+    r.onend = function () {
+      if (rec !== r) return;
+      rec = null; b.classList.remove('on'); status(''); if (mood === 'listen') set('');
+      var text = said.trim(); input.value = '';
+      if (text) ask(text); else if (loops++ === 0 && !panel.hidden) status('catHint');
+    };
+    rec = r; b.classList.add('on'); set('listen'); status('catListening');
+    try { r.start(); } catch (e) { stopMic(); }
+  }
+  function ask(text) {
+    text = (text || '').trim(); if (!text || waiting) return;
+    add('me', text);
+    if (asstState() !== 'ready') { add('', line('offline')); playLine(line('offline')); return; }
+    waiting = true; set('think'); status('catThinking');
+    // Two questions too close together: the second one waits instead of failing.
+    setTimeout(function () { send(text); }, Math.max(0, ASSIST_COOLDOWN_MS - (Date.now() - asst.last)));
+  }
+  function send(text) {
+    asst.last = Date.now();
+    var q = about && text.toLocaleLowerCase(lang).indexOf(tx(about.name).toLocaleLowerCase(lang)) < 0 ? tx(about.name) + ': ' + text : text;
+    asst.msgs.push({ role: 'user', text: q });
+    var history = asst.msgs.filter(function (m) { return m.role === 'user' || m.role === 'assistant'; }).slice(-8).map(function (m) { return { role: m.role, content: m.text }; });
+    // Spoken answers must be short.
+    history[history.length - 1] = { role: 'user', content: (q + ' (' + t('catShort') + ')').slice(0, 590) };
+    askServer('/chat', { messages: history, context: asstContext() }).then(function (r) {
+      var a = String(r.reply || ''); asst.msgs.push({ role: 'assistant', text: a }); waiting = false; status('');
+      if (panel.hidden) { set(''); return; }
+      set(''); add('', a);
+      // After answering it listens again, so the talk goes on without tapping.
+      speakFree(a, function () { if (!panel.hidden && !rec) { loops = 0; listen(); } });
+    }, function (err) { asst.msgs.pop(); waiting = false; set(''); status(''); if (!panel.hidden) note(t(asstErrKey(err))); });
+  }
+
+  // ---------- Touch: tap = talk, hold = sleep, stroke = purr ----------
+  function bindTouch() {
+    var down = null, held = null, sleepTimer = null, calmTimer = null;
+    box.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('.k-all')) return;
+      e.preventDefault(); clearTimeout(sleepTimer); clearTimeout(calmTimer);
+      down = { x: e.clientX, y: e.clientY, way: 0, last: e.clientX, stroke: false };
+      try { box.setPointerCapture(e.pointerId); } catch (x1) {}
+      held = setTimeout(function () { if (down && !down.stroke && panel.hidden) { down.slept = true; hush(); bubble.hidden = true; set('sleep'); } }, 650);
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!down || !panel.hidden) return;
+      down.way += Math.abs(e.clientX - down.last); down.last = e.clientX;
+      if (!down.stroke && (down.way > 46 || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 34)) { clearTimeout(held); down.stroke = true; hush(); set('purr'); purr(true); }
+    });
+    var up = function (e) {
+      if (!down) return;
+      clearTimeout(held); var d = down; down = null;
+      if (d.stroke) { calmTimer = setTimeout(function () { purr(false); if (mood === 'purr') { set(''); if (once('pet', 20000)) tell('pet', true); } }, 900); return; }
+      if (d.slept) { busyTill = Date.now() + 14000; sleepTimer = setTimeout(function () { if (mood === 'sleep') { set(''); tell('wake', true); } }, 9000); return; }
+      if (e.type === 'pointerup') { if (panel.hidden) open(); else if (rec) stopMic(); else { hush(); loops = 0; listen(); } }
+    };
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+    box.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    var k = box.querySelector('.k-all'); k.setAttribute('role', 'button'); k.setAttribute('tabindex', '0');
+    k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  }
+
+  function relabel() { if (box) box.querySelector('.k-all').setAttribute('aria-label', t('catAsk')); }
+  function start() {
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    box = el('div', 'cat', SVG.replace(' aria-hidden="true"', '')); bubble = el('div', 'cat-bubble'); panel = el('div', 'cat-panel');
+    bubble.hidden = true; panel.hidden = true; panel.setAttribute('role', 'dialog');
+    bindTouch(); relabel(); settle();
+    window.addEventListener('resize', settle);
+    new MutationObserver(function () { settle(); setTimeout(settle, 420); }).observe($('sheet'), { attributes: true });
+    if (window.ResizeObserver) new ResizeObserver(settle).observe($('sheet'));
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { stopMic(); hush(); purr(false); } });
+    fetch('data/cat.json').then(function (r) { return r.json(); }).then(function (d) {
+      LINES = d; idle();
+      var first = true; try { first = !localStorage.getItem('rota-cat-met'); localStorage.setItem('rota-cat-met', '1'); } catch (e) {}
+      setTimeout(function () { if (first) tell('hello', true); }, 1500);
+      // Save this language's recordings for offline use, quietly.
+      setTimeout(function () { if (navigator.onLine && prefs.on && prefs.sound) Object.keys(d).forEach(function (k) { if (d[k][lang]) fetch('audio/cat/' + lang + '/' + audioName(d[k][lang]) + '.mp3').catch(function () {}); }); }, 9000);
+    }).catch(function () {});
+  }
+  window.RotaCat = {
+    start: start, on: function (e, d) { try { on(e, d); } catch (err) { console.warn('cat', err); } }, ask: function (p) { if (!box) return false; open(p); return true; },
+    prefs: prefs, relabel: relabel,
+    toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
+    _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
+  };
+})();

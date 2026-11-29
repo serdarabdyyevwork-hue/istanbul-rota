@@ -1,0 +1,200 @@
+{
+ "hello": {
+  "tr": "Merhaba! Ben senin rehber kedinim. Hadi gezmeye başlayalım!",
+  "en": "Hello! I am your guide cat. Let us start exploring!",
+  "ru": "Привет! Я твой кот-гид. Давай гулять!",
+  "de": "Hallo! Ich bin deine Reisekatze. Los, wir erkunden die Stadt!",
+  "ar": "مرحبًا! أنا قطتك المرشدة. هيا نبدأ الجولة!",
+  "fr": "Bonjour ! Je suis ton chat guide. Allez, on part visiter !",
+  "es": "¡Hola! Soy tu gato guía. ¡Vamos a explorar!"
+ },
+ "start": {
+  "tr": "Gezimiz başladı! Acele yok, tadını çıkaralım.",
+  "en": "Our trip has begun! No rush, let us enjoy it.",
+  "ru": "Наша прогулка началась! Не спешим, наслаждаемся.",
+  "de": "Unser Ausflug beginnt! Keine Eile, wir genießen es.",
+  "ar": "بدأت جولتنا! لا داعي للعجلة، لنستمتع.",
+  "fr": "Notre balade commence ! Pas de hâte, profitons-en.",
+  "es": "¡Empieza nuestro paseo! Sin prisa, a disfrutar."
+ },
+ "done": {
+  "tr": "Bugünkü gezimiz bitti. Çok güzeldi!",
+  "en": "Our trip for today is over. It was lovely!",
+  "ru": "Прогулка на сегодня окончена. Было чудесно!",
+  "de": "Unser Ausflug ist für heute zu Ende. Das war schön!",
+  "ar": "انتهت جولتنا اليوم. كانت رائعة!",
+  "fr": "Notre balade du jour est finie. C’était super !",
+  "es": "Nuestro paseo de hoy terminó. ¡Fue genial!"
+ },
+ "near": {
+  "tr": "Bak, geldik! Hadi içeri bakalım.",
+  "en": "Look, we are here! Let us take a look inside.",
+  "ru": "Смотри, мы пришли! Давай заглянем внутрь.",
+  "de": "Schau, wir sind da! Komm, wir gehen rein.",
+  "ar": "انظر، لقد وصلنا! هيا نلقي نظرة.",
+  "fr": "Regarde, on y est ! Allons voir.",
+  "es": "¡Mira, ya llegamos! Vamos a echar un vistazo."
+ },
+ "photo": {
+  "tr": "Burası çok güzel, hadi burada bir fotoğraf çekelim!",
+  "en": "It is so pretty here, let us take a photo!",
+  "ru": "Здесь так красиво, давай сфотографируемся!",
+  "de": "Hier ist es so schön, komm, wir machen ein Foto!",
+  "ar": "المكان جميل جدًا، هيا نلتقط صورة!",
+  "fr": "C’est très joli ici, prenons une photo !",
+  "es": "¡Qué bonito es esto, hagamos una foto!"
+ },
+ "mosque": {
+  "tr": "Camiye giriyoruz. Omuzlar ve dizler kapalı olsun, ayakkabıları çıkaralım.",
+  "en": "We are entering a mosque. Cover shoulders and knees, and take off your shoes.",
+  "ru": "Заходим в мечеть. Прикрой плечи и колени и сними обувь.",
+  "de": "Wir gehen in eine Moschee. Schultern und Knie bedecken und Schuhe ausziehen.",
+  "ar": "سندخل مسجدًا. لنغطِّ الكتفين والركبتين ونخلع الأحذية.",
+  "fr": "On entre dans une mosquée. Couvre épaules et genoux, et enlève tes chaussures.",
+  "es": "Entramos en una mezquita. Cubre hombros y rodillas y quítate los zapatos."
+ },
+ "crowd": {
+  "tr": "Burası kalabalık olabilir, çantanı önünde tut.",
+  "en": "It can be crowded here, keep your bag in front of you.",
+  "ru": "Здесь бывает людно, держи сумку перед собой.",
+  "de": "Hier kann es voll sein, halte deine Tasche vor dir.",
+  "ar": "قد يكون المكان مزدحمًا، أبقِ حقيبتك أمامك.",
+  "fr": "Il peut y avoir du monde, garde ton sac devant toi.",
+  "es": "Puede haber mucha gente, lleva el bolso delante."
+ },
+ "visited": {
+  "tr": "Harika! Bir yeri daha gezdin.",
+  "en": "Great! You visited one more place.",
+  "ru": "Здорово! Ещё одно место посещено.",
+  "de": "Super! Wieder einen Ort besucht.",
+  "ar": "رائع! زرت مكانًا آخر.",
+  "fr": "Bravo ! Un lieu de plus visité.",
+  "es": "¡Genial! Un lugar más visitado."
+ },
+ "rail": {
+  "tr": "Bence metroyla gidelim, trafiğe takılmayız.",
+  "en": "Let us take the metro, so we will not get stuck in traffic.",
+  "ru": "Поедем на метро, чтобы не стоять в пробке.",
+  "de": "Nehmen wir die Metro, dann stehen wir nicht im Stau.",
+  "ar": "لنأخذ المترو حتى لا نعلق في الزحام.",
+  "fr": "Prenons le métro, on évitera les bouchons.",
+  "es": "Vamos en metro, así evitamos el tráfico."
+ },
+ "bus": {
+  "tr": "Otobüsle gidiyoruz. Kartında para olduğuna bak.",
+  "en": "We are going by bus. Check that your card has credit.",
+  "ru": "Едем на автобусе. Проверь деньги на карте.",
+  "de": "Wir fahren mit dem Bus. Schau, ob deine Karte Guthaben hat.",
+  "ar": "سنذهب بالحافلة. تأكد من رصيد بطاقتك.",
+  "fr": "On prend le bus. Vérifie le solde de ta carte.",
+  "es": "Vamos en autobús. Mira si tu tarjeta tiene saldo."
+ },
+ "taxi": {
+  "tr": "Taksiye binince taksimetrenin açık olduğuna bakalım.",
+  "en": "In the taxi, let us check that the meter is on.",
+  "ru": "В такси проверим, что счётчик включён.",
+  "de": "Im Taxi schauen wir, ob der Taxameter läuft.",
+  "ar": "في التاكسي لنتأكد أن العداد يعمل.",
+  "fr": "Dans le taxi, vérifions que le compteur tourne.",
+  "es": "En el taxi, miremos que el taxímetro esté encendido."
+ },
+ "ferry": {
+  "tr": "Vapura biniyoruz, yaşasın! Denizi seyrederiz.",
+  "en": "We are taking the ferry, hooray! We can watch the sea.",
+  "ru": "Плывём на пароме, ура! Посмотрим на море.",
+  "de": "Wir nehmen die Fähre, hurra! Da sehen wir das Meer.",
+  "ar": "سنركب العبّارة، رائع! سنشاهد البحر.",
+  "fr": "On prend le ferry, hourra ! On regardera la mer.",
+  "es": "¡Tomamos el ferri, viva! Veremos el mar."
+ },
+ "walk": {
+  "tr": "Yol kısa, haydi yürüyelim!",
+  "en": "It is a short way, let us walk!",
+  "ru": "Тут недалеко, пойдём пешком!",
+  "de": "Es ist nicht weit, gehen wir zu Fuß!",
+  "ar": "الطريق قصير، هيا نمشِ!",
+  "fr": "C’est tout près, allons-y à pied !",
+  "es": "Está cerca, ¡vamos andando!"
+ },
+ "far": {
+  "tr": "Arabayla gidersek emniyet kemerini tak, olur mu?",
+  "en": "If we go by car, fasten your seat belt, okay?",
+  "ru": "Если едем на машине, пристегнись, ладно?",
+  "de": "Wenn wir Auto fahren, schnall dich an, ja?",
+  "ar": "إذا ذهبنا بالسيارة فاربط حزام الأمان، حسنًا؟",
+  "fr": "Si on y va en voiture, attache ta ceinture, d’accord ?",
+  "es": "Si vamos en coche, ponte el cinturón, ¿vale?"
+ },
+ "helmet": {
+  "tr": "Motosiklete binersen kaskını tak, olur mu?",
+  "en": "If you ride a motorcycle, wear your helmet, okay?",
+  "ru": "Если поедешь на мотоцикле, надень шлем, ладно?",
+  "de": "Wenn du Motorrad fährst, setz den Helm auf, ja?",
+  "ar": "إذا ركبت دراجة نارية فارتدِ الخوذة، حسنًا؟",
+  "fr": "Si tu prends une moto, mets ton casque, d’accord ?",
+  "es": "Si vas en moto, ponte el casco, ¿vale?"
+ },
+ "rest": {
+  "tr": "Çok yürüdük. Yorulduysan biraz dinlenelim.",
+  "en": "We walked a lot. If you are tired, let us rest a bit.",
+  "ru": "Мы много прошли. Если устал, отдохнём немного.",
+  "de": "Wir sind viel gelaufen. Wenn du müde bist, machen wir Pause.",
+  "ar": "مشينا كثيرًا. إن تعبت فلنسترح قليلًا.",
+  "fr": "On a beaucoup marché. Si tu es fatigué, faisons une pause.",
+  "es": "Hemos caminado mucho. Si te cansas, descansemos."
+ },
+ "water": {
+  "tr": "Su içmeyi unutma!",
+  "en": "Do not forget to drink water!",
+  "ru": "Не забудь попить воды!",
+  "de": "Vergiss nicht, Wasser zu trinken!",
+  "ar": "لا تنسَ شرب الماء!",
+  "fr": "N’oublie pas de boire de l’eau !",
+  "es": "¡No olvides beber agua!"
+ },
+ "closed": {
+  "tr": "Planındaki bir yer o gün kapalı görünüyor, bir bakalım mı?",
+  "en": "One place in your plan looks closed that day. Shall we check?",
+  "ru": "Одно место из плана в этот день закрыто. Проверим?",
+  "de": "Ein Ort in deinem Plan ist an dem Tag zu. Sollen wir nachsehen?",
+  "ar": "يبدو أن مكانًا في خطتك مغلق ذلك اليوم. هل نتحقق؟",
+  "fr": "Un lieu de ton plan semble fermé ce jour-là. On vérifie ?",
+  "es": "Un lugar de tu plan parece cerrado ese día. ¿Lo miramos?"
+ },
+ "plan": {
+  "tr": "Güzel seçim! Planına ekledim.",
+  "en": "Good choice! I added it to your plan.",
+  "ru": "Хороший выбор! Добавил в план.",
+  "de": "Gute Wahl! Ich habe es in deinen Plan gesetzt.",
+  "ar": "اختيار جميل! أضفته إلى خطتك.",
+  "fr": "Bon choix ! Je l’ai ajouté à ton plan.",
+  "es": "¡Buena elección! Lo añadí a tu plan."
+ },
+ "offline": {
+  "tr": "Şu an internet yok, ama planın ve haritan çalışıyor.",
+  "en": "There is no internet now, but your plan and map work.",
+  "ru": "Сейчас нет интернета, но план и карта работают.",
+  "de": "Gerade kein Internet, aber Plan und Karte funktionieren.",
+  "ar": "لا يوجد إنترنت الآن، لكن خطتك وخريطتك تعملان.",
+  "fr": "Pas d’internet pour l’instant, mais ton plan et ta carte marchent.",
+  "es": "Ahora no hay internet, pero tu plan y tu mapa funcionan."
+ },
+ "pet": {
+  "tr": "Mırr, çok hoşuma gitti!",
+  "en": "Purr, I liked that a lot!",
+  "ru": "Мурр, мне очень понравилось!",
+  "de": "Schnurr, das hat mir gefallen!",
+  "ar": "خرخر، أعجبني ذلك كثيرًا!",
+  "fr": "Ronron, j’ai adoré !",
+  "es": "¡Prrr, me gustó mucho!"
+ },
+ "wake": {
+  "tr": "Uyandım! Devam edelim mi?",
+  "en": "I am awake! Shall we go on?",
+  "ru": "Я проснулся! Идём дальше?",
+  "de": "Ich bin wach! Gehen wir weiter?",
+  "ar": "استيقظت! هل نكمل؟",
+  "fr": "Je suis réveillé ! On continue ?",
+  "es": "¡Ya desperté! ¿Seguimos?"
+ }
+}
