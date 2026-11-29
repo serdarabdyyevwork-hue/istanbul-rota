@@ -403,7 +403,7 @@
   "aiTitle": "Flughäfen: Metro, Havaist, Havabüs",
   "aiShow": "Auf der Karte",
   "aiMetro": "Metro:",
-  "aiM11": "M11 Gayrettepe (Umstieg M2) und Halkalı (Marmaray) – Flughafen Istanbul. Etwa 06:00 bis kurz nach Mitternacht; Zeiten und Preis vorher prüfen.",
+  "aiM11": "M11, alle 15 Minuten (offizielle Zeiten). Ab Gayrettepe (Umstieg M2) 05:58–23:58. Vom Flughafen nach Gayrettepe 06:10–00:21, nach Halkalı (Marmaray) 06:14–00:29. Gayrettepe–Flughafen 31 Min., Halkalı–Flughafen 33 Min. İstanbulkart gilt; der Preis steht nicht auf der offiziellen Seite, an der Sperre prüfen.",
   "aiM4": "M4 Kadıköy – Flughafen Sabiha Gökçen, 06:00–23:59, normaler İstanbulkart-Tarif.",
   "aiTaxi": "Etwa {p} ab Taksim (Schätzung, ohne Maut).",
   "aiCity": "normaler Stadttarif",
@@ -420,7 +420,10 @@
   "aiRideBack": "Am {a} in {l} einsteigen (Bussteig {n}), in {s} aussteigen.",
   "aiSay": "Von {s} mit {l}, etwa {m} Minuten.",
   "aiSayBack": "Vom Flughafen mit {l}, Bussteig {n}, nach {s}, etwa {m} Minuten.",
-  "aiNote": "Zeiten und Preise von den Firmenseiten ({d}), Änderungen möglich. Manche Busse lassen Halte aus; achte auf die Anzeige. Plane Zeit für Stau ein. Havabüs-Halte sind ungefähr."
+  "aiNote": "Zeiten und Preise von den Firmenseiten ({d}), Änderungen möglich. Manche Busse lassen Halte aus; achte auf die Anzeige. Plane Zeit für Stau ein. Havabüs-Halte sind ungefähr.",
+  "aiByMetro": "Mit der Metro",
+  "aiStations": "Alle Stationen",
+  "aiInside": "Die Station ist überdacht mit dem Terminal verbunden: folge den Schildern."
  },
  "content": [
   "Museum",

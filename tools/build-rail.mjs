@@ -154,6 +154,10 @@ function fixM11(o) {
   const gone = l.stations.findIndex((s) => s.n === 'Yeni Havalimanı - 2');
   if (gone >= 0) { l.stations.splice(gone, 1); o.transfers.forEach((t) => { if (t[0] === 'M11' && t[1] > gone) t[1]--; if (t[2] === 'M11' && t[3] > gone) t[3]--; }); }
   l.stations.forEach((s) => { if (names[s.n]) s.n = names[s.n]; });
+  // First and last trains, 15 minute service and minutes from Gayrettepe: tcddtasimacilik.gov.tr/marmaray/tr/gayrettepetrensaatleri, 29.11.2026.
+  // A clear colour of its own: the grey it had looked like a road on the map.
+  l.color = '#AA00FF'; l.hours = { first: '05:58', last: '00:29' };
+  l.mins = [0, 4, 9, 14, 17, 25, 31, 34, 39, 43, 49, 53, 57, 60, 64];
   return o;
 }
 fs.writeFileSync(file, JSON.stringify(fixM11(out)));

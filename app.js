@@ -353,7 +353,7 @@ var UI = {
   aiTitle: { tr: 'Havalimanları: metro, Havaist, Havabüs', en: 'Airports: metro, Havaist, Havabüs' },
   aiShow: { tr: 'Haritada göster', en: 'Show on map' },
   aiMetro: { tr: 'Metro:', en: 'Metro:' },
-  aiM11: { tr: 'M11 Gayrettepe (M2 aktarma) ve Halkalı (Marmaray) – İstanbul Havalimanı. Yaklaşık 06:00’dan gece yarısından az sonraya kadar çalışır; saat ve ücreti yola çıkmadan kontrol et.', en: 'M11 Gayrettepe (change to M2) and Halkalı (Marmaray) – Istanbul Airport. Runs from about 06:00 until shortly after midnight; check times and fare before you go.' },
+  aiM11: { tr: 'M11, 15 dakikada bir (resmî saatler). Gayrettepe’den (M2 aktarma) ilk 05:58, son 23:58. Havalimanından Gayrettepe’ye ilk 06:10, son 00:21; Halkalı’ya (Marmaray) ilk 06:14, son 00:29. Gayrettepe–havalimanı 31 dk, Halkalı–havalimanı 33 dk. İstanbulkart geçer; ücreti resmî sayfada yazmıyor, turnikede kontrol et.', en: 'M11, every 15 minutes (official times). From Gayrettepe (change to M2) first 05:58, last 23:58. From the airport to Gayrettepe first 06:10, last 00:21; to Halkalı (Marmaray) first 06:14, last 00:29. Gayrettepe–airport 31 min, Halkalı–airport 33 min. İstanbulkart is used; the fare is not on the official page, check at the gate.' },
   aiM4: { tr: 'M4 Kadıköy – Sabiha Gökçen Havalimanı, 06:00–23:59, normal İstanbulkart ücreti.', en: 'M4 Kadıköy – Sabiha Gökçen Airport, 06:00–23:59, normal İstanbulkart fare.' },
   aiTaxi: { tr: 'Taksim’den yaklaşık {p} (tahmin, köprü ve otoyol ücreti hariç).', en: 'About {p} from Taksim (estimate, without tolls).' },
   aiCity: { tr: 'şehir içi İstanbulkart ücreti', en: 'normal city fare' },
@@ -371,6 +371,9 @@ var UI = {
   aiSay: { tr: '{s} durağından {l} ile yaklaşık {m} dakika.', en: 'From {s} with {l}, about {m} minutes.' },
   aiSayBack: { tr: 'Havalimanından {l} ile, {n} numaralı perondan, {s} durağına yaklaşık {m} dakika.', en: 'From the airport with {l}, platform {n}, to {s}, about {m} minutes.' },
   aiNote: { tr: 'Saat ve ücretler firmaların kendi sitelerinden alındı ({d}) ve değişebilir. Bazı seferler her ara durağa uğramaz; otobüsün önündeki yazıya bak. Uçuştan önce trafik için pay bırak. Havabüs duraklarının yeri yaklaşıktır.', en: 'Times and fares are from the companies’ own sites ({d}) and may change. Some buses skip some stops; check the sign. Leave extra time for traffic. Havabüs stop positions are approximate.' },
+  aiByMetro: { tr: 'Metro ile git', en: 'Go by metro' },
+  aiStations: { tr: 'Tüm duraklar', en: 'All stations' },
+  aiInside: { tr: 'İstasyon terminale kapalı geçitle bağlı: tabelaları izle.', en: 'The station is joined to the terminal by an indoor passage: follow the signs.' },
   catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider. Ses paketi yoksa kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server. Without the voice pack the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
@@ -856,7 +859,9 @@ function tripSteps(a, p, way) {
   if (way.mode === 'rail') {
     var r = way.rail, rides = r.steps.filter(function (x) { return x.ride; }), first = rides[0], last = rides[rides.length - 1];
     var s0 = railLine(first.line).stations[first.from], s1 = railLine(last.line).stations[last.to];
-    return Promise.all([walkSteps(a, ptOf(s0.c)), walkSteps(ptOf(s1.c), p)]).then(function (w) {
+    // The airport metro stations are joined to the terminal: no street walk there.
+    var inside = function (q) { return [{ kind: 'note', txt: t('aiInside'), at: [q.lng, q.lat] }]; };
+    return Promise.all([airportOf(a) ? inside(a) : walkSteps(a, ptOf(s0.c)), airportOf(p) ? inside(p) : walkSteps(ptOf(s1.c), p)]).then(function (w) {
       var mid = [];
       r.steps.forEach(function (x) {
         if (x.walk) { var u = nodeStation(x.from), v = nodeStation(x.to); mid.push({ kind: 'change', txt: t('railChange', { a: u.n, b: v.n, line: lineLabel(railLine(x.to.split(':')[0])), m: Math.max(10, Math.round(x.m / 10) * 10) }), at: u.c }); return; }
@@ -1284,7 +1289,8 @@ function trackBetween(l, p, q) {
       return { i: bi, d: bd };
     };
     var a = near(p), b = near(q);
-    if (a.d > 0.4 || b.d > 0.4 || a.i === b.i) return;
+    var off = l.id === 'M11' ? 1.2 : 0.4;                                  // one M11 station lies beside the line in the data
+    if (a.d > off || b.d > off || a.i === b.i) return;
     var seg = part.slice(Math.min(a.i, b.i), Math.max(a.i, b.i) + 1), len = 0;
     for (var i = 1; i < seg.length; i++) len += haversineKm({ lat: seg[i - 1][1], lng: seg[i - 1][0] }, { lat: seg[i][1], lng: seg[i][0] });
     if (len > 2.5 * haversineKm({ lat: p[1], lng: p[0] }, { lat: q[1], lng: q[0] }) + 0.3) return;
@@ -1380,15 +1386,27 @@ function airWay(a, b) {
   });
   return best;
 }
+// All stations of an airport metro, with the minutes to the airport.
+function airMetroHtml(id) {
+  if (!RAIL || !railIdx) return '';
+  var l = railLine(id), at = l.stations.map(function (s) { return /Havalimanı$/.test(s.n); }).indexOf(true);
+  return '<details class="wayd"><summary>' + lineBadge(l) + ' <b>' + esc(tx(l.name)) + '</b><span>' + esc(t('aiStations')) + '</span></summary><ol class="rail-steps">' + l.stations.map(function (s, i) {
+    var m = 0, a = Math.min(i, at), b = Math.max(i, at);
+    for (var k = a; k < b; k++) m += railIdx.adj[id + ':' + k].filter(function (e) { return e.to === id + ':' + (k + 1); })[0].w;
+    return '<li class="rstep ride" style="border-left-color:' + esc(l.color) + '"><span>' + (i === at ? '<b>✈ ' + esc(s.n) + '</b>' : esc(s.n) + ' · ' + esc(t('aiMin', { m: Math.round(m) }))) + '</span></li>';
+  }).join('') + '</ol></details>';
+}
 // The airport cards on the transport screen.
 function renderAir() {
   var el = $('air-box'); if (!el || !AIR) return;
+  // Keep what the visitor has opened.
+  var opened = Array.prototype.map.call(el.querySelectorAll('details'), function (x) { return x.open; });
   el.innerHTML = '<h3>' + esc(t('aiTitle')) + '</h3>' + Object.keys(AIR.airports).map(function (k) {
     var ap = AIR.airports[k], pl = DATA.places.filter(function (p) { return p.airport === k; })[0], taxi = DATA.fares.taxi, tk = place('taksim');
     var price = tk ? taxi.start + haversineKm(tk, pl) * DATA.fares.roadFactor * taxi.perKm : 0;
     return '<details class="more"><summary>✈ ' + esc(tx(pl.name)) + '</summary>' +
-      '<div class="actions"><button type="button" class="btn small" data-airgo="' + pl.id + '">' + esc(t('directions')) + '</button><button type="button" class="btn ghost small" data-airopen="' + pl.id + '">' + esc(t('aiShow')) + '</button></div>' +
-      '<p><b>' + esc(t('aiMetro')) + '</b> ' + esc(t(k === 'ist' ? 'aiM11' : 'aiM4')) + '</p><p><b>' + esc(t('wTaxi')) + '</b> ' + esc(t('aiTaxi', { p: money(price) })) + '</p>' +
+      '<div class="actions"><button type="button" class="btn small" data-airgo="' + pl.id + '">' + esc(t('directions')) + '</button><button type="button" class="btn small" data-airmetro="' + pl.id + '">' + esc(t('aiByMetro')) + '</button><button type="button" class="btn ghost small" data-airopen="' + pl.id + '">' + esc(t('aiShow')) + '</button></div>' +
+      '<p><b>' + esc(t('aiMetro')) + '</b> ' + esc(t(k === 'ist' ? 'aiM11' : 'aiM4')) + '</p>' + airMetroHtml(k === 'ist' ? 'M11' : 'M4') + '<p><b>' + esc(t('wTaxi')) + '</b> ' + esc(t('aiTaxi', { p: money(price) })) + '</p>' +
       AIR.lines.filter(function (l) { return l.air === k; }).map(function (l) {
         var next = function (toAir) { return airNext({ line: l, toAir: toAir }, new Date()).join(', '); };
         return '<details class="wayd"><summary><b>' + esc(l.op + ' ' + l.code) + '</b> · ' + esc(l.name) + '<br>' + esc((l.price ? money(l.price) : t('aiCity')) + ' · ' + t('aiMin', { m: l.min })) + '<span>' + esc(t('aiTimes')) + '</span></summary>' +
@@ -1397,7 +1415,10 @@ function renderAir() {
           '<p><b>' + esc(t('aiFrom')) + '</b> ' + (l.peron ? esc(t('aiPlat', { n: l.peron })) + ' · ' : '') + esc(t('aiNext', { t: next(false) })) + '</p>' + (l.back ? '<p class="where">' + esc(l.back.join(' · ')) + '</p>' : '') + '</details>';
       }).join('') + '</details>';
   }).join('') + '<p class="where">' + esc(t('aiNote', { d: fmtDate(AIR.checked) })) + ' ' + Object.keys(AIR.sources).map(function (s) { return '<a target="_blank" rel="noopener" href="' + AIR.sources[s] + '">' + esc(s) + '</a>'; }).join(' · ') + '</p>';
+  Array.prototype.forEach.call(el.querySelectorAll('details'), function (x, i, all) { if (all.length === opened.length && opened[i]) x.open = true; });
   el.onclick = function (e) {
+    var by = e.target.closest('[data-airmetro]');
+    if (by) { plan.modes['me>' + by.getAttribute('data-airmetro')] = 'rail'; savePlan(); openDirections(by.getAttribute('data-airmetro'), 'me'); return; }
     var g = e.target.closest('[data-airgo]'), o = e.target.closest('[data-airopen]');
     if (g) openDirections(g.getAttribute('data-airgo'), 'me'); else if (o) openPlace(o.getAttribute('data-airopen'));
   };
@@ -2759,7 +2780,7 @@ function onAsstKey(e) {
 var RAIL = null, railIdx = null, railSel = { from: '', to: '' }, railResult = null;
 function loadRail() {
   return fetch('data/rail.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { RAIL = d; buildRailIndex(); renderRail(); if (overlaysReady) addRailLayers(); renderPlan(); if (currentTab === 'plan') drawPlan(); })
+    .then(function (d) { RAIL = d; buildRailIndex(); renderRail(); renderAir(); if (overlaysReady) addRailLayers(); renderPlan(); if (currentTab === 'plan') drawPlan(); })
     .catch(function () { RAIL = null; renderRail(); });
 }
 function railLine(id) { return railIdx.lines[id]; }
@@ -2779,6 +2800,7 @@ function buildRailIndex() {
     for (var i = 0; i < l.stations.length - 1; i++) {
       // Far stations take longer (M11 runs fast between its few stops).
       var p0 = l.stations[i].c, p1 = l.stations[i + 1].c, far = haversineKm({ lng: p0[0], lat: p0[1] }, { lng: p1[0], lat: p1[1] }) / (l.id === 'M11' ? 1.15 : 0.7), w = Math.max(hop, Math.round(far * 10) / 10);
+      if (l.mins) w = l.mins[i + 1] - l.mins[i];                          // official minutes
       adj[l.id + ':' + i].push({ to: l.id + ':' + (i + 1), w: w, ride: true });
       if (!l.loop) adj[l.id + ':' + (i + 1)].push({ to: l.id + ':' + i, w: w, ride: true });
     }
@@ -2948,7 +2970,7 @@ function railStepsHtml(r) {
         : '<div class="sign"><b>' + esc(t('railLoop')) + '</b></div>') +
       '<p>' + esc(t('railRide', { from: l.stations[s.from].n, n: n, to: l.stations[s.to].n })) + '</p>' +
       (between.length ? '<details><summary>' + esc(t('railStops', { n: between.length })) + '</summary><p class="where">' + esc(between.join(' · ')) + '</p></details>' : '') +
-      (l.hours ? '<p class="where">' + esc(t('railHours', { f: l.hours.first, l: l.hours.last })) + '</p>' : '') +
+      (l.id === 'M11' ? '<p class="where">' + esc(t('aiM11')) + '</p>' : l.hours ? '<p class="where">' + esc(t('railHours', { f: l.hours.first, l: l.hours.last })) + '</p>' : '') +
       (run === false ? '<p class="warn-line">' + esc(t('railNotNow')) + '</p>' : '') +
       (l.orderComputed ? '<p class="where">' + esc(t('railComputed')) + '</p>' : '') + '</li>';
   });
@@ -3008,6 +3030,11 @@ function addRailLayers() {
   map.addLayer({ id: 'rail-st-label', type: 'symbol', source: 'rail-stations', minzoom: 13.5,
     layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': ['interpolate', ['linear'], ['zoom'], 13.5, 11, 17, 15], 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true },
     paint: { 'text-color': '#1A1A1A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } }, 'route-line');
+  // The airport stations carry their line and name already far out.
+  var airSt = [];
+  RAIL.lines.forEach(function (l) { if (l.id === 'M11' || l.id === 'M4') l.stations.forEach(function (s) { if (/Havalimanı$/.test(s.n)) airSt.push({ type: 'Feature', properties: { n: l.id + ' · ' + s.n, color: l.color }, geometry: { type: 'Point', coordinates: s.c } }); }); });
+  map.addSource('air-st', { type: 'geojson', data: { type: 'FeatureCollection', features: airSt } });
+  map.addLayer({ id: 'air-st', type: 'symbol', source: 'air-st', layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-allow-overlap': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': '#FFFFFF', 'text-halo-width': 2.5 } });
   map.addLayer({ id: 'rail-route-st', type: 'circle', source: 'rail-route', filter: ['==', ['geometry-type'], 'Point'],
     paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } }, 'places');
   if (railResult && railResult.steps) drawRailRoute(railResult);

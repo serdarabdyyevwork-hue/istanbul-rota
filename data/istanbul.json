@@ -4996,9 +4996,12 @@
       {
         "id": "M11",
         "name": "M11 Gayrettepe–İstanbul Havalimanı–Halkalı",
-        "minPerStop": 2,
+        "minPerStop": 4.6,
         "verified": false,
-        "hours": null,
+        "hours": {
+          "first": "05:58",
+          "last": "00:29"
+        },
         "stations": [
           "Gayrettepe",
           "Kağıthane",
@@ -5272,6 +5275,7 @@
         ],
         "departuresToAirport": "38 a day, 03:00 to 22:00"
       }
-    ]
+    ],
+    "m11": "M11 (TCDD, official timetable): every 15 minutes. Gayrettepe first 05:58 last 23:58; from the airport to Gayrettepe first 06:10 last 00:21, to Halkali first 06:14 last 00:29. Gayrettepe-airport 31 min, Halkali-airport 33 min. The fare is not published on the official page."
   }
 }
