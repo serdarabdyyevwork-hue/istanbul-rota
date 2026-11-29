@@ -342,6 +342,13 @@ var UI = {
   tsFrom: { tr: 'Çizgi, sana en yakın bilinen noktadan başlar (tam konumun gönderilmedi).', en: 'The line starts at the closest known point (your exact position was not sent).' },
   tsEnd: { tr: 'Vardın: {p}', en: 'You have arrived: {p}' },
   wtSafe: { tr: '"Düz ve rahat" yol az yokuşlu, merdivensiz, adı olan canlı sokakları ve gece ana caddeleri öne alır. Sokak suç verisi yoktur; gece dikkatli ol. Metro derinliği yürüyen merdiven sayısından tahmin edilir.', en: 'The "flat and easy" way prefers gentle, named, lively streets without stairs, and main streets at night. There is no street crime data; take care at night. How deep a metro is, is estimated from its escalators.' },
+  cgGoX: { tr: '{p} için yolu haritada çizdim.', en: 'I drew the way to {p} on the map.' },
+  cgWhich: { tr: 'Hangisini demek istedin?', en: 'Which one do you mean?' },
+  cgDid: { tr: 'Şunu mu demek istedin: {p}?', en: 'Did you mean {p}?' },
+  cgTaxiQ: { tr: 'Şuraya mı gidelim: {p}? Yoksa taksiyle mi gitmek istiyorsun?', en: 'Did you mean {p}, or would you like to go by taxi?' },
+  cgOther0: { tr: 'Başka bir yer', en: 'Another place' },
+  cgSay: { tr: 'Gitmek istediğin yeri söyle veya yaz.', en: 'Say or type where you want to go.' },
+  cgNoPlace: { tr: 'Bu yeri İstanbul haritamda bulamadım. Adını yavaşça söyler misin ya da yazar mısın?', en: 'I could not find this place on my Istanbul map. Could you say it slowly or type it?' },
   catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider. Ses paketi yoksa kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server. Without the voice pack the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
@@ -487,7 +494,14 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '
 function num(n, d) { return Number(n).toLocaleString(locale(), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
 function money(n) { return num(Math.round(n)) + ' TL'; }
 function fmtDate(iso) { var p = iso.split('-'); return lang === 'en' ? iso : p[2] + '.' + p[1] + '.' + p[0]; }
-function place(id) { return DATA.places.filter(function (p) { return p.id === id; })[0]; }
+// Goals outside the app's own list (a quarter, a hospital, a restaurant ...) live only while the app is open.
+var EXTRA = {};
+function extraPlace(h) {
+  var id = 'x-' + Math.round(h.lng * 1e4) + '-' + Math.round(h.lat * 1e4);
+  EXTRA[id] = { id: id, extra: true, cat: 'semt', district: h.lat < 40.925 && h.lng > 28.95 && h.lng < 29.15 ? 'Adalar' : '', lng: h.lng, lat: h.lat, name: { tr: h.name, en: h.name }, note: { tr: '', en: '' }, fees: [] };
+  return id;
+}
+function place(id) { return DATA.places.filter(function (p) { return p.id === id; })[0] || EXTRA[id]; }
 function market(id) { return DATA.markets.filter(function (m) { return m.id === id; })[0]; }
 function haversineKm(a, b) {
   var R = 6371, r = function (x) { return x * Math.PI / 180; };
@@ -725,7 +739,7 @@ function openDirections(id, from) {
   showView('yer');
   if ($('sheet').dataset.size === 'peek') setSheet('half');
   $('dir-from').value = dirFrom;
-  $('dir-back').addEventListener('click', function () { clearRailRoute(); openPlace(id); });
+  $('dir-back').addEventListener('click', function () { clearRailRoute(); if (p.extra) showView(currentTab); else openPlace(id); });
   $('dir-from').addEventListener('change', function () { dirFrom = $('dir-from').value; computeDirections(p); });
   computeDirections(p);
 }
@@ -792,9 +806,11 @@ function guideTo(id, mode, pref) {
         var way = chosenWay(a, p), rail = opts.filter(function (o) { return o.mode === 'rail'; })[0];
         // Comfort first: a steep walk or stairs is not suggested when a train does nearly the same.
         if (!mode && way.mode === 'walk' && walkPref() === 'easy' && w[0] && (w[0].up > 25 || w[0].stairs > 10) && rail && rail.min <= way.min + 10) { plan.modes[key] = 'rail'; way = rail; }
-        plan.stops = [id].concat(plan.stops.filter(function (x) { return x !== id; }));
-        if (!was) plan.start = 'now';
-        planChanged();
+        if (!p.extra) {
+          plan.stops = [id].concat(plan.stops.filter(function (x) { return x !== id; }));
+          if (!was) plan.start = 'now';
+          planChanged();
+        }
         guide = { id: id, way: way, line: null, at: Date.now(), steps: [], told: 0 };
         var g = guide;
         return drawGuide(a).then(function () { return tripSteps(a, p, way); }).then(function (steps) {
@@ -910,6 +926,7 @@ function guideMoved(p) {
 }
 // Three short spoken pieces about a place (server, made once per place and language), kept on the phone.
 function storyOf(id) {
+  if (place(id).extra) return Promise.resolve([]);
   var key = 'rota-story-1-' + lang + '-' + id, kept = null;
   try { kept = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
   if (kept) return Promise.resolve(kept);

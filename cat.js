@@ -397,7 +397,7 @@
   function add(cls, text) { var p = document.createElement('p'); p.className = cls; p.dir = 'auto'; p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); return p; }
   function status(k) { var s = panel.querySelector('.cp-st'); if (s) s.textContent = k ? t(k) : ''; }
   function open(place0) {
-    about = place0 || null; hush(); warm(); panel.classList.remove('mini'); bubble.hidden = true; purr(false);
+    about = place0 || null; hush(); warm(); if (window.RotaNames) RotaNames.load(); panel.classList.remove('mini'); bubble.hidden = true; purr(false);
     panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
       '<div class="cp-log" aria-live="polite"></div><div class="cp-chips"></div><small class="cp-st"></small><div class="cp-pack" hidden></div>' +
       '<form><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><button class="btn small cp-send">' + esc(t('catSendBtn')) + ' ➤</button></form>';
@@ -417,18 +417,27 @@
   // Writes down what is said until the visitor presses Send: pauses do not end it. Phones stop listening at every pause,
   // so it is started again and goes on after the words already there; 40 seconds of silence switch it off.
   var QUIET = 40000;
+  function best(res) {
+    if (!res.isFinal || res.length < 2) return res[0].transcript;
+    if (!res.rota) {
+      var top = res[0].transcript, score = -1;
+      for (var i = 0; i < res.length; i++) { var h = heard(res[i].transcript), s = h.best && !h.mode ? h.best.q - i * 0.02 : 0; if (s > score + 0.05) { score = s; top = res[i].transcript; } }
+      res.rota = top;
+    }
+    return res.rota;
+  }
   function listen() {
     if (rec || waiting || panel.hidden) return;
     if (typeof SpeechRec === 'undefined' || !SpeechRec) { note(t('catNoMic')); panel.querySelector('input').focus(); return; }
-    var b = panel.querySelector('.cp-mic'), input = panel.querySelector('input'), heard = Date.now(), quick = 0;
+    var b = panel.querySelector('.cp-mic'), input = panel.querySelector('input'), heardAt = Date.now(), quick = 0;
     (function cycle() {
       var r = new SpeechRec(), base = input.value.trim(), began = Date.now(), stop = false;
-      r.lang = SPEECH_LANG[lang] || 'tr-TR'; r.interimResults = true; r.maxAlternatives = 1;
+      r.lang = SPEECH_LANG[lang] || 'tr-TR'; r.interimResults = true; r.maxAlternatives = 5;
       r.continuous = !/android/i.test(navigator.userAgent);        // Android repeats words in this mode
       r.onresult = function (e) {
         if (rec !== r) return;
-        var said = ''; for (var i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
-        heard = Date.now(); quick = 0;
+        var said = ''; for (var i = 0; i < e.results.length; i++) said += best(e.results[i]);
+        heardAt = Date.now(); quick = 0;
         input.value = ((base ? base + ' ' : '') + said.trim()).slice(0, 400); input.scrollLeft = input.scrollWidth;
         status('catSend');
       };
@@ -439,7 +448,7 @@
       r.onend = function () {
         if (rec !== r) return;
         if (Date.now() - began < 700) quick++;
-        if (!stop && quick < 4 && !panel.hidden && Date.now() - heard < QUIET) { setTimeout(function () { if (rec === r) cycle(); }, 150); return; }
+        if (!stop && quick < 4 && !panel.hidden && Date.now() - heardAt < QUIET) { setTimeout(function () { if (rec === r) cycle(); }, 150); return; }
         stopMic(); status(input.value.trim() ? 'catSend' : 'catHint');
       };
       rec = r; b.classList.add('on'); set('listen'); status(base ? 'catSend' : 'catListening');
@@ -456,15 +465,17 @@
     text = (text || '').trim(); if (!text || waiting) return;
     add('me', text); chips();
     // "Take me to ..." with a place the app knows needs no AI: faster, and it works without internet.
-    var id = wantsPlace(text);
-    if (id) { asst.msgs.push({ role: 'user', text: text }); go(id, wantsMode(text), wantsPref(text)); return; }
+    var w = wantsPlace(text);
+    if (w) { asst.msgs.push({ role: 'user', text: text }); if (w.id) go(w.id, wantsMode(w.rest), wantsPref(w.rest)); else whichOne(w); return; }
     // While a route is on the map, "by taxi" or "without hills" changes it.
-    if (guide && text.length < 70 && (wantsMode(text) || wantsPref(text))) { asst.msgs.push({ role: 'user', text: text }); go(guide.id, wantsMode(text) || (wantsPref(text) ? 'walk' : guide.way.mode), wantsPref(text), true); return; }
+    var h0 = guide && text.length < 70 && (wantsMode(text) || wantsPref(text)) ? heard(text) : null;
+    if (h0 && (!h0.best || h0.mode)) { asst.msgs.push({ role: 'user', text: text }); go(guide.id, wantsMode(text) || (wantsPref(text) ? 'walk' : guide.way.mode), wantsPref(text), true); return; }
     if (asstState() !== 'ready') { add('', line('offline')); playLine(line('offline')); return; }
     waiting = true; set('think'); status('catThinking');
     // Two questions too close together: the second one waits instead of failing.
     setTimeout(function () { send(text); }, Math.max(0, ASSIST_COOLDOWN_MS - (Date.now() - asst.last)));
   }
+  function lastSaid() { var s = (asst.msgs.filter(function (m) { return m.role === 'user'; }).slice(-1)[0] || {}).text || ''; return heard(s).rest; }
   function again() { if (!panel.hidden && !rec && !panel.classList.contains('mini')) listen(); }
   // While the route is shown the panel is small; talking makes it big again.
   function grow() { panel.classList.remove('mini'); chips(); hush(); listen(); placePanel(); }
@@ -474,10 +485,11 @@
     asst.msgs.push({ role: 'user', text: q });
     var history = asst.msgs.filter(function (m) { return m.role === 'user' || m.role === 'assistant'; }).slice(-8).map(function (m) { return { role: m.role, content: m.text }; });
     // Spoken answers must be short.
-    history[history.length - 1] = { role: 'user', content: (q.slice(0, 500) + ' (' + t('catShort') + ')').slice(0, 590) };
+    var known = heard(text), named = known.best && known.sure && known.best.kind <= 2 && known.best.q > 1.05 ? known.best : null;
+    history[history.length - 1] = { role: 'user', content: (q.slice(0, 440) + (named ? ' [' + named.name + (named.id ? ' = ' + named.id : '') + ']' : '') + ' (' + t('catShort') + ')').slice(0, 590) };
     var all = '', spoken = 0, bub = null, voice = null, acts = [], mine = talkTurn, live = pack.state === 'ready' && prefs.sound;
     var wait = setTimeout(function () { if (waiting && !all && mine === talkTurn && !panel.hidden) fill('hmm'); }, 350);
-    function done() { acts.forEach(run); if (!acts.some(function (a) { return a.act === 'guide_to'; })) again(); }
+    function done() { acts.forEach(run); if (!acts.length && named && !panel.hidden) chips([[t('cgTake', { p: named.id ? tx(place(named.id).name) : named.name }), function () { go(idOf(named)); }]]); if (!acts.some(function (a) { return a.act === 'guide_to'; })) again(); }
     // Complete sentences go to the voice while the rest is still being written.
     function flush(last) {
       if (!live || panel.hidden) return;
@@ -496,6 +508,7 @@
     }).then(function () {
       clearTimeout(wait); waiting = false;
       var g = acts.filter(function (a) { return a.act === 'guide_to' && place(a.input.place_id); })[0], a = all.trim();
+      if (acts.some(function (z) { return z.act === 'guide_to' && !place(z.input.place_id); })) g = null;
       asst.msgs.push({ role: 'assistant', text: a || (g ? t('cgGo', { p: tx(place(g.input.place_id).name) }) : '…') });
       if (panel.hidden) { set(''); status(''); return; }
       if (!a) { if (!filler) set(''); status(''); done(); return; }
@@ -506,30 +519,49 @@
   }
   // What the answer asked the app to do.
   function run(a) {
+    if (a.act === 'guide_to' && !place(a.input.place_id)) {
+      // A place outside the app's list: looked up among all Istanbul names.
+      var h = a.input.place_name ? heard(a.input.place_name) : { best: null }, said0 = lastSaid();
+      if (!h.best) { note(t('cgNoPlace')); speakFree(t('cgNoPlace'), again); }
+      else if (h.sure) go(idOf(h.best), a.input.way || wantsMode(said0), wantsPref(said0)); else whichOne(h);
+      return;
+    }
     var ids = (a.input && (a.input.place_ids || [a.input.place_id]) || []).filter(function (x) { return typeof x === 'string' && place(x); });
     if (!ids.length) return;
-    if (a.act === 'guide_to') { var said = (asst.msgs.filter(function (m) { return m.role === 'user'; }).slice(-1)[0] || {}).text || ''; go(ids[0], a.input.way || wantsMode(said), wantsPref(said)); }
+    if (a.act === 'guide_to') { var said = lastSaid(); go(ids[0], a.input.way || wantsMode(said), wantsPref(said)); }
     else if (a.act === 'offer_places') chips(ids.slice(0, 3).map(function (id) { return [t('cgTake', { p: tx(place(id).name) }), function () { go(id); }]; }));
     else if (a.act === 'add_to_plan') { ids.forEach(function (id) { if (!inPlan(id)) plan.stops.push(id); }); planChanged(); note(t('cgAdded', { p: ids.map(function (id) { return tx(place(id).name); }).join(', ') })); }
   }
   // ---------- Leading the way ----------
   // "Take me to X" in the app's languages, and exactly one place of the app fits: its id, else ''.
-  var GO = /g[oö]t[uü]r|yol tarif|nas[ıi]l gid|rota (c|ç)iz|rotay[ıi] (c|ç)iz|take me|bring me|lead me|guide me|directions? to|how (do|can) i get|how to get|navigate|отвези|проведи|веди меня|как (до|про)|маршрут|bring mich|f[uü]hr mich|wie komme ich|emm[eè]ne|am[eè]ne-moi|comment aller|itin[eé]raire|ll[eé]vame|c[oó]mo (llego|ir|voy)|خذني|اوصلني|أوصلني|كيف (أصل|اصل|أذهب|اذهب)/i;
+  var GO = /g[oö]t[uü]r|yol tarif|nas[ıi]l gid|rota (c|ç)iz|rotay[ıi] (c|ç)iz|take me|bring me|lead me|guide me|directions? to|how (do|can) i get|how to get|navigate|отвези|проведи|веди меня|как (до|про)|маршрут|bring mich|f[uü]hr mich|wie komme ich|emm[eè]ne|am[eè]ne-moi|comment aller|itin[eé]raire|ll[eé]vame|c[oó]mo (llego|ir|voy)|gitmek istiyorum|gidelim|gideyim|want to go|go to|хочу (поехать|пойти|в )|поехали|möchte (nach|zu)|will (nach|zu)|veux aller|quiero ir|أريد الذهاب|اريد الذهاب|خذني|اوصلني|أوصلني|كيف (أصل|اصل|أذهب|اذهب)/i;
   function plainText(s) { return String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+  // Istanbul names in any language (names.js): the app's own places, quarters, stations, hospitals, hotels, restaurants ...
+  function ownNames() {
+    if (ownNames.l === lang && ownNames.v) return ownNames.v;
+    var df = {}, toks = function (p) { return [p.name.tr, p.name.en].map(function (n) { return RotaNames.key(n).split(' ')[0]; }).filter(function (w, i, a) { return w.length >= 4 && a.indexOf(w) === i; }); };
+    DATA.places.forEach(function (p) { RotaNames.key(p.name.tr + ' ' + p.name.en).split(' ').filter(function (w, i, a) { return a.indexOf(w) === i; }).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+    var v = DATA.places.map(function (p) { return { id: p.id, name: p.name.tr, lng: p.lng, lat: p.lat, also: [p.name.en, tx(p.name)].concat(toks(p).filter(function (w) { return df[w] === 1; })) }; });
+    if (RAIL) RAIL.lines.forEach(function (l) { l.stations.forEach(function (s) { v.push({ name: s.n, kind: 1, lng: s.c[0], lat: s.c[1], also: [] }); }); });
+    ownNames.l = lang; ownNames.v = RAIL ? v : null;
+    return v;
+  }
+  function heard(text) { return window.RotaNames ? RotaNames.find(text, { own: ownNames(), near: myPos }) : { best: null, list: [], rest: text }; }
+  function idOf(h) { return h.id || extraPlace(h); }
+  function saysGo(text) { return GO.test(text) && !/istemiyorum|götürme|don't|do not|не надо/i.test(text); }
+  // What was said names a place and a wish to go there: {id} when it is clear, {list} when it must be asked, else null.
   function wantsPlace(text) {
-    if (!GO.test(text) || /istemiyorum|götürme|don't|do not|не надо/i.test(text)) return '';
-    var words = plainText(text).split(' '), names = {}, df = {};
-    DATA.places.forEach(function (p) {
-      var own = {}; (plainText(tx(p.name)) + ' ' + plainText(p.name.tr) + ' ' + plainText(p.name.en)).split(' ').forEach(function (w) { if (w.length >= 4) own[w] = 1; });
-      names[p.id] = Object.keys(own); names[p.id].forEach(function (w) { df[w] = (df[w] || 0) + 1; });
-    });
-    var found = DATA.places.map(function (p) {
-      var s = 0, own = false;
-      names[p.id].forEach(function (w) { if (words.some(function (x) { return x.indexOf(w) === 0; })) { s += 1 / df[w]; if (df[w] === 1) own = true; } });
-      return { id: p.id, s: s, own: own };
-    }).filter(function (x) { return x.own; }).sort(function (x, y) { return y.s - x.s; });
-    if (!found.length) return about && text.length < 40 ? about.id : '';
-    return found.length === 1 || found[0].s > found[1].s * 1.4 ? found[0].id : '';
+    if (!saysGo(text)) return null;
+    var h = heard(text);
+    if (!h.best) return about && text.length < 40 ? { id: about.id, rest: text } : null;
+    return h.sure ? { id: idOf(h.best), rest: h.rest } : { list: h.list, mode: h.mode, rest: h.rest };
+  }
+  function whichOne(h) {
+    goTurn++; status('');
+    var q = t(h.mode ? 'cgTaxiQ' : h.list.length > 1 ? 'cgWhich' : 'cgDid', { p: h.list[0].name });
+    add('', q); asst.msgs.push({ role: 'assistant', text: q });
+    chips(h.list.map(function (x) { return [x.name + (myPos && h.list.length > 1 ? ' · ' + dist(haversineKm(myPos, x)) : ''), function () { go(idOf(x), h.mode ? undefined : wantsMode(h.rest), wantsPref(h.rest)); }]; }).concat([[t('cgOther0'), function () { note(t('cgSay')); listen(); }]]));
+    speakFree(q);
   }
   function dist(km) { return km < 1 ? t('cgM', { n: num(Math.round(km * 20) * 50) }) : t('cgK', { n: num(km, 1) }); }
   function walkText(w) {
@@ -555,9 +587,10 @@
   }
   // What was said about the way: "by taxi", "without hills", "the shortest".
   function wantsMode(text) {
-    var s = plainText(text);
-    return /taksi|taxi|такси|تاكسي/.test(s) ? 'taxi' : /araba|aracim|otomobil|by car|drive|машин|auto\b|mit dem auto|voiture|coche|سيارة/.test(s) ? 'car' : /motor|scooter|мото/.test(s) ? 'moto'
-      : /metro|tramvay|marmaray|tren|subway|train|метро|bahn|métro|مترو/.test(s) ? 'rail' : /otobus|minibus|dolmus|\bbus\b|автобус|autobus|حافلة/.test(s) ? 'bus' : /yuru|yaya|walk|on foot|пешк|zu fuss|zu fuß|a pied|a pie\b|سيرا|مشي/.test(s) ? 'walk' : undefined;
+    var s = ' ' + plainText(text) + ' ';
+    // Whole words: "taksi" must not be found inside "Taksim".
+    return / (taksi(yle|ye|den|de|ci|nin|yi)?|taxis?|cab|такси|تاكسي) /.test(s) ? 'taxi' : / (araba(yla|m|mla|ile)?|otomobil\S*|car|drive|driving|машин\S*|auto|voiture|coche|سيارة|بالسيارة) /.test(s) ? 'car' : / (motor(la|um|umla|siklet\S*)?|scooter|motorbike|мото\S*) /.test(s) ? 'moto'
+      : / (metro(yla|ya|dan|su)?|tramvay\S*|tram|marmaray\S*|tren(le)?|subway|train|метро|трамва\S*|bahn|zug|مترو|بالمترو) /.test(s) ? 'rail' : / (otobus\S*|minibus\S*|dolmus\S*|bus|автобус\S*|autobus|حافلة|بالحافلة) /.test(s) ? 'bus' : / (yuru\S*|yaya|walk(ing)?|on foot|пешком|zu fuss|zu fuß|a pied|a pie|سيرا|مشيا) /.test(s) ? 'walk' : undefined;
   }
   function wantsPref(text) {
     var s = plainText(text);
@@ -595,14 +628,14 @@
       log().innerHTML = '';
       if (ask0) {
         // First the choice: the suggested way is already on the map.
-        text = t('cgGo', { p: tx(p.name) }) + ' ' + t('cgBest', { w: t('cgOpt', { w: t(WAY_NAMES[r.way.mode]), m: r.way.min }) }) + ' ' + t('cgHow', { l: r.opts.filter(function (o) { return o.mode !== r.way.mode; }).slice(0, 4).map(function (o) { return t('cgOpt', { w: t(WAY_NAMES[o.mode]), m: o.min }); }).join(', ') });
+        text = t(p.extra ? 'cgGoX' : 'cgGo', { p: tx(p.name) }) + ' ' + t('cgBest', { w: t('cgOpt', { w: t(WAY_NAMES[r.way.mode]), m: r.way.min }) }) + ' ' + t('cgHow', { l: r.opts.filter(function (o) { return o.mode !== r.way.mode; }).slice(0, 4).map(function (o) { return t('cgOpt', { w: t(WAY_NAMES[o.mode]), m: o.min }); }).join(', ') });
         add('', text); showSteps(r.steps); log().scrollTop = 0;
         chips([[t('cgOk', { w: t(WAY_NAMES[r.way.mode]) }), function () { go(id, r.way.mode, undefined, true); }]].concat(wayChips(id, r, r.way.mode)));
       } else {
-        text = t('cgGo', { p: tx(p.name) }) + ' ' + wayText(r) + ' ' + t(near ? 'cgAsk2' : 'cgAsk', { p: near ? tx(near.name) : '' });
+        text = t(p.extra ? 'cgGoX' : 'cgGo', { p: tx(p.name) }) + ' ' + wayText(r) + ' ' + t(near ? 'cgAsk2' : 'cgAsk', { p: near ? tx(near.name) : '' });
         add('', text); showSteps(r.steps); log().scrollTop = 0;
         chips([[t('cgStart'), function () { begin(id); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]
-          .concat(near ? [['+ ' + tx(near.name), function () { plan.stops.splice(1, 0, near.id); planChanged(); note(t('cgAdded', { p: tx(near.name) })); chips([[t('cgStart'), function () { begin(id); }]]); }]] : [])
+          .concat(near ? [['+ ' + tx(near.name), function () { plan.stops.splice(p.extra ? 0 : 1, 0, near.id); planChanged(); note(t('cgAdded', { p: tx(near.name) })); chips([[t('cgStart'), function () { begin(id); }]]); }]] : [])
           .concat(r.opts.length > 1 ? [[t('cgWays'), function () { chips(wayChips(id, r)); }]] : []).concat([[t('catMic'), grow]]));
       }
       asst.msgs.push({ role: 'assistant', text: text });
@@ -612,10 +645,10 @@
     }, function (e) {
       if (mine !== goTurn) return;
       status(''); if (panel.hidden) return;
-      var msg = t(e.message === 'far' ? 'cgFar' : 'cgNoPos'); add('', msg);
+      var msg = t(e.message === 'far' ? 'cgFar' : 'cgNoPos'); if (p.extra) msg = msg.split('. ').slice(0, e.message === 'far' ? 1 : 2).join('. ').replace(/\.?$/, '.'); add('', msg);
       if (e.message !== 'far' && e.message !== 'nopos') console.warn('guide', e);
       chips([[t('cgRetry'), function () { go(id, mode, pref, picked); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]);
-      if (!inPlan(id)) { plan.stops.push(id); planChanged(); }
+      if (!inPlan(id) && !p.extra) { plan.stops.push(id); planChanged(); }
       speakFree(msg);
     });
   }

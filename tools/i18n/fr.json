@@ -391,7 +391,14 @@
   "tsTaxi": "Montre au chauffeur : {p}",
   "tsFrom": "La ligne part du point connu le plus proche (ta position exacte n’a pas été envoyée).",
   "tsEnd": "Arrivé : {p}",
-  "wtSafe": "« Plat et facile » préfère les rues animées, douces, sans escaliers, et les grands axes la nuit. Pas de données sur la criminalité ; prudence la nuit. La profondeur du métro est estimée d’après les escalators."
+  "wtSafe": "« Plat et facile » préfère les rues animées, douces, sans escaliers, et les grands axes la nuit. Pas de données sur la criminalité ; prudence la nuit. La profondeur du métro est estimée d’après les escalators.",
+  "cgGoX": "J’ai tracé le chemin vers {p} sur la carte.",
+  "cgWhich": "Lequel veux-tu dire ?",
+  "cgDid": "Tu voulais dire {p} ?",
+  "cgTaxiQ": "Tu voulais dire {p}, ou veux-tu prendre un taxi ?",
+  "cgOther0": "Un autre lieu",
+  "cgSay": "Dis ou écris où tu veux aller.",
+  "cgNoPlace": "Je ne trouve pas ce lieu sur ma carte d’Istanbul. Dis-le lentement ou écris-le."
  },
  "content": [
   "Musée",
