@@ -327,7 +327,8 @@
   "catSetH": "Gato guía",
   "catShow": "Mostrar en el mapa",
   "catSound": "Hablar en voz alta",
-  "catTip": "Toca: hablar. Mantén: duerme. Acaricia: ronronea. Su voz es generada por IA; tu voz va al servicio del teléfono y tu pregunta a nuestro servidor de IA."
+  "catTip": "Toca: hablar. Mantén: duerme. Acaricia: ronronea. Su voz es generada por IA. Tu voz va al servicio del teléfono, tu pregunta a nuestro servidor de IA y la respuesta del gato puede ir a Google para leerse.",
+  "catNoVoice": "Este dispositivo no tiene voz para este idioma y la voz del servidor está apagada; solo puedo escribir."
  },
  "content": [
   "Museo",

@@ -72,6 +72,17 @@ npx wrangler secret put ORS_KEY
 npx wrangler secret put GOOGLE_TTS_KEY
 ```
 
+### Kedinin sesi: Gemini (serbest cevaplar için)
+
+1. https://aistudio.google.com/apikey adresinde Google hesabınla anahtar oluştur. Kart isterse dur.
+2. Bu klasörde çalıştır ve anahtarı sorulan yere yapıştır (sohbete yazma):
+
+```powershell
+npx.cmd wrangler secret put GEMINI_API_KEY
+```
+
+Ücretsiz katmanın kuralları (29.11.2026): AEA, Birleşik Krallık ve İsviçre'deki kullanıcılara sunulamaz (sunucu bunu engeller, orada telefonun sesi kullanılır); Google gönderilen metni ürünlerini geliştirmek için kullanabilir; uygulama 18 yaş altına yönelik olmamalı. Ücretli katmana geçersen `wrangler.toml` içine `GEMINI_PAID = "1"` ekle.
+
 ### C. Yeni sunucu kodunu yükle
 
 ```powershell

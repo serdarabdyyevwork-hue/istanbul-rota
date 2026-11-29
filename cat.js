@@ -155,13 +155,43 @@
     set('talk');
     if (p && p.catch) p.catch(function () { setTimeout(done, 1400); });       // sound is blocked until the first tap
   }
-  // Free text: the phone's own voice in this language, a little higher and softer.
+  // Free text: first our server's voice (the same on every device), else the phone's own.
+  var serverOff = 0, SILENT1 = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  // Phones allow sound only after it was started inside a tap: do that once, silently, when the talk opens.
+  function unlock() {
+    if (!prefs.sound) return;
+    if (!audio) audio = new Audio();
+    try { audio.onended = audio.onerror = null; audio.src = SILENT1; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    if ('speechSynthesis' in window) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
+  }
   function speakFree(text, then) {
+    if (!prefs.sound) { if (then) then(); return; }
+    if (!ASSIST_URL || !navigator.onLine || Date.now() < serverOff) { speakPhone(text, then); return; }
+    var turn = ++talkTurn, plain = text.replace(/[*_#`]/g, '').slice(0, 690);
+    set('think'); status('catThinking');
+    serverPost('/tts', { l: lang, t: plain, cat: true }, 25000).then(function (r) { return r.blob(); }).then(function (b) {
+      if (turn !== talkTurn) return;
+      status('');
+      var url = URL.createObjectURL(b), done = function () { URL.revokeObjectURL(url); if (turn !== talkTurn) return; if (mood === 'talk') set(''); if (then) then(); };
+      if (!audio) audio = new Audio();
+      audio.src = url; audio.onended = done; audio.onerror = function () { if (turn === talkTurn) speakPhone(text, then); };
+      set('talk');
+      return audio.play().catch(function () { if (turn === talkTurn) speakPhone(text, then); });
+    }).catch(function (e) {
+      // Not set up, not allowed here, or too many requests: use the phone's voice for a while.
+      serverOff = Date.now() + (e.status === 503 || e.status === 451 ? 1800000 : 60000);
+      if (turn !== talkTurn) return;
+      set(''); status(''); speakPhone(text, then);
+    });
+  }
+  // The phone's own voice in this language, a little higher and softer.
+  function speakPhone(text, then) {
     var turn = ++talkTurn, done = function () { if (turn !== talkTurn) return; if (mood === 'talk') set(''); if (then) then(); };
     if (!prefs.sound || !('speechSynthesis' in window)) { done(); return; }
     if (!VOICES.length) loadVoices();
     var v = pickVoice(lang);
-    if (!v && VOICES.length) { note(t('noVoiceLang', { l: lang === 'tr' ? 'Türkçe' : langName(lang) })); done(); return; }
+    // Only voices of other languages: reading would come out with a foreign accent. Say why it is silent.
+    if (!v && VOICES.length) { if (mood === 'think') set(''); if (!panel.hidden && once('novoice', 600000)) note(t('catNoVoice')); done(); return; }
     speechSynthesis.cancel(); set('talk');
     // Long texts are cut into sentences: some phones stop in the middle of a long one.
     var parts = text.replace(/[*_#`]/g, '').match(/[^.!?\n…]+[.!?…]*\s*/g) || [text], i = 0;
@@ -218,7 +248,7 @@
     panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
       '<div class="cp-log" aria-live="polite"></div><small class="cp-st"></small>' +
       '<form><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button class="btn small" aria-label="→">➤</button></form>';
-    panel.hidden = false; box.hidden = false;
+    panel.hidden = false; box.hidden = false; unlock();
     panel.querySelector('.cp-x').addEventListener('click', close);
     panel.querySelector('.cp-mic').addEventListener('click', function () { if (rec) stopMic(); else { hush(); loops = 0; listen(); } });
     panel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var i = panel.querySelector('input'); var v = i.value; i.value = ''; stopMic(); hush(); ask(v); });

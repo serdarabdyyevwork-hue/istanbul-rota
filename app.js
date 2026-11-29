@@ -278,7 +278,8 @@ var UI = {
   catSetH: { tr: 'Rehber kedi', en: 'Guide cat' },
   catShow: { tr: 'Haritada görünsün', en: 'Show on the map' },
   catSound: { tr: 'Sesli konuşsun', en: 'Speak aloud' },
-  catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi; konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated; your speech goes to your phone’s speech service and your question to our AI server.' },
+  catNoVoice: { tr: 'Bu cihazda bu dilin sesi yok ve sunucu sesi şu an kapalı; bu yüzden yalnızca yazıyorum.', en: 'This device has no voice for this language and the server voice is off now, so I can only write.' },
+  catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza, kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server, and the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
   sfFrom: { tr: 'Nerenin yakınında?', en: 'Near which place?' },
@@ -2065,9 +2066,9 @@ function say(text, code, keep) {
   }).catch(fallback);
 }
 // A plain POST to the app's server; an answer other than 200 becomes an error with its status.
-function serverPost(path, body) {
+function serverPost(path, body, ms) {
   var ctrl = window.AbortController ? new AbortController() : null;
-  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 12000);
   var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
   if (dev) headers['X-Device'] = dev;
   return fetch(ASSIST_URL.replace(/\/$/, '') + path, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })

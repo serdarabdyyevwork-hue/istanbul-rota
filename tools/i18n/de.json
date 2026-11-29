@@ -327,7 +327,8 @@
   "catSetH": "Reisekatze",
   "catShow": "Auf der Karte zeigen",
   "catSound": "Laut sprechen",
-  "catTip": "Tippen: sprechen. Halten: sie schläft. Streicheln: sie schnurrt. Die Stimme ist KI-erzeugt; deine Sprache geht an den Sprachdienst des Telefons, deine Frage an unseren KI-Server."
+  "catTip": "Tippen: sprechen. Halten: sie schläft. Streicheln: sie schnurrt. Die Stimme ist KI-erzeugt. Deine Sprache geht an den Sprachdienst des Telefons, deine Frage an unseren KI-Server, die Antwort der Katze evtl. zum Vorlesen an Google.",
+  "catNoVoice": "Dieses Gerät hat keine Stimme für diese Sprache und die Serverstimme ist gerade aus; darum schreibe ich nur."
  },
  "content": [
   "Museum",

@@ -283,5 +283,30 @@ await test('too many new texts answer 429', async () => {
   assert.equal((await handle(say('tr', 'a'), { ...env, GOOGLE_TTS_KEY: 'k', GET_LIMITER: deny }, null)).status, 429);
 });
 
+await test('the cat: Gemini reads its answers; nothing is stored; the key is in a header', async () => {
+  const wav = () => new Response(JSON.stringify({ steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'audio', data: btoa('RIFFwav') }] }] }));
+  const e4 = { ...speechEnv(), GEMINI_API_KEY: 'g', GOOGLE_TTS_KEY: undefined };
+  await withFetch(wav, async (calls) => {
+    const r = await handle(req('/tts', { l: 'tr', t: 'Merhaba <laugh> gezgin', cat: true, keep: true }), e4, null);
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get('Content-Type'), 'audio/wav');
+    assert.equal(await r.text(), 'RIFFwav');
+    assert.match(calls[0].url, /\/v1beta\/interactions$/);
+    assert.equal(calls[0].init.headers['x-goog-api-key'], 'g');
+    assert.equal(calls[0].body.input[0].content[0].text, 'Merhaba  laugh  gezgin');
+    assert.equal(e4.kv.size, 0);
+  });
+});
+await test('the cat: no key, too long, busy, and regions the free tier may not serve', async () => {
+  const cat = (e, t, country) => { const q = req('/tts', { l: 'tr', t, cat: true }); if (country) Object.defineProperty(q, 'cf', { value: { country } }); return handle(q, e, null); };
+  const e5 = { ...env, GEMINI_API_KEY: 'g' };
+  assert.equal((await cat(env, 'a')).status, 503);
+  assert.equal((await cat(e5, 'a'.repeat(701))).status, 400);
+  assert.equal((await cat(e5, 'a', 'DE')).status, 451);
+  assert.equal((await cat(e5, 'a', 'GB')).status, 451);
+  await withFetch(() => new Response('', { status: 429 }), async () => { assert.equal((await cat(e5, 'a', 'TR')).status, 429); });
+  await withFetch(() => new Response(JSON.stringify({ steps: [] })), async () => { assert.equal((await cat({ ...e5, GEMINI_PAID: '1' }, 'a', 'DE')).status, 502); });
+});
+
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;
 silence(n + ' tests passed. Turkish data block ≈ ' + size + ' characters.');
