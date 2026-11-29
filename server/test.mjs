@@ -241,16 +241,17 @@ await test('speech: bad input, no key, upstream error and wrong site are refused
   });
 });
 await test('routes: street line, distance and time come back, with the right profile', async () => {
-  const ors = { features: [{ properties: { summary: { distance: 2345, duration: 1830 } }, geometry: { coordinates: [[28.977123, 41.008456], [28.98, 41.0125]] } }] };
+  const ors = { features: [{ properties: { summary: { distance: 2345, duration: 1830 }, segments: [{ steps: [{ type: 1, name: 'Ordu Caddesi', distance: 120.4, way_points: [0, 1] }, { type: 10, name: '-', distance: 0, way_points: [1, 1] }] }] }, geometry: { coordinates: [[28.977123, 41.008456], [28.98, 41.0125]] } }] };
   for (const [m, profile] of [['foot', 'foot-walking'], ['car', 'driving-car']]) {
     await withFetch(() => new Response(JSON.stringify(ors)), async (calls) => {
       const r = await handle(way(m, [28.97712, 41.00846], [28.98, 41.0125]), { ...env, ORS_KEY: 'k' }, null);
       assert.equal(r.status, 200);
-      assert.deepEqual(await r.json(), { km: 2.3, min: 31, line: [[28.97712, 41.00846], [28.98, 41.0125]] });
+      assert.deepEqual(await r.json(), { km: 2.3, min: 31, line: [[28.97712, 41.00846], [28.98, 41.0125]], ...(m === 'car' ? { steps: [[1, 'Ordu Caddesi', 120, 0], [10, '', 0, 1]] } : {}) });
       assert.match(calls[0].url, new RegExp('/' + profile + '/geojson$'));
       assert.deepEqual(calls[0].body.coordinates, [[28.9771, 41.0085], [28.98, 41.0125]]);
       assert.match(calls[0].url, /^https:\/\/api\.heigit\.org\/openrouteservice\/v2\/directions\//);   // the old address was removed on 24.11.2026
       assert.equal(calls[0].init.headers.Authorization, 'k');
+      assert.equal(calls[0].body.instructions, m === 'car');
     });
   }
 });

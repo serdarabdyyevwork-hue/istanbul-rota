@@ -315,6 +315,33 @@ var UI = {
   wt_right: { tr: 'Sağa dön', en: 'Turn right' },
   wt_straight: { tr: 'Düz devam et', en: 'Go straight on' },
   wtNote: { tr: 'Yürüyüş telefonunda, OpenStreetMap sokaklarından hesaplandı; konumun gönderilmedi. Merdiven ve kapalı geçitleri yerinde kontrol et.', en: 'Worked out on your phone from OpenStreetMap streets; your position was not sent. Check stairs and closed passages on the spot.' },
+  cgBest: { tr: 'Bence en rahatı: {w}.', en: 'The easiest, I think: {w}.' },
+  cgHow: { tr: 'Nasıl gitmek istersin? Başka seçenekler: {l}.', en: 'How would you like to go? Other ways: {l}.' },
+  cgOpt: { tr: '{w} {m} dakika', en: '{w} {m} minutes' },
+  cgOk: { tr: 'Tamam: {w}', en: 'OK: {w}' },
+  cgFlat: { tr: 'Yol neredeyse düz.', en: 'The way is almost flat.' },
+  cgHill1: { tr: 'Biraz yokuş var, yaklaşık {u} metre çıkıyoruz.', en: 'There is a little climb, about {u} metres.' },
+  cgHill2: { tr: 'Burada yokuş var, yaklaşık {u} metre çıkıyoruz. İstersen araçla gidebiliriz.', en: 'There is a climb of about {u} metres. We could ride instead if you like.' },
+  cgHillNo: { tr: 'Yokuş bilgisi bu cihazda yok.', en: 'No hill data on this device.' },
+  cgStairs: { tr: 'Yolda merdiven var.', en: 'There are stairs on the way.' },
+  cgPrice: { tr: 'Ücreti yaklaşık {p}.', en: 'It costs about {p}.' },
+  wp_easy: { tr: 'Düz ve rahat', en: 'Flat and easy' },
+  wp_short: { tr: 'En kısa', en: 'Shortest' },
+  wt_round: { tr: 'Kavşaktan geç', en: 'Through the roundabout' },
+  sl_up: { tr: 'hafif yokuş', en: 'slight climb' },
+  sl_steep: { tr: 'dik yokuş', en: 'steep climb' },
+  sl_down: { tr: 'iniş', en: 'downhill' },
+  tsStart: { tr: 'Başla:', en: 'Start:' },
+  tsStairs: { tr: 'merdiven', en: 'stairs' },
+  tsEnter: { tr: '{s} istasyonuna gir.', en: 'Enter {s} station.' },
+  tsEsc: { tr: 'Burada {n} yürüyen merdiven ve {k} asansör var.', en: 'It has {n} escalators and {k} lifts.' },
+  tsExit: { tr: '{s} istasyonundan çık.', en: 'Leave {s} station.' },
+  tsRide: { tr: '{l}: {a} durağından {d} yönüne bin, {n} durak sonra {b} durağında in.', en: '{l}: board at {a} towards {d}, get off after {n} stops at {b}.' },
+  tsRide0: { tr: '{l}: {a} durağından bin, {n} durak sonra {b} durağında in.', en: '{l}: board at {a}, get off after {n} stops at {b}.' },
+  tsTaxi: { tr: 'Taksiciye şunu göster: {p}', en: 'Show the driver: {p}' },
+  tsFrom: { tr: 'Çizgi, sana en yakın bilinen noktadan başlar (tam konumun gönderilmedi).', en: 'The line starts at the closest known point (your exact position was not sent).' },
+  tsEnd: { tr: 'Vardın: {p}', en: 'You have arrived: {p}' },
+  wtSafe: { tr: '"Düz ve rahat" yol az yokuşlu, merdivensiz, adı olan canlı sokakları ve gece ana caddeleri öne alır. Sokak suç verisi yoktur; gece dikkatli ol. Metro derinliği yürüyen merdiven sayısından tahmin edilir.', en: 'The "flat and easy" way prefers gentle, named, lively streets without stairs, and main streets at night. There is no street crime data; take care at night. How deep a metro is, is estimated from its escalators.' },
   catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider. Ses paketi yoksa kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server. Without the voice pack the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
@@ -722,7 +749,13 @@ function computeDirections(p) {
     html += railStepsHtml(way.rail);
   }
   box.innerHTML = '<p class="label">' + esc(t('waysH')) + '</p><div id="dir-steps"></div>' + html;
-  if (way.mode === 'walk') localWalk(a, p).then(function (w) { if (w && $('dir-steps')) $('dir-steps').innerHTML = walkStepsHtml(w); });
+  var mine = computeDirections.turn = (computeDirections.turn || 0) + 1;
+  tripSteps(a, p, way).then(function (steps) {
+    if (mine !== computeDirections.turn || !$('dir-steps')) return;
+    $('dir-steps').innerHTML = '<div class="chips">' + ['easy', 'short'].map(function (k) { return '<button type="button" class="chip small" data-pref="' + k + '" aria-pressed="' + (walkPref() === k) + '">' + esc(t('wp_' + k)) + '</button>'; }).join('') + '</div>' + tripStepsHtml(steps) + '<p class="where">' + esc(t('wtNote')) + ' ' + esc(t('wtSafe')) + '</p>';
+    bindSteps($('dir-steps').querySelector('.ts'), steps);
+    Array.prototype.forEach.call($('dir-steps').querySelectorAll('[data-pref]'), function (b) { b.addEventListener('click', function () { prefs.walk = b.getAttribute('data-pref'); savePrefs(); computeDirections(p); }); });
+  });
   box.onclick = function (e) {
     var b = e.target.closest('[data-way]'); if (!b) return;
     plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); savePlan(); renderPlan(); computeDirections(p);
@@ -731,10 +764,7 @@ function computeDirections(p) {
 }
 function walkStepText(s) {
   var d = s.m < 1000 ? t('cgM', { n: num(s.m) }) : t('cgK', { n: num(s.m / 1000, 1) });
-  return (s.turn ? t('wt_' + s.turn) + ': ' : '') + (s.name ? s.name + ', ' : '') + d;
-}
-function walkStepsHtml(w) {
-  return '<ol class="rail-steps">' + w.steps.map(function (s) { return '<li class="rstep walk">' + esc(walkStepText(s)) + '</li>'; }).join('') + '</ol><p class="where">' + esc(t('wtNote')) + '</p>';
+  return (s.turn ? t('wt_' + s.turn) + ': ' : t('tsStart') + ' ') + (s.stairs ? t('tsStairs') + ', ' : '') + (s.name ? s.name + ', ' : '') + d + (s.slope ? ' (' + t('sl_' + s.slope) + ')' : '');
 }
 // ---------- Led by the cat: position, best way, plan, route on the map ----------
 var guide = null;   // { id, way, line, at }: where the traveller is being led now
@@ -747,21 +777,93 @@ function exactPos() {
   });
 }
 function inMapArea(p) { return p.lat > 40.8 && p.lat < 41.3 && p.lng > 28.5 && p.lng < 29.45; }
-function guideTo(id, mode) {
+function guideTo(id, mode, pref) {
   var p = place(id);
   if (!p) return Promise.reject(new Error('noplace'));
+  if (pref) { prefs.walk = pref; savePrefs(); }
   return exactPos().then(function (a) {
     if (!inMapArea(a)) throw new Error('far');
-    return Promise.all([street('foot', a, p), TRANSIT ? null : loadTransit()]).then(function () {
-      var key = legKey(a, p), opts = wayOptions(a, p);
-      if (mode && opts.some(function (o) { return o.mode === mode; })) plan.modes[key] = mode; else delete plan.modes[key];
-      var way = chosenWay(a, p), was = plan.stops.length;
-      plan.stops = [id].concat(plan.stops.filter(function (x) { return x !== id; }));
-      if (!was) plan.start = 'now';
-      planChanged();
-      guide = { id: id, way: way, line: null, at: Date.now() };
-      return drawGuide(a).then(function () { return { p: p, a: a, way: way, opts: opts, walk: walkMemo[streetKey('foot', a, p)] || null }; });
+    var stops = !RAIL || !railIdx ? [] : stopsAround(a, 4).map(function (s) { return [a, ptOf(s.stop.c)]; }).concat(stopsAround(p, 2).map(function (s) { return [ptOf(s.stop.c), p]; }));
+    return loadElev().then(function () { return Promise.all([localWalk(a, p, 'easy'), localWalk(a, p, 'short'), TRANSIT ? null : loadTransit()]); }).then(function (w) {
+      if (haversineKm(a, p) < 0.7) stops = [];
+      return stops.reduce(function (q, s) { return q.then(function () { return localWalk(s[0], s[1]); }); }, Promise.resolve()).then(function () {
+        var key = legKey(a, p), opts = wayOptions(a, p), was = plan.stops.length;
+        if (mode && opts.some(function (o) { return o.mode === mode; })) plan.modes[key] = mode; else delete plan.modes[key];
+        var way = chosenWay(a, p), rail = opts.filter(function (o) { return o.mode === 'rail'; })[0];
+        // Comfort first: a steep walk or stairs is not suggested when a train does nearly the same.
+        if (!mode && way.mode === 'walk' && walkPref() === 'easy' && w[0] && (w[0].up > 25 || w[0].stairs > 10) && rail && rail.min <= way.min + 10) { plan.modes[key] = 'rail'; way = rail; }
+        plan.stops = [id].concat(plan.stops.filter(function (x) { return x !== id; }));
+        if (!was) plan.start = 'now';
+        planChanged();
+        guide = { id: id, way: way, line: null, at: Date.now(), steps: [], told: 0 };
+        var g = guide;
+        return drawGuide(a).then(function () { return tripSteps(a, p, way); }).then(function (steps) {
+          g.steps = steps;
+          return { p: p, a: a, way: way, opts: opts, easy: w[0], short: w[1], walk: walkPref() === 'easy' ? w[0] : w[1], steps: steps };
+        });
+      });
     });
+  });
+}
+// The whole trip in small steps: [{kind, txt, at}], kind: walk | ride | change | car | note | end.
+function walkSteps(a, b) {
+  return localWalk(a, b).then(function (w) { return w ? w.steps.map(function (s) { return { kind: 'walk', txt: walkStepText(s), at: s.at, turn: s.turn }; }) : [{ kind: 'walk', txt: dist2(haversineKm(a, b) * 1.3), at: [a.lng, a.lat] }]; });
+}
+function dist2(km) { return km < 1 ? t('cgM', { n: num(Math.max(10, Math.round(km * 100) * 10)) }) : t('cgK', { n: num(km, 1) }); }
+function carTurn(x) { return [0, 2, 4, 12].indexOf(x) >= 0 ? 'left' : [1, 3, 5, 13].indexOf(x) >= 0 ? 'right' : x === 7 || x === 8 ? 'round' : 'straight'; }
+function tripSteps(a, p, way) {
+  var end = { kind: 'end', txt: t('tsEnd', { p: tx(p.name) }), at: [p.lng, p.lat] };
+  if (way.mode === 'walk') return walkSteps(a, p).then(function (s) { return s.concat([end]); });
+  if (way.mode === 'rail') {
+    var r = way.rail, rides = r.steps.filter(function (x) { return x.ride; }), first = rides[0], last = rides[rides.length - 1];
+    var s0 = railLine(first.line).stations[first.from], s1 = railLine(last.line).stations[last.to];
+    return Promise.all([walkSteps(a, ptOf(s0.c)), walkSteps(ptOf(s1.c), p)]).then(function (w) {
+      var mid = [];
+      r.steps.forEach(function (x) {
+        if (x.walk) { var u = nodeStation(x.from), v = nodeStation(x.to); mid.push({ kind: 'change', txt: t('railChange', { a: u.n, b: v.n, line: lineLabel(railLine(x.to.split(':')[0])), m: Math.max(10, Math.round(x.m / 10) * 10) }), at: u.c }); return; }
+        var l = railLine(x.line), d = rideDirection(l, x.from, x.to), n = l.loop ? (x.to - x.from + l.stations.length) % l.stations.length : Math.abs(x.to - x.from), between = [];
+        if (!l.loop) for (var i = x.from + (x.from < x.to ? 1 : -1); i !== x.to; i += x.from < x.to ? 1 : -1) between.push(l.stations[i].n);
+        mid.push({ kind: 'ride', color: l.color, txt: t(d ? 'tsRide' : 'tsRide0', { l: lineLabel(l), a: l.stations[x.from].n, b: l.stations[x.to].n, d: d, n: n }), more: between.join(' · '), at: l.stations[x.from].c });
+      });
+      var e = ACCESS && ACCESS[first.line + ':' + first.from];
+      var enter = { kind: 'note', txt: t('tsEnter', { s: s0.n }) + (e && e[0] ? ' ' + t('tsEsc', { n: e[0], k: e[1] }) : ''), at: s0.c };
+      return w[0].concat([enter], mid, [{ kind: 'note', txt: t('tsExit', { s: s1.n }), at: s1.c }], w[1], [end]);
+    });
+  }
+  if (way.legs) {
+    var jobs = [], at = a, parts = [];
+    way.legs.forEach(function (g) { jobs.push(walkSteps(at, stopPt(g.l.st[g.k1]))); at = stopPt(g.l.st[g.k2]); });
+    jobs.push(walkSteps(at, p));
+    return Promise.all(jobs).then(function (w) {
+      way.legs.forEach(function (g, i) {
+        var names = []; for (var k = g.k1 + 1; k < g.k2; k++) names.push(stopName(g.l.st[k]));
+        parts = parts.concat(w[i], [{ kind: 'ride', color: LEG_COLORS[g.l.kind], txt: t('tsRide0', { l: g.l.no || t(WAY_NAMES[way.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]), n: g.k2 - g.k1 }), more: names.join(' · '), at: TRANSIT.stops[g.l.st[g.k1]].slice(0, 2) }]);
+      });
+      return parts.concat(w[w.length - 1], [end]);
+    });
+  }
+  if (way.mode === 'ferry') return Promise.resolve([{ kind: 'note', txt: t('wFerryNote'), at: [a.lng, a.lat] }, end]);
+  var pa = isPublic(a) ? a : nearPublic(a);
+  return street('car', a, p).then(function (d) {
+    var out = way.mode === 'taxi' ? [{ kind: 'note', txt: t('tsTaxi', { p: p.name.tr }), at: [a.lng, a.lat] }] : [];
+    if (pa && pa !== a && d) out.push({ kind: 'note', txt: t('tsFrom'), at: [pa.lng, pa.lat] });
+    return out.concat((d && d.steps || []).filter(function (s) { return s[0] !== 10; }).map(function (s) {
+      return { kind: 'car', txt: t('wt_' + carTurn(s[0])) + ': ' + (s[1] ? s[1] + ', ' : '') + dist2(s[2] / 1000), at: d.line[Math.min(s[3], d.line.length - 1)] };
+    }), [end]);
+  });
+}
+function tripStepsHtml(steps) {
+  return '<ol class="rail-steps ts">' + steps.map(function (s, i) {
+    return '<li class="rstep ' + (s.kind === 'ride' ? 'ride' : 'walk') + '"' + (s.color ? ' style="border-left-color:' + esc(s.color) + '"' : '') + ' data-ts="' + i + '" tabindex="0"><span><b>' + (i + 1) + '.</b> ' + esc(s.txt) + '</span>' + (s.more ? '<small>' + esc(s.more) + '</small>' : '') + '</li>';
+  }).join('') + '</ol>';
+}
+// Tap a step: the map goes there.
+function bindSteps(node, steps) {
+  node.addEventListener('click', function (e) {
+    var li = e.target.closest('[data-ts]'); if (!li || !map) return;
+    var s = steps[+li.getAttribute('data-ts')]; if (!s || !s.at) return;
+    var cp = $('cat-panel'), low = cp && !cp.hidden ? innerHeight - cp.getBoundingClientRect().top : sheetPx();
+    map.easeTo({ center: s.at, zoom: 17, padding: { top: 80, bottom: Math.max(16, Math.min(Math.round(low) + 16, innerHeight - 220)), left: 20, right: 20 } });
   });
 }
 function drawGuide(a, quiet) {
@@ -790,6 +892,10 @@ function guideMoved(p) {
   if (!guide) return;
   var d = place(guide.id);
   if (!d || haversineKm(p, d) < 0.06) { guide = null; return; }
+  if (p.acc <= 35) for (var q = guide.told; q < Math.min(guide.steps.length, guide.told + 4); q++) {
+    var st = guide.steps[q];
+    if (q && st.at && st.kind !== 'car' && haversineKm(p, { lng: st.at[0], lat: st.at[1] }) < 0.03) { guide.told = q + 1; cat('turn', st.txt); break; }
+  }
   if (guide.way.mode !== 'walk' || !guide.line || guide.line.length < 2 || p.acc > 40 || Date.now() - guide.at < 15000) return;
   var off = Infinity, k = Math.cos(p.lat * Math.PI / 180);
   for (var i = 1; i < guide.line.length; i++) {
@@ -799,7 +905,8 @@ function guideMoved(p) {
   }
   if (off < 50) return;
   guide.at = Date.now();
-  localWalk(p, d).then(function (w) { if (w && guide) drawGuide(p, true); });
+  var g = guide;
+  localWalk(p, d).then(function (w) { if (!w || guide !== g) return; drawGuide(p, true); return tripSteps(p, d, g.way).then(function (s) { g.steps = s; g.told = 0; }); });
 }
 // Three short spoken pieces about a place (server, made once per place and language), kept on the phone.
 function storyOf(id) {
@@ -1041,7 +1148,7 @@ try { STREETS = JSON.parse(localStorage.getItem('rota-streets') || '{}') || {}; 
 function streetKey(m, a, b) { return m + '|' + a.lng.toFixed(4) + ',' + a.lat.toFixed(4) + '|' + b.lng.toFixed(4) + ',' + b.lat.toFixed(4); }
 function isPublic(p) { return !!(p && (p.id || p.station)); }
 function isMine(p) { return !!myPos && p.lat === myPos.lat && p.lng === myPos.lng; }
-function knownStreet(m, a, b) { return STREETS[streetKey(m, a, b)] || (m === 'foot' && walkMemo[streetKey(m, a, b)]) || null; }
+function knownStreet(m, a, b) { return STREETS[streetKey(m, a, b)] || (m === 'foot' && walkMemo[walkKey(a, b)]) || null; }
 // Walks from the streets in our own map file (walk.js): nothing leaves the phone.
 var walkMemo = {}, walkTiles = null, walkTilesOf = null;
 function walkTile(z, x, y) {
@@ -1051,11 +1158,38 @@ function walkTile(z, x, y) {
   }
   return walkTiles.getZxy(z, x, y).then(function (r) { return r ? r.data : null; });
 }
-function localWalk(a, b) {
-  var key = streetKey('foot', a, b);
+// Heights (data/elev.bin, tools/build-elev.mjs), so steep streets can be avoided.
+var ELEV = null, elevWait = null, ACCESS = null;
+function loadElev() {
+  if (elevWait) return elevWait;
+  elevWait = Promise.all([
+    typeof DecompressionStream === 'undefined' ? null : fetch('data/elev.bin').then(function (r) { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (buf) {
+      var v = new DataView(buf), w = v.getInt32(12, true), h = v.getInt32(16, true), o = 20, out = new Int16Array(w * h);
+      for (var r = 0; r < h; r++) { var x = v.getInt16(o, true); o += 2; out[r * w] = x; for (var c = 1; c < w; c++) { x += v.getInt8(o++); out[r * w + c] = x; } }
+      ELEV = { x0: v.getInt32(0, true), y0: v.getInt32(4, true), step: v.getInt32(8, true), w: w, h: h, d: out };
+    }).catch(function (e) { console.warn('elev', e); elevWait = null; }),
+    fetch('data/rail-access.json').then(function (r) { return r.json(); }).then(function (d) { ACCESS = d.st; }).catch(function () {})
+  ]);
+  return elevWait;
+}
+function elevAt(lng, lat) {
+  if (!ELEV) return null;
+  var x = (lng * 3600 - ELEV.x0) / ELEV.step, y = (ELEV.y0 - lat * 3600) / ELEV.step, c = Math.floor(x), r = Math.floor(y);
+  if (c < 0 || r < 0 || c >= ELEV.w - 1 || r >= ELEV.h - 1) return null;
+  var i = r * ELEV.w + c, u = x - c, w = y - r, d = ELEV.d;
+  return ((d[i] * (1 - u) + d[i + 1] * u) * (1 - w) + (d[i + ELEV.w] * (1 - u) + d[i + ELEV.w + 1] * u) * w) / 2;
+}
+// 'easy': flat, lively streets; 'short': the shortest way. After dark lonely paths count more.
+function walkPref() { return prefs.walk === 'short' ? 'short' : 'easy'; }
+function isNight() { var h = new Date().getHours(); return h >= 20 || h < 7; }
+function walkKey(a, b, pref) { pref = pref || walkPref(); return streetKey('foot', a, b) + pref + (isNight() && pref === 'easy' ? 'n' : ''); }
+function localWalk(a, b, pref) {
+  pref = pref || walkPref();
+  var key = walkKey(a, b, pref);
   if (walkMemo[key]) return Promise.resolve(walkMemo[key]);
   if (!window.RotaWalk || typeof window.pmtiles === 'undefined' || haversineKm(a, b) > RotaWalk.MAX_KM) return Promise.resolve(null);
-  return RotaWalk.route(walkTile, a, b).then(function (r) { if (r) walkMemo[key] = r; return r; }).catch(function (e) { console.warn('walk', e); return null; });
+  return loadElev().then(function () { return RotaWalk.route(walkTile, a, b, { easy: pref === 'easy', night: isNight(), elev: ELEV ? elevAt : null }); })
+    .then(function (r) { if (r) walkMemo[key] = r; return r; }).catch(function (e) { console.warn('walk', e); return null; });
 }
 function nearPublic(p) {
   var best = null, bd = 1.2;
@@ -1072,7 +1206,7 @@ function street(m, a, b) {
     return pa && pb && haversineKm(pa, pb) > 0.3 ? street(m, pa, pb) : Promise.resolve(null);
   }
   var key = streetKey(m, a, b);
-  if (STREETS[key]) return Promise.resolve(STREETS[key]);
+  if (STREETS[key] && (m !== 'car' || STREETS[key].steps || !navigator.onLine)) return Promise.resolve(STREETS[key]);
   if (streetWait[key]) return streetWait[key];
   if (!ASSIST_URL || !navigator.onLine || Date.now() < streetDown) return m === 'foot' ? localWalk(a, b) : Promise.resolve(null);
   streetWait[key] = serverPost('/route', { m: m, a: [a.lng, a.lat], b: [b.lng, b.lat], keep: true }).then(function (r) { return r.json(); }).then(function (d) {
@@ -1127,7 +1261,8 @@ function ptOf(c) { return { lng: c[0], lat: c[1], station: true }; }
 function lineFeature(coords, props) { return { type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: coords } }; }
 function footFeature(a, b) {
   if (haversineKm(a, b) < 0.03) return Promise.resolve([]);
-  return street('foot', a, b).then(function (d) { return d ? [lineFeature(d.line, { walk: true })] : []; });
+  // While leading, the comfortable walk from our own map; elsewhere the street service.
+  return (guide ? localWalk(a, b).then(function (d) { return d || street('foot', a, b); }) : street('foot', a, b)).then(function (d) { return d ? [lineFeature(d.line, { walk: true })] : []; });
 }
 // The walks around and between the rides of a rail trip.
 function railWalks(r, a, b) {
@@ -1152,14 +1287,46 @@ function wayFeatures(a, b, way) {
   return street('car', a, b).then(function (d) { return d ? [lineFeature(d.line, { color: WAY_COLORS[way.mode] })] : []; });
 }
 var railMemo = {};
+// Minutes from the street to the platform: trams are at street level; more escalators mean a deeper station.
+function accessMin(line, i) {
+  var l = railLine(line), kind = l.type ? l.type.tr : '', e = ACCESS && ACCESS[line + ':' + i];
+  if (kind === 'Tramvay') return 1;
+  if (kind !== 'Metro' || !e || !e[0]) return 3;
+  return 2 + Math.min(7, e[0] / 3.5);
+}
+function stopsAround(p, n) {
+  var out = [];
+  Object.keys(railIdx.stops).forEach(function (k) { var s = railIdx.stops[k], d = haversineKm(p, { lat: s.c[1], lng: s.c[0] }); if (d <= 2) out.push({ stop: s, km: d }); });
+  return out.sort(function (x, y) { return x.km - y.km; }).slice(0, n);
+}
+// Walk between a point and a station: the real one when it is known, else an estimate with the climb.
+function stopWalk(p, s, back) {
+  var q = ptOf(s.stop.c), w = back ? walkMemo[walkKey(q, p)] : walkMemo[walkKey(p, q)];
+  if (w) return { km: w.km, min: w.min, up: w.up || 0, stairs: w.stairs || 0 };
+  var h0 = elevAt(p.lng, p.lat), h1 = elevAt(q.lng, q.lat), up = h0 === null || h1 === null ? 0 : Math.max(0, back ? h0 - h1 : h1 - h0);
+  return { km: s.km * 1.35, min: s.km * 1.35 / 4.5 * 60 + up / 10, up: up, stairs: 0 };
+}
 function railWay(a, b) {
   if (!RAIL || !railIdx) return null;
-  var x = nearestStop(a), y = nearestStop(b);
-  if (!x.stop || !y.stop || x.stop === y.stop || x.km > 1.5 || y.km > 1.5) return null;
-  var key = x.stop.n + '>' + y.stop.n, base = key in railMemo ? railMemo[key] : (railMemo[key] = railRoute(x.stop, y.stop));
-  if (!base) return null;
-  var r = { steps: base.steps, min: base.min, startWalk: walkInfo('', x.stop.n, x.km), endWalk: walkInfo(y.stop.n, '', y.km) };
-  r.total = r.min + r.startWalk.min + r.endWalk.min;
+  var A = stopsAround(a, 5), B = stopsAround(b, 3), best = null;
+  A.forEach(function (x) {
+    var wx = stopWalk(a, x, false);
+    B.forEach(function (y) {
+      if (x.stop === y.stop) return;
+      var key = x.stop.n + '>' + y.stop.n, base = key in railMemo ? railMemo[key] : (railMemo[key] = railRoute(x.stop, y.stop));
+      if (!base) return;
+      var rides = base.steps.filter(function (s) { return s.ride; }); if (!rides.length) return;
+      var wy = stopWalk(b, y, true), in1 = accessMin(rides[0].line, rides[0].from), out1 = accessMin(rides[rides.length - 1].line, rides[rides.length - 1].to);
+      var total = wx.min + in1 + base.min + out1 + wy.min;
+      // Walking, climbing, stairs and deep stations are more tiring than sitting in a train.
+      var tired = total + 0.5 * (wx.min + wy.min) + (wx.up + wy.up) / 6 + (wx.stairs + wy.stairs) / 15 + 0.5 * (in1 + out1) + 4 * (rides.length - 1);
+      if (!best || tired < best.tired) best = { tired: tired, x: x, y: y, wx: wx, wy: wy, base: base, total: total, acc: in1 + out1 };
+    });
+  });
+  if (!best) return null;
+  var r = { steps: best.base.steps, min: best.base.min, startWalk: walkInfo('', best.x.stop.n, best.wx.km / 1.3), endWalk: walkInfo(best.y.stop.n, '', best.wy.km / 1.3) };
+  r.startWalk.min = Math.max(1, Math.round(best.wx.min)); r.endWalk.min = Math.max(1, Math.round(best.wy.min));
+  r.startWalk.up = Math.round(best.wx.up); r.acc = Math.round(best.acc); r.total = Math.round(best.total);
   return r;
 }
 // ---------- Buses, minibuses and shared taxis (data/transit.json, made by tools/build-transit.mjs from İBB open data) ----------

@@ -38,7 +38,6 @@ async function load() {
   importScripts(await blob('.min.js', 'text/javascript'));
   ort = self.ort;
   ort.env.wasm.numThreads = self.crossOriginIsolated && navigator.hardwareConcurrency > 3 ? 2 : 1;      // more than two stalls on a busy device
-  STEPS = Math.max(2, Math.min(5, Number(self.name) || 4));                  // what suited this device last time
   ort.env.wasm.wasmPaths = { mjs: await blob('.mjs', 'text/javascript'), wasm: await blob('.wasm', 'application/wasm') };
   cfg = await json('voice/tts.json'); indexer = await json('voice/unicode_indexer.json');
   var st = await json('voice/style-2.json');
@@ -71,7 +70,7 @@ function sentences(text) {
       var cut = Math.max(s.lastIndexOf(', ', 180), s.lastIndexOf('; ', 180)); if (cut < 60) cut = s.lastIndexOf(' ', 180); if (cut < 60) cut = 180;
       out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
     }
-    if (out.length && (out[out.length - 1].length < 18 || s.length < 12) && out[out.length - 1].length + s.length < 180) out[out.length - 1] += ' ' + s; else if (s) out.push(s);
+    if (out.length && (out[out.length - 1].length < 25 || s.length < 20) && out[out.length - 1].length + s.length < 180) out[out.length - 1] += ' ' + s; else if (s) out.push(s);
   });
   return out;
 }
@@ -97,10 +96,10 @@ async function speak(text, lang, alive) {
   var wav = (await S.vocoder.run({ latent: F(x, [1, D, L]) })).wav_tts.data, out = new Float32Array(Math.min(len, wav.length) + Math.round(sr * PAD));
   out.set(wav.subarray(0, Math.min(len, wav.length)));
   var rt = (Date.now() - began) / (dur * 1000);
-  STEPS = rt > 1.3 ? 2 : rt > 0.85 ? Math.min(STEPS, 3) : rt < 0.4 ? Math.min(5, STEPS + 1) : STEPS;         // a slow phone: a little less polished, but without long gaps
   return { wav: out, rate: sr, rt: rt };
 }
 
+function crest(a) { var p = 0, e = 0, n = 0, i; for (i = 0; i < a.length; i++) p = Math.max(p, Math.abs(a[i])); for (i = 0; i < a.length; i++) if (Math.abs(a[i]) > p * 0.02) { e += a[i] * a[i]; n++; } return 20 * Math.log10(p / Math.sqrt(e / Math.max(1, n) || 1)); }
 var ready = load().then(function () { postMessage({ ready: true }); }, function (e) { postMessage({ fatal: String(e && e.message || e).slice(0, 200) }); throw e; });
 ready.catch(function () {});
 var queue = ready.catch(function () {});
@@ -112,11 +111,14 @@ self.onmessage = function (e) {
     try {
       await ready;
       var parts = sentences(m.text || '');
-      var c = parts.length && parts[0].length > 50 ? parts[0].indexOf(', ', 18) : -1;      // a short first piece is heard sooner
-      if (c > 0 && c < 80) parts.splice(0, 1, parts[0].slice(0, c + 1), parts[0].slice(c + 2));
+      var c = parts.length && parts[0].length > 110 ? parts[0].indexOf(', ', 40) : -1;      // a short first piece is heard sooner
+      if (c > 0 && c < 100) parts.splice(0, 1, parts[0].slice(0, c + 1), parts[0].slice(c + 2));
       for (var i = 0; i < parts.length && alive(); i++) {
         var r = await speak(parts[i], m.lang, alive);
-        if (r && alive()) postMessage({ id: m.id, i: i, n: parts.length, wav: r.wav, rate: r.rate, rt: r.rt, steps: STEPS }, [r.wav.buffer]);
+        // Fewer than 5 steps sound like a robot, so the steps never go down. A piece that still came out rough
+        // (single peaks far above the rest) is made once more.
+        if (r && alive() && crest(r.wav) > 21) r = await speak(parts[i], m.lang, alive) || r;
+        if (r && alive()) postMessage({ id: m.id, i: i, n: parts.length, wav: r.wav, rate: r.rate, rt: r.rt }, [r.wav.buffer]);
       }
       if (alive() && !m.more) postMessage({ id: m.id, end: true });
     } catch (err) { if (alive()) postMessage({ id: m.id, error: String(err && err.message || err).slice(0, 200) }); }

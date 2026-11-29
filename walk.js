@@ -1,6 +1,7 @@
 // Walking routes worked out on this phone from the streets in our own map file (OpenStreetMap, ODbL).
 // Nothing is sent anywhere, so the visitor's position stays on the phone, and it works offline with the saved map.
-// RotaWalk.route(getTile, a, b) -> Promise of {km, min, line: [[lng, lat] ...], steps: [{name, m, turn}]} or null.
+// RotaWalk.route(getTile, a, b, opt) -> Promise of {km, min, up, down, stairs, line: [[lng, lat] ...], steps: [{name, m, turn, at, stairs, slope}]} or null.
+// opt: {easy: flat and lively streets first (else the shortest), night: be stricter about lonely paths, elev(lng, lat) -> metres or null}.
 // getTile(z, x, y) -> Promise of an uncompressed vector tile (ArrayBuffer) or null. turn: '' | left | right | straight
 (function (root) {
   'use strict';
@@ -53,14 +54,26 @@
     });
     return out;
   }
-  // How pleasant a street is to walk along; 0 = not for walking.
-  function cost(p) {
-    if (p.kind === 'rail' || p.kind === 'ferry' || p.kind === 'highway' || p.kind === 'aeroway' || p.kind === 'runway' || p.kind === 'taxiway' || p.kind === 'aerialway') return 0;
+  // How good a street is to walk along; 0 = not for walking. In the easy kind, lonely paths, yards, tunnels, stairs and
+  // fast roads cost more (there is no crime data: lively, named streets are the best sign of a comfortable walk we have).
+  function cost(p, o) {
+    if (/^(rail|ferry|highway|aeroway|runway|taxiway|aerialway)$/.test(p.kind)) return 0;
     if (p.access === 'no' || p.access === 'private') return 0;
-    if (/^(motorway|trunk)/.test(p.kind_detail || '')) return p.is_tunnel ? 0 : 2.5;
-    if (p.kind === 'major_road') return p.is_tunnel ? 0 : 1.15;
-    if (p.service) return 1.2;
-    return p.kind_detail === 'steps' ? 1.3 : 1;
+    var d = p.kind_detail || '', e = o.easy, n = o.night;
+    if (/^(motorway|trunk)/.test(d)) return p.is_tunnel ? 0 : e ? 3.5 : 2.5;
+    if (p.kind === 'major_road') return p.is_tunnel ? 0 : e ? 1.05 : 1.15;
+    if (d === 'steps') return e ? 4 : 1.3;
+    if (p.is_tunnel) return e ? (n ? 5 : 2.2) : 1.1;
+    if (d === 'pedestrian' || d === 'living_street') return 1;
+    if (d === 'track' || d === 'path' || d === 'bridleway') return e ? (n ? 3 : 1.8) : 1.1;
+    if (p.kind === 'path') return e ? (n ? 2 : 1.25) : 1;
+    if (p.service) return e ? (n ? 1.9 : 1.4) : 1.2;
+    return e && !p.name ? 1.15 : 1;
+  }
+  // Extra cost of a slope (rise / run, positive = uphill).
+  function hill(s, o) {
+    if (o.easy) return s > 0 ? 12 * Math.max(0, s - 0.03) + 60 * Math.max(0, s - 0.08) : 6 * Math.max(0, -s - 0.07) + 25 * Math.max(0, -s - 0.13);
+    return s > 0 ? 2 * s : 0;
   }
 
   // ---------- Graph ----------
@@ -75,9 +88,9 @@
     (this.cells[cx + ',' + cy] = this.cells[cx + ',' + cy] || []).push(n);
     return n;
   };
-  Graph.prototype.seg = function (a, b, c, name) {
+  Graph.prototype.seg = function (a, b, c, name, stairs) {
     if (a === b) return;
-    var s = { a: a, b: b, c: c, name: name, cuts: [] }, g = this.grid, C = 512;
+    var s = { a: a, b: b, c: c, name: name, stairs: !!stairs, cuts: [] }, g = this.grid, C = 512;
     var x0 = Math.floor(Math.min(this.x[a], this.x[b]) / C), x1 = Math.floor(Math.max(this.x[a], this.x[b]) / C), y0 = Math.floor(Math.min(this.y[a], this.y[b]) / C), y1 = Math.floor(Math.max(this.y[a], this.y[b]) / C);
     this.segs.push(s);
     for (var i = x0; i <= x1; i++) for (var j = y0; j <= y1; j++) (g[i + ',' + j] = g[i + ',' + j] || []).push(s);
@@ -97,15 +110,18 @@
     return best;
   };
   Graph.prototype.cut = function (hit) { var n = this.node(hit.x, hit.y); if (n !== hit.s.a && n !== hit.s.b) hit.s.cuts.push([hit.t, n]); return n; };
-  Graph.prototype.link = function () {
-    var self = this;
+  Graph.prototype.link = function (o, mpu) {
+    var self = this, H = [];
+    function h(n) { if (H[n] === undefined) { var q = ll(self.x[n], self.y[n]), v = o.elev ? o.elev(q[0], q[1]) : null; H[n] = v === null ? NaN : v; } return H[n]; }
     this.adj = this.x.map(function () { return []; });
     this.segs.forEach(function (s) {
       var list = [s.a].concat(s.cuts.sort(function (p, q) { return p[0] - q[0]; }).map(function (c) { return c[1]; }), [s.b]);
       for (var i = 1; i < list.length; i++) {
         var a = list[i - 1], b = list[i]; if (a === b) continue;
         var d = Math.hypot(self.x[a] - self.x[b], self.y[a] - self.y[b]);
-        self.adj[a].push([b, d, s]); self.adj[b].push([a, d, s]);
+        // Very short pieces have no slope of their own: the height data is too coarse for that.
+        var sl = o.elev ? (h(b) - h(a)) / Math.max(d * mpu, 25) : 0; if (!(Math.abs(sl) < 1)) sl = 0;
+        self.adj[a].push([b, d, s, s.c + hill(sl, o)]); self.adj[b].push([a, d, s, s.c + hill(-sl, o)]);
       }
     });
   };
@@ -134,7 +150,7 @@
     while (heap.length) {
       var u = pop()[1]; if (done[u]) continue; done[u] = 1;
       if (u === t) break;
-      g.adj[u].forEach(function (e) { var d = dist[u] + e[1] * e[2].c; if (d < dist[e[0]]) { dist[e[0]] = d; from[e[0]] = [u, e]; push(d + h(e[0]), e[0]); } });
+      g.adj[u].forEach(function (e) { var d = dist[u] + e[1] * e[3]; if (d < dist[e[0]]) { dist[e[0]] = d; from[e[0]] = [u, e]; push(d + h(e[0]), e[0]); } });
     }
     if (!done[t]) return null;
     var path = [], n = t;
@@ -152,7 +168,8 @@
     }
     return memo[k];
   }
-  function route(getTile, a, b) {
+  function route(getTile, a, b, opt) {
+    var o = opt || {};
     var A = px(a), B = px(b), mpu = 40075016.686 * Math.cos(a.lat * Math.PI / 180) / W;   // metres per unit
     if (Math.hypot(A[0] - B[0], A[1] - B[1]) * mpu > MAX_KM * 1000) return Promise.resolve(null);
     var pad = 500 / mpu, x0 = Math.floor((Math.min(A[0], B[0]) - pad) / EXT), x1 = Math.floor((Math.max(A[0], B[0]) + pad) / EXT), y0 = Math.floor((Math.min(A[1], B[1]) - pad) / EXT), y1 = Math.floor((Math.max(A[1], B[1]) + pad) / EXT);
@@ -163,14 +180,14 @@
       tiles.forEach(function (feats, i) {
         var ox = jobs[i].x * EXT, oy = jobs[i].y * EXT;
         feats.forEach(function (f) {
-          var c = cost(f.p); if (!c) return;
+          var c = cost(f.p, o), st = f.p.kind_detail === 'steps'; if (!c) return;
           f.lines.forEach(function (l) {
             var prev = -1;
             for (var k = 1; k < l.length; k++) {
               var s = clip(l[k - 1], l[k]);                  // cut to the tile: neighbouring tiles overlap a little
               if (!s) { if (prev >= 0) ends.push(prev); prev = -1; continue; }
               var n0 = g.node(ox + s[0], oy + s[1]), n1 = g.node(ox + s[2], oy + s[3]);
-              g.seg(n0, n1, c, f.p.name || '');
+              g.seg(n0, n1, c, f.p.name || '', st);
               if (prev !== n0) ends.push(n0);
               prev = n1;
             }
@@ -182,14 +199,14 @@
       // A street that ends on the middle of another one is joined to it.
       ends.forEach(function (n) { var hit = g.near(g.x[n], g.y[n], 7, n); if (hit) { var m = g.cut(hit); if (m !== n) g.seg(n, m, 1, ''); } });
       // First without the two ends, to learn which streets hang together.
-      g.link();
+      g.link(o, mpu);
       var ps = parts(g), big = ps.size.indexOf(Math.max.apply(null, ps.size)), ok = function (s) { return ps.id[s.a] === big; }, snap = 250 / mpu;
       var start = g.near(A[0], A[1], snap, undefined, ok), end = g.near(B[0], B[1], snap, undefined, ok);
       if (!start || !end) return null;
       var sn = g.cut(start), en = g.cut(end);
-      g.link();
+      g.link(o, mpu);
       var r = search(g, sn, en);
-      return r ? describe(g, r, A, B, mpu, start.d, end.d) : null;
+      return r ? describe(g, r, A, B, mpu, start.d, end.d, o) : null;
     });
   }
   function clip(p, q) {
@@ -202,19 +219,39 @@
     }
     return t1 - t0 < 1e-9 ? null : [x0 + t0 * dx, y0 + t0 * dy, x0 + t1 * dx, y0 + t1 * dy];
   }
-  function describe(g, r, A, B, mpu, d0, d1) {
-    var pts = [[g.x[r.start], g.y[r.start]]], len = 0, steps = [], names = [''];
-    r.path.forEach(function (p) { pts.push([g.x[p[0]], g.y[p[0]]]); names.push(p[1][2].name); len += p[1][1]; });
+  function describe(g, r, A, B, mpu, d0, d1, o) {
+    var pts = [[g.x[r.start], g.y[r.start]]], len = 0, steps = [], names = [''], st = [false], stairs = 0;
+    r.path.forEach(function (p) { pts.push([g.x[p[0]], g.y[p[0]]]); names.push(p[1][2].name); st.push(p[1][2].stairs); if (p[1][2].stairs) stairs += p[1][1] * mpu; len += p[1][1]; });
     for (var i = 1; i < pts.length; i++) {
       var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]), cur = steps[steps.length - 1];
-      if (!cur || (names[i] && names[i] !== cur.name)) steps.push({ name: names[i], m: 0, turn: steps.length ? turn(pts, i - 1) : '' });
+      if (!cur || (names[i] && names[i] !== cur.name) || (st[i] && !cur.stairs && d * mpu > 4)) steps.push({ name: names[i], m: 0, turn: steps.length ? turn(pts, i - 1) : '', i: i - 1, stairs: st[i] });
       steps[steps.length - 1].m += d * mpu;
     }
     // Very short pieces belong to the street before them.
-    for (i = steps.length - 1; i > 0; i--) if (steps[i].m < 25) { steps[i - 1].m += steps[i].m; steps.splice(i, 1); }
-    for (i = steps.length - 1; i > 0; i--) if (steps[i].name === steps[i - 1].name) { steps[i - 1].m += steps[i].m; steps.splice(i, 1); }
+    for (i = steps.length - 1; i > 0; i--) if (steps[i].m < 25 && !steps[i].stairs) { steps[i - 1].m += steps[i].m; steps.splice(i, 1); }
+    for (i = steps.length - 1; i > 0; i--) if (steps[i].name === steps[i - 1].name && steps[i].stairs === steps[i - 1].stairs) { steps[i - 1].m += steps[i].m; steps.splice(i, 1); }
     var m = (len + d0 + d1) * mpu, line = [A].concat(pts, [B]).map(function (p) { var q = ll(p[0], p[1]); return [Math.round(q[0] * 1e6) / 1e6, Math.round(q[1] * 1e6) / 1e6]; });
-    return { km: Math.round(m / 10) / 100, min: Math.max(1, Math.round(m / 1000 / KMH * 60)), line: line, steps: steps.map(function (s) { return { name: s.name, m: Math.max(10, Math.round(s.m / 10) * 10), turn: s.turn }; }) };
+    // Heights every 40 m; changes under 3 m are noise of the height data.
+    var up = 0, down = 0, prof = [], walked = 0, next = 0, ref = null;
+    for (i = 0; i < line.length; i++) {
+      if (i) walked += Math.hypot((line[i][0] - line[i - 1][0]) * W / 360, (line[i][1] - line[i - 1][1]) * W / 360 / Math.cos(line[i][1] * Math.PI / 180)) * mpu;
+      if (walked < next && i < line.length - 1) continue;
+      next = walked + 40;
+      var hh = o.elev ? o.elev(line[i][0], line[i][1]) : null; if (hh === null) continue;
+      prof.push([walked, hh]);
+      if (ref === null) ref = hh; else if (Math.abs(hh - ref) >= 3) { if (hh > ref) up += hh - ref; else down += ref - hh; ref = hh; }
+    }
+    function slope(i0, i1) {                               // of one step, over its whole length
+      if (!o.elev) return '';
+      var p = ll(pts[i0][0], pts[i0][1]), q = ll(pts[i1][0], pts[i1][1]), x = o.elev(p[0], p[1]), y = o.elev(q[0], q[1]), l = 0;
+      for (var z = i0 + 1; z <= i1; z++) l += Math.hypot(pts[z][0] - pts[z - 1][0], pts[z][1] - pts[z - 1][1]) * mpu;
+      var s = x === null || y === null || l < 50 ? 0 : (y - x) / l;
+      return s > 0.1 ? 'steep' : s > 0.05 ? 'up' : s < -0.07 ? 'down' : '';
+    }
+    return {
+      km: Math.round(m / 10) / 100, min: Math.max(1, Math.round(m / 1000 / KMH * 60 + up / 10)), up: Math.round(up), down: Math.round(down), stairs: Math.round(stairs), prof: prof, line: line,
+      steps: steps.map(function (s, k) { return { name: s.name, m: Math.max(10, Math.round(s.m / 10) * 10), turn: s.turn, at: ll(pts[s.i][0], pts[s.i][1]), stairs: s.stairs, slope: slope(s.i, k + 1 < steps.length ? steps[k + 1].i : pts.length - 1) }; })
+    };
   }
   // Direction change around point i, looking some metres back and ahead so small kinks do not count.
   function turn(pts, i) {

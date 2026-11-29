@@ -257,11 +257,11 @@ async function route(body, request, env, cors) {
   const profile = m && ROUTE_PROFILES[m], a = point(body.a), b = point(body.b);
   if (!profile || !a || !b) return json({ error: 'bad_route' }, 400, cors);
   if (!env.ORS_KEY) return json({ error: 'no_key' }, 503, cors);
-  return cachedCall('route/' + m + '/' + a.join(',') + '/' + b.join(','), body.keep === true, request, env, cors, async () => {
+  return cachedCall('route2/' + m + '/' + a.join(',') + '/' + b.join(','), body.keep === true, request, env, cors, async () => {
     const r = await fetch('https://api.heigit.org/openrouteservice/v2/directions/' + profile + '/geojson', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: env.ORS_KEY },
-      body: JSON.stringify({ coordinates: [a, b], instructions: false })
+      body: JSON.stringify({ coordinates: [a, b], instructions: m === 'car' })
     });
     if (r.status === 404) return { status: 404, body: { error: 'no_route' } };   // e.g. a point in the sea
     if (!r.ok) { console.log(JSON.stringify({ path: '/route', error: r.status })); return { status: 502, body: { error: 'upstream' } }; }
@@ -270,6 +270,8 @@ async function route(body, request, env, cors) {
     const s = f.properties.summary || {};
     const line = f.geometry.coordinates.map((c) => [Math.round(c[0] * 1e5) / 1e5, Math.round(c[1] * 1e5) / 1e5]);
     const out = { km: Math.round((s.distance || 0) / 100) / 10, min: Math.max(1, Math.round((s.duration || 0) / 60)), line };
+    // [kind of turn, street, metres, index in line]: the words are put together in the app, in the visitor's language.
+    if (m === 'car') out.steps = (f.properties.segments || []).flatMap((g) => g.steps || []).map((x) => [x.type, x.name && x.name !== '-' ? String(x.name).slice(0, 80) : '', Math.round(x.distance || 0), (x.way_points || [0])[0]]);
     return { bytes: new TextEncoder().encode(JSON.stringify(out)).buffer, type: 'application/json; charset=utf-8' };
   });
 }

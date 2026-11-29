@@ -54,7 +54,7 @@
     '#cat-bubble{position:fixed;z-index:17;max-width:min(250px,60vw);background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}#cat-bubble[hidden]{display:none}' +
     '#cat-panel{position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:20px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:10px}' +
     '#cat-panel .cp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-left:' + (SIZE + 4) + 'px}#cat-panel .cp-log{max-height:34vh;overflow:auto;display:grid;gap:8px;font-size:15px}#cat-panel .cp-log p{margin:0;padding:8px 11px;border-radius:13px;background:var(--bg);white-space:pre-wrap}#cat-panel .cp-log p.me{justify-self:end;background:var(--primary);color:var(--on-primary)}' +
-    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:88px;font-size:14px}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-left:auto}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
+    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:24vh;font-size:14px}#cat-panel .cp-log ol{margin:0;padding:0 0 0 4px;list-style:none;font-size:14px}#cat-panel .cp-log li{padding:7px 8px;border-left:4px solid var(--primary);margin:0 0 5px;background:var(--bg);border-radius:0 10px 10px 0;cursor:pointer}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-left:auto}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
 
   function el(tag, id, html) { var e = document.createElement(tag); e.id = id; e.innerHTML = html || ''; document.body.appendChild(e); return e; }
   var bubble, bubbleTimer = null;
@@ -231,14 +231,14 @@
     clearTimeout(restTimer);
     if (vw || pack.state !== 'ready' || !prefs.sound) return;
     packTry(packTries() + 1);
-    try { vw = new Worker('voice-worker.js', { name: localStorage.getItem('rota-voice-steps') || '' }); } catch (e) { packSet('broken'); return; }
+    try { vw = new Worker('voice-worker.js'); } catch (e) { packSet('broken'); return; }
     var w = vw;
     w.onmessage = function (e) {
       var m = e.data; if (w !== vw) return;
       if (m.ready) { packTry(0); return; }
       if (m.fatal) { console.warn('voice', m.fatal); failed(); return; }
       if (!job || m.id !== job.id) return;
-      if (m.wav) { try { localStorage.setItem('rota-voice-steps', m.steps); } catch (e1) {} job.q.push(wavUrl(m.wav, m.rate)); job.pump(); }
+      if (m.wav) { job.rt = m.rt || 0; job.q.push(wavUrl(m.wav, m.rate)); job.pump(); }
       else if (m.end) { job.over = true; job.pump(); }
       else if (m.error) { console.warn('voice', m.error); job.over = true; if (job.played) job.pump(); else { var j = job; job = null; j.fallback(); } }
     };
@@ -250,7 +250,12 @@
     var n = a.length, b = new DataView(new ArrayBuffer(44 + n * 2)), sr = Math.round(rate * Math.pow(2, 1.5 / 12)), peak = 0.05, i, y = 0;
     for (i = 0; i < n; i++) { y += 0.45 * (a[i] - y); a[i] = a[i] * 0.45 + y * 0.55; }        // takes the edge off the highest tones
     for (i = 0; i < n; i++) peak = Math.max(peak, Math.abs(a[i]));
-    var g = 0.62 / peak * 32767, str = function (o, s) { for (var k = 0; k < s.length; k++) b.setUint8(o + k, s.charCodeAt(k)); };
+    // Every piece gets the same average loudness (not the same peak), the loudest peaks are rounded off, the ends faded.
+    var sum = 0, cnt = 0, fade = Math.round(rate * 0.012);
+    for (i = 0; i < n; i++) if (Math.abs(a[i]) > peak * 0.03) { sum += a[i] * a[i]; cnt++; }
+    var lift = 0.1 / Math.max(0.01, Math.sqrt(sum / Math.max(1, cnt)));
+    for (i = 0; i < n; i++) a[i] = Math.tanh(a[i] * lift * 1.4) / 1.4 * Math.min(1, i / fade, (n - 1 - i) / fade);
+    var g = 32767, str = function (o, s) { for (var k = 0; k < s.length; k++) b.setUint8(o + k, s.charCodeAt(k)); };
     str(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
     b.setUint32(24, sr, true); b.setUint32(28, sr * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); str(36, 'data'); b.setUint32(40, n * 2, true);
     for (i = 0; i < n; i++) b.setInt16(44 + i * 2, a[i] * g, true);
@@ -268,6 +273,8 @@
       if (turn !== talkTurn) { j.q.forEach(function (u) { URL.revokeObjectURL(u); }); j.q = []; return; }
       if (playing || filler) return;
       if (!j.q.length) { if (j.over) finish(); return; }
+      // A slow phone: begin when two pieces are ready, so there is no long gap after the first.
+      if (!j.played && !j.over && j.rt > 0.95 && j.q.length < 2) return;
       var url = playing = j.q.shift(), past = false, next = function () { if (past) return; past = true; URL.revokeObjectURL(url); playing = null; if (turn === talkTurn) { if (!j.q.length && !j.over && mood === 'talk') set('think'); j.pump(); } };
       if (!audio) audio = new Audio();
       audio.src = url; audio.onended = next; audio.onerror = next;
@@ -376,6 +383,7 @@
     else if (ev === 'closed') { if (once('closed', 300000)) tell('closed', true); }
     else if (ev === 'add') { if (once('add', 60000)) tell('plan'); }
     else if (ev === 'pos') onTour(d);
+    else if (ev === 'turn') { if (tour) tour.last = Math.max(tour.last, Date.now() - 20000); hush(); show(d, 9000); if (prefs.on && panel.hidden) speakFree(d); }
     else if (ev === 'tick') {
       if (d.ms > 1500000 && once('water', 1800000)) tell('water');
       else if (d.meters > 2000 && once('rest' + Math.floor(d.meters / 2000), 1e12)) tell('rest');
@@ -449,7 +457,9 @@
     add('me', text); chips();
     // "Take me to ..." with a place the app knows needs no AI: faster, and it works without internet.
     var id = wantsPlace(text);
-    if (id) { asst.msgs.push({ role: 'user', text: text }); go(id); return; }
+    if (id) { asst.msgs.push({ role: 'user', text: text }); go(id, wantsMode(text), wantsPref(text)); return; }
+    // While a route is on the map, "by taxi" or "without hills" changes it.
+    if (guide && text.length < 70 && (wantsMode(text) || wantsPref(text))) { asst.msgs.push({ role: 'user', text: text }); go(guide.id, wantsMode(text) || (wantsPref(text) ? 'walk' : guide.way.mode), wantsPref(text), true); return; }
     if (asstState() !== 'ready') { add('', line('offline')); playLine(line('offline')); return; }
     waiting = true; set('think'); status('catThinking');
     // Two questions too close together: the second one waits instead of failing.
@@ -498,7 +508,7 @@
   function run(a) {
     var ids = (a.input && (a.input.place_ids || [a.input.place_id]) || []).filter(function (x) { return typeof x === 'string' && place(x); });
     if (!ids.length) return;
-    if (a.act === 'guide_to') go(ids[0], a.input.way);
+    if (a.act === 'guide_to') { var said = (asst.msgs.filter(function (m) { return m.role === 'user'; }).slice(-1)[0] || {}).text || ''; go(ids[0], a.input.way || wantsMode(said), wantsPref(said)); }
     else if (a.act === 'offer_places') chips(ids.slice(0, 3).map(function (id) { return [t('cgTake', { p: tx(place(id).name) }), function () { go(id); }]; }));
     else if (a.act === 'add_to_plan') { ids.forEach(function (id) { if (!inPlan(id)) plan.stops.push(id); }); planChanged(); note(t('cgAdded', { p: ids.map(function (id) { return tx(place(id).name); }).join(', ') })); }
   }
@@ -522,13 +532,16 @@
     return found.length === 1 || found[0].s > found[1].s * 1.4 ? found[0].id : '';
   }
   function dist(km) { return km < 1 ? t('cgM', { n: num(Math.round(km * 20) * 50) }) : t('cgK', { n: num(km, 1) }); }
+  function walkText(w) {
+    return t('cgWalk', { m: w.min, k: dist(w.km) }) + ' ' + t(w.up === undefined || !ELEV ? 'cgHillNo' : w.up < 8 ? 'cgFlat' : w.up < 25 ? 'cgHill1' : 'cgHill2', { u: w.up }) + (w.stairs > 10 ? ' ' + t('cgStairs') : '');
+  }
   function wayText(r) {
     var w = r.way, out = [];
     if (w.mode === 'walk') {
-      out.push(t('cgWalk', { m: w.min, k: dist(w.km) }));
-      var s = r.walk && r.walk.steps.filter(function (x) { return x.name && x.m >= 60; })[0]; if (s) out.push(t('cgFirst', { s: s.name }));
+      out.push(r.walk ? walkText(r.walk) : t('cgWalk', { m: w.min, k: dist(w.km) }));
+      r.steps.filter(function (x) { return x.kind === 'walk'; }).slice(0, 2).forEach(function (x) { out.push(x.txt + '.'); });
     } else if (w.mode === 'rail') {
-      out.push(t('cgFoot', { a: w.rail.startWalk.to, m: w.rail.startWalk.min }));
+      out.push(t('cgFoot', { a: w.rail.startWalk.to, m: w.rail.startWalk.min }) + (w.rail.startWalk.up > 8 ? ' ' + t('cgHill1', { u: w.rail.startWalk.up }) : ELEV ? ' ' + t('cgFlat') : ''));
       w.rail.steps.forEach(function (x) {
         if (!x.ride) return; var l = railLine(x.line), d = rideDirection(l, x.from, x.to);
         out.push(t(d ? 'cgRide' : 'cgRide0', { l: lineLabel(l), a: l.stations[x.from].n, b: l.stations[x.to].n, d: d }));
@@ -537,34 +550,71 @@
     } else if (w.legs) {
       w.legs.forEach(function (g) { out.push(t('cgRide0', { l: g.l.no || t(WAY_NAMES[w.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]) })); });
       out.push(t('cgTotal', { m: w.min }));
-    } else out.push(t('cgOther', { w: t(WAY_NAMES[w.mode]), m: w.min, k: dist(w.km) }));
+    } else out.push(t('cgOther', { w: t(WAY_NAMES[w.mode]), m: w.min, k: dist(w.km) }) + (w.mode === 'taxi' ? ' ' + t('cgPrice', { p: money(w.price) }) : ''));
     return out.join(' ');
   }
+  // What was said about the way: "by taxi", "without hills", "the shortest".
+  function wantsMode(text) {
+    var s = plainText(text);
+    return /taksi|taxi|такси|تاكسي/.test(s) ? 'taxi' : /araba|aracim|otomobil|by car|drive|машин|auto\b|mit dem auto|voiture|coche|سيارة/.test(s) ? 'car' : /motor|scooter|мото/.test(s) ? 'moto'
+      : /metro|tramvay|marmaray|tren|subway|train|метро|bahn|métro|مترو/.test(s) ? 'rail' : /otobus|minibus|dolmus|\bbus\b|автобус|autobus|حافلة/.test(s) ? 'bus' : /yuru|yaya|walk|on foot|пешк|zu fuss|zu fuß|a pied|a pie\b|سيرا|مشي/.test(s) ? 'walk' : undefined;
+  }
+  function wantsPref(text) {
+    var s = plainText(text);
+    return /yokus|duz yol|kolay|rahat|guvenli|merdiven|flat|easy|safe|no hills|ровн|безопасн|flach|sicher|plat\b|llano|seguro|آمن|مستو/.test(s) ? 'easy' : /en kisa|kestirme|shortest|кратчайш|kurzest|plus court|mas corto|أقصر/.test(s) ? 'short' : undefined;
+  }
+  function wayLabel(o) { return t(WAY_NAMES[o.mode]) + ' · ' + t('cgMin', { m: o.min }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : ''); }
+  // All the ways as buttons; a walk in two kinds when they differ.
+  function wayChips(id, r, but) {
+    var out = [];
+    r.opts.forEach(function (o) {
+      if (o.mode !== 'walk' || !r.easy || !r.short) { if (o.mode !== but) out.push([wayLabel(o), function () { go(id, o.mode, undefined, true); }]); return; }
+      var two = Math.abs(r.easy.min - r.short.min) > 1 || r.easy.up + 5 < r.short.up || r.easy.stairs + 10 < r.short.stairs;
+      if (two || but !== 'walk') out.push([t(two ? 'wp_easy' : 'wWalk') + ' · ' + t('cgMin', { m: r.easy.min }) + (ELEV ? ' · ↗ ' + r.easy.up + ' m' : ''), function () { go(id, 'walk', 'easy', true); }]);
+      if (two) out.push([t('wp_short') + ' · ' + t('cgMin', { m: r.short.min }) + (ELEV ? ' · ↗ ' + r.short.up + ' m' : ''), function () { go(id, 'walk', 'short', true); }]);
+    });
+    return out;
+  }
+  function showSteps(steps) {
+    var d = document.createElement('div'); d.innerHTML = tripStepsHtml(steps); log().appendChild(d); bindSteps(d, steps);
+    log().scrollTop = d.offsetTop - log().offsetTop - 4; placePanel();
+  }
   var goTurn = 0;
-  function go(id, mode) {
+  // picked: the traveller chose the way; otherwise the best one is drawn and the cat asks how they would like to go.
+  function go(id, mode, pref, picked) {
     var p = place(id); if (!p) return;
     panel.classList.add('mini'); stopMic(); setSheet('peek'); set('think'); status('catThinking'); chips();
-    if (mode === undefined) fill('go');
+    if (!picked) fill('go');
     var mine = ++goTurn;
-    guideTo(id, mode).then(function (r) {
+    guideTo(id, mode, pref).then(function (r) {
       if (mine !== goTurn) return;
       status('');
       if (panel.hidden) return;
       var near = DATA.places.filter(function (x) { return x.id !== id && !inPlan(x.id) && !isVisited(x.id) && haversineKm(x, p) < 1.2 && onIsland(x) === onIsland(p); }).sort(function (x, y) { return haversineKm(x, p) - haversineKm(y, p); })[0];
-      var text = t('cgGo', { p: tx(p.name) }) + ' ' + wayText(r), q = t(near ? 'cgAsk2' : 'cgAsk', { p: near ? tx(near.name) : '' });
-      add('', text + ' ' + q); asst.msgs.push({ role: 'assistant', text: text + ' ' + q });
-      chips([[t('cgStart'), function () { begin(id); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]
-        .concat(near ? [['+ ' + tx(near.name), function () { plan.stops.splice(1, 0, near.id); planChanged(); note(t('cgAdded', { p: tx(near.name) })); chips([[t('cgStart'), function () { begin(id); }]]); }]] : [])
-        .concat(r.opts.length > 1 ? [[t('cgWays'), function () { chips(r.opts.map(function (o) { return [t(WAY_NAMES[o.mode]) + ' · ' + t('cgMin', { m: o.min }), function () { go(id, o.mode); }]; })); }]] : []).concat([[t('catMic'), grow]]));
+      var ask0 = !picked && !mode && r.opts.length > 1, text;
+      log().innerHTML = '';
+      if (ask0) {
+        // First the choice: the suggested way is already on the map.
+        text = t('cgGo', { p: tx(p.name) }) + ' ' + t('cgBest', { w: t('cgOpt', { w: t(WAY_NAMES[r.way.mode]), m: r.way.min }) }) + ' ' + t('cgHow', { l: r.opts.filter(function (o) { return o.mode !== r.way.mode; }).slice(0, 4).map(function (o) { return t('cgOpt', { w: t(WAY_NAMES[o.mode]), m: o.min }); }).join(', ') });
+        add('', text); showSteps(r.steps); log().scrollTop = 0;
+        chips([[t('cgOk', { w: t(WAY_NAMES[r.way.mode]) }), function () { go(id, r.way.mode, undefined, true); }]].concat(wayChips(id, r, r.way.mode)));
+      } else {
+        text = t('cgGo', { p: tx(p.name) }) + ' ' + wayText(r) + ' ' + t(near ? 'cgAsk2' : 'cgAsk', { p: near ? tx(near.name) : '' });
+        add('', text); showSteps(r.steps); log().scrollTop = 0;
+        chips([[t('cgStart'), function () { begin(id); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]
+          .concat(near ? [['+ ' + tx(near.name), function () { plan.stops.splice(1, 0, near.id); planChanged(); note(t('cgAdded', { p: tx(near.name) })); chips([[t('cgStart'), function () { begin(id); }]]); }]] : [])
+          .concat(r.opts.length > 1 ? [[t('cgWays'), function () { chips(wayChips(id, r)); }]] : []).concat([[t('catMic'), grow]]));
+      }
+      asst.msgs.push({ role: 'assistant', text: text });
       setTimeout(function () { if (!panel.hidden) fitGuide(r.a, p, guide && guide.line); }, 500);      // when the panel and the sheet have settled
       storyOf(id);
-      speakFree(text + ' ' + q, again);
+      speakFree(text, again);
     }, function (e) {
       if (mine !== goTurn) return;
       status(''); if (panel.hidden) return;
       var msg = t(e.message === 'far' ? 'cgFar' : 'cgNoPos'); add('', msg);
       if (e.message !== 'far' && e.message !== 'nopos') console.warn('guide', e);
-      chips([[t('cgRetry'), function () { go(id, mode); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]);
+      chips([[t('cgRetry'), function () { go(id, mode, pref, picked); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]);
       if (!inPlan(id)) { plan.stops.push(id); planChanged(); }
       speakFree(msg);
     });
