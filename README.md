@@ -67,6 +67,16 @@ node tools/build-rail.mjs <klasörün yolu>
 
 Bu komut `data/rail.json` dosyasını ve `data/istanbul.json` içindeki `metro` bölümünü (Gezi modunun durak tahmini ve asistan bunu kullanır) yeniler. Sonra `sw.js` içindeki `CACHE` değerini bir artır.
 
+## Otobüs, minibüs ve dolmuş verisini güncellemek (birkaç ayda bir)
+
+İBB Açık Veri'den (data.ibb.gov.tr) alınır; lisans kaynak göstermeyi ister, uygulamada yazar. Bir klasöre indir ve şu adlarla kaydet: `routes.csv`, `trips.csv`, `stops.csv`, `stop_times.txt` (zip içinden; "IETT GTFS Data"), `iett_lines.geojson` ("İETT Hat Güzergahları Verisi"), `minibus_lines.geojson`, `minibus_stops.geojson`, `dolmus_lines.geojson`, `dolmus_stops.geojson`. Sonra `tools/build-transit.mjs` içindeki `BUS_DATE` ve `MINI_DATE` tarihlerini değiştir ve çalıştır:
+
+```powershell
+node tools/build-transit.mjs <klasörün yolu>
+```
+
+Dosyalarda gerçek yolculuk süresi yoktur (varış saatleri her hatta aynı hızla hesaplanmış); uygulama kendi tahminini gösterir. `sw.js` içindeki `CACHE` değerini bir artır.
+
 ## Haritayı güncellemek (ayda bir yeterli)
 
 Harita OpenStreetMap'ten Protomaps'in günlük derlemesi kesilerek yapıldı. Şu anki harita **24.11.2026** tarihli. Kapsadığı alan: boylam 28,55–29,35, enlem 40,85–41,25. Bu alan Kirazlı'dan Büyükada'ya ve Belgrad Ormanı'na kadar uzanıyor, Silivri ve Şile dışarıda kalıyor. Dosya 50 MB.
