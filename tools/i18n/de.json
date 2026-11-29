@@ -286,7 +286,10 @@
   "wRoadside": "an der Strecke",
   "wLate": "Diese Linie fährt um diese Zeit vielleicht nicht.",
   "wData": "Die Zeiten gelten ab der ersten Haltestelle. Busse: İETT {b}, Minibusse und Dolmuş: İBB {m}. Linien können sich geändert haben; Zeiten geschätzt.",
-  "wLicence": "Enthält Informationen des öffentlichen Sektors, lizenziert unter Attribution 4.0 International (CC BY 4.0)."
+  "wLicence": "Enthält Informationen des öffentlichen Sektors, lizenziert unter Attribution 4.0 International (CC BY 4.0).",
+  "sortH": "Reihenfolge ändern",
+  "sortHint": "≡ halten und nach oben oder unten ziehen.",
+  "sortGrip": "{p}: Reihenfolge ändern"
  },
  "content": [
   "Museum",

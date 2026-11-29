@@ -1,5 +1,5 @@
 {
- "_note": "Hand-picked fixes for tools/build-photos.mjs. \"id\": \"Q123\" = the right Wikidata item; {\"files\": [...]} = exact Commons files; null = no photo (e.g. car rental desks, a generic boat trip).",
+ "_note": "Hand-picked fixes for tools/build-photos.mjs. \"id\": \"Q123\" = the right Wikidata item; {\"files\": [...]} = exact Commons files; null = no photo. Every hand-picked file was looked at (29.11.2026); Yörükali and Nakibey beaches have no free photo of the right spot.",
  "suleymaniye": {
   "qid": "Q178643",
   "files": [
@@ -18,8 +18,17 @@
  },
  "kilyos": "Q389921",
  "kilyos-sorf": "Q389921",
- "saw-kiralama": null,
- "tekne-kiralama": null,
+ "saw-kiralama": {
+  "files": [
+   "Sabiha Gokcen Airport 15-2.jpg",
+   "Sabiha Gökçen Airport Terminal.jpg"
+  ]
+ },
+ "tekne-kiralama": {
+  "files": [
+   "Boat tour in Bosphorus, Istanbul, Turkey (9606769022).jpg"
+  ]
+ },
  "balat": "Q985842",
  "hidiv": "Q6401196",
  "rumelikavagi-plaj": "Q133467991",
@@ -56,6 +65,111 @@
   "files": [
    "Istanbul, Miniaturk - Стамбул, Миниатюрк (17061847384).jpg",
    "Miniaturk - Zafer Müzesi.JPG"
+  ]
+ },
+ "kadikoy-carsi": {
+  "files": [
+   "Long shot of crowd in early market morning.jpg",
+   "Istanbul - Kadıköy (55107618018).jpg",
+   "Shopping the Kadıköy Market (6418910915).jpg"
+  ]
+ },
+ "kirazli": {
+  "files": [
+   "Kirazlı Metro İstasyonu M1ʙ 2024.jpg",
+   "Kirazlı Metro İstasyonu M8 2024 2.jpg"
+  ]
+ },
+ "caddebostan": {
+  "files": [
+   "Istanbul Caddebostan - panoramio.jpg",
+   "Caddebostan Plajı Yürüyüş Yolu 11-2026.jpg"
+  ]
+ },
+ "florya": {
+  "files": [
+   "Sunset from Florya, Istanbul.jpg",
+   "Florya'da Gün batımı - panoramio.jpg"
+  ]
+ },
+ "menekse": {
+  "files": [
+   "Menekşe plajı kış manzarası - panoramio.jpg"
+  ]
+ },
+ "gurpinar": {
+  "files": [
+   "Beylikdüzü Gürpınar Sahil Bandı, Mayıs 2014 - panoramio.jpg",
+   "Beylikdüzü-gürpınar sahili denizi - şubat 2013 - panoramio.jpg"
+  ]
+ },
+ "buyukcekmece-plaj": {
+  "files": [
+   "Büyükçekmece Plajı Panoraması, Mayıs 2014 - panoramio.jpg",
+   "Büyükçekmece Public Beach, May 2014 ISTANBUL - panoramio.jpg",
+   "Büyükçekmece Kumsalı, Ekim 2013 - panoramio.jpg"
+  ]
+ },
+ "aydos": {
+  "files": [
+   "Aydos 800x524.jpg",
+   "Aydos Kalesi.jpg"
+  ]
+ },
+ "bogazturu": {
+  "files": [
+   "Sh-Fatih ferry at the Eminönü ferry pier on the Bosphorus in Istanbul, Turkey 001.JPG",
+   "A Şehir Hatları Ferry.jpg",
+   "ŞH-Fatih approaching Eminönü Ferry Terminal, March 2024 03.jpg"
+  ]
+ },
+ "besiktas-carsi": {
+  "files": [
+   "Fish Market Beşiktaş ISTANBUL (15651621734).jpg"
+  ]
+ },
+ "nevizade": {
+  "files": [
+   "Nevizade Akşam Fotoğraf.jpg",
+   "Nevizade Sokak.JPG",
+   "Nevizade 2010.jpeg"
+  ]
+ },
+ "marmaracik": {
+  "files": [
+   "Istanbul, Sarıyer, Marmaracık Camp Youth.jpg",
+   "Istanbul, Sarıyer, Marmaracık Camp Youth 2.jpg"
+  ]
+ },
+ "elmasburnu": {
+  "files": [
+   "Elmasburnu.jpg",
+   "Elmasburnu2.jpg"
+  ]
+ },
+ "denizkoskler": {
+  "files": [
+   "İBB Avcılar Sahil Parkı.jpg",
+   "Avcılar Coastal Park 02.jpg"
+  ]
+ },
+ "kemerburgaz": {
+  "files": [
+   "Kemerburgaz Kent Ormanı.jpg",
+   "Kemerburgaz Kent Ormanı istanbul.jpg"
+  ]
+ },
+ "atakoy-marina": {
+  "files": [
+   "Ataköy Marina (16288946550).jpg",
+   "Ataköy Marina (16290126069).jpg"
+  ]
+ },
+ "balikekmek": {
+  "files": [
+   "Balik ekmek Eminönü teknesi.jpg",
+   "Fish Sandwiches - Istanbul, Turkey (10582924875).jpg",
+   "Balik ekmek Eminönü 2.jpg"
   ]
  }
 }

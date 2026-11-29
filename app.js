@@ -266,6 +266,9 @@ var UI = {
   leave: { tr: 'çıkış {t}', en: 'leave {t}' },
   stayMin: { tr: '~{m} dk', en: '~{m} min' },
   closedWarn: { tr: 'Bu yer {d} günleri kapalı. Başka bir güne al ya da plandan çıkar.', en: 'This place is closed on {d}. Move it to another day or remove it.' },
+  sortH: { tr: 'Sırayı değiştir', en: 'Change the order' },
+  sortHint: { tr: '≡ işaretinden tutup yukarı ya da aşağı sürükle.', en: 'Hold ≡ and drag up or down.' },
+  sortGrip: { tr: '{p}: sırasını değiştir', en: '{p}: change its place in the order' },
   moveUp: { tr: 'Yukarı taşı', en: 'Move up' },
   moveDown: { tr: 'Aşağı taşı', en: 'Move down' },
   remove: { tr: 'Plandan çıkar', en: 'Remove' },
@@ -1354,6 +1357,7 @@ function schedule() {
   return { items: items, start: start, end: cur, walkKm: walkKm };
 }
 function renderPlan() {
+  if (sortDrag) { sortDrag.late = true; return; }   // do not rebuild the list under the finger
   $('t-plan-start').textContent = t('planStart');
   Array.prototype.forEach.call(document.querySelectorAll('[data-start]'), function (b) {
     var k = b.getAttribute('data-start');
@@ -1376,6 +1380,7 @@ function renderPlan() {
   // Far-apart stops (e.g. Sarıyer, then Pendik, then Florya) make a day of driving: say so plainly.
   var roadKm = s.items.reduce(function (a, it) { return a + (it.leg ? it.leg.km : 0); }, 0);
   if (roadKm > 60 || s.end - s.start > 12 * 3600000) html += '<p class="warn" style="margin:10px 0 0">' + esc(t('planFar', { km: Math.round(roadKm), t: (s.end.toDateString() === s.start.toDateString() ? '' : fmtDay(s.end) + ' ') + hhmm(s.end), opt: t('planOptimize') })) + '</p>';
+  html += sorterHtml(s.items);
   var first = s.items[0].p;
   if (myPos) html += wayDetails(myPos, first, chosenWay(myPos, first), t('wFromMe'));
   else html += '<button type="button" class="btn ghost small" data-act="mepos" style="margin:10px 0">' + esc(t('wFromMe')) + '</button>';
@@ -1400,6 +1405,64 @@ function renderPlan() {
 // One leg: the picked way, opening into all the others.
 function wayDetails(a, b, way, title) {
   return '<details class="wayd"><summary>' + (title ? '<b>' + esc(title) + '</b><br>' : '') + esc(t(WAY_NAMES[way.mode])) + ' · ' + esc(waySum(way)) + '<span>' + esc(t('waysH')) + '</span></summary>' + waysHtml(a, b, way.mode, way.when) + '</details>';
+}
+// ---------- Drag to reorder ----------
+// A short list of all stops: the cards below are tall, so dragging those would mean a lot of scrolling.
+var sortDrag = null;
+function sorterHtml(items) {
+  if (items.length < 2) return '';
+  return '<div class="sorter"><p><b>' + esc(t('sortH')) + '</b> <span class="where">' + esc(t('sortHint')) + '</span></p><div id="sorter">' + items.map(function (it, i) {
+    return '<div class="srow" data-i="' + i + '"><button type="button" class="grip" data-grip="' + i + '" aria-label="' + esc(t('sortGrip', { p: tx(it.p.name) })) + '">≡</button><b class="sn">' + (i + 1) + '</b>' +
+      '<span class="sname">' + esc(tx(it.p.name)) + '<small>' + esc(it.p.district) + (it.leg ? ' · +' + num(it.leg.km, 1) + ' km' : '') + '</small></span></div>';
+  }).join('') + '</div></div>';
+}
+function moveStop(from, to) {
+  if (from === to || to < 0 || to >= plan.stops.length) return false;
+  plan.stops.splice(to, 0, plan.stops.splice(from, 1)[0]);
+  planChanged();
+  return true;
+}
+function onSortDown(e) {
+  var g = e.target.closest('[data-grip]');
+  if (!g || sortDrag || (e.button !== undefined && e.button > 0)) return;
+  e.preventDefault();
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#sorter .srow')), from = +g.getAttribute('data-grip'), body = $('sheet-body');
+  var tops = rows.map(function (r) { return r.offsetTop; }), step = rows.length > 1 ? tops[1] - tops[0] : rows[0].offsetHeight;
+  sortDrag = { from: from, to: from, y: e.clientY, scroll: body.scrollTop, late: false };
+  var row = rows[from], last = e.clientY, timer = null;
+  row.classList.add('drag');
+  try { g.setPointerCapture(e.pointerId); } catch (x) {}
+  var place1 = function () {
+    var dy = last - sortDrag.y + body.scrollTop - sortDrag.scroll;
+    dy = Math.max(-from * step, Math.min((rows.length - 1 - from) * step, dy));
+    sortDrag.to = Math.max(0, Math.min(rows.length - 1, from + Math.round(dy / step)));
+    rows.forEach(function (r, i) {
+      var sh = i === from ? dy : i > from && i <= sortDrag.to ? -step : i < from && i >= sortDrag.to ? step : 0;
+      r.style.transform = sh ? 'translateY(' + sh + 'px)' : '';
+      r.querySelector('.sn').textContent = i === from ? sortDrag.to + 1 : i + 1 + (i > from && i <= sortDrag.to ? -1 : i < from && i >= sortDrag.to ? 1 : 0);
+    });
+  };
+  // Near the edge of the panel the list scrolls by itself.
+  timer = setInterval(function () {
+    var r = body.getBoundingClientRect(), d = last < r.top + 44 ? -7 : last > r.bottom - 44 ? 7 : 0;
+    if (d) { body.scrollTop += d; place1(); }
+  }, 30);
+  var move = function (ev) { if (ev.pointerId !== e.pointerId) return; last = ev.clientY; place1(); ev.preventDefault(); };
+  var end = function (ev) {
+    if (ev.pointerId !== e.pointerId) return;
+    clearInterval(timer);
+    g.removeEventListener('pointermove', move); g.removeEventListener('pointerup', end); g.removeEventListener('pointercancel', end);
+    var d = sortDrag, top = body.scrollTop; sortDrag = null;
+    if (ev.type === 'pointercancel' || !moveStop(d.from, d.to)) renderPlan();
+    body.scrollTop = top;
+  };
+  g.addEventListener('pointermove', move); g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+}
+function onSortKey(e) {
+  var g = e.target.closest('[data-grip]'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault();
+  var i = +g.getAttribute('data-grip'), to = i + (e.key === 'ArrowUp' ? -1 : 1), top = $('sheet-body').scrollTop;
+  if (moveStop(i, to)) { $('sheet-body').scrollTop = top; var n = document.querySelector('[data-grip="' + to + '"]'); if (n) n.focus({ preventScroll: true }); }
 }
 function drawPlan() {
   if (!plan.stops.length) { clearRoute(); return; }
@@ -2588,6 +2651,8 @@ function bind() {
     var open = e.target.closest('[data-open]'); if (open) openPlace(open.getAttribute('data-open'));
   });
   $('plan-body').addEventListener('click', onPlanClick);
+  $('plan-body').addEventListener('pointerdown', onSortDown);
+  $('plan-body').addEventListener('keydown', onSortKey);
   $('view-yardim').addEventListener('click', onHelpClick);
   $('view-yardim').addEventListener('input', onPhraseInput);
   $('view-asistan').addEventListener('click', onAsstClick);

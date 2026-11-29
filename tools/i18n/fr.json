@@ -286,7 +286,10 @@
   "wRoadside": "sur le trajet",
   "wLate": "Cette ligne ne circule peut-être pas à cette heure.",
   "wData": "Les heures sont celles du premier arrêt. Bus : İETT {b}, minibus et dolmuş : İBB {m}. Les lignes ont pu changer ; durées estimées.",
-  "wLicence": "Contient des informations du secteur public sous licence Attribution 4.0 International (CC BY 4.0)."
+  "wLicence": "Contient des informations du secteur public sous licence Attribution 4.0 International (CC BY 4.0).",
+  "sortH": "Changer l’ordre",
+  "sortHint": "Maintenez ≡ et glissez vers le haut ou le bas.",
+  "sortGrip": "{p} : changer l’ordre"
  },
  "content": [
   "Musée",
