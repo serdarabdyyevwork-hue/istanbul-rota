@@ -349,6 +349,28 @@ var UI = {
   cgOther0: { tr: 'Başka bir yer', en: 'Another place' },
   cgSay: { tr: 'Gitmek istediğin yeri söyle veya yaz.', en: 'Say or type where you want to go.' },
   cgNoPlace: { tr: 'Bu yeri İstanbul haritamda bulamadım. Adını yavaşça söyler misin ya da yazar mısın?', en: 'I could not find this place on my Istanbul map. Could you say it slowly or type it?' },
+  wAir: { tr: 'Havaist / Havabüs', en: 'Airport bus' },
+  aiTitle: { tr: 'Havalimanları: metro, Havaist, Havabüs', en: 'Airports: metro, Havaist, Havabüs' },
+  aiShow: { tr: 'Haritada göster', en: 'Show on map' },
+  aiMetro: { tr: 'Metro:', en: 'Metro:' },
+  aiM11: { tr: 'M11 Gayrettepe (M2 aktarma) ve Halkalı (Marmaray) – İstanbul Havalimanı. Yaklaşık 06:00’dan gece yarısından az sonraya kadar çalışır; saat ve ücreti yola çıkmadan kontrol et.', en: 'M11 Gayrettepe (change to M2) and Halkalı (Marmaray) – Istanbul Airport. Runs from about 06:00 until shortly after midnight; check times and fare before you go.' },
+  aiM4: { tr: 'M4 Kadıköy – Sabiha Gökçen Havalimanı, 06:00–23:59, normal İstanbulkart ücreti.', en: 'M4 Kadıköy – Sabiha Gökçen Airport, 06:00–23:59, normal İstanbulkart fare.' },
+  aiTaxi: { tr: 'Taksim’den yaklaşık {p} (tahmin, köprü ve otoyol ücreti hariç).', en: 'About {p} from Taksim (estimate, without tolls).' },
+  aiCity: { tr: 'şehir içi İstanbulkart ücreti', en: 'normal city fare' },
+  aiMin: { tr: 'yaklaşık {m} dk', en: 'about {m} min' },
+  aiTimes: { tr: 'Saatler ve duraklar', en: 'Times and stops' },
+  aiStops: { tr: 'Duraklar: {s}', en: 'Stops: {s}' },
+  aiTo: { tr: 'Havalimanına:', en: 'To the airport:' },
+  aiFrom: { tr: 'Havalimanından:', en: 'From the airport:' },
+  aiNext: { tr: 'Sonraki seferler: {t}', en: 'Next departures: {t}' },
+  aiPlat: { tr: 'Peron {n}', en: 'Platform {n}' },
+  aiFirst: { tr: 'saatler hattın ilk durağından kalkıştır, ara durağa sonra gelir', en: 'times are from the first stop of the line; it reaches later stops after that' },
+  aiPay: { tr: 'Ödeme: kredi kartı (İETT’de İstanbulkart), nakit geçmeyebilir. Ücret {p}.', en: 'Pay by bank card (İstanbulkart on İETT); cash may not be accepted. Fare {p}.' },
+  aiRide: { tr: '{s} durağından {l} otobüsüne bin, {a} durağında in.', en: 'Take {l} at {s} and get off at {a}.' },
+  aiRideBack: { tr: '{a} içinde {l} otobüsüne bin (peron {n}), {s} durağında in.', en: 'At {a} take {l} (platform {n}) and get off at {s}.' },
+  aiSay: { tr: '{s} durağından {l} ile yaklaşık {m} dakika.', en: 'From {s} with {l}, about {m} minutes.' },
+  aiSayBack: { tr: 'Havalimanından {l} ile, {n} numaralı perondan, {s} durağına yaklaşık {m} dakika.', en: 'From the airport with {l}, platform {n}, to {s}, about {m} minutes.' },
+  aiNote: { tr: 'Saat ve ücretler firmaların kendi sitelerinden alındı ({d}) ve değişebilir. Bazı seferler her ara durağa uğramaz; otobüsün önündeki yazıya bak. Uçuştan önce trafik için pay bırak. Havabüs duraklarının yeri yaklaşıktır.', en: 'Times and fares are from the companies’ own sites ({d}) and may change. Some buses skip some stops; check the sign. Leave extra time for traffic. Havabüs stop positions are approximate.' },
   catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider. Ses paketi yoksa kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server. Without the voice pack the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
@@ -724,6 +746,7 @@ function fillPhotos(p) {
 // ---------- In-app directions to a place: walk + metro/tram/Marmaray, drawn on our own map ----------
 var dirFrom = 'me';
 function openDirections(id, from) {
+  if (!AIR) loadAir().then(function () { var q = place(id); if (AIR && q && $('dir-result')) computeDirections(q); });
   var p = place(id); if (!p) return;
   dirFrom = from || dirFrom;
   var opts = '<option value="me">' + esc(t('railMe')) + '</option>' + DATA.places.slice()
@@ -798,7 +821,7 @@ function guideTo(id, mode, pref) {
   return exactPos().then(function (a) {
     if (!inMapArea(a)) throw new Error('far');
     var stops = !RAIL || !railIdx ? [] : stopsAround(a, 4).map(function (s) { return [a, ptOf(s.stop.c)]; }).concat(stopsAround(p, 2).map(function (s) { return [ptOf(s.stop.c), p]; }));
-    return loadElev().then(function () { return Promise.all([localWalk(a, p, 'easy'), localWalk(a, p, 'short'), TRANSIT ? null : loadTransit()]); }).then(function (w) {
+    return loadElev().then(function () { return Promise.all([localWalk(a, p, 'easy'), localWalk(a, p, 'short'), TRANSIT ? null : loadTransit(), loadAir()]); }).then(function (w) {
       if (haversineKm(a, p) < 0.7) stops = [];
       return stops.reduce(function (q, s) { return q.then(function () { return localWalk(s[0], s[1]); }); }, Promise.resolve()).then(function () {
         var key = legKey(a, p), opts = wayOptions(a, p), was = plan.stops.length;
@@ -856,6 +879,13 @@ function tripSteps(a, p, way) {
         parts = parts.concat(w[i], [{ kind: 'ride', color: LEG_COLORS[g.l.kind], txt: t('tsRide0', { l: g.l.no || t(WAY_NAMES[way.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]), n: g.k2 - g.k1 }), more: names.join(' · '), at: TRANSIT.stops[g.l.st[g.k1]].slice(0, 2) }]);
       });
       return parts.concat(w[w.length - 1], [end]);
+    });
+  }
+  if (way.mode === 'air') {
+    var st = airStopPt(way), ap = AIR.airports[way.line.air], l = way.line;
+    return walkSteps(way.toAir ? a : st, way.toAir ? st : p).then(function (w) {
+      var ride = [{ kind: 'note', txt: t('aiPay', { p: way.price ? money(way.price) : '' }), at: way.toAir ? [st.lng, st.lat] : ap.c }, { kind: 'ride', color: WAY_COLORS.air, txt: t(way.toAir ? 'aiRide' : 'aiRideBack', { l: l.op + ' ' + l.code, s: way.stop[0], a: ap.name, n: l.peron || '' }), more: t('aiNext', { t: airNext(way).join(', ') }) + ' · ' + t('aiFirst'), at: way.toAir ? [st.lng, st.lat] : ap.c }];
+      return (way.toAir ? w.concat(ride) : ride.concat(w)).concat([end]);
     });
   }
   if (way.mode === 'ferry') return Promise.resolve([{ kind: 'note', txt: t('wFerryNote'), at: [a.lng, a.lat] }, end]);
@@ -1037,7 +1067,7 @@ function ensureMap() {
   overlaysReady = false;
   map = new maplibregl.Map({
     container: 'map', style: mapStyle(), center: [28.979, 41.012], zoom: 12.5,
-    // The app covers only the area of the offline map file (lng 28.55–29.35, lat 40.85–41.25), with a small
+    // The app covers only the area of the offline map file (lng 28.55–29.35, lat 40.85–41.31), with a small
     // margin, so the map cannot be scrolled out into the empty dark area around it.
     minZoom: 9, maxZoom: 18, maxBounds: [[28.45, 40.8], [29.45, 41.3]], attributionControl: false,
     // A finger moves a little while tapping; the default (3 px) turned many taps into tiny drags that opened nothing.
@@ -1291,10 +1321,16 @@ function railWalks(r, a, b) {
   if (b) out.push([ptOf(railLine(last.line).stations[last.to].c), b]);
   return out;
 }
-var WAY_COLORS = { taxi: '#E0A100', car: '#7A5AF8', moto: '#D9480F' };
+var WAY_COLORS = { air: '#0091D5', taxi: '#E0A100', car: '#7A5AF8', moto: '#D9480F' };
 function wayFeatures(a, b, way) {
   if (!way || way.mode === 'ferry') return Promise.resolve([]);
   if (way.mode === 'walk') return footFeature(a, b);
+  if (way.mode === 'air') {
+    var s = airStopPt(way), ap = airPt(way);
+    return Promise.all([way.toAir ? footFeature(a, s) : footFeature(s, b), street('car', way.toAir ? s : ap, way.toAir ? ap : s)]).then(function (r) {
+      return r[0].concat(r[1] ? [lineFeature(r[1].line, { color: WAY_COLORS.air })] : []);
+    });
+  }
   if (way.legs) return transitFeatures(a, b, way);
   if (way.mode === 'rail') {
     var rides = way.rail.steps.filter(function (x) { return x.ride; }).map(function (x) { return lineFeature(rideCoords(x), { color: railLine(x.line).color }); });
@@ -1302,6 +1338,69 @@ function wayFeatures(a, b, way) {
       .then(function (ws) { return rides.concat.apply(rides, ws); });
   }
   return street('car', a, b).then(function (d) { return d ? [lineFeature(d.line, { color: WAY_COLORS[way.mode] })] : []; });
+}
+// ---------- Airports: Havaist, Havabüs and İETT (data/airports.json, from the companies' own sites) ----------
+var AIR = null, airWait = null;
+function loadAir() {
+  if (!airWait) airWait = fetch('data/airports.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { AIR = d; renderAir(); }).catch(function () { airWait = null; });
+  return airWait;
+}
+function airportOf(p) {
+  if (!AIR || !p) return null;
+  if (p.airport) return p.airport;
+  return Object.keys(AIR.airports).filter(function (k) { var c = AIR.airports[k].c; return haversineKm(p, { lng: c[0], lat: c[1] }) < 1.5; })[0] || null;
+}
+function airStopPt(w) { return { lng: w.stop[1], lat: w.stop[2], station: true }; }
+function airPt(w) { var c = AIR.airports[w.line.air].c; return { lng: c[0], lat: c[1], station: true }; }
+function mins(s) { return +s.slice(0, 2) * 60 + +s.slice(3); }
+// Departures from the line's first stop (or from the airport) that can still be caught, in order.
+function airNext(w, when) {
+  var l = w.line, list = w.toAir ? l.out : l.back, at = when || new Date(), now = at.getHours() * 60 + at.getMinutes() + (when ? 0 : w.walk || 0);
+  if (!list) return [l.first[w.toAir ? 0 : 1] + '–' + l.last[w.toAir ? 0 : 1]];
+  var s = list.slice().sort(function (x, y) { return (mins(x) - now + 1440) % 1440 - (mins(y) - now + 1440) % 1440; });
+  return s.slice(0, 3);
+}
+function airWay(a, b) {
+  if (!AIR) return null;
+  var ab = airportOf(b), aa = airportOf(a), best = null;
+  if (aa && aa === ab) return null;
+  [[ab, a, true], [aa, b, false]].forEach(function (x) {
+    if (!x[0]) return;
+    var c = AIR.airports[x[0]].c, ap = { lng: c[0], lat: c[1] };
+    AIR.lines.forEach(function (l) {
+      if (l.air !== x[0]) return;
+      var whole = Math.max.apply(null, l.stops.map(function (s) { return haversineKm(ap, { lng: s[1], lat: s[2] }); }));
+      l.stops.forEach(function (s) {
+        var d = haversineKm(x[1], { lng: s[1], lat: s[2] }); if (d > 2.5) return;
+        var n = l.out ? l.out.length : l.n, walk = d * 1.35 / 4.5 * 60, part = haversineKm(ap, { lng: s[1], lat: s[2] }) / whole;
+        var min = Math.round(walk + Math.min(30, 1200 / n / 2) + l.min * Math.max(0.5, part));
+        if (!best || min < best.min || (min < best.min + 8 && l.price && !best.price)) best = { mode: 'air', min: min, km: haversineKm(a, b) * 1.35, price: l.price || (DATA.fares.transit && DATA.fares.transit.fullFare), line: l, stop: s, toAir: x[2], walk: x[2] ? walk : 0 };
+      });
+    });
+  });
+  return best;
+}
+// The airport cards on the transport screen.
+function renderAir() {
+  var el = $('air-box'); if (!el || !AIR) return;
+  el.innerHTML = '<h3>' + esc(t('aiTitle')) + '</h3>' + Object.keys(AIR.airports).map(function (k) {
+    var ap = AIR.airports[k], pl = DATA.places.filter(function (p) { return p.airport === k; })[0], taxi = DATA.fares.taxi, tk = place('taksim');
+    var price = tk ? taxi.start + haversineKm(tk, pl) * DATA.fares.roadFactor * taxi.perKm : 0;
+    return '<details class="more"><summary>✈ ' + esc(tx(pl.name)) + '</summary>' +
+      '<div class="actions"><button type="button" class="btn small" data-airgo="' + pl.id + '">' + esc(t('directions')) + '</button><button type="button" class="btn ghost small" data-airopen="' + pl.id + '">' + esc(t('aiShow')) + '</button></div>' +
+      '<p><b>' + esc(t('aiMetro')) + '</b> ' + esc(t(k === 'ist' ? 'aiM11' : 'aiM4')) + '</p><p><b>' + esc(t('wTaxi')) + '</b> ' + esc(t('aiTaxi', { p: money(price) })) + '</p>' +
+      AIR.lines.filter(function (l) { return l.air === k; }).map(function (l) {
+        var next = function (toAir) { return airNext({ line: l, toAir: toAir }, new Date()).join(', '); };
+        return '<details class="wayd"><summary><b>' + esc(l.op + ' ' + l.code) + '</b> · ' + esc(l.name) + '<br>' + esc((l.price ? money(l.price) : t('aiCity')) + ' · ' + t('aiMin', { m: l.min })) + '<span>' + esc(t('aiTimes')) + '</span></summary>' +
+          '<p>' + esc(t('aiStops', { s: l.stops.map(function (s) { return s[0]; }).join(' → ') + ' → ' + ap.name })) + '</p>' +
+          '<p><b>' + esc(t('aiTo')) + '</b> ' + esc(t('aiNext', { t: next(true) })) + '</p>' + (l.out ? '<p class="where">' + esc(l.out.join(' · ')) + '</p>' : '') +
+          '<p><b>' + esc(t('aiFrom')) + '</b> ' + (l.peron ? esc(t('aiPlat', { n: l.peron })) + ' · ' : '') + esc(t('aiNext', { t: next(false) })) + '</p>' + (l.back ? '<p class="where">' + esc(l.back.join(' · ')) + '</p>' : '') + '</details>';
+      }).join('') + '</details>';
+  }).join('') + '<p class="where">' + esc(t('aiNote', { d: fmtDate(AIR.checked) })) + ' ' + Object.keys(AIR.sources).map(function (s) { return '<a target="_blank" rel="noopener" href="' + AIR.sources[s] + '">' + esc(s) + '</a>'; }).join(' · ') + '</p>';
+  el.onclick = function (e) {
+    var g = e.target.closest('[data-airgo]'), o = e.target.closest('[data-airopen]');
+    if (g) openDirections(g.getAttribute('data-airgo'), 'me'); else if (o) openPlace(o.getAttribute('data-airopen'));
+  };
 }
 var railMemo = {};
 // Minutes from the street to the platform: trams are at street level; more escalators mean a deeper station.
@@ -1506,11 +1605,13 @@ function wayOptions(a, b) {
   if (r) out.push({ mode: 'rail', km: hav * 1.2, min: r.total, rail: r });
   var tr = transitSearch(a, b);
   ['bus', 'mini'].forEach(function (m) { if (tr[m] && tr[m].min <= ckm / 18 * 60 * 3 + 45) out.push(tr[m]); });
-  var tx0 = DATA.fares.taxi, fuel = DATA.fares.car, drive = Math.round(ckm / 18 * 60 + 8);
+  var tx0 = DATA.fares.taxi, fuel = DATA.fares.car, drive = Math.round((Math.min(ckm, 10) / 18 + Math.max(0, ckm - 10) / 42) * 60 + 8);   // long trips use fast roads
   out.push({ mode: 'taxi', km: ckm, min: drive, price: Math.max(tx0.min, tx0.start + ckm * tx0.perKm) });
   out.push({ mode: 'car', km: ckm, min: drive + 7, price: ckm * fuel.litersPer100km / 100 * fuel.fuelPriceExample });
-  out.push({ mode: 'moto', km: ckm, min: Math.round(ckm / 25 * 60 + 5) });
-  return out;
+  out.push({ mode: 'moto', km: ckm, min: Math.round((Math.min(ckm, 10) / 25 + Math.max(0, ckm - 10) / 45) * 60 + 5) });
+  var ab = airWay(a, b);
+  if (ab) out.splice(r ? 2 : 1, 0, ab);
+  return out.filter(Boolean);
 }
 function legKey(a, b) { return (a.id || 'me') + '>' + (b.id || 'me'); }
 // What the traveller picked for this leg, or a sensible default: a short walk, else rail when it is not much slower.
@@ -1521,16 +1622,19 @@ function chosenWay(a, b) {
   var walk = by('walk'), rail = by('rail'), taxi = by('taxi'), bus = by('bus');
   if (walk && walk.km <= 2) return walk;
   if (bus && (!rail || bus.min < rail.min)) rail = bus;
-  if (rail && (!taxi || rail.min <= taxi.min * 1.8 + 10)) return rail;
+  var bus2 = by('air');
+  if (bus2 && (!rail || bus2.min + 10 < rail.min)) rail = bus2;
+  if (rail && (!taxi || rail.min <= taxi.min * 1.8 + 10 || bus2)) return rail;
   return taxi || walk || opts[0];
 }
-var WAY_NAMES = { walk: 'wWalk', rail: 'wRail', bus: 'wBusM', mini: 'wMini', taxi: 'wTaxi', car: 'wCar', moto: 'wMoto', ferry: 'wFerry' };
-function waySum(o) { return t('wSum', { m: o.min, km: num(o.km, 1) }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : ''); }
+var WAY_NAMES = { walk: 'wWalk', rail: 'wRail', bus: 'wBusM', mini: 'wMini', taxi: 'wTaxi', car: 'wCar', moto: 'wMoto', ferry: 'wFerry', air: 'wAir' };
+function waySum(o) { return t('wSum', { m: o.min, km: num(o.km, 1) }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : o.mode === 'air' && o.price ? ' · ' + money(o.price) : ''); }
 function wayNote(o, when) {
   if (o.legs) return transitNote(o, when);
   if (o.mode === 'car') return esc(t('wFuel', { p: money(o.price) }));
   if (o.mode === 'moto') return esc(t('wMotoNote'));
   if (o.mode === 'ferry') return esc(t('wFerryNote'));
+  if (o.mode === 'air') return esc(o.line.op + ' ' + o.line.code + ' · ' + (o.toAir ? o.stop[0] : t('aiPlat', { n: o.line.peron || '' }))) + '<br>' + esc(t('aiNext', { t: airNext(o, when).join(', ') }));
   if (o.mode !== 'rail') return '';
   var rides = o.rail.steps.filter(function (x) { return x.ride; });
   return rides.map(function (x) { return lineBadge(railLine(x.line)); }).join(' → ') + ' ' + esc(rides.length > 1 ? t('wChanges', { n: rides.length - 1 }) : t('wDirect'));
@@ -2673,8 +2777,10 @@ function buildRailIndex() {
   RAIL.lines.forEach(function (l) {
     var hop = l.type && l.type.tr === 'Tramvay' ? 1.5 : l.stations.length === 2 ? 3 : 2;   // minutes, an estimate
     for (var i = 0; i < l.stations.length - 1; i++) {
-      adj[l.id + ':' + i].push({ to: l.id + ':' + (i + 1), w: hop, ride: true });
-      if (!l.loop) adj[l.id + ':' + (i + 1)].push({ to: l.id + ':' + i, w: hop, ride: true });
+      // Far stations take longer (M11 runs fast between its few stops).
+      var p0 = l.stations[i].c, p1 = l.stations[i + 1].c, far = haversineKm({ lng: p0[0], lat: p0[1] }, { lng: p1[0], lat: p1[1] }) / (l.id === 'M11' ? 1.15 : 0.7), w = Math.max(hop, Math.round(far * 10) / 10);
+      adj[l.id + ':' + i].push({ to: l.id + ':' + (i + 1), w: w, ride: true });
+      if (!l.loop) adj[l.id + ':' + (i + 1)].push({ to: l.id + ':' + i, w: w, ride: true });
     }
     if (l.loop) adj[l.id + ':' + (l.stations.length - 1)].push({ to: l.id + ':0', w: hop, ride: true });
   });
@@ -2769,7 +2875,7 @@ function railChoices() {
     var lines = railIdx.stops[n].nodes.map(function (k) { return lineLabel(railLine(k.split(':')[0])); })
       .filter(function (x, i, arr) { return arr.indexOf(x) === i; });
     // Extra words people actually type: the new airport is "İstanbul Havalimanı"; the old Atatürk airport has no passenger flights.
-    var hint = /^Yeni Havalimanı/.test(n) ? ' (' + t('railNewAirport') + ')' : /^Atatürk Havalimanı/.test(n) ? ' (' + t('railOldAirport') + ')' : '';
+    var hint = /^İstanbul Havalimanı/.test(n) ? ' (' + t('railNewAirport') + ')' : /^Atatürk Havalimanı/.test(n) ? ' (' + t('railOldAirport') + ')' : '';
     out.push({ label: n + hint + ' · ' + lines.join(' '), kind: 'stop', stop: railIdx.stops[n] });
   });
   // Places also match their Turkish and English names (what people see on signs), whatever the app language.
@@ -3109,7 +3215,7 @@ function renderText() {
   $('lang-sel').value = lang;
   $('lang-code').textContent = lang.toUpperCase();
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  renderRoutes(); renderExplore(); renderPlan(); renderTrip(); renderMemories(); renderHelp(); renderAssistant(); renderRail(); renderTransportOptions(); calc(); renderMarkets(); renderSettings(); renderMapStatus();
+  renderRoutes(); renderExplore(); renderPlan(); renderTrip(); renderMemories(); renderHelp(); renderAssistant(); renderRail(); renderAir(); renderTransportOptions(); calc(); renderMarkets(); renderSettings(); renderMapStatus();
   if (!$('view-yer').hidden) showView(currentTab);
 }
 function setLang(l) {
@@ -3224,6 +3330,7 @@ function start() {
   // The browser fills the voice list a moment after the page opens.
   if (window.RotaCat) window.RotaCat.start();
   loadTransit();
+  loadAir();
   if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
   // Map first: open it right away (from the saved offline copy when the phone has one).
   loadSavedMap().then(ensureMap, ensureMap);

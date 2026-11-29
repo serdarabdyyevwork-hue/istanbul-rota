@@ -95,6 +95,11 @@
       "tr": "Sakin köşe",
       "en": "Quiet spot",
       "color": "#6A5ACD"
+    },
+    "havalimani": {
+      "tr": "Havalimanı",
+      "en": "Airport",
+      "color": "#0B7285"
     }
   },
   "places": [
@@ -2623,6 +2628,42 @@
       ],
       "visitMin": 75,
       "approx": true
+    },
+    {
+      "id": "ist-havalimani",
+      "cat": "havalimani",
+      "airport": "ist",
+      "district": "Arnavutköy",
+      "lat": 41.25895,
+      "lng": 28.7426,
+      "name": {
+        "tr": "İstanbul Havalimanı (IST)",
+        "en": "Istanbul Airport (IST)"
+      },
+      "note": {
+        "tr": "Avrupa yakasının kuzeyindeki ana havalimanı. M11 metrosu Gayrettepe ve Halkalı’ya gider; Havaist otobüsleri -2. kattaki peronlardan kalkar. Metroda İstanbulkart, Havaist’te kredi kartı geçer.",
+        "en": "The main airport, on the European side in the north. Metro M11 goes to Gayrettepe and Halkalı; Havaist buses go to the city from level -2. İstanbulkart is valid on the metro; pay Havaist by bank card."
+      },
+      "fees": [],
+      "visitMin": 120
+    },
+    {
+      "id": "saw-havalimani",
+      "cat": "havalimani",
+      "airport": "saw",
+      "district": "Pendik",
+      "lat": 40.90862,
+      "lng": 29.3146,
+      "name": {
+        "tr": "Sabiha Gökçen Havalimanı (SAW)",
+        "en": "Sabiha Gökçen Airport (SAW)"
+      },
+      "note": {
+        "tr": "Anadolu yakasında, Pendik’teki havalimanı. M4 metrosu Kadıköy’e gider; Havabüs Taksim ve Kadıköy’e, İETT’nin SG-1 ve SG-2 hatları da oraya gider. Havaist ile İstanbul Havalimanı’na geçilir.",
+        "en": "The airport on the Asian side, in Pendik. Metro M4 goes to Kadıköy; Havabüs goes to Taksim and Kadıköy, İETT lines SG-1 and SG-2 too. Havaist connects it with Istanbul Airport."
+      },
+      "fees": [],
+      "visitMin": 120
     }
   ],
   "routes": [
@@ -4961,19 +5002,18 @@
         "stations": [
           "Gayrettepe",
           "Kağıthane",
-          "Hasdal",
+          "Üniversite-Hasdal",
           "Kemerburgaz",
           "Göktürk",
           "İhsaniye",
-          "Yeni Havalimanı - 2",
-          "Yeni Havalimanı - 1",
+          "İstanbul Havalimanı",
           "Kargo Terminali",
           "Taşoluk",
           "Arnavutköy",
-          "Fenertepe",
+          "İbn Haldun Üniversitesi",
           "Kayaşehir Merkez",
-          "Olimpiyat",
-          "Tema Park",
+          "Olimpiyatköy",
+          "Halkalı Stadı",
           "Halkalı"
         ]
       },
@@ -4993,6 +5033,244 @@
           "Yedikule",
           "Kazlıçeşme"
         ]
+      }
+    ]
+  },
+  "airportLines": {
+    "checked": "2026-11-29",
+    "note": "Official sites hava.ist and havabus.com. Fares in TL, minutes are usual travel times. Full timetables are in the app. M4 and M11 are metro lines with the normal city fare (M11 may cost a little more for long rides; not verified).",
+    "lines": [
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-9",
+        "city": "Taksim",
+        "fare": 470,
+        "minutes": 90,
+        "platform": 16,
+        "stops": [
+          "Taksim (Abdülhak Hamit Cad.)",
+          "Beşiktaş Meydan",
+          "Zincirlikuyu Metrobüs",
+          "4. Levent"
+        ],
+        "departuresToAirport": "30 a day, about every 48 min, first 00:30, last 23:30"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-13",
+        "city": "Sultanahmet",
+        "fare": 470,
+        "minutes": 110,
+        "platform": 11,
+        "stops": [
+          "Çatladıkapı (Sultanahmet)",
+          "Eminönü İskele",
+          "Şişhane",
+          "Türabi Baba (Kasımpaşa)",
+          "Hasköy Parkı",
+          "Miniatürk"
+        ],
+        "departuresToAirport": "21 a day, about every 69 min, first 03:00, last 22:15"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-1",
+        "city": "Aksaray",
+        "fare": 470,
+        "minutes": 90,
+        "platform": 12,
+        "stops": [
+          "Aksaray Metro",
+          "Ulubatlı",
+          "Ayvansaray",
+          "Nurtepe Viyadük"
+        ],
+        "departuresToAirport": "27 a day, about every 53 min, first 01:15, last 23:45"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-6",
+        "city": "Kadıköy",
+        "fare": 515,
+        "minutes": 120,
+        "platform": 14,
+        "stops": [
+          "Kadıköy",
+          "Acıbadem Metro",
+          "Yenisahra",
+          "Tepeüstü"
+        ],
+        "departuresToAirport": "19 a day, about every 76 min, first 00:15, last 23:00"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-4",
+        "city": "Bakırköy / Merter",
+        "fare": 420,
+        "minutes": 80,
+        "platform": 10,
+        "stops": [
+          "Merter (Kocatepe)",
+          "İncirli (Ömür)",
+          "Bakırköy İDO",
+          "Ataköy 3. Kısım",
+          "Şirinevler",
+          "Yenibosna (Kuleli)"
+        ],
+        "departuresToAirport": "30 a day, about every 48 min, first 00:00, last 23:15"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-3",
+        "city": "Otogar (Esenler)",
+        "fare": 370,
+        "minutes": 90,
+        "platform": 5,
+        "stops": [
+          "Otogar (Esenler)",
+          "Kiptaş (Venezia AVM)",
+          "Hoca Ahmet Yesevi",
+          "Cebeci Mahallesi",
+          "Malkoçoğlu"
+        ],
+        "departuresToAirport": "22 a day, about every 65 min, first 00:00, last 22:30"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-2",
+        "city": "Avcılar / Beylikdüzü",
+        "fare": 460,
+        "minutes": 90,
+        "platform": 8,
+        "stops": [
+          "Avcılar Camii",
+          "Beylikdüzü (Marmarapark)",
+          "Tüyap",
+          "Büyükçekmece",
+          "Tepecik"
+        ],
+        "departuresToAirport": "45 a day, about every 32 min, first 00:45, last 23:40"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-7",
+        "city": "Bahçeşehir",
+        "fare": 350,
+        "minutes": 80,
+        "platform": 9,
+        "stops": [
+          "Bahçeşehir Merkez",
+          "Ispartakule Blokları",
+          "Başakşehir Metrokent"
+        ],
+        "departuresToAirport": "12 a day, about every 120 min, first 03:20, last 22:20"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-8",
+        "city": "Halkalı",
+        "fare": 350,
+        "minutes": 90,
+        "platform": 6,
+        "stops": [
+          "Halkalı İstasyon",
+          "Halkalı Meydan",
+          "Güneşpark Evleri",
+          "Atatürk Mah. (Arenapark)",
+          "Demirciler Sitesi (Mall of)",
+          "Başakşehir Metrokent"
+        ],
+        "departuresToAirport": "3 a day, about every 480 min, first 01:10, last 05:50"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVL-11",
+        "city": "Sabiha Gökçen Havalimanı",
+        "fare": 515,
+        "minutes": 120,
+        "platform": 13,
+        "stops": [
+          "Sabiha Gökçen Havalimanı"
+        ],
+        "departuresToAirport": "22 a day, about every 65 min, first 00:05, last 22:50"
+      },
+      {
+        "airport": "ist",
+        "company": "Havaist",
+        "line": "HVİST-7",
+        "city": "Silivri / Çatalca",
+        "fare": 450,
+        "minutes": 120,
+        "platform": 7,
+        "stops": [
+          "Silivri Otogar",
+          "Selimpaşa",
+          "Kumburgaz",
+          "Serbest Bölge",
+          "Çatalca Organik Pazar",
+          "Çatalca Millet Bahçesi"
+        ],
+        "departuresToAirport": "5 a day, about every 288 min, first 05:30, last 21:15"
+      },
+      {
+        "airport": "saw",
+        "company": "Havabüs",
+        "line": "Taksim",
+        "city": "Taksim",
+        "fare": 485,
+        "minutes": 100,
+        "stops": [
+          "Taksim (Gezi Parkı metro çıkışı)",
+          "Beşiktaş"
+        ],
+        "departuresToAirport": "39 a day, about every 37 min, first 03:00, last 22:00"
+      },
+      {
+        "airport": "saw",
+        "company": "Havabüs",
+        "line": "Kadıköy",
+        "city": "Kadıköy",
+        "fare": 300,
+        "minutes": 60,
+        "stops": [
+          "Kadıköy Rıhtım (İETT durakları)",
+          "Yenisahra Metro"
+        ],
+        "departuresToAirport": "28 a day, about every 51 min, first 03:15, last 23:15"
+      },
+      {
+        "airport": "saw",
+        "company": "İETT",
+        "line": "SG-1",
+        "city": "Kadıköy",
+        "fare": "city fare",
+        "minutes": 80,
+        "stops": [
+          "Kadıköy"
+        ],
+        "departuresToAirport": "28 a day, 03:15 to 23:15"
+      },
+      {
+        "airport": "saw",
+        "company": "İETT",
+        "line": "SG-2",
+        "city": "Taksim",
+        "fare": "city fare",
+        "minutes": 110,
+        "stops": [
+          "Taksim (Abdülhak Hamit Cad.)"
+        ],
+        "departuresToAirport": "38 a day, 03:00 to 22:00"
       }
     ]
   }

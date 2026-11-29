@@ -147,7 +147,16 @@ const out = {
   lines, transfers
 };
 const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'rail.json');
-fs.writeFileSync(file, JSON.stringify(out));
+// M11 as it runs (station list of istairport.com, 29.11.2026): "Yeni Havalimanı - 2" is not open, some stations have other names.
+function fixM11(o) {
+  const l = o.lines.find((x) => x.id === 'M11'); if (!l) return o;
+  const names = { 'Hasdal': 'Üniversite-Hasdal', 'Yeni Havalimanı - 1': 'İstanbul Havalimanı', 'Fenertepe': 'İbn Haldun Üniversitesi', 'Olimpiyat': 'Olimpiyatköy', 'Tema Park': 'Halkalı Stadı' };
+  const gone = l.stations.findIndex((s) => s.n === 'Yeni Havalimanı - 2');
+  if (gone >= 0) { l.stations.splice(gone, 1); o.transfers.forEach((t) => { if (t[0] === 'M11' && t[1] > gone) t[1]--; if (t[2] === 'M11' && t[3] > gone) t[3]--; }); }
+  l.stations.forEach((s) => { if (names[s.n]) s.n = names[s.n]; });
+  return o;
+}
+fs.writeFileSync(file, JSON.stringify(fixM11(out)));
 // The "metro" block in istanbul.json (used by trip mode's station estimate and read by the assistant):
 // station names in order for every line with 3+ stations. Minutes per stop stay an estimate.
 const cityFile = path.join(path.dirname(file), 'istanbul.json');

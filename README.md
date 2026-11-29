@@ -16,6 +16,7 @@ Telefona yüklenebilen bir web uygulaması (PWA). App Store veya Google Play ger
 - **Diller:** Türkçe, İngilizce, Rusça, Almanca, Arapça (sağdan sola), Fransızca, İspanyolca. Üst çubuktaki 🌐 düğmesinden seçilir. TR ve EN metinleri `app.js` ve `data/istanbul.json` içinde; diğer diller `tools/i18n/<dil>.json` dosyalarında, `node tools/i18n.mjs build` ile `data/i18n/` içine derlenir. Yeni bir metin eklenince önce `node tools/i18n.mjs source`, sonra çevirileri ekleyip `build`. Pazar açıklamaları bu dillerde şimdilik İngilizce. Rusça ve Arapçada harita yazıları Latin harfli (İngilizce) kalır.
 - **Mikrofon:** asistan, çeviri, cep sözlüğü araması ve istasyon kutularında 🎤 düğmesi (telefonun ses tanıma hizmeti; internet gerekir).
 - **Asistan ve çevirmen (hazırlanıyor):** üst çubuktaki konuşma balonu. Ekran çalışır ama sunucu kurulana kadar "henüz hazır değil" der; çeviride internetsiz olarak sözlükten benzer cümleleri gösterir. Sunucu kodu `server/` klasöründe (Cloudflare Workers); kurulum adımları `server/KURULUM.md` içinde. Sunucu kurulunca `app.js` içindeki `ASSIST_URL` doldurulur. Yapay zekâ anahtarı **asla** uygulamada durmaz, yalnızca sunucuda saklanır.
+- **Havalimanları:** `data/airports.json` (Havaist, Havabüs, İETT; firmaların sitelerinden 29.11.2026, elle güncellenir). M11 istasyonları `tools/build-rail.mjs` içindeki `fixM11` ile düzeltilir.
 - **Rehber kedi:** haritada dolaşır. Dokun: konuşma penceresi açılır ve mikrofon dinler; soru yalnızca Gönder'e basınca gider. Basılı tut: uyur. Okşa: mırlar. "Beni … götür" denince yapay zekâya gerek kalmadan (`wantsPlace`) tam konumdan yol bulunur, plana eklenir, haritada çizilir (`guideTo`); yürüyüşler telefonda harita dosyasındaki sokaklardan hesaplanır (`walk.js`, konum gönderilmez). Yer adları her dilde `names.js` ile tanınır (`data/names.json`, `node tools/build-names.mjs`, OpenStreetMap). "Düz ve rahat" yol, NASA SRTM yüksekliği (`data/elev.bin`, `node tools/build-elev.mjs`) ve İBB'nin yürüyen merdiven/asansör sayılarıyla (`data/rail-access.json`, `node tools/build-access.mjs`) seçilir. Yol boyunca sunucunun `/story` ucundan gelen kısa anlatımlar okunur (yer ve dil başına bir kez üretilir, KV'de saklanır). Kendi cümleleri `data/cat.json` içinde, kayıtları `audio/cat/` içinde (`node tools/build-cat-audio.mjs`). Serbest cevaplar asistan sunucusundan gelir. Ses paketi indirildiyse (123 MB, oice/, oice-worker.js, 
 ode tools/build-voice-pack.mjs) cihazda seslendirilir; yoksa sunucu sesi, o da yoksa telefonun sesi. Ses modeli Supertonic 3, Open RAIL-M (oice/LICENSE).
 - **Güvenlik:** en yakın turizm polisi, polis, jandarma, hastane, eczane, tuvalet (`data/safety.json`, `node tools/build-safety.mjs` haritadan üretir). **Daha fazla bilgi:** web sitesi ve Vikipedi (`data/info.json`, `node tools/build-info.mjs`).
@@ -82,13 +83,13 @@ Dosyalarda gerçek yolculuk süresi yoktur (varış saatleri her hatta aynı hı
 
 ## Haritayı güncellemek (ayda bir yeterli)
 
-Harita OpenStreetMap'ten Protomaps'in günlük derlemesi kesilerek yapıldı. Şu anki harita **24.11.2026** tarihli. Kapsadığı alan: boylam 28,55–29,35, enlem 40,85–41,25. Bu alan Kirazlı'dan Büyükada'ya ve Belgrad Ormanı'na kadar uzanıyor, Silivri ve Şile dışarıda kalıyor. Dosya 50 MB.
+Harita OpenStreetMap'ten Protomaps'in günlük derlemesi kesilerek yapıldı. Şu anki harita **28.11.2026** tarihli. Kapsadığı alan: boylam 28,55–29,35, enlem 40,85–41,31 (İstanbul Havalimanı dahil). Bu alan Kirazlı'dan Büyükada'ya ve Belgrad Ormanı'na kadar uzanıyor, Silivri ve Şile dışarıda kalıyor. Dosya 50 MB.
 
 1. Protomaps'in resmî aracı `pmtiles.exe`'yi edin: [github.com/protomaps/go-pmtiles/releases](https://github.com/protomaps/go-pmtiles/releases) adresinden `Windows_x86_64.zip` dosyası. Sayfada yazan sha256 değeriyle kontrol et.
 2. Yeni haritayı kes. Tarihi o günün tarihiyle değiştir:
 
 ```powershell
-pmtiles.exe extract https://build.protomaps.com/20261224.pmtiles maps/istanbul.pmtiles --bbox=28.55,40.85,29.35,41.25 --maxzoom=15
+pmtiles.exe extract https://build.protomaps.com/20261224.pmtiles maps/istanbul.pmtiles --bbox=28.55,40.85,29.35,41.31 --maxzoom=15
 ```
 
 3. `sw.js` içindeki `MAP_CACHE = 'rota-map-v1'` değerini ve `app.js` içindeki aynı değeri `rota-map-v2` yap. Böylece kullanıcılar yeni haritayı indirir.

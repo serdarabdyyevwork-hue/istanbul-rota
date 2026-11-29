@@ -550,8 +550,20 @@
   function idOf(h) { return h.id || extraPlace(h); }
   function saysGo(text) { return GO.test(text) && !/istemiyorum|götürme|don't|do not|не надо/i.test(text); }
   // What was said names a place and a wish to go there: {id} when it is clear, {list} when it must be asked, else null.
+  // Airports have many names; "the airport" alone is asked back.
+  function airAsked(text) {
+    var s = plainText(text);
+    if (!/havaliman|havaalan|hava alan|hava liman|airport|аэропорт|flughafen|aeroport|aeropuerto|مطار|sabiha|сабих|صبيحه|صبيحة|\bsaw\b/.test(s)) return null;
+    var saw = /sabiha|сабих|صبيح|\bsaw\b|pendik|kurtkoy/.test(s), ist = /istanbul|yeni hava|new airport|\bist\b|стамбул|нов|اسطنبول|إسطنبول|arnavutkoy|estambul/.test(s), rest = text.replace(/\S*(havaliman|havaalan|airport|аэропорт|flughafen|a[eé]roport|aeropuerto|مطار)\S*/gi, ' ');
+    if (/araç kirala|arac kirala|rent|mietwagen/.test(s)) return null;
+    if (saw !== ist) return { id: saw ? 'saw-havalimani' : 'ist-havalimani', rest: rest };
+    return { list: ['ist-havalimani', 'saw-havalimani'].map(function (id) { var p = place(id); return { id: id, name: tx(p.name), kind: 0, lng: p.lng, lat: p.lat }; }), rest: rest };
+  }
   function wantsPlace(text) {
     if (!saysGo(text)) return null;
+    var fly = airAsked(text), from = fly && /(liman|alan)[ıi]?n?[ıi]?(dan|ndan)|from the airport|из аэропорта|vom flughafen|depuis l|desde el|من المطار/i.test(text);
+    // "From the airport to Taksim": the goal is the other name.
+    if (fly && !from) return fly;
     var h = heard(text);
     if (!h.best) return about && text.length < 40 ? { id: about.id, rest: text } : null;
     return h.sure ? { id: idOf(h.best), rest: h.rest } : { list: h.list, mode: h.mode, rest: h.rest };
@@ -582,6 +594,8 @@
     } else if (w.legs) {
       w.legs.forEach(function (g) { out.push(t('cgRide0', { l: g.l.no || t(WAY_NAMES[w.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]) })); });
       out.push(t('cgTotal', { m: w.min }));
+    } else if (w.mode === 'air') {
+      out.push(t(w.toAir ? 'aiSay' : 'aiSayBack', { l: w.line.op + ' ' + w.line.code, s: w.stop[0], a: AIR.airports[w.line.air].name, m: w.min, n: w.line.peron || '' }) + ' ' + t('aiNext', { t: airNext(w).join(', ') }) + '.' + (w.price ? ' ' + t('cgPrice', { p: money(w.price) }) : ''));
     } else out.push(t('cgOther', { w: t(WAY_NAMES[w.mode]), m: w.min, k: dist(w.km) }) + (w.mode === 'taxi' ? ' ' + t('cgPrice', { p: money(w.price) }) : ''));
     return out.join(' ');
   }
@@ -589,6 +603,7 @@
   function wantsMode(text) {
     var s = ' ' + plainText(text) + ' ';
     // Whole words: "taksi" must not be found inside "Taksim".
+    if (/havaist|havabus|хаваист|shuttle|servis/.test(s)) return 'air';
     return / (taksi(yle|ye|den|de|ci|nin|yi)?|taxis?|cab|такси|تاكسي) /.test(s) ? 'taxi' : / (araba(yla|m|mla|ile)?|otomobil\S*|car|drive|driving|машин\S*|auto|voiture|coche|سيارة|بالسيارة) /.test(s) ? 'car' : / (motor(la|um|umla|siklet\S*)?|scooter|motorbike|мото\S*) /.test(s) ? 'moto'
       : / (metro(yla|ya|dan|su)?|tramvay\S*|tram|marmaray\S*|tren(le)?|subway|train|метро|трамва\S*|bahn|zug|مترو|بالمترو) /.test(s) ? 'rail' : / (otobus\S*|minibus\S*|dolmus\S*|bus|автобус\S*|autobus|حافلة|بالحافلة) /.test(s) ? 'bus' : / (yuru\S*|yaya|walk(ing)?|on foot|пешком|zu fuss|zu fuß|a pied|a pie|سيرا|مشيا) /.test(s) ? 'walk' : undefined;
   }
@@ -596,7 +611,7 @@
     var s = plainText(text);
     return /yokus|duz yol|kolay|rahat|guvenli|merdiven|flat|easy|safe|no hills|ровн|безопасн|flach|sicher|plat\b|llano|seguro|آمن|مستو/.test(s) ? 'easy' : /en kisa|kestirme|shortest|кратчайш|kurzest|plus court|mas corto|أقصر/.test(s) ? 'short' : undefined;
   }
-  function wayLabel(o) { return t(WAY_NAMES[o.mode]) + ' · ' + t('cgMin', { m: o.min }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : ''); }
+  function wayLabel(o) { return t(WAY_NAMES[o.mode]) + ' · ' + t('cgMin', { m: o.min }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : o.mode === 'air' && o.price ? ' · ' + money(o.price) : ''); }
   // All the ways as buttons; a walk in two kinds when they differ.
   function wayChips(id, r, but) {
     var out = [];
