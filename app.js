@@ -1895,12 +1895,24 @@ function transitNote(o, when) {
   return html + (o.legs.length > 1 ? esc(t('wChanges', { n: o.legs.length - 1 })) : esc(t('wDirect'))) + (late ? ' <b>' + esc(t('wLate')) + '</b>' : '');
 }
 function onIsland(p) { return p.district === 'Adalar'; }
+// Asian side or European side: no walking across the Bosphorus (its bridges have no footpath).
+// A place knows its district; any other point (the traveller) is checked against the middle of the strait.
+var ASIA_DISTRICTS = /^(Kadıköy|Üsküdar|Beykoz|Ataşehir|Maltepe|Kartal|Pendik|Tuzla|Ümraniye|Çekmeköy|Sancaktepe|Sultanbeyli|Şile|Adalar)$/;
+// shortcut: a rough line [lat, lng] down the middle of the strait, fine for its shores; south of 41.0 the Asian side is east of 29.0
+var STRAIT = [[40.8, 29.0], [41.0, 29.0], [41.02, 28.997], [41.04, 29.018], [41.05, 29.038], [41.07, 29.05], [41.085, 29.06], [41.1, 29.063], [41.12, 29.075], [41.14, 29.085], [41.17, 29.075], [41.22, 29.13], [41.4, 29.13]];
+function asiaSide(p) {
+  if (p.district) return ASIA_DISTRICTS.test(p.district);
+  for (var i = 1; i < STRAIT.length; i++) {
+    var s = STRAIT[i - 1], e = STRAIT[i];
+    if (p.lat <= e[0] || i === STRAIT.length - 1) return p.lng > s[1] + (e[1] - s[1]) * Math.max(0, Math.min(1, (p.lat - s[0]) / (e[0] - s[0])));
+  }
+}
 // Every sensible way from a to b, with estimated time (and price where the app has the tariff).
 function wayOptions(a, b) {
   var hav = haversineKm(a, b), f = knownStreet('foot', a, b), c = knownStreet('car', a, b), out = [];
   var wkm = f ? f.km : hav * 1.3, ckm = c ? c.km : hav * DATA.fares.roadFactor;
   var ia = onIsland(a), ib = onIsland(b), sea = ia !== ib || (ia && ib && hav > 4);
-  if (!sea && wkm <= 6) out.push({ mode: 'walk', km: wkm, min: f ? f.min : Math.max(3, Math.round(wkm / 4.5 * 60)) });
+  if (!sea && wkm <= 6 && asiaSide(a) === asiaSide(b)) out.push({ mode: 'walk', km: wkm, min: f ? f.min : Math.max(3, Math.round(wkm / 4.5 * 60)) });
   var fw = ferryWay(a, b), guess = { mode: 'ferry', km: hav, min: Math.round(hav / 25 * 60) + 30 };   // guess: no line in the data
   if (sea) { out.push(fw || guess); return out; }
   if (ia) { if (!out.length) out.push(fw || guess); return out; }   // no taxis or cars on the islands
