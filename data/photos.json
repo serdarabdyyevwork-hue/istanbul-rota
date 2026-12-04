@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "source": "Wikimedia Commons (free licences). Built by tools/build-photos.mjs.",
  "places": {
   "ayasofya": {
@@ -3545,6 +3545,559 @@
      "author": "Mirada",
      "license": "CC BY-SA 2.5",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    }
+   ]
+  },
+  "pera-palace-hotel": {
+   "qid": "Q924603",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Istanbul_asv2020-02_img39_Pera_Palace_Hotel.jpg/960px-Istanbul_asv2020-02_img39_Pera_Palace_Hotel.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Istanbul_asv2020-02_img39_Pera_Palace_Hotel.jpg/500px-Istanbul_asv2020-02_img39_Pera_Palace_Hotel.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91983634",
+     "author": "A.Savin",
+     "license": "FAL",
+     "licenseUrl": "http://artlibre.org/licence/lal/en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/PeraPalaceHotel_%282%29.JPG/960px-PeraPalaceHotel_%282%29.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/PeraPalaceHotel_%282%29.JPG/500px-PeraPalaceHotel_%282%29.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/48085209",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/PeraPalaceHotel_%284%29.JPG/960px-PeraPalaceHotel_%284%29.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/PeraPalaceHotel_%284%29.JPG/500px-PeraPalaceHotel_%284%29.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/48085208",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pera_Palace_Exterior_%28Night%29.jpg/960px-Pera_Palace_Exterior_%28Night%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pera_Palace_Exterior_%28Night%29.jpg/500px-Pera_Palace_Exterior_%28Night%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/46756309",
+     "author": "Canerol86",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "ciragan-palace-kempinski": {
+   "qid": "Q111400221",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/20180114_Bosphorus_6987_%2840147376941%29.jpg/960px-20180114_Bosphorus_6987_%2840147376941%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/20180114_Bosphorus_6987_%2840147376941%29.jpg/500px-20180114_Bosphorus_6987_%2840147376941%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/81397910",
+     "author": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Ciragan_Palace_Kempinski.jpg/960px-Ciragan_Palace_Kempinski.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Ciragan_Palace_Kempinski.jpg/500px-Ciragan_Palace_Kempinski.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91528720",
+     "author": "Mmedina0322",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Istanbul-%C3%A7%C4%B1ra%C4%9Fan_palace-bosphour_-_panoramio.jpg/960px-Istanbul-%C3%A7%C4%B1ra%C4%9Fan_palace-bosphour_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Istanbul-%C3%A7%C4%B1ra%C4%9Fan_palace-bosphour_-_panoramio.jpg/500px-Istanbul-%C3%A7%C4%B1ra%C4%9Fan_palace-bosphour_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50447686",
+     "author": "HALUK COMERTEL",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  "four-seasons-sultanahmet": {
+   "qid": "Q102318264",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Four_Seasons_Sultanahmet_March_2008.JPG/960px-Four_Seasons_Sultanahmet_March_2008.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Four_Seasons_Sultanahmet_March_2008.JPG/500px-Four_Seasons_Sultanahmet_March_2008.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3800070",
+     "author": "Gryffindor",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Four_Seasons_Sultanahmet_March_2008b.JPG/960px-Four_Seasons_Sultanahmet_March_2008b.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Four_Seasons_Sultanahmet_March_2008b.JPG/500px-Four_Seasons_Sultanahmet_March_2008b.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3800076",
+     "author": "Gryffindor",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Four_Seasons_Hotel_Istanbul_at_Sultanahmet_-_panoramio.jpg/960px-Four_Seasons_Hotel_Istanbul_at_Sultanahmet_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Four_Seasons_Hotel_Istanbul_at_Sultanahmet_-_panoramio.jpg/500px-Four_Seasons_Hotel_Istanbul_at_Sultanahmet_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55835327",
+     "author": "Николай Максимович",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  "four-seasons-bosphorus": {
+   "qid": "Q111400222",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Istanbul_Bosphorus_IMG_7864_1920.jpg/960px-Istanbul_Bosphorus_IMG_7864_1920.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Istanbul_Bosphorus_IMG_7864_1920.jpg/500px-Istanbul_Bosphorus_IMG_7864_1920.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35888608",
+     "author": "Alexxx1979",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "park-hyatt-macka-palas": {
+   "qid": "Q111400322",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ma%C3%A7ka_Palas%2C_August_2025.jpg/960px-Ma%C3%A7ka_Palas%2C_August_2025.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ma%C3%A7ka_Palas%2C_August_2025.jpg/500px-Ma%C3%A7ka_Palas%2C_August_2025.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/175924863",
+     "author": "Eticangaaa",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tesvikiye%2C_Istanbul_03.jpg/960px-Tesvikiye%2C_Istanbul_03.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tesvikiye%2C_Istanbul_03.jpg/500px-Tesvikiye%2C_Istanbul_03.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/5877816",
+     "author": "Chapultepec",
+     "license": "Public domain",
+     "licenseUrl": ""
+    }
+   ]
+  },
+  "the-marmara-taksim": {
+   "qid": "Q97462506",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/2014-04-12_TaksimPlatz_MarmaraHotel.jpg/960px-2014-04-12_TaksimPlatz_MarmaraHotel.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/2014-04-12_TaksimPlatz_MarmaraHotel.jpg/500px-2014-04-12_TaksimPlatz_MarmaraHotel.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/103522005",
+     "author": "TheRunnerUp",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/2/22/The_Marmara_Istanbul_1.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/2/22/The_Marmara_Istanbul_1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3073517",
+     "author": "Chapultepec",
+     "license": "Public domain",
+     "licenseUrl": ""
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Taksim%2C_%C4%B0stanbul_%2812966442455%29.jpg/960px-Taksim%2C_%C4%B0stanbul_%2812966442455%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Taksim%2C_%C4%B0stanbul_%2812966442455%29.jpg/500px-Taksim%2C_%C4%B0stanbul_%2812966442455%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/43830734",
+     "author": "SALTOnline from Istanbul, Turkey",
+     "license": "No restrictions",
+     "licenseUrl": "https://www.flickr.com/commons/usage/"
+    }
+   ]
+  },
+  "hilton-istanbul-bosphorus": {
+   "qid": "Q4806513",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Istanbul_Hilton.JPG/960px-Istanbul_Hilton.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Istanbul_Hilton.JPG/500px-Istanbul_Hilton.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16196009",
+     "author": "Yabancı",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hilton_Istanbul_Bosphorus.jpg/960px-Hilton_Istanbul_Bosphorus.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hilton_Istanbul_Bosphorus.jpg/500px-Hilton_Istanbul_Bosphorus.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/114181893",
+     "author": "lam_chihang",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Istanbul_Hilton_Hotel_entrance.JPG/960px-Istanbul_Hilton_Hotel_entrance.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Istanbul_Hilton_Hotel_entrance.JPG/500px-Istanbul_Hilton_Hotel_entrance.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/30048241",
+     "author": "CeeGee",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Hilton_Hotel%2C_%C4%B0stanbul_%2812985236484%29.jpg/960px-Hilton_Hotel%2C_%C4%B0stanbul_%2812985236484%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Hilton_Hotel%2C_%C4%B0stanbul_%2812985236484%29.jpg/500px-Hilton_Hotel%2C_%C4%B0stanbul_%2812985236484%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/43827078",
+     "author": "SALTOnline from Istanbul, Turkey",
+     "license": "No restrictions",
+     "licenseUrl": "https://www.flickr.com/commons/usage/"
+    }
+   ]
+  },
+  "swissotel-the-bosphorus": {
+   "qid": "Q18386982",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Swissotel_Istanbul.jpg/960px-Swissotel_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Swissotel_Istanbul.jpg/500px-Swissotel_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2951505",
+     "author": "Chapultepec",
+     "license": "Public domain",
+     "licenseUrl": ""
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Swiss%C3%B4tel_the_Bosphorus%2C_2024_%281%29.jpg/960px-Swiss%C3%B4tel_the_Bosphorus%2C_2024_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Swiss%C3%B4tel_the_Bosphorus%2C_2024_%281%29.jpg/500px-Swiss%C3%B4tel_the_Bosphorus%2C_2024_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/196886310",
+     "author": "Fatih Demirci",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Swiss_Otel_giri%C5%9Fi_-_panoramio.jpg/960px-Swiss_Otel_giri%C5%9Fi_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Swiss_Otel_giri%C5%9Fi_-_panoramio.jpg/500px-Swiss_Otel_giri%C5%9Fi_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53805785",
+     "author": "Ersin Biçer",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Swiss%C3%B4tel_The_Bosphorus%2C_Lobby_20250708_%281%29.jpg/960px-Swiss%C3%B4tel_The_Bosphorus%2C_Lobby_20250708_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Swiss%C3%B4tel_The_Bosphorus%2C_Lobby_20250708_%281%29.jpg/500px-Swiss%C3%B4tel_The_Bosphorus%2C_Lobby_20250708_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/169555487",
+     "author": "Zafer",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  "conrad-istanbul-bosphorus": {
+   "qid": "Q26734729",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Conrad_Istanbul_Bosphorus.jpg/960px-Conrad_Istanbul_Bosphorus.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Conrad_Istanbul_Bosphorus.jpg/500px-Conrad_Istanbul_Bosphorus.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/62033409",
+     "author": "Jwslubbock",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Conrad_Hilton_Istanbul.jpg/960px-Conrad_Hilton_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Conrad_Hilton_Istanbul.jpg/500px-Conrad_Hilton_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2940695",
+     "author": "Chapultepec",
+     "license": "Public domain",
+     "licenseUrl": ""
+    }
+   ]
+  },
+  "the-peninsula-istanbul": {
+   "qid": "Q139986429",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/The_Peninsula_Istanbul.jpg/960px-The_Peninsula_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/The_Peninsula_Istanbul.jpg/500px-The_Peninsula_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/166471878",
+     "author": "Antoloji",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Peninsula_Istanbul.jpg/960px-Peninsula_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Peninsula_Istanbul.jpg/500px-Peninsula_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/139149283",
+     "author": "Metuboy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Peninsula_Hotel_Building_in_Istanbul.jpg/960px-Peninsula_Hotel_Building_in_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Peninsula_Hotel_Building_in_Istanbul.jpg/500px-Peninsula_Hotel_Building_in_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/139149286",
+     "author": "Metuboy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "sumahan-on-the-water": {
+   "qid": "Q111400218",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Sumahan_on_the_Water%2C_Cengelk%C3%B6y_-_panoramio.jpg/960px-Sumahan_on_the_Water%2C_Cengelk%C3%B6y_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Sumahan_on_the_Water%2C_Cengelk%C3%B6y_-_panoramio.jpg/500px-Sumahan_on_the_Water%2C_Cengelk%C3%B6y_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55958895",
+     "author": "gertrudis2010",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "grand-hotel-de-londres": {
+   "qid": "Q111811874",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/GrandHotelDeLondres.JPG/960px-GrandHotelDeLondres.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/GrandHotelDeLondres.JPG/500px-GrandHotelDeLondres.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/48085375",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/B%C3%BCy%C3%BCk_Londra_Oteli%2C_Beyo%C4%9Flu.jpg/960px-B%C3%BCy%C3%BCk_Londra_Oteli%2C_Beyo%C4%9Flu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/B%C3%BCy%C3%BCk_Londra_Oteli%2C_Beyo%C4%9Flu.jpg/500px-B%C3%BCy%C3%BCk_Londra_Oteli%2C_Beyo%C4%9Flu.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58017058",
+     "author": "ismail soytekınoglu",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Grand_Hotel_de_Londres_-_Entrance.jpg/960px-Grand_Hotel_de_Londres_-_Entrance.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Grand_Hotel_de_Londres_-_Entrance.jpg/500px-Grand_Hotel_de_Londres_-_Entrance.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/148772543",
+     "author": "Fred Cherrygarden",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Grand_Hotel_de_Londres_-_Staircase.jpg/960px-Grand_Hotel_de_Londres_-_Staircase.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Grand_Hotel_de_Londres_-_Staircase.jpg/500px-Grand_Hotel_de_Londres_-_Staircase.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/148772539",
+     "author": "Fred Cherrygarden",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "crowne-plaza-old-city": {
+   "qid": "Q5364187",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Istanbul_asv2020-02_img05_Crowne_Plaza_Old_City.jpg/960px-Istanbul_asv2020-02_img05_Crowne_Plaza_Old_City.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Istanbul_asv2020-02_img05_Crowne_Plaza_Old_City.jpg/500px-Istanbul_asv2020-02_img05_Crowne_Plaza_Old_City.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91982206",
+     "author": "A.Savin",
+     "license": "FAL",
+     "licenseUrl": "http://artlibre.org/licence/lal/en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Tayyare_Apartments.jpg/960px-Tayyare_Apartments.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Tayyare_Apartments.jpg/500px-Tayyare_Apartments.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/124959894",
+     "author": "Metuboy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/3/38/Tayyare_Apts_3.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/3/38/Tayyare_Apts_3.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24950528",
+     "author": "CeeGee",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Tayyare_Apts_4.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Tayyare_Apts_4.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24950533",
+     "author": "CeeGee",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "legacy-ottoman-hotel": {
+   "qid": "Q111998536",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Legacy_Ottoman_Hotel_in_2024_5203.jpg/960px-Legacy_Ottoman_Hotel_in_2024_5203.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Legacy_Ottoman_Hotel_in_2024_5203.jpg/500px-Legacy_Ottoman_Hotel_in_2024_5203.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/149785972",
+     "author": "Dosseman",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/4th_Vak%C4%B1f_Han.jpg/960px-4th_Vak%C4%B1f_Han.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/4th_Vak%C4%B1f_Han.jpg/500px-4th_Vak%C4%B1f_Han.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/113745512",
+     "author": "Metuboy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Legacy_Ottoman_Hotel_2.jpg/960px-Legacy_Ottoman_Hotel_2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Legacy_Ottoman_Hotel_2.jpg/500px-Legacy_Ottoman_Hotel_2.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118440831",
+     "author": "Mathemonkey",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Istanbul4thVak%C4%B1fHan_1.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Istanbul4thVak%C4%B1fHan_1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24977892",
+     "author": "CeeGee",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "divan-istanbul": {
+   "qid": "Q15214163",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/DivanHotel.JPG/960px-DivanHotel.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/DivanHotel.JPG/500px-DivanHotel.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18172174",
+     "author": "Mimar77",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Divan_Hotel_Istanbul.jpg/960px-Divan_Hotel_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Divan_Hotel_Istanbul.jpg/500px-Divan_Hotel_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3073673",
+     "author": "Chapultepec",
+     "license": "Public domain",
+     "licenseUrl": ""
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Divan_Istanbul_Hotel.jpg/960px-Divan_Istanbul_Hotel.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Divan_Istanbul_Hotel.jpg/500px-Divan_Istanbul_Hotel.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/64888363",
+     "author": "Amin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "buyukada-splendid-palace": {
+   "qid": "Q135429855",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Splendid_Palas_Hotel.jpg/960px-Splendid_Palas_Hotel.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Splendid_Palas_Hotel.jpg/500px-Splendid_Palas_Hotel.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53661139",
+     "author": "Maurice Flesier",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/B%C3%BCy%C3%BCkada_Splendid_Palace.jpg/960px-B%C3%BCy%C3%BCkada_Splendid_Palace.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/B%C3%BCy%C3%BCkada_Splendid_Palace.jpg/500px-B%C3%BCy%C3%BCkada_Splendid_Palace.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/119618581",
+     "author": "Metuboy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Splendid_Palas_2018-08-22_16.23.25_1792400078.jpg/960px-Splendid_Palas_2018-08-22_16.23.25_1792400078.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Splendid_Palas_2018-08-22_16.23.25_1792400078.jpg/500px-Splendid_Palas_2018-08-22_16.23.25_1792400078.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202003623",
+     "author": "Antonina Vyshnevska",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Splendid_Hotel.jpg/960px-Splendid_Hotel.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Splendid_Hotel.jpg/500px-Splendid_Hotel.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1941051",
+     "author": "Orhan Bilgin ( Zargan )",
+     "license": "CC BY 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
+   ]
+  },
+  "hotel-amira-istanbul": {
+   "qid": "Q111400283",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hotel_Amira_Istanbul.jpg/960px-Hotel_Amira_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hotel_Amira_Istanbul.jpg/500px-Hotel_Amira_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164373943",
+     "author": "BrokenSegue",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "hotel-arcadia-blue": {
+   "qid": "Q111856935",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Hotel_Arcadia_Blue_Istanbul.jpg/960px-Hotel_Arcadia_Blue_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Hotel_Arcadia_Blue_Istanbul.jpg/500px-Hotel_Arcadia_Blue_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118436136",
+     "author": "Nburako",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   ]
+  },
+  "hotel-ibrahim-pasha": {
+   "qid": "Q111400306",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Hotel_Ibrahim_Pasha.jpg/960px-Hotel_Ibrahim_Pasha.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Hotel_Ibrahim_Pasha.jpg/500px-Hotel_Ibrahim_Pasha.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118436257",
+     "author": "Nburako",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   ]
+  },
+  "holiday-inn-kadikoy": {
+   "qid": "Q111856774",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Holiday_Inn_Istanbul_-_Kadikoy.jpg/960px-Holiday_Inn_Istanbul_-_Kadikoy.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Holiday_Inn_Istanbul_-_Kadikoy.jpg/500px-Holiday_Inn_Istanbul_-_Kadikoy.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/187180383",
+     "author": "Özgür Arda BAYRAM",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Exterior_of_Holiday_Inn_Kad%C4%B1k%C3%B6y.jpg/960px-Exterior_of_Holiday_Inn_Kad%C4%B1k%C3%B6y.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Exterior_of_Holiday_Inn_Kad%C4%B1k%C3%B6y.jpg/500px-Exterior_of_Holiday_Inn_Kad%C4%B1k%C3%B6y.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/149268750",
+     "author": "holidayinnkadikoy20",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Holiday_Inn_Kad%C4%B1k%C3%B6y_Lobby_-_1.jpg/960px-Holiday_Inn_Kad%C4%B1k%C3%B6y_Lobby_-_1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Holiday_Inn_Kad%C4%B1k%C3%B6y_Lobby_-_1.jpg/500px-Holiday_Inn_Kad%C4%B1k%C3%B6y_Lobby_-_1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/149268886",
+     "author": "holidayinnkadikoy20",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   ]
+  },
+  "cheers-hostel": {
+   "qid": "Q111122506",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Cheers_Hostel.jpg/960px-Cheers_Hostel.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Cheers_Hostel.jpg/500px-Cheers_Hostel.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118435560",
+     "author": "Cemredemircioglu",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   }

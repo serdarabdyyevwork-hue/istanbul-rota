@@ -37,6 +37,10 @@
     <span class="muted" id="status"></span>
   </div>
   <div id="list"></div>
+  <h1 style="margin-top:28px">Ziyaretçi puan ve fotoğrafları</h1>
+  <p class="muted">Onaylanana kadar kimse görmez. Uygunsuz fotoğraf veya yazıyı sil.</p>
+  <div class="row"><button id="rv-load">Bekleyenleri getir</button> <span class="muted" id="rv-status"></span></div>
+  <div id="rv-list"></div>
 </main>
 <script>
   // Same server as the app (app.js → ASSIST_URL).
@@ -80,6 +84,28 @@
     fetch(SERVER + '/reports/delete', { method: 'POST', headers: headers(), body: JSON.stringify({ keys: keys }) })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
       .then(function () { load(); }, function () { $('status').textContent = 'Silinemedi.'; });
+  });
+  // Visitors' reviews: approve (shown in the app under that place) or delete.
+  var revs = [];
+  function rvLoad() {
+    $('rv-status').textContent = 'Yükleniyor…';
+    fetch(SERVER + '/reviews/pending', { headers: headers() }).then(function (r) { if (r.status === 401) throw new Error('Şifre yanlış.'); if (!r.ok) throw new Error('Sunucu hatası (' + r.status + ').'); return r.json(); })
+      .then(function (d) {
+        revs = d.reviews || [];
+        $('rv-status').textContent = revs.length + ' bekleyen' + (d.more ? ' (daha fazlası var)' : '');
+        $('rv-list').innerHTML = revs.map(function (r, i) {
+          return '<div class="item">' + (r.photo && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo) ? '<img src="' + r.photo + '" alt="" style="max-width:220px;border-radius:8px">' : '') +
+            '<span class="meta">' + esc(new Date(r.at).toLocaleString('tr-TR')) + ' · ' + esc(r.name || r.id) + ' (' + esc(r.id) + ') · ' + '★'.repeat(r.stars || 0) + ' · dil: ' + esc(r.lang || '?') + '</span>' +
+            '<span class="text">' + esc(r.text || '') + '</span><div><button data-ok="' + i + '">Onayla</button> <button class="ghost" data-no="' + i + '">Sil</button></div></div>';
+        }).join('') || '<p class="muted">Bekleyen yok.</p>';
+      }, function (e) { $('rv-status').textContent = e.message || 'Sunucuya ulaşılamadı.'; });
+  }
+  $('rv-load').addEventListener('click', rvLoad);
+  $('rv-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ok],[data-no]'); if (!b) return;
+    var ok = b.hasAttribute('data-ok'), r = revs[+b.getAttribute(ok ? 'data-ok' : 'data-no')];
+    fetch(SERVER + (ok ? '/reviews/approve' : '/reviews/delete'), { method: 'POST', headers: headers(), body: JSON.stringify({ key: r.key }) })
+      .then(function (x) { if (!x.ok) throw new Error(); rvLoad(); }, function () { $('rv-status').textContent = 'Olmadı, tekrar dene.'; });
   });
 </script>
 </body>

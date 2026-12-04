@@ -141,6 +141,20 @@ var UI = {
   micNoSpeech: { tr: 'Ses duyulmadı. Mikrofona tekrar basıp konuş.', en: 'No speech heard. Tap the microphone and try again.' },
   micFail: { tr: 'Ses tanıma şu an çalışmadı (internet gerekir). Yazarak devam edebilirsin.', en: 'Speech recognition did not work (it needs internet). You can type instead.' },
   streetView: { tr: '360° sokak görünümü', en: '360° street view' },
+  sv360: { tr: '360° sokak görünümü (burada)', en: '360° street view (here)' },
+  svOpen: { tr: 'Google Haritalar’da tam ekran aç', en: 'Open full screen in Google Maps' },
+  svNote: { tr: 'Görüntü Google’dan gelir; internet gerekir.', en: 'The view comes from Google; needs internet.' },
+  rateBtn: { tr: '⭐ Puanla · 📷 Fotoğraf ekle', en: '⭐ Rate · 📷 Add a photo' },
+  rateText: { tr: 'Kısa bir yorum (isteğe bağlı)', en: 'A short comment (optional)' },
+  ratePhoto: { tr: '📷 Fotoğraf çek / seç', en: '📷 Take / pick a photo' },
+  rateShare: { tr: 'Diğer turistlerle paylaş', en: 'Share with other visitors' },
+  rateShareNote: { tr: 'Paylaşırsan puanın, yorumun ve fotoğrafın sunucumuza gider; kontrol edildikten sonra herkes görür. Yüz, plaka, kişisel bilgi koyma. İsmin ve cihaz bilgin saklanmaz.', en: 'If you share, your stars, words and photo go to our server and everyone sees them after a check. No faces, number plates or personal details. Your name and device are not kept.' },
+  rateSave: { tr: 'Kaydet', en: 'Save' },
+  rateNeedStar: { tr: 'Önce yıldız seç.', en: 'Pick the stars first.' },
+  rateSaved: { tr: 'Anılarına kaydedildi.', en: 'Saved to your memories.' },
+  rateSent: { tr: 'Teşekkürler! Kontrol edildikten sonra herkes görecek.', en: 'Thank you! Everyone will see it after a check.' },
+  rateFail: { tr: 'Kaydedildi ama paylaşılamadı (internet?).', en: 'Saved, but it could not be shared (internet?).' },
+  revsH: { tr: 'Turistlerin puan ve fotoğrafları', en: 'Visitors’ stars and photos' },
   searchPh: { tr: 'Yer, semt veya tür ara (ör. müze, Kadıköy)…', en: 'Search a place, district or type (e.g. museum, Kadıköy)…' },
   fOpenToday: { tr: 'Bugün açık', en: 'Open today' },
   fShort: { tr: 'Kısa ziyaret (≤1 saat)', en: 'Short visit (≤1 hour)' },
@@ -201,7 +215,7 @@ var UI = {
   asstSharePlan: { tr: 'Planımı paylaş', en: 'Share my plan' },
   asstShareLoc: { tr: 'Yaklaşık konumumu paylaş', en: 'Share my rough location' },
   asstShareNote: { tr: 'İşaretlemezsen planın ve konumun gönderilmez. Konum yaklaşık 100 metreye yuvarlanır.', en: 'Unless you tick these, your plan and location are not sent. Location is rounded to about 100 metres.' },
-  asstPrivacy: { tr: 'Yazdıkların cevap için uygulamanın sunucusuna ve yapay zekâ hizmetine gönderilir. İsim, pasaport no gibi kişisel bilgi yazma. Yapay zekâ yanılabilir; fiyat ve saatleri resmî kaynaktan kontrol et.', en: 'What you type is sent to the app\'s server and an AI service to get an answer. Do not type personal details such as your name or passport number. AI can be wrong; check prices and hours with the official source.' },
+  asstPrivacy: { tr: 'Yazdıkların cevap için uygulamanın sunucusuna ve ücretsiz bir yapay zekâ hizmetine (Google Gemini veya Cloudflare) gönderilir; ücretsiz hizmet yazılanları kendi ürününü geliştirmek için kullanabilir. İsim, pasaport no gibi kişisel bilgi yazma. Yapay zekâ yanılabilir; fiyat ve saatleri resmî kaynaktan kontrol et.', en: 'What you type is sent to the app’s server and a free AI service (Google Gemini or Cloudflare) to get an answer; a free service may use it to improve its products. Do not type personal details such as your name or passport number. AI can be wrong; check prices and hours with the official source.' },
   asstThinking: { tr: 'Cevap hazırlanıyor…', en: 'Working on an answer…' },
   asstWait: { tr: 'Biraz bekle, sonra tekrar gönder.', en: 'Please wait a moment, then send again.' },
   asstError: { tr: 'Cevap alınamadı. İnternetini kontrol edip tekrar dene.', en: 'Could not get an answer. Check your internet and try again.' },
@@ -666,10 +680,9 @@ function openPlace(id) {
     '<div class="actions"><button type="button" class="btn" id="plan-toggle">' + esc(inPlan(id) ? t('inPlanRemove') : t('addToPlan')) + '</button>' +
     '<button type="button" class="btn ghost" id="visit-toggle">' + esc(isVisited(id) ? t('visitedBtn') : t('visitBtn')) + '</button>' +
     '<button type="button" class="btn ghost" id="dir-here">' + esc(t('directions')) + '</button>' +
-    // 360° street photos of the spot, opened in Google Maps (no key, no cost; needs internet).
-    '<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + p.lat + ',' + p.lng + '">' + esc(t('streetView')) + '</a>' +
+    extrasHtml(id, p.lat, p.lng, tx(p.name)) +
     '<button type="button" class="btn ghost" id="fare-here">' + esc(t('fareHere')) + '</button>' +
-    '<button type="button" class="btn ghost" id="report-place">' + esc(t('reportPlace')) + '</button></div>';
+    '<button type="button" class="btn ghost" id="report-place">' + esc(t('reportPlace')) + '</button></div>' + extrasBoxes(id);
   html += infoHtml(p);
   if (inRoutes.length) {
     html += '<p class="label" style="margin-top:16px">' + esc(t('inRoutes')) + '</p><div class="chips" style="margin-top:8px">' +
@@ -1604,7 +1617,7 @@ function showMapCard(o) {
   $('view-yer').innerHTML = '<button type="button" class="back" id="place-back">' + esc(t('back')) + '</button>' +
     (o.kind ? '<span class="cat" style="background:' + (o.color || '#5A6472') + '">' + esc(o.kind) + '</span>' : '') +
     '<div class="head"><h2>' + esc(o.title) + '</h2></div><div id="place-photos"></div>' + (o.body || '') +
-    '<div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + o.at[1] + ',' + o.at[0] + '">' + esc(t('streetView')) + '</a></div>';
+    '<div class="actions">' + extrasHtml(o.id || mapCardId(o.at), o.at[1], o.at[0], o.title) + '</div>' + extrasBoxes(o.id || mapCardId(o.at));
   showView('yer');
   if ($('sheet').dataset.size === 'peek') setSheet('half');
   $('place-back').addEventListener('click', function () { showView(currentTab); });
@@ -1627,6 +1640,83 @@ function showMapCard(o) {
   });
   if (map) setTimeout(function () { map.easeTo({ center: o.at, zoom: Math.max(map.getZoom(), 15), padding: mapPadding() }); }, 260);
 }
+// ---------- Every place: in-app 360° view, and stars / words / a photo, shared after the owner's check ----------
+// A map sight or a station has no id of ours: its position makes one (about 10 m).
+function mapCardId(at) { return 'o' + Math.round(at[0] * 1e4) + '-' + Math.round(at[1] * 1e4); }
+function extrasHtml(id, lat, lng, name) {
+  var d = ' data-id="' + esc(id) + '" data-lat="' + lat + '" data-lng="' + lng + '" data-name="' + esc(name) + '"';
+  return '<button type="button" class="btn ghost" id="sv-here"' + d + '>' + esc(t('sv360')) + '</button><button type="button" class="btn ghost" id="rate-here"' + d + '>' + esc(t('rateBtn')) + '</button>';
+}
+function extrasBoxes(id) {
+  setTimeout(function () { loadRevs(id); }, 0);   // after the card is on the page
+  return '<div id="sv-box"></div><div id="rate-box"></div><div id="tour-revs" data-id="' + esc(id) + '"></div>';
+}
+function loadRevs(id) {
+  if (!ASSIST_URL || !navigator.onLine) return;
+  serverPost('/reviews', { id: id }, 8000).then(function (r) { return r.json(); }).then(function (d) {
+    var box = $('tour-revs'); if (!box || box.getAttribute('data-id') !== id || !d.reviews || !d.reviews.length) return;
+    box.innerHTML = '<p class="label" style="margin-top:16px">' + esc(t('revsH')) + '</p>' + d.reviews.map(function (r) {
+      var ok = typeof r.photo === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo);
+      return '<div class="trev">' + (ok ? '<img src="' + r.photo + '" alt="" loading="lazy">' : '') + '<div><span class="st" aria-label="' + (+r.stars) + '/5">' + '★★★★★'.slice(0, +r.stars) + '<i>' + '★★★★★'.slice(+r.stars) + '</i></span>' +
+        (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '<small>' + esc(new Date(r.at).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })) + '</small></div></div>';
+    }).join('');
+  }).catch(function () {});
+}
+var rateDraft = null;
+function shrinkPhoto(img, max, q) {
+  var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
+function onExtraClick(e) {
+  var b = e.target.closest('#sv-here,#rate-here,[data-rstar],#rate-save'); if (!b) return;
+  if (b.id === 'sv-here') {
+    var box = $('sv-box'); if (box.firstChild) { box.innerHTML = ''; return; }
+    var lat = b.getAttribute('data-lat'), lng = b.getAttribute('data-lng');
+    // Google's street panorama in a frame: no key, no cost. Where Google has no photo there, it shows its own message.
+    box.innerHTML = '<iframe class="sv" title="360°" src="https://www.google.com/maps?layer=c&output=svembed&cbp=11,0,0,0,0&cbll=' + lat + ',' + lng + '" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+      '<p class="where">' + esc(t('svNote')) + ' <a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + lat + ',' + lng + '">' + esc(t('svOpen')) + '</a></p>';
+    return;
+  }
+  if (b.id === 'rate-here') {
+    var rb = $('rate-box'); if (rb.firstChild) { rb.innerHTML = ''; rateDraft = null; return; }
+    var old = window.RotaCat && RotaCat.review(b.getAttribute('data-id'));
+    rateDraft = { id: b.getAttribute('data-id'), name: b.getAttribute('data-name'), stars: old && old.stars || 0, small: null, big: null };
+    rb.innerHTML = '<div class="rateform"><div class="rstars">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rstar="' + n + '" aria-label="' + n + ' / 5"' + (n <= rateDraft.stars ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>' +
+      '<textarea id="rate-text" maxlength="280" rows="2" placeholder="' + esc(t('rateText')) + '"></textarea>' +
+      '<label class="btn ghost small" style="cursor:pointer">' + esc(t('ratePhoto')) + '<input id="rate-file" type="file" accept="image/*" capture="environment" hidden></label><img id="rate-prev" alt="" hidden>' +
+      (ASSIST_URL ? '<label class="rshare"><input type="checkbox" id="rate-share"> ' + esc(t('rateShare')) + '</label><p class="where">' + esc(t('rateShareNote')) + '</p>' : '') +
+      '<button type="button" class="btn" id="rate-save">' + esc(t('rateSave')) + '</button></div>';
+    return;
+  }
+  if (!rateDraft) return;
+  if (b.hasAttribute('data-rstar')) {
+    rateDraft.stars = +b.getAttribute('data-rstar');
+    document.querySelectorAll('[data-rstar]').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-rstar') <= rateDraft.stars); });
+    return;
+  }
+  // Save: always on this phone (memories); to the server only when "share" is ticked.
+  var d = rateDraft; if (!d.stars) { toast(t('rateNeedStar')); return; }
+  var text = ($('rate-text').value || '').trim().slice(0, 280), share = $('rate-share') && $('rate-share').checked;
+  if (window.RotaCat && RotaCat.saveReview) RotaCat.saveReview(d.id, { stars: d.stars, photo: d.small });
+  rateDraft = null; $('rate-box').innerHTML = '';
+  if (!share) { toast(t('rateSaved')); return; }
+  serverPost('/review', { id: d.id, name: d.name, stars: d.stars, text: text, photo: d.big, lang: lang }, 25000).then(function () { toast(t('rateSent')); }, function () { toast(t('rateFail')); });
+}
+function onExtraChange(e) {
+  if (e.target.id !== 'rate-file' || !rateDraft) return;
+  var f = e.target.files && e.target.files[0]; if (!f) return;
+  var img = new Image(), url = URL.createObjectURL(f), d = rateDraft;
+  img.onload = function () {
+    URL.revokeObjectURL(url);
+    d.small = shrinkPhoto(img, 360, 0.7); d.big = shrinkPhoto(img, 720, 0.72);   // small for memories, bigger for others to see
+    var pv = $('rate-prev'); if (pv) { pv.src = d.small; pv.hidden = false; }
+  };
+  img.src = url;
+}
+document.addEventListener('click', onExtraClick);
+document.addEventListener('change', onExtraChange);
+
 function commonsPhotos(files) {
   return (files || []).map(function (f) {
     var p = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f);
@@ -1818,9 +1908,13 @@ function drawRoute(r) {
   var feats = pts.map(function (c, i) { return { type: 'Feature', properties: { n: i + 1 }, geometry: { type: 'Point', coordinates: c } }; });
   map.getSource('route').setData({ type: 'FeatureCollection', features: feats });
   // Lines follow real streets or tracks, so they arrive one by one; a leg without a known street line stays undrawn.
-  var turn = ++routeTurn, ids = drawnStops.slice(), lines = [], missing = 0, waiting = ids.length - 1;
-  ids.slice(1).forEach(function (id, i) {
-    var a = place(ids[i]), b = place(id);
+  // A visitor cannot jump to the first stop: when we know where they are (and it is in the city), the route starts there.
+  var me = myPos && haversineKm(myPos, place(drawnStops[0])) < 80 ? myPos : null;
+  if (me) pts.unshift([me.lng, me.lat]);
+  var turn = ++routeTurn, chain = (me ? [me] : []).concat(drawnStops.map(place)), lines = [], missing = 0, waiting = chain.length - 1;
+  cat('route', chain.map(function (p) { return { lat: p.lat, lng: p.lng }; }));
+  chain.slice(1).forEach(function (b, i) {
+    var a = chain[i];
     wayFeatures(a, b, chosenWay(a, b)).then(function (fs) {
       if (turn !== routeTurn || !map || !overlaysReady) return;
       if (!fs.length) missing++;
@@ -1836,6 +1930,7 @@ function drawRoute(r) {
 function setMe() {
   if (!map || !overlaysReady || !myPos) return;
   map.getSource('me').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [myPos.lng, myPos.lat] } }] });
+  if (!trip.on) cat('here', { lat: myPos.lat, lng: myPos.lng, acc: myPos.acc || 50 });   // on a trip, 'pos' does it
 }
 function locate() {
   if (!navigator.geolocation) { alertSheet(t('locateFail')); return; }
@@ -2103,13 +2198,15 @@ function onSortKey(e) {
 function drawPlan() {
   if (!plan.stops.length) { clearRoute(); return; }
   drawRoute({ stops: plan.stops.map(function (id) { return { place: id }; }) });
+  // Where the visitor is, so the line starts at them; drawn again once known (silently skipped if refused).
+  if (!myPos && navigator.geolocation) navigator.geolocation.getCurrentPosition(function (g) { myPos = { lat: g.coords.latitude, lng: g.coords.longitude }; setMe(); if (plan.stops.length) drawRoute({ stops: plan.stops.map(function (id) { return { place: id }; }) }); }, function () {}, { enableHighAccuracy: true, timeout: 10000 });
 }
 function optimizePlan() {
-  // Keep the first stop, then always go to the nearest remaining place.
-  if (plan.stops.length < 3) return;
-  var rest = plan.stops.slice(1), order = [plan.stops[0]];
+  // Start at the visitor (or keep the first stop), then always go to the nearest remaining place.
+  if (plan.stops.length < (myPos ? 2 : 3)) return;
+  var rest = myPos ? plan.stops.slice() : plan.stops.slice(1), order = myPos ? [] : [plan.stops[0]];
   while (rest.length) {
-    var last = place(order[order.length - 1]), bi = 0, bd = Infinity;
+    var last = order.length ? place(order[order.length - 1]) : myPos, bi = 0, bd = Infinity;
     rest.forEach(function (id, i) { var dd = haversineKm(last, place(id)); if (dd < bd) { bd = dd; bi = i; } });
     order.push(rest.splice(bi, 1)[0]);
   }

@@ -402,6 +402,8 @@
     else if (ev === 'closed') { if (once('closed', 300000)) tell('closed', true); }
     else if (ev === 'add') { if (once('add', 60000)) tell('plan'); }
     else if (ev === 'pos') { onTour(d); game.pos(d); }
+    else if (ev === 'here') game.spot(d);
+    else if (ev === 'route') game.route(d);
     else if (ev === 'turn') { if (tour) tour.last = Math.max(tour.last, Date.now() - 20000); hush(); show(d, 9000); if (prefs.on && panel.hidden) speakFree(d); }
     else if (ev === 'tick') {
       if (d.ms > 1500000 && once('water', 1800000)) tell('water');
@@ -436,7 +438,13 @@
   function micTap() { if (rec) { stopMic(); status(panel.querySelector('input').value.trim() ? 'catSend' : ''); } else { hush(); listen(); } }
   // Writes down what is said until the visitor presses Send: pauses do not end it. Phones stop listening at every pause,
   // so it is started again and goes on after the words already there; 40 seconds of silence switch it off.
-  var QUIET = 40000;
+  var QUIET = 40000, talkEnd = 0;
+  // True while the cat is speaking and for a moment after (the echo of the room).
+  function catSpeaking() {
+    var now = Date.now();
+    if (mood === 'talk' || (audio && !audio.paused && !audio.ended) || ('speechSynthesis' in window && speechSynthesis.speaking)) talkEnd = now;
+    return now - talkEnd < 700;
+  }
   function best(res) {
     if (!res.isFinal || res.length < 2) return res[0].transcript;
     if (!res.rota) {
@@ -451,12 +459,15 @@
     if (typeof SpeechRec === 'undefined' || !SpeechRec) { note(t('catNoMic')); panel.querySelector('input').focus(); return; }
     var b = panel.querySelector('.cp-mic'), input = panel.querySelector('input'), heardAt = Date.now(), quick = 0;
     (function cycle() {
-      var r = new SpeechRec(), base = input.value.trim(), began = Date.now(), stop = false;
+      var r = new SpeechRec(), base = input.value.trim(), began = Date.now(), stop = false, mine = {};
       r.lang = SPEECH_LANG[lang] || 'tr-TR'; r.interimResults = true; r.maxAlternatives = 5;
       r.continuous = !/android/i.test(navigator.userAgent);        // Android repeats words in this mode
       r.onresult = function (e) {
         if (rec !== r) return;
-        var said = ''; for (var i = 0; i < e.results.length; i++) said += best(e.results[i]);
+        // The cat's own voice comes back through the microphone: what is heard while it speaks is not the visitor's.
+        if (catSpeaking()) for (var k = e.resultIndex; k < e.results.length; k++) mine[k] = 1;
+        var said = ''; for (var i = 0; i < e.results.length; i++) if (!mine[i]) said += best(e.results[i]);
+        if (!said.trim()) return;
         heardAt = Date.now(); quick = 0;
         input.value = ((base ? base + ' ' : '') + said.trim()).slice(0, 400); input.scrollLeft = input.scrollWidth;
         status('catSend');
@@ -784,12 +795,12 @@
     // Which real sound goes before each kind of line: begging, sulking, eating, happy.
     var SOUND_OF = { hungry_place: 'meow_hungry', hungry_food_place: 'meow_hungry', want_fish: 'meow_hungry', ask_food: 'meow_hungry',
       refuse_wet: 'meow_sad', refuse_fish: 'meow_sad', no_tokens: 'meow_sad', full: 'purr1',
-      thanks_food: 'eat', earned_token: 'meow_happy', goal_reached: 'meow_happy', congrats_streak: 'meow_happy', thanks_rating: 'meow_happy', basket_added: 'meow_happy' };
+      thanks_food: 'eat', earned_token: 'meow_happy', goal_reached: 'meow_happy', congrats_streak: 'meow_happy', thanks_rating: 'meow_happy', basket_added: 'meow_happy', spot_here: 'meow_happy', spot_route: 'meow_happy' };
     function say(key, vars) {
       return lines().then(function (L) {
         var s = pick(L, key); if (!s) return '';
         Object.keys(vars || {}).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
-        if (!panel.hidden) add('', s); else if (prefs.on && !box.hidden) show(s, 9000);
+        if (!panel.hidden) add('', s); else if (prefs.on && !box.hidden) show(s, 9000); else if (prefs.on && typeof toast === 'function') toast(s);   // cat hidden behind a big sheet: still told
         var snd = SOUND_OF[key];
         if (snd === 'purr1') { purr(true); setTimeout(function () { purr(false); }, 1800); snd = null; }
         if (prefs.sound) (snd ? sfx(snd) : Promise.resolve()).then(function () { speakFree(s); });
@@ -800,7 +811,34 @@
     function hungry() { return Date.now() - S.fedAt > 45 * 60000; }
     function mood0(m, ms) { set(m); setTimeout(function () { if (mood === m) set(''); }, ms); }
     // Standing for more than 5 minutes at a place: the cat gets hungry and begs.
+    // Streets known for many cats (data/cat-game.json "spots"): once a day per spot, a happy face and "pet them for me".
+    function catSpot(p) {
+      if (!p || p.acc > 150) return;
+      lines().then(function (L) {
+        var d = new Date().toISOString().slice(0, 10), s = (L.spots || []).filter(function (x) { return haversineKm(p, x) * 1000 < x.r; })[0];
+        S.spots = S.spots || {};
+        if (!s || S.spots[s.id] === d || !once('catspot', 10 * 60000)) return;
+        S.spots[s.id] = d; save();
+        mood0('joy', 6000); say('spot_here');
+      });
+    }
+    // A new route that passes a cat street (not where it starts): a reminder to pet the cats there.
+    function catRoute(chain) {
+      if (!chain || chain.length < 2) return;
+      lines().then(function (L) {
+        var hit = null;
+        for (var i = 1; i < chain.length && !hit; i++) {
+          var a = chain[i - 1], b = chain[i], n = Math.max(1, Math.min(200, Math.ceil(haversineKm(a, b) * 10)));
+          for (var k = 0; k <= n && !hit; k++) {
+            var q = { lat: a.lat + (b.lat - a.lat) * k / n, lng: a.lng + (b.lng - a.lng) * k / n };
+            hit = (L.spots || []).filter(function (x) { return haversineKm(q, x) * 1000 < x.r + 100 && haversineKm(chain[0], x) * 1000 > x.r; })[0] || null;
+          }
+        }
+        if (hit && once('catroute', 120000)) setTimeout(function () { mood0('joy', 4000); say('spot_route', { place: hit.name[lang] || hit.name.en }); }, 2500);
+      });
+    }
     function pos(p) {
+      catSpot(p);
       if (p.acc > 80) return;
       var at = near(p, 0.12);
       if (!at) { dwell = null; return; }
@@ -891,7 +929,13 @@
         img.src = url;
       });
     }
-    return { pos: pos, visit: visit, arrive: arrive, basket: basket, feed: feed, wants: wants, askReview: askReview, review: function (id) { return S.reviews[id] || null; }, state: S };
+    function saveReview(id, r) {
+      var o = S.reviews[id] = S.reviews[id] || {}, first = !o.stars;
+      o.stars = r.stars; if (r.photo) o.photo = r.photo; o.at = new Date().toISOString();
+      if (first) { S.coins += 1; drawBasket(); say('thanks_rating'); mood0('joy', 2500); }
+      save(); if (typeof renderMemories === 'function') renderMemories();
+    }
+    return { saveReview: saveReview, pos: pos, spot: catSpot, route: catRoute, visit: visit, arrive: arrive, basket: basket, feed: feed, wants: wants, askReview: askReview, review: function (id) { return S.reviews[id] || null; }, state: S };
   })();
 
   function relabel() { if (box) box.querySelector('.k-all').setAttribute('aria-label', t('catAsk')); }
@@ -914,7 +958,7 @@
   }
   window.RotaCat = {
     start: start, on: function (e, d) { try { on(e, d); } catch (err) { console.warn('cat', err); } }, ask: function (p) { if (!box) return false; open(p); return true; },
-    prefs: prefs, relabel: relabel, packRow: packRow, review: function (id) { return game.review(id); }, basket: function () { game.basket(); },
+    prefs: prefs, relabel: relabel, packRow: packRow, review: function (id) { return game.review(id); }, saveReview: function (id, r) { game.saveReview(id, r); }, basket: function () { game.basket(); },
     toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); rest(); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
     _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, game: game, wants: wantsPlace, go: go, begin: begin, onTour: onTour, tour: function () { return tour; }, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
   };

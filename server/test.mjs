@@ -2,15 +2,15 @@
 // Run: npm test   (needs only "npm install"; reads the city data from ../data/istanbul.json)
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import Anthropic from '@anthropic-ai/sdk';
-import { handle, pick } from './src/worker.js';
+import { handle, pick, aiClient } from './src/worker.js';
+import { LLMError, geminiClient, sseEvents } from './src/llm.js';
 
 const DATA = fs.readFileSync(new URL('../data/istanbul.json', import.meta.url), 'utf8');
 globalThis.fetch = async () => new Response(DATA, { headers: { 'Content-Type': 'application/json' } });
 const silence = console.log; console.log = () => {};
 
 const ORIGIN = 'https://serdarabdyyevwork-hue.github.io';
-const env = { ALLOWED_ORIGINS: ORIGIN + ',http://localhost:8080', DATA_URL: 'https://example.test/data.json', MODEL: 'claude-opus-5-5', TRANSLATE_MODEL: 'claude-opus-5-5' };
+const env = { ALLOWED_ORIGINS: ORIGIN + ',http://localhost:8080', DATA_URL: 'https://example.test/data.json', MODEL: 'gemini-flash-lite-latest', TRANSLATE_MODEL: 'gemini-flash-lite-latest' };
 
 // A stand-in client that records what would have been sent to Claude.
 function fakeClient(reply, extra) {
@@ -37,9 +37,7 @@ await test('chat returns the reply and sends rules, data and context', async () 
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), ORIGIN);
   assert.deepEqual(await r.json(), { reply: 'Hayır, Topkapı salı günleri kapalı.' });
   const p = c.calls[0];
-  assert.equal(p.model, 'claude-opus-5-5');
-  assert.deepEqual(p.betas, ['server-side-fallback-2026-07-01']);
-  assert.equal(p.fallbacks, 'default');
+  assert.equal(p.model, 'gemini-flash-lite-latest');
   assert.equal(p.output_config.effort, 'low');
   assert.equal(p.temperature, undefined);
   assert.equal(p.thinking, undefined);
@@ -111,12 +109,10 @@ await test('translate sends the text as data and returns only the translation', 
   assert.equal(c.calls[0].messages[0].content, '<text>Where is the pharmacy?</text>');
   assert.match(c.calls[0].system, /into Turkish/);
 });
-await test('a model without server-side fallback gets a plain request', async () => {
+await test('the translate model can be set apart', async () => {
   const c = fakeClient('x');
-  await handle(req('/translate', { text: 'Merhaba', from: 'tr', to: 'en' }), { ...env, TRANSLATE_MODEL: 'claude-haiku-5-5' }, c);
-  assert.equal(c.calls[0].model, 'claude-haiku-5-5');
-  assert.equal(c.calls[0].betas, undefined);
-  assert.equal(c.calls[0].fallbacks, undefined);
+  await handle(req('/translate', { text: 'Merhaba', from: 'tr', to: 'en' }), { ...env, TRANSLATE_MODEL: 'gemini-flash-latest' }, c);
+  assert.equal(c.calls[0].model, 'gemini-flash-latest');
 });
 await test('rate limits answer 429 without calling the AI', async () => {
   const c = fakeClient('x');
@@ -132,11 +128,42 @@ await test('a refusal gives a polite reply, an upstream error gives 502', async 
   const r2 = await handle(req('/chat', chatBody), env, fakeClient('', { throw: new Error('network') }));
   assert.equal(r2.status, 502);
 });
-await test('Anthropic rate limit becomes 429 busy', async () => {
-  const err = Object.create(Anthropic.RateLimitError.prototype);
-  const r = await handle(req('/chat', chatBody), env, fakeClient('', { throw: err }));
+await test('the free AI daily limit becomes 429 busy', async () => {
+  const r = await handle(req('/chat', chatBody), env, fakeClient('', { throw: new LLMError(429) }));
   assert.equal(r.status, 429);
   assert.deepEqual(await r.json(), { error: 'busy' });
+});
+await test('Gemini: the request is OpenAI-style, the answer comes back Claude-style with tool calls', async () => {
+  let sent;
+  const c = geminiClient('k', async (url, o) => { sent = { url, o, body: JSON.parse(o.body) }; return new Response(JSON.stringify({ choices: [{ finish_reason: 'tool_calls', message: { content: 'Tamam', tool_calls: [{ function: { name: 'guide_to', arguments: '{"place_id":"kumkapi"}' } }] } }], usage: { prompt_tokens: 7, completion_tokens: 2 } })); });
+  const res = await c.messages.create({ model: 'm', max_tokens: 9, system: [{ text: 'A' }, { text: 'B' }], messages: [{ role: 'user', content: 'hi' }], tools: [{ name: 'guide_to', description: 'd', input_schema: { type: 'object' } }] });
+  assert.match(sent.url, /openai\/chat\/completions$/);
+  assert.equal(sent.o.headers.Authorization, 'Bearer k');
+  assert.deepEqual(sent.body.messages, [{ role: 'system', content: 'A\n\nB' }, { role: 'user', content: 'hi' }]);
+  assert.equal(sent.body.tools[0].function.name, 'guide_to');
+  assert.deepEqual(res.content, [{ type: 'text', text: 'Tamam' }, { type: 'tool_use', name: 'guide_to', input: { place_id: 'kumkapi' } }]);
+  assert.equal(res.stop_reason, 'tool_use');
+  await assert.rejects(geminiClient('k', async () => new Response('{"error":{"message":"quota"}}', { status: 429 })).messages.create({ messages: [] }), (e) => e instanceof LLMError && e.status === 429);
+});
+await test('Gemini stream: text and a tool call split over chunks become the events the guide cat reads', async () => {
+  const chunks = [{ choices: [{ delta: { content: 'Kız ' } }] }, { choices: [{ delta: { content: 'Kulesi' } }] },
+    { choices: [{ delta: { tool_calls: [{ index: 0, function: { name: 'offer_places', arguments: '{"place_ids":' } }] } }] },
+    { choices: [{ delta: { tool_calls: [{ index: 0, function: { arguments: '["kiz-kulesi"]}' } }] }, finish_reason: 'tool_calls' }] }];
+  const sse = chunks.map((c) => 'data: ' + JSON.stringify(c)).concat('data: [DONE]', '').join('\n\n');
+  const ev = [];
+  for await (const e of sseEvents(new Response(sse).body, 'm')) ev.push(e);
+  assert.equal(ev.filter((e) => e.delta && e.delta.type === 'text_delta').map((e) => e.delta.text).join(''), 'Kız Kulesi');
+  assert.deepEqual(JSON.parse(ev.filter((e) => e.delta && e.delta.type === 'input_json_delta').map((e) => e.delta.partial_json).join('')), { place_ids: ['kiz-kulesi'] });
+  assert.equal(ev.find((e) => e.type === 'content_block_start').content_block.name, 'offer_places');
+  assert.equal(ev.at(-1).delta.stop_reason, 'tool_use');
+});
+await test('free tier: EEA, UK and CH visitors get Workers AI, others Gemini, nothing without a key', async () => {
+  const r = (c) => ({ cf: { country: c } }), ai = { run: async () => ({ response: 'Merhaba' }) };
+  const de = aiClient(r('DE'), { GEMINI_API_KEY: 'k', AI: ai });
+  assert.deepEqual((await de.messages.create({ messages: [{ role: 'user', content: 'x' }] })).content, [{ type: 'text', text: 'Merhaba' }]);
+  assert.ok(aiClient(r('TR'), { GEMINI_API_KEY: 'k' }));
+  assert.equal(aiClient(r('DE'), { GEMINI_API_KEY: 'k' }), null);
+  assert.equal(aiClient(r('TR'), {}), null);
 });
 
 await test('scope rules limit the assistant to Istanbul trips and cap the answer size', async () => {
@@ -354,6 +381,25 @@ await test('stories: made once, then kept; bad ids and unknown places are refuse
   assert.equal((await handle(req('/story', { id: 'yok-boyle', l: 'tr' }), e6, c)).status, 404);
   assert.equal((await handle(req('/story', { id: 'ayasofya', l: 'tr' }), e6, fakeClient('tek satır'))).status, 502);
   assert.equal(c.calls.length, 1); assert.equal(kv.size, 1);
+});
+
+await test('visitor reviews: wait for the owner, then shown per place; bad input and strangers are refused', async () => {
+  const kv = new Map(), e7 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); },
+    list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) } };
+  const photo = 'data:image/jpeg;base64,' + btoa('jpegbytes');
+  const admin = (path, body) => handle(new Request('https://w.test' + path, { method: body ? 'POST' : 'GET', headers: { Origin: ORIGIN, Authorization: 'Bearer pw' }, body: body ? JSON.stringify(body) : undefined }), e7, null);
+  assert.equal((await handle(req('/review', { id: 'galata', stars: 5, text: 'Harika', photo }), e7, null)).status, 200);
+  assert.deepEqual(await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json(), { reviews: [] });   // not before approval
+  for (const bad of [{ id: 'galata', stars: 6 }, { id: 'BAD id', stars: 3 }, { id: 'galata', stars: 3, text: 'x'.repeat(281) }, { id: 'galata', stars: 3, photo: 'data:text/html;base64,PHNjcmlwdD4=' }, { id: 'galata', stars: 3, photo: photo + '"><script>' }])
+    assert.equal((await handle(req('/review', bad), e7, null)).status, 400, JSON.stringify(bad));
+  assert.equal((await handle(new Request('https://w.test/reviews/pending', { headers: { Origin: ORIGIN } }), e7, null)).status, 401);
+  const waiting = (await (await admin('/reviews/pending')).json()).reviews;
+  assert.equal(waiting.length, 1); assert.equal(waiting[0].text, 'Harika'); assert.equal(waiting[0].device, undefined);
+  assert.equal((await admin('/reviews/approve', { key: waiting[0].key })).status, 200);
+  const shown = (await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json()).reviews;
+  assert.equal(shown.length, 1); assert.equal(shown[0].stars, 5); assert.equal(shown[0].photo, photo);
+  assert.equal((await admin('/reviews/delete', { id: 'galata', at: shown[0].at })).status, 200);
+  assert.deepEqual(await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json(), { reviews: [] });
 });
 
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;

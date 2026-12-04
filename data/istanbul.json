@@ -100,6 +100,11 @@
       "tr": "Havalimanı",
       "en": "Airport",
       "color": "#0B7285"
+    },
+    "otel": {
+      "tr": "Otel",
+      "en": "Hotel",
+      "color": "#8E5BB5"
     }
   },
   "places": [
@@ -3108,6 +3113,665 @@
       },
       "fees": [],
       "visitMin": 40
+    },
+    {
+      "id": "pera-palace-hotel",
+      "cat": "otel",
+      "district": "Beyoğlu",
+      "lat": 41.031,
+      "lng": 28.9735,
+      "name": {
+        "tr": "Pera Palas Oteli",
+        "en": "Pera Palace Hotel"
+      },
+      "note": {
+        "tr": "1895'te Orient Express yolcuları için açılan, Alexandre Vallaury tasarımı tarihi otel; Türkiye'nin en eski Avrupai oteli sayılır. M2 Şişhane ~300 m, Tünel ~250 m.",
+        "en": "Historic hotel designed by Alexandre Vallaury, opened in 1895 for Orient Express passengers; called the oldest European-style hotel in Turkey. M2 Şişhane ~300 m, Tünel ~250 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://perapalace.com"
+    },
+    {
+      "id": "ciragan-palace-kempinski",
+      "cat": "otel",
+      "district": "Beşiktaş",
+      "lat": 41.0445,
+      "lng": 29.0169,
+      "name": {
+        "tr": "Çırağan Sarayı Kempinski",
+        "en": "Çırağan Palace Kempinski"
+      },
+      "note": {
+        "tr": "Sultan Abdülaziz için 1863–1867'de Balyan ailesince yapılan eski Osmanlı sarayı; bugün beş yıldızlı Kempinski oteli. Beşiktaş ile Ortaköy arasında; Ortaköy iskelesi ~800 m.",
+        "en": "Former Ottoman palace built for Sultan Abdülaziz by the Balyan family in 1863–1867, now a five-star Kempinski hotel. Between Beşiktaş and Ortaköy; Ortaköy pier ~800 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.kempinski.com/en/istanbul/ciragan-palace/"
+    },
+    {
+      "id": "four-seasons-sultanahmet",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0066,
+      "lng": 28.9802,
+      "name": {
+        "tr": "Four Seasons Hotel İstanbul Sultanahmet",
+        "en": "Four Seasons Hotel Istanbul at Sultanahmet"
+      },
+      "note": {
+        "tr": "Eski Sultanahmet Cezaevi binasında hizmet veren lüks otel; Ayasofya'nın hemen yanında. T1 Sultanahmet ~430 m.",
+        "en": "Luxury hotel in the former Sultanahmet Prison building, right next to Hagia Sophia. T1 Sultanahmet ~430 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.fourseasons.com/istanbul/"
+    },
+    {
+      "id": "four-seasons-bosphorus",
+      "cat": "otel",
+      "district": "Beşiktaş",
+      "lat": 41.0424,
+      "lng": 29.0116,
+      "name": {
+        "tr": "Four Seasons Hotel İstanbul Boğaziçi",
+        "en": "Four Seasons Hotel Istanbul at the Bosphorus"
+      },
+      "note": {
+        "tr": "Beşiktaş'ta Boğaz kıyısında lüks otel. Beşiktaş iskelesi ~350 m.",
+        "en": "Luxury hotel on the Bosphorus shore in Beşiktaş. Beşiktaş pier ~350 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.fourseasons.com/bosphorus/"
+    },
+    {
+      "id": "park-hyatt-macka-palas",
+      "cat": "otel",
+      "district": "Şişli",
+      "lat": 41.0475,
+      "lng": 28.9937,
+      "name": {
+        "tr": "Park Hyatt İstanbul – Maçka Palas",
+        "en": "Park Hyatt Istanbul – Maçka Palas"
+      },
+      "note": {
+        "tr": "Giulio Mongeri'nin 1922'de konut olarak yaptığı Maçka Palas binasında; üst katları 2008'den beri otel. Maçka teleferik istasyonu ~300 m, M2 Osmanbey ~800 m.",
+        "en": "In the Maçka Palas building, designed by Giulio Mongeri as apartments in 1922; its upper floors have been a hotel since 2008. Maçka cable-car station ~300 m, M2 Osmanbey ~800 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.hyatt.com/park-hyatt/en-US/istph-park-hyatt-istanbul-macka-palas"
+    },
+    {
+      "id": "the-marmara-taksim",
+      "cat": "otel",
+      "district": "Beyoğlu",
+      "lat": 41.0364,
+      "lng": 28.9863,
+      "name": {
+        "tr": "The Marmara Taksim",
+        "en": "The Marmara Taksim"
+      },
+      "note": {
+        "tr": "Taksim Meydanı'nın güneyinde, Fatin Uran tasarımı 83 m'lik otel; ilk adı İstanbul Intercontinental'di. M2 Taksim ve F1 füniküler hemen önünde.",
+        "en": "83 m hotel by Fatin Uran on the south side of Taksim Square, first opened as the Istanbul Intercontinental. M2 Taksim and the F1 funicular are right outside."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.themarmarahotels.com/en/Hotels/Taksim"
+    },
+    {
+      "id": "hilton-istanbul-bosphorus",
+      "cat": "otel",
+      "district": "Şişli",
+      "lat": 41.0445,
+      "lng": 28.9896,
+      "name": {
+        "tr": "Hilton İstanbul Bosphorus",
+        "en": "Hilton Istanbul Bosphorus"
+      },
+      "note": {
+        "tr": "Skidmore, Owings & Merrill tasarımı, 1955'te Istanbul Hilton adıyla açıldı; ABD dışında en uzun süredir çalışan Hilton. Taşkışla teleferik istasyonu ~130 m, M2 Taksim ~800 m.",
+        "en": "Designed by Skidmore, Owings & Merrill and opened in 1955 as the Istanbul Hilton; the longest-running Hilton outside the USA. Taşkışla cable-car station ~130 m, M2 Taksim ~800 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.hilton.com/en/hotels/isthitw-hilton-istanbul-bosphorus/"
+    },
+    {
+      "id": "swissotel-the-bosphorus",
+      "cat": "otel",
+      "district": "Beşiktaş",
+      "lat": 41.0407,
+      "lng": 28.9979,
+      "name": {
+        "tr": "Swissôtel The Bosphorus",
+        "en": "Swissôtel The Bosphorus"
+      },
+      "note": {
+        "tr": "1991'de açılan, Boğaz'a bakan lüks otel; The Leading Hotels of the World üyesi. Maçka teleferik istasyonu ~550 m, Kabataş (T1, F1, vapur) ~700 m.",
+        "en": "Luxury hotel above the Bosphorus, opened in 1991; a member of The Leading Hotels of the World. Maçka cable-car station ~550 m, Kabataş (T1, F1, ferries) ~700 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.swissotel.com/hotels/istanbul/"
+    },
+    {
+      "id": "raffles-istanbul",
+      "cat": "otel",
+      "district": "Beşiktaş",
+      "lat": 41.0666,
+      "lng": 29.018,
+      "name": {
+        "tr": "Raffles İstanbul",
+        "en": "Raffles Istanbul"
+      },
+      "note": {
+        "tr": "Zorlu Center içinde, 1 Eylül 2014'te açılan 134 m yüksekliğinde beş yıldızlı otel (Emre Arolat ve Tabanlıoğlu Mimarlık). M2 Gayrettepe ~400 m.",
+        "en": "Five-star, 134 m tall hotel in the Zorlu Center, opened on 1 September 2014 (Emre Arolat and Tabanlıoğlu Architects). M2 Gayrettepe ~400 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.raffles.com/istanbul/"
+    },
+    {
+      "id": "mandarin-oriental-bosphorus",
+      "cat": "otel",
+      "district": "Beşiktaş",
+      "lat": 41.057,
+      "lng": 29.0357,
+      "name": {
+        "tr": "Mandarin Oriental Bosphorus İstanbul",
+        "en": "Mandarin Oriental Bosphorus, Istanbul"
+      },
+      "note": {
+        "tr": "Kuruçeşme'de Boğaz kıyısında beş yıldızlı lüks otel. En yakın iskele Arnavutköy (~1,3 km); sahil yolundan otobüsle ulaşılır.",
+        "en": "Five-star luxury hotel on the Bosphorus waterfront in Kuruçeşme. Nearest pier is Arnavutköy (~1.3 km); reach it by bus along the shore road."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.mandarinoriental.com/en/istanbul/bosphorus"
+    },
+    {
+      "id": "shangri-la-bosphorus",
+      "cat": "otel",
+      "district": "Beşiktaş",
+      "lat": 41.0406,
+      "lng": 29.0052,
+      "name": {
+        "tr": "Shangri-La Bosphorus İstanbul",
+        "en": "Shangri-La Bosphorus, Istanbul"
+      },
+      "note": {
+        "tr": "Beşiktaş'ta Boğaz'a bakan beş yıldızlı otel. Beşiktaş iskelesi ~100 m.",
+        "en": "Five-star hotel facing the Bosphorus in Beşiktaş. Beşiktaş pier ~100 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.shangri-la.com/istanbul/shangrila/"
+    },
+    {
+      "id": "conrad-istanbul-bosphorus",
+      "cat": "otel",
+      "district": "Beşiktaş",
+      "lat": 41.0471,
+      "lng": 29.0095,
+      "name": {
+        "tr": "Conrad İstanbul Bosphorus",
+        "en": "Conrad Istanbul Bosphorus"
+      },
+      "note": {
+        "tr": "1992'de açılan, 16 katlı, Boğaz'a hakim beş yıldızlı otel. Beşiktaş iskelesi ~700 m.",
+        "en": "Five-star, 16-storey hotel overlooking the Bosphorus, opened in 1992. Beşiktaş pier ~700 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.hilton.com/en/hotels/isthcci-conrad-istanbul-bosphorus/"
+    },
+    {
+      "id": "the-peninsula-istanbul",
+      "cat": "otel",
+      "district": "Beyoğlu",
+      "lat": 41.023,
+      "lng": 28.9782,
+      "name": {
+        "tr": "The Peninsula İstanbul",
+        "en": "The Peninsula Istanbul"
+      },
+      "note": {
+        "tr": "Karaköy'de Galataport içinde, eski Karaköy Yolcu Salonu dahil dört binaya yayılan beş yıldızlı otel; 2023'te açıldı. T1 Karaköy ~300 m, Karaköy iskelesi ~250 m.",
+        "en": "Five-star hotel spread over four buildings in Galataport, Karaköy, including the old Karaköy passenger terminal; opened in 2023. T1 Karaköy ~300 m, Karaköy pier ~250 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.peninsula.com/en/istanbul/5-star-luxury-hotel-bosphorus"
+    },
+    {
+      "id": "sumahan-on-the-water",
+      "cat": "otel",
+      "district": "Üsküdar",
+      "lat": 41.0541,
+      "lng": 29.0519,
+      "name": {
+        "tr": "Sumahan on the Water",
+        "en": "Sumahan on the Water"
+      },
+      "note": {
+        "tr": "Çengelköy'de, Asya yakasında su kenarında 13 odalı aile işletmesi butik otel. Çengelköy iskelesi ~350 m.",
+        "en": "Family-run 13-room boutique hotel right on the water in Çengelköy, on the Asian shore. Çengelköy pier ~350 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.sumahan.com/"
+    },
+    {
+      "id": "ajia-hotel",
+      "cat": "otel",
+      "district": "Beykoz",
+      "lat": 41.1023,
+      "lng": 29.0661,
+      "name": {
+        "tr": "A'jia Otel",
+        "en": "A'jia Hotel"
+      },
+      "note": {
+        "tr": "Kanlıca'da, Boğaz'ın Asya kıyısında bir Osmanlı yalısında butik otel. Kanlıca iskelesi ~250 m.",
+        "en": "Boutique hotel in an Ottoman waterside mansion (yalı) in Kanlıca, on the Asian shore of the Bosphorus. Kanlıca pier ~250 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.ajiahotel.com"
+    },
+    {
+      "id": "grand-hotel-de-londres",
+      "cat": "otel",
+      "district": "Beyoğlu",
+      "lat": 41.0324,
+      "lng": 28.9752,
+      "name": {
+        "tr": "Büyük Londra Oteli",
+        "en": "Grand Hotel de Londres"
+      },
+      "note": {
+        "tr": "Tepebaşı'nda 1891'de konut olarak yapılan binada, İstanbul'un Batılı gezginler için açılan ilk otellerinden biri. Tünel–Taksim nostaljik tramvayı Odakule ~110 m, M2 Şişhane ~500 m.",
+        "en": "One of Istanbul's first hotels for Western travellers, in an 1891 building in Tepebaşı first built as housing. Nostalgic tram stop Odakule ~110 m, M2 Şişhane ~500 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://londrahotel.net/"
+    },
+    {
+      "id": "crowne-plaza-old-city",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0099,
+      "lng": 28.9575,
+      "name": {
+        "tr": "Crowne Plaza İstanbul Old City (Tayyare Apartmanları)",
+        "en": "Crowne Plaza Istanbul Old City (Tayyare Apartments)"
+      },
+      "note": {
+        "tr": "Mimar Kemaleddin'in 1918 yangınzedeleri için yaptığı, 1922'de biten Tayyare Apartmanları; bugün beş yıldızlı otel. T1 Laleli-Üniversite ~190 m.",
+        "en": "The Tayyare Apartments, built by architect Kemaleddin for victims of the 1918 fire and finished in 1922; now a five-star hotel. T1 Laleli-Üniversite ~190 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": ""
+    },
+    {
+      "id": "legacy-ottoman-hotel",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0158,
+      "lng": 28.974,
+      "name": {
+        "tr": "Legacy Ottoman Otel (4. Vakıf Han)",
+        "en": "Legacy Ottoman Hotel (4th Vakıf Han)"
+      },
+      "note": {
+        "tr": "Mimar Kemaleddin'in tasarladığı, 1916–1926'da yapılan 4. Vakıf Han iş hanında beş yıldızlı otel. T1 Sirkeci ~170 m, Eminönü iskelesi yakın.",
+        "en": "Five-star hotel in the 4th Vakıf Han office block designed by architect Kemaleddin and built in 1916–1926. T1 Sirkeci ~170 m, close to the Eminönü piers."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": ""
+    },
+    {
+      "id": "hagia-sofia-mansions",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0066,
+      "lng": 28.9791,
+      "name": {
+        "tr": "Hagia Sofia Mansions İstanbul (eski Yeşil Ev)",
+        "en": "Hagia Sofia Mansions Istanbul (former Yeşil Ev)"
+      },
+      "note": {
+        "tr": "19. yüzyıl sonu ahşap konağın aslına uygun yeniden yapımı; 1984'te Çelik Gülersoy önderliğinde Yeşil Ev oteli olarak açıldı. T1 Sultanahmet ~350 m.",
+        "en": "A faithful rebuild of a late-19th-century wooden mansion, opened as the Yeşil Ev hotel in 1984 under Çelik Gülersoy. T1 Sultanahmet ~350 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.hilton.com/en/hotels/isthsqq-hagia-sofia-mansions-istanbul/"
+    },
+    {
+      "id": "divan-istanbul",
+      "cat": "otel",
+      "district": "Şişli",
+      "lat": 41.0411,
+      "lng": 28.987,
+      "name": {
+        "tr": "Divan İstanbul",
+        "en": "Divan Istanbul"
+      },
+      "note": {
+        "tr": "Gezi Parkı'nın yanında, Elmadağ'da 1956'da açılan beş yıldızlı otel; Divan zincirinin amiral oteli. M2 Taksim ~360 m.",
+        "en": "Five-star hotel next to Gezi Park in Elmadağ, opened in 1956; the flagship of the Divan chain. M2 Taksim ~360 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 5,
+      "web": "https://www.divan.com.tr/"
+    },
+    {
+      "id": "buyukada-splendid-palace",
+      "cat": "otel",
+      "district": "Adalar",
+      "lat": 40.8727,
+      "lng": 29.1264,
+      "name": {
+        "tr": "Büyükada Splendid Palas Oteli",
+        "en": "Büyükada Splendid Palace Hotel"
+      },
+      "note": {
+        "tr": "Büyükada'da tarihi otel binası. Büyükada iskelesi ~250 m; adaya vapurla gidilir.",
+        "en": "Historic hotel building on Büyükada. Büyükada pier ~250 m; reach the island by ferry."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.splendidhotel.net/"
+    },
+    {
+      "id": "sirkeci-mansion",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0129,
+      "lng": 28.9786,
+      "name": {
+        "tr": "Sirkeci Mansion Otel",
+        "en": "Sirkeci Mansion Hotel"
+      },
+      "note": {
+        "tr": "Sirkeci'de, Gülhane Parkı'na yakın butik otel. T1 Gülhane ~100 m, Marmaray Sirkeci yakın.",
+        "en": "Boutique hotel in Sirkeci, close to Gülhane Park. T1 Gülhane ~100 m, Marmaray Sirkeci nearby."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.sirkecimansion.com/"
+    },
+    {
+      "id": "hotel-amira-istanbul",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0031,
+      "lng": 28.974,
+      "name": {
+        "tr": "Hotel Amira İstanbul",
+        "en": "Hotel Amira Istanbul"
+      },
+      "note": {
+        "tr": "Sultanahmet'in güneyinde, Küçük Ayasofya tarafında butik otel. T1 Sultanahmet ~570 m.",
+        "en": "Boutique hotel in the south of Sultanahmet, on the Little Hagia Sophia side. T1 Sultanahmet ~570 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.hotelamira.com/"
+    },
+    {
+      "id": "hotel-arcadia-blue",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0069,
+      "lng": 28.9736,
+      "name": {
+        "tr": "Hotel Arcadia Blue İstanbul",
+        "en": "Hotel Arcadia Blue Istanbul"
+      },
+      "note": {
+        "tr": "Sultanahmet'te dört yıldızlı otel; resmi sitesine göre Sultanahmet Camii, Boğaz ve Marmara manzaralı. T1 Sultanahmet ~210 m.",
+        "en": "Four-star hotel in Sultanahmet; its official site mentions views of the Blue Mosque, the Bosphorus and the Sea of Marmara. T1 Sultanahmet ~210 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "stars": 4,
+      "web": "https://www.hotelarcadiablue.com/en"
+    },
+    {
+      "id": "hotel-ibrahim-pasha",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0059,
+      "lng": 28.9742,
+      "name": {
+        "tr": "Hotel İbrahim Paşa",
+        "en": "Hotel Ibrahim Pasha"
+      },
+      "note": {
+        "tr": "Sultanahmet'te, At Meydanı'nın batısında butik otel. T1 Sultanahmet ~270 m.",
+        "en": "Boutique hotel in Sultanahmet, just west of the Hippodrome. T1 Sultanahmet ~270 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": ""
+    },
+    {
+      "id": "sura-hagia-sophia-hotel",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0087,
+      "lng": 28.9762,
+      "name": {
+        "tr": "Sura Hagia Sophia Otel",
+        "en": "Sura Hagia Sophia Hotel"
+      },
+      "note": {
+        "tr": "Sultanahmet'te, Yerebatan Sarnıcı yakınında otel. T1 Sultanahmet ~90 m.",
+        "en": "Hotel in Sultanahmet near the Basilica Cistern. T1 Sultanahmet ~90 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://surahotels.com/sura-hagia-sophia-hotel"
+    },
+    {
+      "id": "the-bank-hotel-istanbul",
+      "cat": "otel",
+      "district": "Beyoğlu",
+      "lat": 41.024,
+      "lng": 28.9733,
+      "name": {
+        "tr": "The Bank Hotel İstanbul",
+        "en": "The Bank Hotel Istanbul"
+      },
+      "note": {
+        "tr": "Karaköy'de Bankalar Caddesi'nde, resmi sitesine göre 19. yüzyıl eklektik üslubunda tarihi bir binada butik otel. F2 Tünel'in Karaköy istasyonu ~150 m, T1 Karaköy ~230 m.",
+        "en": "Boutique hotel on Bankalar Caddesi in Karaköy, in what its official site calls a 19th-century eclectic-style building. Tünel (F2) Karaköy station ~150 m, T1 Karaköy ~230 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.thebankhotelistanbul.com/"
+    },
+    {
+      "id": "witt-istanbul",
+      "cat": "otel",
+      "district": "Beyoğlu",
+      "lat": 41.0291,
+      "lng": 28.9821,
+      "name": {
+        "tr": "Witt İstanbul",
+        "en": "Witt Istanbul"
+      },
+      "note": {
+        "tr": "Cihangir'de 17 süitli tasarım butik otel. T1 Tophane ~300 m.",
+        "en": "Design boutique hotel with 17 suites in Cihangir. T1 Tophane ~300 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://wittistanbul.com/"
+    },
+    {
+      "id": "doubletree-istanbul-moda",
+      "cat": "otel",
+      "district": "Kadıköy",
+      "lat": 40.9885,
+      "lng": 29.0213,
+      "name": {
+        "tr": "DoubleTree by Hilton İstanbul – Moda",
+        "en": "DoubleTree by Hilton Istanbul – Moda"
+      },
+      "note": {
+        "tr": "Kadıköy merkezde zincir otel. T3 Moda tramvayı Damga Sokak ~70 m, M4 Kadıköy ~250 m, Kadıköy iskeleleri ~300 m.",
+        "en": "Chain hotel in central Kadıköy. T3 Moda tram Damga Sokak ~70 m, M4 Kadıköy ~250 m, Kadıköy piers ~300 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.hilton.com/en/hotels/istimdi-doubletree-istanbul-moda/"
+    },
+    {
+      "id": "holiday-inn-kadikoy",
+      "cat": "otel",
+      "district": "Kadıköy",
+      "lat": 40.9928,
+      "lng": 29.0431,
+      "name": {
+        "tr": "Holiday Inn İstanbul – Kadıköy",
+        "en": "Holiday Inn Istanbul – Kadıköy"
+      },
+      "note": {
+        "tr": "Kadıköy'de, Söğütlüçeşme'ye yakın zincir otel. Söğütlüçeşme (Marmaray, Metrobüs) ~500 m.",
+        "en": "Chain hotel in Kadıköy near Söğütlüçeşme. Söğütlüçeşme (Marmaray, Metrobus) ~500 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.ihg.com/holidayinn/hotels/tr/tr/istanbul/istka/hoteldetail"
+    },
+    {
+      "id": "cheers-hostel",
+      "cat": "otel",
+      "district": "Fatih",
+      "lat": 41.0102,
+      "lng": 28.978,
+      "name": {
+        "tr": "Cheers Hostel",
+        "en": "Cheers Hostel"
+      },
+      "note": {
+        "tr": "Sultanahmet'te, Ayasofya ile Gülhane arasında hostel. T1 Gülhane ~200 m.",
+        "en": "Hostel in Sultanahmet between Hagia Sophia and Gülhane. T1 Gülhane ~200 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.cheershostel.com/"
+    },
+    {
+      "id": "cheers-midtown-hostel",
+      "cat": "otel",
+      "district": "Beyoğlu",
+      "lat": 41.0291,
+      "lng": 28.9797,
+      "name": {
+        "tr": "Cheers Midtown Hostel",
+        "en": "Cheers Midtown Hostel"
+      },
+      "note": {
+        "tr": "Cihangir'de hostel. T1 Tophane ~260 m, İstiklal Caddesi yürüme mesafesinde.",
+        "en": "Hostel in Cihangir. T1 Tophane ~260 m, İstiklal Avenue within walking distance."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": ""
+    },
+    {
+      "id": "wabi-sabi-hostel",
+      "cat": "otel",
+      "district": "Şişli",
+      "lat": 41.0434,
+      "lng": 28.9855,
+      "name": {
+        "tr": "Wabi Sabi Hostel",
+        "en": "Wabi Sabi Hostel"
+      },
+      "note": {
+        "tr": "Şişli İnönü Mahallesi'nde (Harbiye), Taksim'e yürüme mesafesinde hostel. M2 Taksim ~600 m, Taşkışla teleferik istasyonu ~400 m.",
+        "en": "Hostel in İnönü Mahallesi (Harbiye), Şişli, within walking distance of Taksim. M2 Taksim ~600 m, Taşkışla cable-car station ~400 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.wabisabihostels.com"
+    },
+    {
+      "id": "yotel-istanbul-airport-landside",
+      "cat": "otel",
+      "district": "Arnavutköy",
+      "lat": 41.2604,
+      "lng": 28.7399,
+      "name": {
+        "tr": "YOTEL İstanbul Havalimanı (Landside)",
+        "en": "YOTEL Istanbul Airport (Landside)"
+      },
+      "note": {
+        "tr": "İstanbul Havalimanı ana terminalinin pasaport öncesi (landside) bölümünde otel; saatlik ya da gecelik kalınabilir. M11 İstanbul Havalimanı istasyonu ~550 m.",
+        "en": "Hotel in the landside (before passport control) part of the Istanbul Airport main terminal; book by the hour or overnight. M11 Istanbul Airport station ~550 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.yotel.com/en/hotels/yotel-istanbul-airport-landside"
+    },
+    {
+      "id": "yotelair-istanbul-airport-airside",
+      "cat": "otel",
+      "district": "Arnavutköy",
+      "lat": 41.2608,
+      "lng": 28.7398,
+      "name": {
+        "tr": "YOTELAIR İstanbul Havalimanı (Airside)",
+        "en": "YOTELAIR Istanbul Airport (Airside)"
+      },
+      "note": {
+        "tr": "İstanbul Havalimanı'nda dış hatlar transit alanında, Duty Free içinde otel; yalnızca dış hat biniş kartı olan yolculara açık, pasaport kontrolü yok.",
+        "en": "Hotel inside Duty Free in the international transit area of Istanbul Airport; only for passengers with an international boarding pass, no passport control needed."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.yotel.com/en/hotels/yotelair-istanbul-airport-airside"
+    },
+    {
+      "id": "isg-airport-hotel",
+      "cat": "otel",
+      "district": "Pendik",
+      "lat": 40.9063,
+      "lng": 29.3132,
+      "name": {
+        "tr": "ISG Airport Hotel (Sabiha Gökçen)",
+        "en": "ISG Airport Hotel (Sabiha Gökçen)"
+      },
+      "note": {
+        "tr": "Sabiha Gökçen Havalimanı'nda havalimanı oteli. M4 Sabiha Gökçen Havalimanı istasyonu ~150 m.",
+        "en": "Airport hotel at Sabiha Gökçen Airport. M4 Sabiha Gökçen Airport station ~150 m."
+      },
+      "fees": [],
+      "visitMin": 0,
+      "web": "https://www.isgairporthotel.com/"
     }
   ],
   "routes": [

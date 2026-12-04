@@ -1,0 +1,234 @@
+[
+ {
+  "id": "cihangir",
+  "note": {
+   "tr": "Kediler kafe sandalyelerinde, merdivenlerde ve duvar üstlerinde uyuklar.",
+   "en": "Cats nap on cafe chairs, stairways and wall tops."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "cukurcuma",
+  "note": {
+   "tr": "Antikacı sokaklarında kediler pencerelerde ve kafe kapılarında bekler.",
+   "en": "In the antique-shop lanes cats sit in windows and by cafe doors."
+  },
+  "source": "https://youmind.com/uk-UA/landing/x-viral-articles/istanbul-cat-travel-guide"
+ },
+ {
+  "id": "galata_tower",
+  "note": {
+   "tr": "Kulenin etrafında turistlere alışkın, kendinden emin kediler dolaşır.",
+   "en": "Confident cats used to tourists roam around the tower."
+  },
+  "source": "https://www.nomadotravel.app/en/guides/istanbul-cats-guide"
+ },
+ {
+  "id": "karakoy",
+  "note": {
+   "tr": "Balık lokantaları ve tezgâhlar sayesinde kedi nüfusu çok yoğun.",
+   "en": "Fish restaurants and stalls keep a dense cat population here."
+  },
+  "source": "https://www.nomadotravel.app/en/guides/istanbul-cats-guide"
+ },
+ {
+  "id": "galata_bridge",
+  "note": {
+   "tr": "Köprüdeki balıkçılar avlarını sık sık kedilerle paylaşır.",
+   "en": "Anglers on the bridge often share their catch with cats."
+  },
+  "source": "https://www.nomadotravel.app/en/guides/istanbul-cats-guide"
+ },
+ {
+  "id": "eminonu",
+  "note": {
+   "tr": "İskele çevresinde kalıcı bir kedi kolonisi yaşar.",
+   "en": "A permanent cat colony lives around the ferry piers."
+  },
+  "source": "https://www.nomadotravel.app/en/guides/istanbul-cats-guide"
+ },
+ {
+  "id": "misir_carsisi",
+  "note": {
+   "tr": "Kediler dükkân kapılarında ve çay ocaklarının yanında takılır.",
+   "en": "Cats hang out by shop doors and tea stalls."
+  },
+  "source": "https://youmind.com/uk-UA/landing/x-viral-articles/istanbul-cat-travel-guide"
+ },
+ {
+  "id": "kapalicarsi",
+  "note": {
+   "tr": "Çarşı kapıları ve ara sokaklarında kediler dinlenir.",
+   "en": "Cats rest at the bazaar gates and in the side streets."
+  },
+  "source": "https://youmind.com/uk-UA/landing/x-viral-articles/istanbul-cat-travel-guide"
+ },
+ {
+  "id": "gulhane",
+  "note": {
+   "tr": "Sultanahmet'in yeşil parkında kedilerle karşılaşmak kolay.",
+   "en": "An easy place to meet cats in Sultanahmet's green park."
+  },
+  "source": "https://www.nomadotravel.app/en/guides/istanbul-cats-guide"
+ },
+ {
+  "id": "hagia_sophia",
+  "note": {
+   "tr": "Ünlü kedi Gli burada yaşadı; bahçesinde hâlâ kediler var.",
+   "en": "Famous cat Gli lived here; cats still roam its grounds."
+  },
+  "source": "https://en.wikipedia.org/wiki/Feral_cats_in_Istanbul"
+ },
+ {
+  "id": "sultanahmet",
+  "note": {
+   "tr": "Cami avlusundaki kediler turistlere alışkın, poz vermeyi sever.",
+   "en": "Mosque-yard cats are used to tourists and happy to pose."
+  },
+  "source": "https://www.nomadotravel.app/en/guides/istanbul-cats-guide"
+ },
+ {
+  "id": "kumkapi",
+  "note": {
+   "tr": "Balıkçı semti; Kedi belgeselinin hikâye topladığı yerlerden.",
+   "en": "Fish-restaurant quarter where the film Kedi gathered stories."
+  },
+  "source": "https://www.ibtimes.co.uk/turkey-new-documentary-gives-cats-eye-view-istanbul-1546904"
+ },
+ {
+  "id": "samatya",
+  "note": {
+   "tr": "Kedi belgeselinin kedi hikâyeleri topladığı eski semtlerden.",
+   "en": "Old quarter where the film Kedi gathered cat stories."
+  },
+  "source": "https://www.ibtimes.co.uk/turkey-new-documentary-gives-cats-eye-view-istanbul-1546904"
+ },
+ {
+  "id": "balat",
+  "note": {
+   "tr": "Renkli yokuşlarda kediler; esnaf mama kaplarını doldurur.",
+   "en": "Cats roam the colourful slopes; shopkeepers fill their bowls."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "fener",
+  "note": {
+   "tr": "Haliç'e bakan dik sokaklarda yerleşik kedi kolonileri var.",
+   "en": "Settled cat colonies live in steep lanes above the Golden Horn."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "macka_parki",
+  "note": {
+   "tr": "Gölgeli parkta her renkten kedi yaşar.",
+   "en": "Cats of every colour live in this shady park."
+  },
+  "source": "https://en.wikipedia.org/wiki/Feral_cats_in_Istanbul"
+ },
+ {
+  "id": "mistik_park",
+  "note": {
+   "tr": "Şehrin ahşap kedi evi geleneği bu parkta başladı.",
+   "en": "The city's wooden cat-house tradition started in this park."
+  },
+  "source": "https://tol.org/client/article/shelter-from-the-storm.html"
+ },
+ {
+  "id": "besiktas_carsi",
+  "note": {
+   "tr": "Balık pazarı çevresindeki kediler çok sosyal.",
+   "en": "Very social cats mingle around the fish market."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "ortakoy",
+  "note": {
+   "tr": "Kediler kafe müşterileri ve balıkçılarla iç içe yaşar.",
+   "en": "Cats live among cafe-goers and fishermen on the waterfront."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "kuzguncuk",
+  "note": {
+   "tr": "Kediler pencere pervazlarında ve bostanda güneşlenir.",
+   "en": "Cats sunbathe on window sills and in the community garden."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "uskudar",
+  "note": {
+   "tr": "Kediler Üsküdar'ın sokaklarını insanlarla paylaşır.",
+   "en": "Cats share Uskudar's streets and pier area with people."
+  },
+  "source": "https://bianet.org/yazi/uskudar-in-kedileri-kedilerin-gozunden-uskudar-a-bir-bakis-283176"
+ },
+ {
+  "id": "kadikoy_carsi",
+  "note": {
+   "tr": "Kalabalık çarşı ve kafeler arasında kediler hep görünür.",
+   "en": "Cats are always visible among the busy market and cafes."
+  },
+  "source": "https://istanbul.com/blog/local-authentic/cats-of-istanbul"
+ },
+ {
+  "id": "tombili",
+  "note": {
+   "tr": "Ünlü kedi Tombili'nin kaldırımdaki pozuyla heykeli.",
+   "en": "Statue of famous cat Tombili in his lounging pose."
+  },
+  "source": "https://en.wikipedia.org/wiki/Tombili"
+ },
+ {
+  "id": "moda_sahili",
+  "note": {
+   "tr": "Banklarda güneşlenen kediler ve ahşap kedi evleri.",
+   "en": "Cats sunbathe on benches; wooden cat houses dot the park."
+  },
+  "source": "https://www.istairport.com/blog/istanbulda-kedileriyle-meshur-semtler"
+ },
+ {
+  "id": "fenerbahce_parki",
+  "note": {
+   "tr": "Anadolu yakasının kedi yuvası olarak bilinen park.",
+   "en": "Known as a cat haven on the Asian side."
+  },
+  "source": "https://blog.turkishairlines.com/en/city-of-cats-istanbul/"
+ },
+ {
+  "id": "kinaliada",
+  "note": {
+   "tr": "Ada kedileri taş basamaklarda uyur, sahilde gezinir.",
+   "en": "Island cats nap on stone steps and stroll the shore."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "burgazada",
+  "note": {
+   "tr": "Adalılar kedilere su ve barınak kutuları bırakır.",
+   "en": "Islanders leave water and shelter boxes for the cats."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "heybeliada",
+  "note": {
+   "tr": "Sakin ada sokaklarında sosyal kediler dolaşır.",
+   "en": "Sociable cats wander the calm island streets."
+  },
+  "source": "https://www.istairport.com/en/blog/neighborhoods-of-istanbul-famous-for-their-cats"
+ },
+ {
+  "id": "buyukada",
+  "note": {
+   "tr": "Arabasız adada kediler çok; Prinkipo kedi barınağı da burada.",
+   "en": "Car-free island full of cats, home to the Prinkipo cat shelter."
+  },
+  "source": "https://www.nomadotravel.app/en/guides/istanbul-cats-guide"
+ }
+]

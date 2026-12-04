@@ -1,1 +1,899 @@
-{"hungry_place":[{"tr":"Burası çok güzel. Ama karnım biraz guruldadı. Bana bir şey verir misin?","en":"This place is lovely. But my tummy is rumbling. Could you feed me something?","ru":"Здесь так красиво. Но у меня урчит в животике. Покормишь меня чем-нибудь?","de":"Hier ist es so schön. Aber mein Bauch knurrt. Gibst du mir etwas zu essen?","ar":"هذا المكان جميل جدًا، لكن بطني يقرقر. هل تطعمني شيئًا؟","fr":"C'est trop joli ici. Mais mon ventre gargouille. Tu me donnes un petit quelque chose ?","es":"Este sitio es precioso. Pero me ruge la tripa. ¿Me das algo de comer?"},{"tr":"Uzun süredir buradayız ve karnım acıktı. Küçük bir atıştırmalık olur mu?","en":"We have been here a while and I am hungry. Maybe a little snack?","ru":"Мы тут уже давно, и я проголодался. Может, небольшой перекус?","de":"Wir sind schon eine Weile hier und ich habe Hunger. Vielleicht einen kleinen Snack?","ar":"نحن هنا منذ مدة، وقد جعت. ما رأيك بوجبة خفيفة صغيرة؟","fr":"On est là depuis un moment et j'ai faim. Un petit en-cas, peut-être ?","es":"Llevamos un rato aquí y tengo hambre. ¿Un tentempié pequeñito?"},{"tr":"Bu manzara harika, ama midem miyavlıyor. Mama sepetine bakalım mı?","en":"The view is wonderful, but my tummy is meowing. Shall we check the food basket?","ru":"Вид чудесный, но мой животик мяукает. Заглянем в корзинку с едой?","de":"Die Aussicht ist wunderbar, aber mein Bauch miaut. Schauen wir in den Futterkorb?","ar":"المنظر رائع، لكن بطني يموء. هل نلقي نظرة على سلة الطعام؟","fr":"La vue est magnifique, mais mon ventre miaule. On regarde dans le panier ?","es":"Las vistas son preciosas, pero mi tripa maúlla. ¿Miramos la cesta de comida?"}],"hungry_food_place":[{"tr":"Mis gibi kokular geliyor. Karnım çok acıktı, bana da bir şey alır mısın?","en":"What lovely smells. I am so hungry. Could you get me something too?","ru":"Как вкусно пахнет. Я ужасно проголодался. Купишь и мне что-нибудь?","de":"Hier duftet es so lecker. Ich habe großen Hunger. Holst du mir auch etwas?","ar":"يا لها من روائح شهية. أنا جائع جدًا. هل تحضر لي شيئًا أنا أيضًا؟","fr":"Ça sent tellement bon. J'ai très faim. Tu me prends quelque chose aussi ?","es":"Qué bien huele. Tengo mucha hambre. ¿Me compras algo a mí también?"},{"tr":"Burada herkes yemek yiyor, ben de acıktım. Bir mama alalım mı?","en":"Everyone is eating here, and now I am hungry too. Shall we get some food?","ru":"Тут все едят, и я тоже проголодался. Возьмём мне немного корма?","de":"Hier essen alle, und jetzt habe ich auch Hunger. Holen wir mir etwas Futter?","ar":"الجميع يأكلون هنا، وأنا جعت أيضًا. هل نشتري لي بعض الطعام؟","fr":"Tout le monde mange ici, et moi aussi j'ai faim. On me prend à manger ?","es":"Aquí todos están comiendo y ya tengo hambre. ¿Pillamos algo de comida?"},{"tr":"Bu kokular beni mahvetti. Sepetten bana bir şey seçer misin?","en":"These smells are too much for me. Will you pick something from the basket?","ru":"Эти запахи сводят меня с ума. Выберешь мне что-нибудь из корзинки?","de":"Diese Düfte machen mich ganz verrückt. Suchst du mir etwas aus dem Korb aus?","ar":"هذه الروائح لا تُقاوَم. هل تختار لي شيئًا من السلة؟","fr":"Ces odeurs me rendent fou. Tu me choisis quelque chose dans le panier ?","es":"Estos olores me vuelven loco. ¿Me eliges algo de la cesta?"}],"ask_food":[{"tr":"İşte mama sepetim. Bugün canım ne istiyor, sen seç bakalım.","en":"Here is my food basket. You choose what I feel like today.","ru":"Вот моя корзинка с едой. Выбирай, чего мне сегодня хочется.","de":"Hier ist mein Futterkorb. Such du aus, worauf ich heute Lust habe.","ar":"هذه سلة طعامي. اختر أنت ما أشتهيه اليوم.","fr":"Voici mon panier. À toi de choisir ce qui me fait envie aujourd'hui.","es":"Aquí está mi cesta de comida. Elige tú qué me apetece hoy."},{"tr":"Sepette bir sürü güzel şey var. Her biri sadece bir jeton.","en":"There are many tasty things here. Each one is only one jeton.","ru":"В корзинке много вкусного. Каждая штука стоит всего один жетон.","de":"Im Korb gibt es viele leckere Sachen. Jede kostet nur eine Münze.","ar":"في السلة أشياء لذيذة كثيرة. كل واحدة بعملة واحدة فقط.","fr":"Il y a plein de bonnes choses ici. Chacune coûte un seul jeton.","es":"Hay muchas cosas ricas aquí. Cada una cuesta solo una ficha."},{"tr":"Hmm, ne yesem acaba? Sen bilirsin, ben sana güveniyorum.","en":"Hmm, what should I eat? You decide, I trust you.","ru":"Хм, что бы мне съесть? Решай сам, я тебе доверяю.","de":"Hmm, was soll ich essen? Entscheide du, ich vertraue dir.","ar":"همم، ماذا آكل يا ترى؟ القرار لك، فأنا أثق بك.","fr":"Hmm, qu'est-ce que je mange ? Décide, toi, je te fais confiance.","es":"Mmm, ¿qué como? Decide tú, confío en ti."}],"want_fish":[{"tr":"Deniz kokusu var. Bugün canım {fish} çekiyor. Olur mu?","en":"I smell the sea. Today I am dreaming of {fish}. Is that okay?","ru":"Пахнет морем. Сегодня мой выбор — {fish}. Можно?","de":"Es riecht nach Meer. Heute hätte ich so gern {fish}. Geht das?","ar":"أشم رائحة البحر. اليوم أشتهي {fish}. هل يمكن ذلك؟","fr":"Ça sent la mer. Aujourd'hui, mon rêve, c'est : {fish}. D'accord ?","es":"Huele a mar. Hoy me apetece muchísimo {fish}. ¿Vale?"},{"tr":"Burada en güzeli {fish}. Bana biraz {fish} verir misin?","en":"Here the best choice is {fish}. Could you give me some {fish}?","ru":"Здесь лучше всего {fish}. Угостишь меня? Пусть будет {fish}.","de":"Hier ist {fish} am besten. Gibst du mir ein bisschen {fish}?","ar":"أفضل خيار هنا هو {fish}. هل تعطيني قليلًا من {fish}؟","fr":"Ici, le meilleur choix : {fish}. Tu m'en donnes un peu ?","es":"Aquí lo mejor es {fish}. ¿Me das un poquito de {fish}?"},{"tr":"Bu semtin tadı {fish}. Ben bugün yerel yemek istiyorum.","en":"This area tastes of {fish}. I would like the local food today.","ru":"Вкус этого района — {fish}. Сегодня хочу местного угощения.","de":"Diese Gegend schmeckt nach {fish}. Heute möchte ich das Essen von hier.","ar":"طعم هذا الحي هو {fish}. أريد اليوم طعامًا محليًا.","fr":"Le goût de ce quartier : {fish}. Aujourd'hui, je mange local.","es":"Este barrio sabe a {fish}. Hoy quiero comida de aquí."}],"refuse_wet":[{"tr":"Teşekkür ederim, ama şimdi yaş mama istemiyorum. {fish} olsa çok sevinirim.","en":"Thank you, but not wet food now. I would be so happy with {fish}.","ru":"Спасибо, но влажный корм не сейчас. А вот {fish} — это было бы счастье.","de":"Danke, aber gerade kein Nassfutter. Mit {fish} wäre ich so glücklich.","ar":"شكرًا، لكن ليس الطعام الرطب الآن. سأكون سعيدًا جدًا لو كان {fish}.","fr":"Merci, mais pas de pâtée maintenant. Je rêve plutôt de ça : {fish}.","es":"Gracias, pero ahora no quiero comida húmeda. Con {fish} sería tan feliz."},{"tr":"Mama güzel, biliyorum. Ama deniz kenarındayız, bana {fish} alır mısın?","en":"The wet food is nice, I know. But we are by the sea. Could I have {fish}?","ru":"Знаю, корм вкусный. Но мы у моря. Можно мне {fish}?","de":"Ich weiß, das Nassfutter ist lecker. Aber wir sind am Meer. Bekomme ich {fish}?","ar":"أعرف أن الطعام الرطب لذيذ، لكننا قرب البحر. هل تحضر لي {fish}؟","fr":"Je sais, la pâtée est bonne. Mais on est près de la mer : {fish}, s'il te plaît ?","es":"Ya sé que la comida húmeda está rica. Pero estamos junto al mar. ¿Me das {fish}?"},{"tr":"Kusura bakma, bugün mama değil. Canım {fish} istiyor.","en":"Sorry, not wet food today. I really want {fish}.","ru":"Прости, сегодня не корм. Сегодня мой выбор — {fish}.","de":"Tut mir leid, heute kein Nassfutter. Ich hätte so gern {fish}.","ar":"آسف، ليس الطعام الرطب اليوم. نفسي تشتهي {fish}.","fr":"Désolé, pas de pâtée aujourd'hui. Ce qui me fait vraiment envie : {fish}.","es":"Lo siento, hoy no quiero comida húmeda. Me apetece mucho {fish}."}],"refuse_fish":[{"tr":"Balık güzel ama burada canım yaş mama istiyor. Olur mu?","en":"Fish is nice, but here I would like wet food. Is that okay?","ru":"Рыбка — это здорово, но здесь мне хочется влажного корма. Можно?","de":"Fisch ist toll, aber hier hätte ich gern Nassfutter. Ist das okay?","ar":"السمك لذيذ، لكنني هنا أشتهي الطعام الرطب. هل يمكن ذلك؟","fr":"Le poisson, c'est bon, mais ici j'ai envie de pâtée. D'accord ?","es":"El pescado está rico, pero aquí me apetece comida húmeda. ¿Vale?"},{"tr":"Teşekkürler. Şimdi balık değil, yaş mama yemek istiyorum.","en":"Thank you. Not fish right now, I would like wet food.","ru":"Спасибо. Сейчас не рыбу, а влажный корм, пожалуйста.","de":"Danke. Gerade keinen Fisch, lieber Nassfutter.","ar":"شكرًا. لا أريد السمك الآن، أفضّل الطعام الرطب.","fr":"Merci. Pas de poisson pour l'instant, je préfère de la pâtée.","es":"Gracias. Ahora no quiero pescado, prefiero comida húmeda."},{"tr":"Bugün balığa gönlüm yok. Yaş mama verirsen çok mutlu olurum.","en":"I am not in the mood for fish. Wet food would make me very happy.","ru":"Сегодня что-то не хочется рыбы. Дашь влажный корм — буду очень рад.","de":"Heute habe ich keine Lust auf Fisch. Mit Nassfutter wäre ich sehr glücklich.","ar":"ليست لدي رغبة في السمك اليوم. الطعام الرطب سيسعدني كثيرًا.","fr":"Pas trop envie de poisson aujourd'hui. Un peu de pâtée me rendrait très heureux.","es":"Hoy no me apetece pescado. Con comida húmeda sería muy feliz."}],"thanks_food":[{"tr":"Mmm, çok lezzetliydi. Teşekkür ederim, çok iyi bir arkadaşsın.","en":"Mmm, that was delicious. Thank you, you are a very good friend.","ru":"Ммм, было очень вкусно. Спасибо, ты настоящий друг.","de":"Mmm, das war köstlich. Danke, du bist ein richtig guter Freund.","ar":"ممم، كان لذيذًا جدًا. شكرًا لك، أنت صديق رائع.","fr":"Mmm, c'était délicieux. Merci, tu es un vrai ami.","es":"Mmm, estaba buenísimo. Gracias, eres un amigo de verdad."},{"tr":"Karnım doydu, kalbim de ısındı. Sağ ol.","en":"My tummy is full and my heart is warm. Thank you.","ru":"Животик полон, а на сердце тепло. Спасибо.","de":"Mein Bauch ist voll und mein Herz ist warm. Danke dir.","ar":"امتلأ بطني ودفئ قلبي. شكرًا لك.","fr":"Mon ventre est plein et mon cœur est tout chaud. Merci.","es":"Tengo la tripa llena y el corazón calentito. Gracias."},{"tr":"Purr purr. Tam istediğim şeydi. Devam edelim mi?","en":"Purr purr. That was just what I wanted. Shall we go on?","ru":"Мур-мур. Именно то, что я хотел. Идём дальше?","de":"Schnurr, schnurr. Genau das wollte ich. Gehen wir weiter?","ar":"خرر خرر. هذا بالضبط ما أردته. هل نكمل طريقنا؟","fr":"Ronron. C'était exactement ce que je voulais. On continue ?","es":"Rrr, rrr. Era justo lo que quería. ¿Seguimos?"}],"full":[{"tr":"Şu an çok tokum, teşekkür ederim. Biraz sonra yine bakarız.","en":"I am very full right now, thank you. We can check again later.","ru":"Я сейчас очень сытый, спасибо. Заглянем попозже.","de":"Ich bin gerade richtig satt, danke. Wir schauen später nochmal.","ar":"أنا شبعان جدًا الآن، شكرًا. لنرَ لاحقًا.","fr":"Je suis bien repu pour l'instant, merci. On verra plus tard.","es":"Ahora estoy muy lleno, gracias. Lo miramos luego."},{"tr":"Karnım daha dolu. Önce biraz gezelim, sonra yeriz.","en":"My tummy is still full. Let us explore first and eat later.","ru":"Животик ещё полный. Сначала погуляем, а поедим потом.","de":"Mein Bauch ist noch voll. Erst erkunden wir, dann essen wir.","ar":"بطني ما زال ممتلئًا. لنتجول أولًا ونأكل لاحقًا.","fr":"Mon ventre est encore plein. On explore d'abord, on mange après.","es":"Todavía tengo la tripa llena. Primero exploramos y luego comemos."},{"tr":"Şimdi acıkmadım, ama düşündüğün için sağ ol.","en":"I am not hungry now, but thank you for thinking of me.","ru":"Я пока не голоден, но спасибо за заботу.","de":"Ich habe gerade keinen Hunger, aber danke, dass du an mich denkst.","ar":"لست جائعًا الآن، لكن شكرًا لأنك فكرت بي.","fr":"Je n'ai pas faim pour l'instant, mais merci de penser à moi.","es":"Ahora no tengo hambre, pero gracias por pensar en mí."}],"no_tokens":[{"tr":"Jetonumuz bitti, sorun değil. Yeni bir yeri gezersek yeniden kazanırız.","en":"We are out of jetons, no problem. Visiting a new place will earn some.","ru":"Жетоны закончились, ничего страшного. Посетим новое место — и снова заработаем.","de":"Unsere Münzen sind alle, kein Problem. An einem neuen Ort verdienen wir neue.","ar":"نفدت عملاتنا، لا بأس. سنربح المزيد عندما نزور مكانًا جديدًا.","fr":"Plus de jetons, pas grave. On en gagnera en visitant un nouvel endroit.","es":"Nos hemos quedado sin fichas, no pasa nada. Visitando un sitio nuevo ganaremos más."},{"tr":"Sepet boş görünüyor. Yakındaki bir yere uğrayalım, jeton kazanalım.","en":"The basket looks empty. Let us visit a place nearby and earn jetons.","ru":"Корзинка, кажется, пуста. Заглянем куда-нибудь рядом и заработаем жетоны.","de":"Der Korb sieht leer aus. Lass uns einen Ort in der Nähe besuchen und Münzen sammeln.","ar":"تبدو السلة فارغة. لنزر مكانًا قريبًا ونربح بعض العملات.","fr":"Le panier a l'air vide. Allons visiter un endroit proche pour gagner des jetons.","es":"La cesta parece vacía. Visitemos un sitio cercano y ganemos fichas."},{"tr":"Şimdilik jeton yok. Birlikte yeni bir yer keşfedelim, olur mu?","en":"No jetons for now. Let us discover a new place together, okay?","ru":"Пока жетонов нет. Давай вместе откроем новое место, хорошо?","de":"Gerade keine Münzen. Entdecken wir zusammen einen neuen Ort, ja?","ar":"لا عملات الآن. لنكتشف معًا مكانًا جديدًا، اتفقنا؟","fr":"Pas de jetons pour l'instant. On découvre un nouvel endroit ensemble ?","es":"Por ahora no hay fichas. ¿Descubrimos juntos un sitio nuevo?"}],"earned_token":[{"tr":"Bak, {n} jeton kazandık. Buraya gelmek ne güzel oldu.","en":"Look, we earned {n} jetons. Coming here was a good idea.","ru":"Смотри, мы заработали жетоны: {n}. Как хорошо, что мы сюда пришли.","de":"Schau, wir haben {n} Münzen verdient. Gut, dass wir hergekommen sind.","ar":"انظر، ربحنا {n} من العملات. كانت فكرة جميلة أن نأتي إلى هنا.","fr":"Regarde, on a gagné {n} jetons. Bonne idée de venir ici.","es":"Mira, hemos ganado {n} fichas. Qué buena idea venir aquí."},{"tr":"Güzel gezi. Sana {n} jeton geldi.","en":"Nice visit. You got {n} jetons.","ru":"Отличная прогулка. Тебе начислено жетонов: {n}.","de":"Schöner Besuch. Du hast {n} Münzen bekommen.","ar":"زيارة جميلة. حصلت على {n} من العملات.","fr":"Belle visite. Tu as reçu {n} jetons.","es":"Bonita visita. Has conseguido {n} fichas."},{"tr":"Harika, {n} jeton cebinde. Beni unutma, tamam mı?","en":"Lovely, {n} jetons are yours. Do not forget me, okay?","ru":"Чудесно, жетоны твои: {n}. Только не забывай про меня, ладно?","de":"Super, {n} Münzen gehören dir. Vergiss mich nicht, ja?","ar":"رائع، {n} من العملات صارت لك. لا تنسني، اتفقنا؟","fr":"Super, {n} jetons pour toi. Ne m'oublie pas, d'accord ?","es":"Genial, {n} fichas para ti. No te olvides de mí, ¿vale?"}],"goal_reached":[{"tr":"Geldik. Burası tam hayal ettiğim gibi. Birlikte bakalım mı?","en":"We have arrived. It is just as I imagined. Shall we look around together?","ru":"Мы пришли. Здесь всё точно как я представлял. Посмотрим вместе?","de":"Wir sind da. Es ist genau, wie ich es mir vorgestellt habe. Schauen wir uns um?","ar":"وصلنا. المكان تمامًا كما تخيلته. هل نتجول معًا؟","fr":"On est arrivés. C'est exactement comme je l'imaginais. On regarde ensemble ?","es":"Ya hemos llegado. Es justo como lo imaginaba. ¿Lo miramos juntos?"},{"tr":"Vardık, yürüdüğün için sağ ol. Şimdi keyfini çıkarma zamanı.","en":"We made it. Thank you for walking. Now it is time to enjoy.","ru":"Добрались. Спасибо за прогулку. Теперь пора наслаждаться.","de":"Geschafft. Danke fürs Laufen. Jetzt ist Zeit zum Genießen.","ar":"وصلنا، شكرًا لأنك مشيت معي. حان وقت الاستمتاع الآن.","fr":"On y est. Merci d'avoir marché. Maintenant, on profite.","es":"Lo logramos. Gracias por caminar. Ahora toca disfrutar."},{"tr":"Hedefe ulaştık. Bu yolculuk benim için çok güzeldi.","en":"We reached our goal. This journey was lovely for me.","ru":"Мы у цели. Это путешествие было для меня чудесным.","de":"Wir haben unser Ziel erreicht. Diese Reise war wunderschön für mich.","ar":"بلغنا هدفنا. كانت هذه الرحلة جميلة جدًا بالنسبة لي.","fr":"On a atteint notre but. Ce voyage était merveilleux pour moi.","es":"Hemos llegado a la meta. Este viaje ha sido precioso para mí."}],"congrats_streak":[{"tr":"Bugün o kadar çok yer gezdin ki. Seninle gurur duyuyorum.","en":"You visited so many places today. I am proud of you.","ru":"Сегодня у тебя столько новых мест. Я тобой горжусь.","de":"Du hast heute so viele Orte besucht. Ich bin stolz auf dich.","ar":"زرت اليوم أماكن كثيرة جدًا. أنا فخور بك.","fr":"Tu as visité tellement d'endroits aujourd'hui. Je suis fier de toi.","es":"Hoy has visitado muchísimos sitios. Estoy orgulloso de ti."},{"tr":"Bugün tam bir gezgin oldun. Pati patiyle alkışlıyorum.","en":"You are a true explorer today. I clap with my paws.","ru":"Сегодня ты настоящий путешественник. Аплодирую лапками.","de":"Heute bist du ein echter Entdecker. Ich klatsche mit den Pfoten.","ar":"أنت اليوم مستكشف حقيقي. أصفق لك بكفوفي الصغيرة.","fr":"Aujourd'hui, tu es un vrai explorateur. Je t'applaudis avec mes pattes.","es":"Hoy eres todo un explorador. Te aplaudo con mis patitas."},{"tr":"Peş peşe güzel duraklar. İstanbul seni sevdi, ben de.","en":"One lovely stop after another. Istanbul likes you, and so do I.","ru":"Одна чудесная остановка за другой. Стамбул тебя полюбил, и я тоже.","de":"Ein schöner Halt nach dem anderen. Istanbul mag dich, und ich auch.","ar":"محطة جميلة تلو الأخرى. إسطنبول تحبك، وأنا أيضًا.","fr":"Une jolie étape après l'autre. Istanbul t'aime bien, et moi aussi.","es":"Una parada bonita tras otra. Estambul te quiere, y yo también."}],"ask_photo":[{"tr":"Burası çok güzel. Bir fotoğraf çeker misin? Ben de poz veririm.","en":"This place is so pretty. Could you take a photo? I will pose too.","ru":"Здесь так красиво. Сделаешь фото? Я тоже попозирую.","de":"Hier ist es so hübsch. Machst du ein Foto? Ich posiere auch.","ar":"المكان جميل جدًا. هل تلتقط صورة؟ سأقف للتصوير أنا أيضًا.","fr":"C'est si joli ici. Tu prends une photo ? Je prendrai la pose aussi.","es":"Este sitio es muy bonito. ¿Haces una foto? Yo también poso."},{"tr":"Şu manzaraya bak. Bir kare çekelim, hatıra kalsın.","en":"Look at this view. Let us take a photo to remember it.","ru":"Посмотри на этот вид. Давай сделаем снимок на память.","de":"Schau dir diese Aussicht an. Machen wir ein Foto zur Erinnerung.","ar":"انظر إلى هذا المنظر. لنلتقط صورة للذكرى.","fr":"Regarde cette vue. Prenons une photo en souvenir.","es":"Mira estas vistas. Hagamos una foto de recuerdo."},{"tr":"Fotoğraf zamanı. Işık çok güzel, hadi bir tane çek.","en":"Photo time. The light is beautiful, take one.","ru":"Время фото. Свет такой красивый, сделай кадр.","de":"Fotozeit. Das Licht ist wunderschön, mach eins.","ar":"حان وقت الصور. الضوء جميل جدًا، التقط واحدة.","fr":"C'est l'heure de la photo. La lumière est superbe, prends-en une.","es":"Hora de la foto. La luz es preciosa, haz una."}],"ask_rating":[{"tr":"Burayı beğendin mi? Bir ile beş arasında yıldız verir misin?","en":"Did you like this place? Could you give one to five stars?","ru":"Тебе здесь понравилось? Поставишь от одной до пяти звёзд?","de":"Hat es dir hier gefallen? Gibst du ein bis fünf Sterne?","ar":"هل أعجبك هذا المكان؟ هل تعطيه من نجمة إلى خمس نجوم؟","fr":"Cet endroit t'a plu ? Tu lui donnes d'une à cinq étoiles ?","es":"¿Te ha gustado este sitio? ¿Le das de una a cinco estrellas?"},{"tr":"Fikrin benim için önemli. Kaç yıldız verirsin, bir ile beş arası?","en":"Your opinion matters to me. How many stars, from one to five?","ru":"Мне важно твоё мнение. Сколько звёзд поставишь, от одной до пяти?","de":"Deine Meinung ist mir wichtig. Wie viele Sterne, von eins bis fünf?","ar":"رأيك مهم بالنسبة لي. كم نجمة تعطي، من واحدة إلى خمس؟","fr":"Ton avis compte pour moi. Combien d'étoiles, de une à cinq ?","es":"Tu opinión me importa. ¿Cuántas estrellas, de una a cinco?"},{"tr":"Bu durak nasıldı? Bir ile beş arasında bir yıldız seç.","en":"How was this stop? Pick a star from one to five.","ru":"Как тебе эта остановка? Выбери от одной до пяти звёзд.","de":"Wie war dieser Halt? Wähle einen bis fünf Sterne.","ar":"كيف كانت هذه المحطة؟ اختر من نجمة إلى خمس نجوم.","fr":"Comment était cette étape ? Choisis d'une à cinq étoiles.","es":"¿Qué tal esta parada? Elige de una a cinco estrellas."}],"thanks_rating":[{"tr":"Teşekkür ederim. Düşüncen bana çok yardımcı oluyor.","en":"Thank you. Your thoughts help me a lot.","ru":"Спасибо. Твоё мнение мне очень помогает.","de":"Danke. Deine Gedanken helfen mir sehr.","ar":"شكرًا لك. رأيك يساعدني كثيرًا.","fr":"Merci. Ton avis m'aide beaucoup.","es":"Gracias. Tu opinión me ayuda mucho."},{"tr":"Sağ ol, not aldım. Şimdi sıradaki yere gidelim mi?","en":"Thanks, I noted it down. Shall we go to the next place?","ru":"Спасибо, записал. Идём к следующему месту?","de":"Danke, hab ich mir notiert. Gehen wir zum nächsten Ort?","ar":"شكرًا، دوّنت ذلك. هل نذهب إلى المكان التالي؟","fr":"Merci, c'est noté. On va au prochain endroit ?","es":"Gracias, lo he apuntado. ¿Vamos al siguiente sitio?"},{"tr":"Çok güzel, sağ ol. Başka bir yer keşfetmeye hazırım.","en":"Very nice, thank you. I am ready to explore another place.","ru":"Очень мило, спасибо. Я готов открывать новое место.","de":"Sehr schön, danke. Ich bin bereit für einen neuen Ort.","ar":"جميل جدًا، شكرًا. أنا مستعد لاكتشاف مكان آخر.","fr":"Très bien, merci. Je suis prêt à explorer un autre endroit.","es":"Genial, gracias. Estoy listo para explorar otro sitio."}],"basket_added":[{"tr":"Sepete {n} jeton ekledim. Hazır olunca beni doyurabilirsin.","en":"I added {n} jetons to the basket. You can feed me whenever you like.","ru":"Я положил в корзинку жетоны: {n}. Покормишь меня, когда захочешь.","de":"Ich habe {n} Münzen in den Korb gelegt. Füttere mich, wann immer du magst.","ar":"أضفت {n} من العملات إلى السلة. يمكنك إطعامي متى شئت.","fr":"J'ai mis {n} jetons dans le panier. Tu me nourris quand tu veux.","es":"He puesto {n} fichas en la cesta. Dame de comer cuando quieras."},{"tr":"Tamam, sepette {n} jeton daha var. Teşekkürler.","en":"Done, there are {n} more jetons in the basket. Thank you.","ru":"Готово, в корзинке ещё жетоны: {n}. Спасибо.","de":"Erledigt, im Korb sind {n} Münzen mehr. Danke.","ar":"تم، في السلة {n} من العملات الإضافية. شكرًا.","fr":"C'est fait, il y a {n} jetons de plus dans le panier. Merci.","es":"Hecho, hay {n} fichas más en la cesta. Gracias."},{"tr":"{n} jeton sepete girdi. Şimdi biraz rahatım.","en":"{n} jetons are in the basket. Now I feel a little calmer.","ru":"Жетоны в корзинке: {n}. Теперь мне немного спокойнее.","de":"{n} Münzen sind im Korb. Jetzt bin ich etwas ruhiger.","ar":"{n} من العملات في السلة الآن. أشعر براحة أكبر قليلًا.","fr":"{n} jetons sont dans le panier. Je me sens un peu plus serein.","es":"{n} fichas están en la cesta. Ahora estoy un poco más tranquilo."}],"foods":{"wet":{"tr":"yaş mama","en":"wet food","ru":"влажный корм","de":"Nassfutter","ar":"طعام رطب","fr":"pâtée","es":"comida húmeda"},"dry":{"tr":"kuru mama","en":"dry food","ru":"сухой корм","de":"Trockenfutter","ar":"طعام جاف","fr":"croquettes","es":"pienso"},"salmon":{"tr":"somon","en":"salmon","ru":"лосось","de":"Lachs","ar":"سلمون","fr":"saumon","es":"salmón"},"anchovy":{"tr":"hamsi","en":"anchovy","ru":"хамса","de":"Sardelle","ar":"أنشوفة","fr":"anchois","es":"anchoa"},"mackerel":{"tr":"istavrit","en":"horse mackerel","ru":"ставрида","de":"Stöcker","ar":"سمك الإسقمري","fr":"chinchard","es":"jurel"},"bream":{"tr":"çipura","en":"sea bream","ru":"дорадо","de":"Dorade","ar":"سمك الدنيس","fr":"dorade","es":"dorada"},"seabass":{"tr":"levrek","en":"sea bass","ru":"сибас","de":"Wolfsbarsch","ar":"سمك القاروص","fr":"bar","es":"lubina"},"milk":{"tr":"kedi sütü","en":"cat milk","ru":"молоко для кошек","de":"Katzenmilch","ar":"حليب القطط","fr":"lait pour chat","es":"leche para gatos"},"treat":{"tr":"ödül maması","en":"treat","ru":"лакомство","de":"Leckerli","ar":"مكافأة لذيذة","fr":"friandise","es":"premio"}}}
+{
+ "hungry_place": [
+  {
+   "tr": "Burası çok güzel. Ama karnım biraz guruldadı. Bana bir şey verir misin?",
+   "en": "This place is lovely. But my tummy is rumbling. Could you feed me something?",
+   "ru": "Здесь так красиво. Но у меня урчит в животике. Покормишь меня чем-нибудь?",
+   "de": "Hier ist es so schön. Aber mein Bauch knurrt. Gibst du mir etwas zu essen?",
+   "ar": "هذا المكان جميل جدًا، لكن بطني يقرقر. هل تطعمني شيئًا؟",
+   "fr": "C'est trop joli ici. Mais mon ventre gargouille. Tu me donnes un petit quelque chose ?",
+   "es": "Este sitio es precioso. Pero me ruge la tripa. ¿Me das algo de comer?"
+  },
+  {
+   "tr": "Uzun süredir buradayız ve karnım acıktı. Küçük bir atıştırmalık olur mu?",
+   "en": "We have been here a while and I am hungry. Maybe a little snack?",
+   "ru": "Мы тут уже давно, и я проголодался. Может, небольшой перекус?",
+   "de": "Wir sind schon eine Weile hier und ich habe Hunger. Vielleicht einen kleinen Snack?",
+   "ar": "نحن هنا منذ مدة، وقد جعت. ما رأيك بوجبة خفيفة صغيرة؟",
+   "fr": "On est là depuis un moment et j'ai faim. Un petit en-cas, peut-être ?",
+   "es": "Llevamos un rato aquí y tengo hambre. ¿Un tentempié pequeñito?"
+  },
+  {
+   "tr": "Bu manzara harika, ama midem miyavlıyor. Mama sepetine bakalım mı?",
+   "en": "The view is wonderful, but my tummy is meowing. Shall we check the food basket?",
+   "ru": "Вид чудесный, но мой животик мяукает. Заглянем в корзинку с едой?",
+   "de": "Die Aussicht ist wunderbar, aber mein Bauch miaut. Schauen wir in den Futterkorb?",
+   "ar": "المنظر رائع، لكن بطني يموء. هل نلقي نظرة على سلة الطعام؟",
+   "fr": "La vue est magnifique, mais mon ventre miaule. On regarde dans le panier ?",
+   "es": "Las vistas son preciosas, pero mi tripa maúlla. ¿Miramos la cesta de comida?"
+  }
+ ],
+ "hungry_food_place": [
+  {
+   "tr": "Mis gibi kokular geliyor. Karnım çok acıktı, bana da bir şey alır mısın?",
+   "en": "What lovely smells. I am so hungry. Could you get me something too?",
+   "ru": "Как вкусно пахнет. Я ужасно проголодался. Купишь и мне что-нибудь?",
+   "de": "Hier duftet es so lecker. Ich habe großen Hunger. Holst du mir auch etwas?",
+   "ar": "يا لها من روائح شهية. أنا جائع جدًا. هل تحضر لي شيئًا أنا أيضًا؟",
+   "fr": "Ça sent tellement bon. J'ai très faim. Tu me prends quelque chose aussi ?",
+   "es": "Qué bien huele. Tengo mucha hambre. ¿Me compras algo a mí también?"
+  },
+  {
+   "tr": "Burada herkes yemek yiyor, ben de acıktım. Bir mama alalım mı?",
+   "en": "Everyone is eating here, and now I am hungry too. Shall we get some food?",
+   "ru": "Тут все едят, и я тоже проголодался. Возьмём мне немного корма?",
+   "de": "Hier essen alle, und jetzt habe ich auch Hunger. Holen wir mir etwas Futter?",
+   "ar": "الجميع يأكلون هنا، وأنا جعت أيضًا. هل نشتري لي بعض الطعام؟",
+   "fr": "Tout le monde mange ici, et moi aussi j'ai faim. On me prend à manger ?",
+   "es": "Aquí todos están comiendo y ya tengo hambre. ¿Pillamos algo de comida?"
+  },
+  {
+   "tr": "Bu kokular beni mahvetti. Sepetten bana bir şey seçer misin?",
+   "en": "These smells are too much for me. Will you pick something from the basket?",
+   "ru": "Эти запахи сводят меня с ума. Выберешь мне что-нибудь из корзинки?",
+   "de": "Diese Düfte machen mich ganz verrückt. Suchst du mir etwas aus dem Korb aus?",
+   "ar": "هذه الروائح لا تُقاوَم. هل تختار لي شيئًا من السلة؟",
+   "fr": "Ces odeurs me rendent fou. Tu me choisis quelque chose dans le panier ?",
+   "es": "Estos olores me vuelven loco. ¿Me eliges algo de la cesta?"
+  }
+ ],
+ "ask_food": [
+  {
+   "tr": "İşte mama sepetim. Bugün canım ne istiyor, sen seç bakalım.",
+   "en": "Here is my food basket. You choose what I feel like today.",
+   "ru": "Вот моя корзинка с едой. Выбирай, чего мне сегодня хочется.",
+   "de": "Hier ist mein Futterkorb. Such du aus, worauf ich heute Lust habe.",
+   "ar": "هذه سلة طعامي. اختر أنت ما أشتهيه اليوم.",
+   "fr": "Voici mon panier. À toi de choisir ce qui me fait envie aujourd'hui.",
+   "es": "Aquí está mi cesta de comida. Elige tú qué me apetece hoy."
+  },
+  {
+   "tr": "Sepette bir sürü güzel şey var. Her biri sadece bir jeton.",
+   "en": "There are many tasty things here. Each one is only one jeton.",
+   "ru": "В корзинке много вкусного. Каждая штука стоит всего один жетон.",
+   "de": "Im Korb gibt es viele leckere Sachen. Jede kostet nur eine Münze.",
+   "ar": "في السلة أشياء لذيذة كثيرة. كل واحدة بعملة واحدة فقط.",
+   "fr": "Il y a plein de bonnes choses ici. Chacune coûte un seul jeton.",
+   "es": "Hay muchas cosas ricas aquí. Cada una cuesta solo una ficha."
+  },
+  {
+   "tr": "Hmm, ne yesem acaba? Sen bilirsin, ben sana güveniyorum.",
+   "en": "Hmm, what should I eat? You decide, I trust you.",
+   "ru": "Хм, что бы мне съесть? Решай сам, я тебе доверяю.",
+   "de": "Hmm, was soll ich essen? Entscheide du, ich vertraue dir.",
+   "ar": "همم، ماذا آكل يا ترى؟ القرار لك، فأنا أثق بك.",
+   "fr": "Hmm, qu'est-ce que je mange ? Décide, toi, je te fais confiance.",
+   "es": "Mmm, ¿qué como? Decide tú, confío en ti."
+  }
+ ],
+ "want_fish": [
+  {
+   "tr": "Deniz kokusu var. Bugün canım {fish} çekiyor. Olur mu?",
+   "en": "I smell the sea. Today I am dreaming of {fish}. Is that okay?",
+   "ru": "Пахнет морем. Сегодня мой выбор — {fish}. Можно?",
+   "de": "Es riecht nach Meer. Heute hätte ich so gern {fish}. Geht das?",
+   "ar": "أشم رائحة البحر. اليوم أشتهي {fish}. هل يمكن ذلك؟",
+   "fr": "Ça sent la mer. Aujourd'hui, mon rêve, c'est : {fish}. D'accord ?",
+   "es": "Huele a mar. Hoy me apetece muchísimo {fish}. ¿Vale?"
+  },
+  {
+   "tr": "Burada en güzeli {fish}. Bana biraz {fish} verir misin?",
+   "en": "Here the best choice is {fish}. Could you give me some {fish}?",
+   "ru": "Здесь лучше всего {fish}. Угостишь меня? Пусть будет {fish}.",
+   "de": "Hier ist {fish} am besten. Gibst du mir ein bisschen {fish}?",
+   "ar": "أفضل خيار هنا هو {fish}. هل تعطيني قليلًا من {fish}؟",
+   "fr": "Ici, le meilleur choix : {fish}. Tu m'en donnes un peu ?",
+   "es": "Aquí lo mejor es {fish}. ¿Me das un poquito de {fish}?"
+  },
+  {
+   "tr": "Bu semtin tadı {fish}. Ben bugün yerel yemek istiyorum.",
+   "en": "This area tastes of {fish}. I would like the local food today.",
+   "ru": "Вкус этого района — {fish}. Сегодня хочу местного угощения.",
+   "de": "Diese Gegend schmeckt nach {fish}. Heute möchte ich das Essen von hier.",
+   "ar": "طعم هذا الحي هو {fish}. أريد اليوم طعامًا محليًا.",
+   "fr": "Le goût de ce quartier : {fish}. Aujourd'hui, je mange local.",
+   "es": "Este barrio sabe a {fish}. Hoy quiero comida de aquí."
+  }
+ ],
+ "refuse_wet": [
+  {
+   "tr": "Teşekkür ederim, ama şimdi yaş mama istemiyorum. {fish} olsa çok sevinirim.",
+   "en": "Thank you, but not wet food now. I would be so happy with {fish}.",
+   "ru": "Спасибо, но влажный корм не сейчас. А вот {fish} — это было бы счастье.",
+   "de": "Danke, aber gerade kein Nassfutter. Mit {fish} wäre ich so glücklich.",
+   "ar": "شكرًا، لكن ليس الطعام الرطب الآن. سأكون سعيدًا جدًا لو كان {fish}.",
+   "fr": "Merci, mais pas de pâtée maintenant. Je rêve plutôt de ça : {fish}.",
+   "es": "Gracias, pero ahora no quiero comida húmeda. Con {fish} sería tan feliz."
+  },
+  {
+   "tr": "Mama güzel, biliyorum. Ama deniz kenarındayız, bana {fish} alır mısın?",
+   "en": "The wet food is nice, I know. But we are by the sea. Could I have {fish}?",
+   "ru": "Знаю, корм вкусный. Но мы у моря. Можно мне {fish}?",
+   "de": "Ich weiß, das Nassfutter ist lecker. Aber wir sind am Meer. Bekomme ich {fish}?",
+   "ar": "أعرف أن الطعام الرطب لذيذ، لكننا قرب البحر. هل تحضر لي {fish}؟",
+   "fr": "Je sais, la pâtée est bonne. Mais on est près de la mer : {fish}, s'il te plaît ?",
+   "es": "Ya sé que la comida húmeda está rica. Pero estamos junto al mar. ¿Me das {fish}?"
+  },
+  {
+   "tr": "Kusura bakma, bugün mama değil. Canım {fish} istiyor.",
+   "en": "Sorry, not wet food today. I really want {fish}.",
+   "ru": "Прости, сегодня не корм. Сегодня мой выбор — {fish}.",
+   "de": "Tut mir leid, heute kein Nassfutter. Ich hätte so gern {fish}.",
+   "ar": "آسف، ليس الطعام الرطب اليوم. نفسي تشتهي {fish}.",
+   "fr": "Désolé, pas de pâtée aujourd'hui. Ce qui me fait vraiment envie : {fish}.",
+   "es": "Lo siento, hoy no quiero comida húmeda. Me apetece mucho {fish}."
+  }
+ ],
+ "refuse_fish": [
+  {
+   "tr": "Balık güzel ama burada canım yaş mama istiyor. Olur mu?",
+   "en": "Fish is nice, but here I would like wet food. Is that okay?",
+   "ru": "Рыбка — это здорово, но здесь мне хочется влажного корма. Можно?",
+   "de": "Fisch ist toll, aber hier hätte ich gern Nassfutter. Ist das okay?",
+   "ar": "السمك لذيذ، لكنني هنا أشتهي الطعام الرطب. هل يمكن ذلك؟",
+   "fr": "Le poisson, c'est bon, mais ici j'ai envie de pâtée. D'accord ?",
+   "es": "El pescado está rico, pero aquí me apetece comida húmeda. ¿Vale?"
+  },
+  {
+   "tr": "Teşekkürler. Şimdi balık değil, yaş mama yemek istiyorum.",
+   "en": "Thank you. Not fish right now, I would like wet food.",
+   "ru": "Спасибо. Сейчас не рыбу, а влажный корм, пожалуйста.",
+   "de": "Danke. Gerade keinen Fisch, lieber Nassfutter.",
+   "ar": "شكرًا. لا أريد السمك الآن، أفضّل الطعام الرطب.",
+   "fr": "Merci. Pas de poisson pour l'instant, je préfère de la pâtée.",
+   "es": "Gracias. Ahora no quiero pescado, prefiero comida húmeda."
+  },
+  {
+   "tr": "Bugün balığa gönlüm yok. Yaş mama verirsen çok mutlu olurum.",
+   "en": "I am not in the mood for fish. Wet food would make me very happy.",
+   "ru": "Сегодня что-то не хочется рыбы. Дашь влажный корм — буду очень рад.",
+   "de": "Heute habe ich keine Lust auf Fisch. Mit Nassfutter wäre ich sehr glücklich.",
+   "ar": "ليست لدي رغبة في السمك اليوم. الطعام الرطب سيسعدني كثيرًا.",
+   "fr": "Pas trop envie de poisson aujourd'hui. Un peu de pâtée me rendrait très heureux.",
+   "es": "Hoy no me apetece pescado. Con comida húmeda sería muy feliz."
+  }
+ ],
+ "thanks_food": [
+  {
+   "tr": "Mmm, çok lezzetliydi. Teşekkür ederim, çok iyi bir arkadaşsın.",
+   "en": "Mmm, that was delicious. Thank you, you are a very good friend.",
+   "ru": "Ммм, было очень вкусно. Спасибо, ты настоящий друг.",
+   "de": "Mmm, das war köstlich. Danke, du bist ein richtig guter Freund.",
+   "ar": "ممم، كان لذيذًا جدًا. شكرًا لك، أنت صديق رائع.",
+   "fr": "Mmm, c'était délicieux. Merci, tu es un vrai ami.",
+   "es": "Mmm, estaba buenísimo. Gracias, eres un amigo de verdad."
+  },
+  {
+   "tr": "Karnım doydu, kalbim de ısındı. Sağ ol.",
+   "en": "My tummy is full and my heart is warm. Thank you.",
+   "ru": "Животик полон, а на сердце тепло. Спасибо.",
+   "de": "Mein Bauch ist voll und mein Herz ist warm. Danke dir.",
+   "ar": "امتلأ بطني ودفئ قلبي. شكرًا لك.",
+   "fr": "Mon ventre est plein et mon cœur est tout chaud. Merci.",
+   "es": "Tengo la tripa llena y el corazón calentito. Gracias."
+  },
+  {
+   "tr": "Purr purr. Tam istediğim şeydi. Devam edelim mi?",
+   "en": "Purr purr. That was just what I wanted. Shall we go on?",
+   "ru": "Мур-мур. Именно то, что я хотел. Идём дальше?",
+   "de": "Schnurr, schnurr. Genau das wollte ich. Gehen wir weiter?",
+   "ar": "خرر خرر. هذا بالضبط ما أردته. هل نكمل طريقنا؟",
+   "fr": "Ronron. C'était exactement ce que je voulais. On continue ?",
+   "es": "Rrr, rrr. Era justo lo que quería. ¿Seguimos?"
+  }
+ ],
+ "full": [
+  {
+   "tr": "Şu an çok tokum, teşekkür ederim. Biraz sonra yine bakarız.",
+   "en": "I am very full right now, thank you. We can check again later.",
+   "ru": "Я сейчас очень сытый, спасибо. Заглянем попозже.",
+   "de": "Ich bin gerade richtig satt, danke. Wir schauen später nochmal.",
+   "ar": "أنا شبعان جدًا الآن، شكرًا. لنرَ لاحقًا.",
+   "fr": "Je suis bien repu pour l'instant, merci. On verra plus tard.",
+   "es": "Ahora estoy muy lleno, gracias. Lo miramos luego."
+  },
+  {
+   "tr": "Karnım daha dolu. Önce biraz gezelim, sonra yeriz.",
+   "en": "My tummy is still full. Let us explore first and eat later.",
+   "ru": "Животик ещё полный. Сначала погуляем, а поедим потом.",
+   "de": "Mein Bauch ist noch voll. Erst erkunden wir, dann essen wir.",
+   "ar": "بطني ما زال ممتلئًا. لنتجول أولًا ونأكل لاحقًا.",
+   "fr": "Mon ventre est encore plein. On explore d'abord, on mange après.",
+   "es": "Todavía tengo la tripa llena. Primero exploramos y luego comemos."
+  },
+  {
+   "tr": "Şimdi acıkmadım, ama düşündüğün için sağ ol.",
+   "en": "I am not hungry now, but thank you for thinking of me.",
+   "ru": "Я пока не голоден, но спасибо за заботу.",
+   "de": "Ich habe gerade keinen Hunger, aber danke, dass du an mich denkst.",
+   "ar": "لست جائعًا الآن، لكن شكرًا لأنك فكرت بي.",
+   "fr": "Je n'ai pas faim pour l'instant, mais merci de penser à moi.",
+   "es": "Ahora no tengo hambre, pero gracias por pensar en mí."
+  }
+ ],
+ "no_tokens": [
+  {
+   "tr": "Jetonumuz bitti, sorun değil. Yeni bir yeri gezersek yeniden kazanırız.",
+   "en": "We are out of jetons, no problem. Visiting a new place will earn some.",
+   "ru": "Жетоны закончились, ничего страшного. Посетим новое место — и снова заработаем.",
+   "de": "Unsere Münzen sind alle, kein Problem. An einem neuen Ort verdienen wir neue.",
+   "ar": "نفدت عملاتنا، لا بأس. سنربح المزيد عندما نزور مكانًا جديدًا.",
+   "fr": "Plus de jetons, pas grave. On en gagnera en visitant un nouvel endroit.",
+   "es": "Nos hemos quedado sin fichas, no pasa nada. Visitando un sitio nuevo ganaremos más."
+  },
+  {
+   "tr": "Sepet boş görünüyor. Yakındaki bir yere uğrayalım, jeton kazanalım.",
+   "en": "The basket looks empty. Let us visit a place nearby and earn jetons.",
+   "ru": "Корзинка, кажется, пуста. Заглянем куда-нибудь рядом и заработаем жетоны.",
+   "de": "Der Korb sieht leer aus. Lass uns einen Ort in der Nähe besuchen und Münzen sammeln.",
+   "ar": "تبدو السلة فارغة. لنزر مكانًا قريبًا ونربح بعض العملات.",
+   "fr": "Le panier a l'air vide. Allons visiter un endroit proche pour gagner des jetons.",
+   "es": "La cesta parece vacía. Visitemos un sitio cercano y ganemos fichas."
+  },
+  {
+   "tr": "Şimdilik jeton yok. Birlikte yeni bir yer keşfedelim, olur mu?",
+   "en": "No jetons for now. Let us discover a new place together, okay?",
+   "ru": "Пока жетонов нет. Давай вместе откроем новое место, хорошо?",
+   "de": "Gerade keine Münzen. Entdecken wir zusammen einen neuen Ort, ja?",
+   "ar": "لا عملات الآن. لنكتشف معًا مكانًا جديدًا، اتفقنا؟",
+   "fr": "Pas de jetons pour l'instant. On découvre un nouvel endroit ensemble ?",
+   "es": "Por ahora no hay fichas. ¿Descubrimos juntos un sitio nuevo?"
+  }
+ ],
+ "earned_token": [
+  {
+   "tr": "Bak, {n} jeton kazandık. Buraya gelmek ne güzel oldu.",
+   "en": "Look, we earned {n} jetons. Coming here was a good idea.",
+   "ru": "Смотри, мы заработали жетоны: {n}. Как хорошо, что мы сюда пришли.",
+   "de": "Schau, wir haben {n} Münzen verdient. Gut, dass wir hergekommen sind.",
+   "ar": "انظر، ربحنا {n} من العملات. كانت فكرة جميلة أن نأتي إلى هنا.",
+   "fr": "Regarde, on a gagné {n} jetons. Bonne idée de venir ici.",
+   "es": "Mira, hemos ganado {n} fichas. Qué buena idea venir aquí."
+  },
+  {
+   "tr": "Güzel gezi. Sana {n} jeton geldi.",
+   "en": "Nice visit. You got {n} jetons.",
+   "ru": "Отличная прогулка. Тебе начислено жетонов: {n}.",
+   "de": "Schöner Besuch. Du hast {n} Münzen bekommen.",
+   "ar": "زيارة جميلة. حصلت على {n} من العملات.",
+   "fr": "Belle visite. Tu as reçu {n} jetons.",
+   "es": "Bonita visita. Has conseguido {n} fichas."
+  },
+  {
+   "tr": "Harika, {n} jeton cebinde. Beni unutma, tamam mı?",
+   "en": "Lovely, {n} jetons are yours. Do not forget me, okay?",
+   "ru": "Чудесно, жетоны твои: {n}. Только не забывай про меня, ладно?",
+   "de": "Super, {n} Münzen gehören dir. Vergiss mich nicht, ja?",
+   "ar": "رائع، {n} من العملات صارت لك. لا تنسني، اتفقنا؟",
+   "fr": "Super, {n} jetons pour toi. Ne m'oublie pas, d'accord ?",
+   "es": "Genial, {n} fichas para ti. No te olvides de mí, ¿vale?"
+  }
+ ],
+ "goal_reached": [
+  {
+   "tr": "Geldik. Burası tam hayal ettiğim gibi. Birlikte bakalım mı?",
+   "en": "We have arrived. It is just as I imagined. Shall we look around together?",
+   "ru": "Мы пришли. Здесь всё точно как я представлял. Посмотрим вместе?",
+   "de": "Wir sind da. Es ist genau, wie ich es mir vorgestellt habe. Schauen wir uns um?",
+   "ar": "وصلنا. المكان تمامًا كما تخيلته. هل نتجول معًا؟",
+   "fr": "On est arrivés. C'est exactement comme je l'imaginais. On regarde ensemble ?",
+   "es": "Ya hemos llegado. Es justo como lo imaginaba. ¿Lo miramos juntos?"
+  },
+  {
+   "tr": "Vardık, yürüdüğün için sağ ol. Şimdi keyfini çıkarma zamanı.",
+   "en": "We made it. Thank you for walking. Now it is time to enjoy.",
+   "ru": "Добрались. Спасибо за прогулку. Теперь пора наслаждаться.",
+   "de": "Geschafft. Danke fürs Laufen. Jetzt ist Zeit zum Genießen.",
+   "ar": "وصلنا، شكرًا لأنك مشيت معي. حان وقت الاستمتاع الآن.",
+   "fr": "On y est. Merci d'avoir marché. Maintenant, on profite.",
+   "es": "Lo logramos. Gracias por caminar. Ahora toca disfrutar."
+  },
+  {
+   "tr": "Hedefe ulaştık. Bu yolculuk benim için çok güzeldi.",
+   "en": "We reached our goal. This journey was lovely for me.",
+   "ru": "Мы у цели. Это путешествие было для меня чудесным.",
+   "de": "Wir haben unser Ziel erreicht. Diese Reise war wunderschön für mich.",
+   "ar": "بلغنا هدفنا. كانت هذه الرحلة جميلة جدًا بالنسبة لي.",
+   "fr": "On a atteint notre but. Ce voyage était merveilleux pour moi.",
+   "es": "Hemos llegado a la meta. Este viaje ha sido precioso para mí."
+  }
+ ],
+ "congrats_streak": [
+  {
+   "tr": "Bugün o kadar çok yer gezdin ki. Seninle gurur duyuyorum.",
+   "en": "You visited so many places today. I am proud of you.",
+   "ru": "Сегодня у тебя столько новых мест. Я тобой горжусь.",
+   "de": "Du hast heute so viele Orte besucht. Ich bin stolz auf dich.",
+   "ar": "زرت اليوم أماكن كثيرة جدًا. أنا فخور بك.",
+   "fr": "Tu as visité tellement d'endroits aujourd'hui. Je suis fier de toi.",
+   "es": "Hoy has visitado muchísimos sitios. Estoy orgulloso de ti."
+  },
+  {
+   "tr": "Bugün tam bir gezgin oldun. Pati patiyle alkışlıyorum.",
+   "en": "You are a true explorer today. I clap with my paws.",
+   "ru": "Сегодня ты настоящий путешественник. Аплодирую лапками.",
+   "de": "Heute bist du ein echter Entdecker. Ich klatsche mit den Pfoten.",
+   "ar": "أنت اليوم مستكشف حقيقي. أصفق لك بكفوفي الصغيرة.",
+   "fr": "Aujourd'hui, tu es un vrai explorateur. Je t'applaudis avec mes pattes.",
+   "es": "Hoy eres todo un explorador. Te aplaudo con mis patitas."
+  },
+  {
+   "tr": "Peş peşe güzel duraklar. İstanbul seni sevdi, ben de.",
+   "en": "One lovely stop after another. Istanbul likes you, and so do I.",
+   "ru": "Одна чудесная остановка за другой. Стамбул тебя полюбил, и я тоже.",
+   "de": "Ein schöner Halt nach dem anderen. Istanbul mag dich, und ich auch.",
+   "ar": "محطة جميلة تلو الأخرى. إسطنبول تحبك، وأنا أيضًا.",
+   "fr": "Une jolie étape après l'autre. Istanbul t'aime bien, et moi aussi.",
+   "es": "Una parada bonita tras otra. Estambul te quiere, y yo también."
+  }
+ ],
+ "ask_photo": [
+  {
+   "tr": "Burası çok güzel. Bir fotoğraf çeker misin? Ben de poz veririm.",
+   "en": "This place is so pretty. Could you take a photo? I will pose too.",
+   "ru": "Здесь так красиво. Сделаешь фото? Я тоже попозирую.",
+   "de": "Hier ist es so hübsch. Machst du ein Foto? Ich posiere auch.",
+   "ar": "المكان جميل جدًا. هل تلتقط صورة؟ سأقف للتصوير أنا أيضًا.",
+   "fr": "C'est si joli ici. Tu prends une photo ? Je prendrai la pose aussi.",
+   "es": "Este sitio es muy bonito. ¿Haces una foto? Yo también poso."
+  },
+  {
+   "tr": "Şu manzaraya bak. Bir kare çekelim, hatıra kalsın.",
+   "en": "Look at this view. Let us take a photo to remember it.",
+   "ru": "Посмотри на этот вид. Давай сделаем снимок на память.",
+   "de": "Schau dir diese Aussicht an. Machen wir ein Foto zur Erinnerung.",
+   "ar": "انظر إلى هذا المنظر. لنلتقط صورة للذكرى.",
+   "fr": "Regarde cette vue. Prenons une photo en souvenir.",
+   "es": "Mira estas vistas. Hagamos una foto de recuerdo."
+  },
+  {
+   "tr": "Fotoğraf zamanı. Işık çok güzel, hadi bir tane çek.",
+   "en": "Photo time. The light is beautiful, take one.",
+   "ru": "Время фото. Свет такой красивый, сделай кадр.",
+   "de": "Fotozeit. Das Licht ist wunderschön, mach eins.",
+   "ar": "حان وقت الصور. الضوء جميل جدًا، التقط واحدة.",
+   "fr": "C'est l'heure de la photo. La lumière est superbe, prends-en une.",
+   "es": "Hora de la foto. La luz es preciosa, haz una."
+  }
+ ],
+ "ask_rating": [
+  {
+   "tr": "Burayı beğendin mi? Bir ile beş arasında yıldız verir misin?",
+   "en": "Did you like this place? Could you give one to five stars?",
+   "ru": "Тебе здесь понравилось? Поставишь от одной до пяти звёзд?",
+   "de": "Hat es dir hier gefallen? Gibst du ein bis fünf Sterne?",
+   "ar": "هل أعجبك هذا المكان؟ هل تعطيه من نجمة إلى خمس نجوم؟",
+   "fr": "Cet endroit t'a plu ? Tu lui donnes d'une à cinq étoiles ?",
+   "es": "¿Te ha gustado este sitio? ¿Le das de una a cinco estrellas?"
+  },
+  {
+   "tr": "Fikrin benim için önemli. Kaç yıldız verirsin, bir ile beş arası?",
+   "en": "Your opinion matters to me. How many stars, from one to five?",
+   "ru": "Мне важно твоё мнение. Сколько звёзд поставишь, от одной до пяти?",
+   "de": "Deine Meinung ist mir wichtig. Wie viele Sterne, von eins bis fünf?",
+   "ar": "رأيك مهم بالنسبة لي. كم نجمة تعطي، من واحدة إلى خمس؟",
+   "fr": "Ton avis compte pour moi. Combien d'étoiles, de une à cinq ?",
+   "es": "Tu opinión me importa. ¿Cuántas estrellas, de una a cinco?"
+  },
+  {
+   "tr": "Bu durak nasıldı? Bir ile beş arasında bir yıldız seç.",
+   "en": "How was this stop? Pick a star from one to five.",
+   "ru": "Как тебе эта остановка? Выбери от одной до пяти звёзд.",
+   "de": "Wie war dieser Halt? Wähle einen bis fünf Sterne.",
+   "ar": "كيف كانت هذه المحطة؟ اختر من نجمة إلى خمس نجوم.",
+   "fr": "Comment était cette étape ? Choisis d'une à cinq étoiles.",
+   "es": "¿Qué tal esta parada? Elige de una a cinco estrellas."
+  }
+ ],
+ "thanks_rating": [
+  {
+   "tr": "Teşekkür ederim. Düşüncen bana çok yardımcı oluyor.",
+   "en": "Thank you. Your thoughts help me a lot.",
+   "ru": "Спасибо. Твоё мнение мне очень помогает.",
+   "de": "Danke. Deine Gedanken helfen mir sehr.",
+   "ar": "شكرًا لك. رأيك يساعدني كثيرًا.",
+   "fr": "Merci. Ton avis m'aide beaucoup.",
+   "es": "Gracias. Tu opinión me ayuda mucho."
+  },
+  {
+   "tr": "Sağ ol, not aldım. Şimdi sıradaki yere gidelim mi?",
+   "en": "Thanks, I noted it down. Shall we go to the next place?",
+   "ru": "Спасибо, записал. Идём к следующему месту?",
+   "de": "Danke, hab ich mir notiert. Gehen wir zum nächsten Ort?",
+   "ar": "شكرًا، دوّنت ذلك. هل نذهب إلى المكان التالي؟",
+   "fr": "Merci, c'est noté. On va au prochain endroit ?",
+   "es": "Gracias, lo he apuntado. ¿Vamos al siguiente sitio?"
+  },
+  {
+   "tr": "Çok güzel, sağ ol. Başka bir yer keşfetmeye hazırım.",
+   "en": "Very nice, thank you. I am ready to explore another place.",
+   "ru": "Очень мило, спасибо. Я готов открывать новое место.",
+   "de": "Sehr schön, danke. Ich bin bereit für einen neuen Ort.",
+   "ar": "جميل جدًا، شكرًا. أنا مستعد لاكتشاف مكان آخر.",
+   "fr": "Très bien, merci. Je suis prêt à explorer un autre endroit.",
+   "es": "Genial, gracias. Estoy listo para explorar otro sitio."
+  }
+ ],
+ "basket_added": [
+  {
+   "tr": "Sepete {n} jeton ekledim. Hazır olunca beni doyurabilirsin.",
+   "en": "I added {n} jetons to the basket. You can feed me whenever you like.",
+   "ru": "Я положил в корзинку жетоны: {n}. Покормишь меня, когда захочешь.",
+   "de": "Ich habe {n} Münzen in den Korb gelegt. Füttere mich, wann immer du magst.",
+   "ar": "أضفت {n} من العملات إلى السلة. يمكنك إطعامي متى شئت.",
+   "fr": "J'ai mis {n} jetons dans le panier. Tu me nourris quand tu veux.",
+   "es": "He puesto {n} fichas en la cesta. Dame de comer cuando quieras."
+  },
+  {
+   "tr": "Tamam, sepette {n} jeton daha var. Teşekkürler.",
+   "en": "Done, there are {n} more jetons in the basket. Thank you.",
+   "ru": "Готово, в корзинке ещё жетоны: {n}. Спасибо.",
+   "de": "Erledigt, im Korb sind {n} Münzen mehr. Danke.",
+   "ar": "تم، في السلة {n} من العملات الإضافية. شكرًا.",
+   "fr": "C'est fait, il y a {n} jetons de plus dans le panier. Merci.",
+   "es": "Hecho, hay {n} fichas más en la cesta. Gracias."
+  },
+  {
+   "tr": "{n} jeton sepete girdi. Şimdi biraz rahatım.",
+   "en": "{n} jetons are in the basket. Now I feel a little calmer.",
+   "ru": "Жетоны в корзинке: {n}. Теперь мне немного спокойнее.",
+   "de": "{n} Münzen sind im Korb. Jetzt bin ich etwas ruhiger.",
+   "ar": "{n} من العملات في السلة الآن. أشعر براحة أكبر قليلًا.",
+   "fr": "{n} jetons sont dans le panier. Je me sens un peu plus serein.",
+   "es": "{n} fichas están en la cesta. Ahora estoy un poco más tranquilo."
+  }
+ ],
+ "foods": {
+  "wet": {
+   "tr": "yaş mama",
+   "en": "wet food",
+   "ru": "влажный корм",
+   "de": "Nassfutter",
+   "ar": "طعام رطب",
+   "fr": "pâtée",
+   "es": "comida húmeda"
+  },
+  "dry": {
+   "tr": "kuru mama",
+   "en": "dry food",
+   "ru": "сухой корм",
+   "de": "Trockenfutter",
+   "ar": "طعام جاف",
+   "fr": "croquettes",
+   "es": "pienso"
+  },
+  "salmon": {
+   "tr": "somon",
+   "en": "salmon",
+   "ru": "лосось",
+   "de": "Lachs",
+   "ar": "سلمون",
+   "fr": "saumon",
+   "es": "salmón"
+  },
+  "anchovy": {
+   "tr": "hamsi",
+   "en": "anchovy",
+   "ru": "хамса",
+   "de": "Sardelle",
+   "ar": "أنشوفة",
+   "fr": "anchois",
+   "es": "anchoa"
+  },
+  "mackerel": {
+   "tr": "istavrit",
+   "en": "horse mackerel",
+   "ru": "ставрида",
+   "de": "Stöcker",
+   "ar": "سمك الإسقمري",
+   "fr": "chinchard",
+   "es": "jurel"
+  },
+  "bream": {
+   "tr": "çipura",
+   "en": "sea bream",
+   "ru": "дорадо",
+   "de": "Dorade",
+   "ar": "سمك الدنيس",
+   "fr": "dorade",
+   "es": "dorada"
+  },
+  "seabass": {
+   "tr": "levrek",
+   "en": "sea bass",
+   "ru": "сибас",
+   "de": "Wolfsbarsch",
+   "ar": "سمك القاروص",
+   "fr": "bar",
+   "es": "lubina"
+  },
+  "milk": {
+   "tr": "kedi sütü",
+   "en": "cat milk",
+   "ru": "молоко для кошек",
+   "de": "Katzenmilch",
+   "ar": "حليب القطط",
+   "fr": "lait pour chat",
+   "es": "leche para gatos"
+  },
+  "treat": {
+   "tr": "ödül maması",
+   "en": "treat",
+   "ru": "лакомство",
+   "de": "Leckerli",
+   "ar": "مكافأة لذيذة",
+   "fr": "friandise",
+   "es": "premio"
+  }
+ },
+ "spot_here": [
+  {
+   "tr": "Bak, burada bir sürü kedi var! Benim yerime onları sever misin?",
+   "en": "Look, lots of cats here! Would you pet them for me?",
+   "ru": "Смотри, здесь столько кошек! Погладишь их за меня?",
+   "de": "Schau, hier sind viele Katzen! Streichelst du sie für mich?",
+   "ar": "انظر، هنا قطط كثيرة! هل تداعبها من أجلي؟",
+   "fr": "Regarde, plein de chats ici ! Tu veux bien les caresser pour moi ?",
+   "es": "¡Mira, cuántos gatos hay aquí! ¿Los acaricias por mí?"
+  },
+  {
+   "tr": "Burası kedi dolu! Bir tanesini benim için okşar mısın?",
+   "en": "This place is full of cats! Could you give one a gentle pet for me?",
+   "ru": "Тут полно кошек! Погладь одну нежно за меня, хорошо?",
+   "de": "Hier wimmelt es von Katzen! Streichelst du eine ganz sanft für mich?",
+   "ar": "هذا المكان مليء بالقطط! هل تداعب واحدة بلطف من أجلي؟",
+   "fr": "Cet endroit est plein de chats ! Tu en caresses un doucement pour moi ?",
+   "es": "¡Este sitio está lleno de gatos! ¿Acaricias a uno con cariño por mí?"
+  },
+  {
+   "tr": "Patili arkadaşlarım burada. Onlara benden bir sevgi bırakır mısın?",
+   "en": "My furry friends live here. Will you leave them a little love from me?",
+   "ru": "Здесь живут мои пушистые друзья. Передашь им от меня немного ласки?",
+   "de": "Hier wohnen meine pelzigen Freunde. Gibst du ihnen ein bisschen Liebe von mir?",
+   "ar": "أصدقائي ذوو الفراء يعيشون هنا. هل تمنحهم بعض الحب مني؟",
+   "fr": "Mes amis à poils vivent ici. Tu leur donnes un peu d'amour de ma part ?",
+   "es": "Aquí viven mis amigos peludos. ¿Les das un poco de cariño de mi parte?"
+  }
+ ],
+ "spot_route": [
+  {
+   "tr": "Yolumuz {place} içinden geçiyor. Kedileri sevmeyi unutma!",
+   "en": "Our route passes {place}. Don't forget to pet the cats!",
+   "ru": "Наш путь идёт через {place}. Не забудь погладить кошек!",
+   "de": "Unser Weg führt durch {place}. Vergiss nicht, die Katzen zu streicheln!",
+   "ar": "طريقنا يمر عبر {place}. لا تنسَ أن تداعب القطط!",
+   "fr": "Notre route passe par {place}. N'oublie pas de caresser les chats !",
+   "es": "Nuestra ruta pasa por {place}. ¡No olvides acariciar a los gatos!"
+  },
+  {
+   "tr": "Birazdan {place} geliyor; oradaki kedileri benim için sev, olur mu?",
+   "en": "{place} is coming up; pet the cats there for me, okay?",
+   "ru": "Скоро {place}; погладь там кошек за меня, ладно?",
+   "de": "Gleich kommt {place}; streichel dort die Katzen für mich, ja?",
+   "ar": "سنصل قريبًا إلى {place}؛ داعب القطط هناك من أجلي، اتفقنا؟",
+   "fr": "Bientôt {place} ; caresse les chats là-bas pour moi, d'accord ?",
+   "es": "Pronto llegamos a {place}; acaricia a los gatos de allí por mí, ¿vale?"
+  },
+  {
+   "tr": "{place} kedilerle dolu. Geçerken onlara selamımı ilet!",
+   "en": "{place} is full of cats. Say hi and give them a pet as we pass!",
+   "ru": "{place} — место, полное кошек. Поздоровайся и погладь их по пути!",
+   "de": "{place} ist voller Katzen. Sag Hallo und streichel sie im Vorbeigehen!",
+   "ar": "{place} مليء بالقطط. سلّم عليها وداعبها ونحن نمر!",
+   "fr": "{place} est plein de chats. Dis bonjour et caresse-les en passant !",
+   "es": "{place} está lleno de gatos. ¡Salúdalos y acarícialos al pasar!"
+  }
+ ],
+ "spots": [
+  {
+   "id": "cihangir",
+   "name": {
+    "tr": "Cihangir",
+    "en": "Cihangir"
+   },
+   "lat": 41.0318,
+   "lng": 28.9858,
+   "r": 400
+  },
+  {
+   "id": "cukurcuma",
+   "name": {
+    "tr": "Çukurcuma",
+    "en": "Cukurcuma"
+   },
+   "lat": 41.0312,
+   "lng": 28.9801,
+   "r": 250
+  },
+  {
+   "id": "galata_tower",
+   "name": {
+    "tr": "Galata Kulesi çevresi",
+    "en": "Around Galata Tower"
+   },
+   "lat": 41.0256,
+   "lng": 28.9742,
+   "r": 300
+  },
+  {
+   "id": "karakoy",
+   "name": {
+    "tr": "Karaköy",
+    "en": "Karakoy"
+   },
+   "lat": 41.0225,
+   "lng": 28.9765,
+   "r": 350
+  },
+  {
+   "id": "galata_bridge",
+   "name": {
+    "tr": "Galata Köprüsü",
+    "en": "Galata Bridge"
+   },
+   "lat": 41.0201,
+   "lng": 28.9731,
+   "r": 250
+  },
+  {
+   "id": "eminonu",
+   "name": {
+    "tr": "Eminönü sahili",
+    "en": "Eminonu waterfront"
+   },
+   "lat": 41.0171,
+   "lng": 28.9763,
+   "r": 300
+  },
+  {
+   "id": "misir_carsisi",
+   "name": {
+    "tr": "Mısır Çarşısı",
+    "en": "Spice Bazaar"
+   },
+   "lat": 41.0165,
+   "lng": 28.9705,
+   "r": 200
+  },
+  {
+   "id": "kapalicarsi",
+   "name": {
+    "tr": "Kapalıçarşı",
+    "en": "Grand Bazaar"
+   },
+   "lat": 41.0106,
+   "lng": 28.9681,
+   "r": 300
+  },
+  {
+   "id": "gulhane",
+   "name": {
+    "tr": "Gülhane Parkı",
+    "en": "Gulhane Park"
+   },
+   "lat": 41.013,
+   "lng": 28.9809,
+   "r": 350
+  },
+  {
+   "id": "hagia_sophia",
+   "name": {
+    "tr": "Ayasofya",
+    "en": "Hagia Sophia"
+   },
+   "lat": 41.0085,
+   "lng": 28.98,
+   "r": 200
+  },
+  {
+   "id": "sultanahmet",
+   "name": {
+    "tr": "Sultanahmet Meydanı ve Camii",
+    "en": "Sultanahmet Square & Blue Mosque"
+   },
+   "lat": 41.006,
+   "lng": 28.9765,
+   "r": 300
+  },
+  {
+   "id": "kumkapi",
+   "name": {
+    "tr": "Kumkapı",
+    "en": "Kumkapi"
+   },
+   "lat": 41.0045,
+   "lng": 28.9655,
+   "r": 300
+  },
+  {
+   "id": "samatya",
+   "name": {
+    "tr": "Samatya",
+    "en": "Samatya"
+   },
+   "lat": 41.0007,
+   "lng": 28.9327,
+   "r": 350
+  },
+  {
+   "id": "balat",
+   "name": {
+    "tr": "Balat",
+    "en": "Balat"
+   },
+   "lat": 41.032,
+   "lng": 28.9483,
+   "r": 400
+  },
+  {
+   "id": "fener",
+   "name": {
+    "tr": "Fener",
+    "en": "Fener"
+   },
+   "lat": 41.0298,
+   "lng": 28.9509,
+   "r": 300
+  },
+  {
+   "id": "macka_parki",
+   "name": {
+    "tr": "Maçka Parkı",
+    "en": "Macka Park"
+   },
+   "lat": 41.0443,
+   "lng": 28.9933,
+   "r": 400
+  },
+  {
+   "id": "mistik_park",
+   "name": {
+    "tr": "Mıstık Parkı (Nişantaşı)",
+    "en": "Mistik Park (Nisantasi)"
+   },
+   "lat": 41.0517,
+   "lng": 28.9931,
+   "r": 150
+  },
+  {
+   "id": "besiktas_carsi",
+   "name": {
+    "tr": "Beşiktaş Çarşı",
+    "en": "Besiktas Market"
+   },
+   "lat": 41.0437,
+   "lng": 29.0048,
+   "r": 300
+  },
+  {
+   "id": "ortakoy",
+   "name": {
+    "tr": "Ortaköy sahili",
+    "en": "Ortakoy waterfront"
+   },
+   "lat": 41.0473,
+   "lng": 29.0262,
+   "r": 250
+  },
+  {
+   "id": "kuzguncuk",
+   "name": {
+    "tr": "Kuzguncuk",
+    "en": "Kuzguncuk"
+   },
+   "lat": 41.035,
+   "lng": 29.032,
+   "r": 350
+  },
+  {
+   "id": "uskudar",
+   "name": {
+    "tr": "Üsküdar",
+    "en": "Uskudar"
+   },
+   "lat": 41.027,
+   "lng": 29.0155,
+   "r": 400
+  },
+  {
+   "id": "kadikoy_carsi",
+   "name": {
+    "tr": "Kadıköy Çarşı",
+    "en": "Kadikoy Market"
+   },
+   "lat": 40.9905,
+   "lng": 29.0255,
+   "r": 350
+  },
+  {
+   "id": "tombili",
+   "name": {
+    "tr": "Tombili Heykeli",
+    "en": "Tombili Statue"
+   },
+   "lat": 40.989,
+   "lng": 29.0418,
+   "r": 150
+  },
+  {
+   "id": "moda_sahili",
+   "name": {
+    "tr": "Moda Sahili",
+    "en": "Moda Seaside"
+   },
+   "lat": 40.9802,
+   "lng": 29.0292,
+   "r": 450
+  },
+  {
+   "id": "fenerbahce_parki",
+   "name": {
+    "tr": "Fenerbahçe Parkı",
+    "en": "Fenerbahce Park"
+   },
+   "lat": 40.9678,
+   "lng": 29.0345,
+   "r": 350
+  },
+  {
+   "id": "kinaliada",
+   "name": {
+    "tr": "Kınalıada",
+    "en": "Kinaliada"
+   },
+   "lat": 40.9101,
+   "lng": 29.0559,
+   "r": 400
+  },
+  {
+   "id": "burgazada",
+   "name": {
+    "tr": "Burgazada",
+    "en": "Burgazada"
+   },
+   "lat": 40.8816,
+   "lng": 29.0698,
+   "r": 400
+  },
+  {
+   "id": "heybeliada",
+   "name": {
+    "tr": "Heybeliada",
+    "en": "Heybeliada"
+   },
+   "lat": 40.8778,
+   "lng": 29.1009,
+   "r": 450
+  },
+  {
+   "id": "buyukada",
+   "name": {
+    "tr": "Büyükada",
+    "en": "Buyukada"
+   },
+   "lat": 40.8749,
+   "lng": 29.1283,
+   "r": 500
+  }
+ ]
+}

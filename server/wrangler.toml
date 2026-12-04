@@ -1,14 +1,18 @@
 # Cloudflare Worker for the Rota İstanbul assistant and translator.
-# The AI key is NOT in this file. Add it once with:  npx wrangler secret put ANTHROPIC_API_KEY
+# Keys are NOT in this file. The assistant uses the free Gemini key (also used for the cat's voice):
+#   npx wrangler secret put GEMINI_API_KEY
 name = "istanbul-rota-asistan"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-# Which Claude model answers. Change here and run "npx wrangler deploy" again.
-MODEL = "claude-opus-5-5"
-TRANSLATE_MODEL = "claude-opus-5-5"
+# Which free model answers (Gemini, free tier: about 15 questions a minute and 1000 a day for the whole app).
+# Change here and run "npx wrangler deploy" again. "gemini-flash-latest" answers better but allows fewer a day.
+MODEL = "gemini-flash-lite-latest"
+TRANSLATE_MODEL = "gemini-flash-lite-latest"
+# For visitors in the EEA, the UK and Switzerland (Gemini's free tier may not serve them).
+AI_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
 # Only these sites may use the server (the live app and the local test server).
 ALLOWED_ORIGINS = "https://serdarabdyyevwork-hue.github.io,http://localhost:8080"
 # The app's own city data, read by the assistant.
@@ -17,6 +21,10 @@ DATA_URL = "https://serdarabdyyevwork-hue.github.io/istanbul-rota/data/istanbul.
 # Speech: at most this many new characters a month. Google's free amount for WaveNet voices was 4 million a month
 # on 28.11.2026 (then 4 USD per million, charged automatically). Half of it, to stay on the safe side.
 TTS_MONTHLY_CHARS = "2000000"
+
+# Cloudflare Workers AI: a free amount every day; on the free plan it simply stops when used up, never charges.
+[ai]
+binding = "AI"
 
 # Storage for "report missing or wrong info" (created with: npx wrangler kv namespace create REPORTS).
 # Read them at /yonetim.html with the ADMIN_TOKEN secret.

@@ -1,15 +1,14 @@
 // Rota İstanbul assistant server (Cloudflare Worker).
 // The phone never sees the AI key: it only talks to this Worker, which keeps the key as a secret
-// (wrangler secret put ANTHROPIC_API_KEY) and forwards a checked, size-limited request to Claude.
+// and forwards a checked, size-limited request to a free AI: Gemini (secret GEMINI_API_KEY, free tier), or
+// Cloudflare Workers AI (binding AI) for visitors the Gemini free tier may not serve. See src/llm.js.
 //
 // POST /chat       { messages: [{ role, content }], context: { lang, today, weekday, plan?, near? } } -> { reply }
 // POST /translate  { text, from, to }                                                                   -> { text }
 // Errors: 403 wrong site, 400 bad input, 413 too big, 429 too many requests, 502/503 upstream problem.
 
-import Anthropic from '@anthropic-ai/sdk';
+import { LLMError, geminiClient, workersAiClient } from './llm.js';
 
-// Models that support the server-side refusal fallback (the API retries a declined request on another model).
-const FALLBACK_MODELS = ['claude-fable-5-2', 'claude-fable-5-1', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5'];
 const MAX_BODY = 20000;        // bytes
 const MAX_TURNS = 10;          // messages kept from the chat history
 const MAX_USER_CHARS = 600;
@@ -23,9 +22,17 @@ const LANG_NAMES = {
 
 export default {
   async fetch(request, env) {
-    return handle(request, env, env.ANTHROPIC_API_KEY ? new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }) : null);
+    return handle(request, env, aiClient(request, env));
   }
 };
+
+// Gemini's free tier may not serve visitors in the EEA, the UK or Switzerland: they get Workers AI instead.
+export function aiClient(request, env) {
+  const free = env.GEMINI_PAID === '1' || !NO_FREE.has((request.cf && request.cf.country) || '');
+  if (env.GEMINI_API_KEY && free) return geminiClient(env.GEMINI_API_KEY);
+  if (env.AI) return workersAiClient(env.AI, env.AI_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct');
+  return null;
+}
 
 // Separate from fetch() so tests can pass a stand-in client instead of calling the real API.
 export async function handle(request, env, client) {
@@ -43,6 +50,7 @@ export async function handle(request, env, client) {
   const path = new URL(request.url).pathname;
   // "Report missing or wrong info": visitors send, only the app owner (with ADMIN_TOKEN) reads.
   if (path === '/report' || path === '/reports' || path === '/reports/delete') return reports(request, env, path, cors);
+  if (path === '/review' || path.startsWith('/reviews')) return visitorReviews(request, env, path, cors);
   // Spoken text and street routes.
   // The text and the positions travel in the request body, never in the address (addresses end up in logs).
   if (path === '/tts' || path === '/route') {
@@ -54,7 +62,7 @@ export async function handle(request, env, client) {
   }
   if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
   if (path !== '/chat' && path !== '/translate' && path !== '/story') return json({ error: 'not_found' }, 404, cors);
-  if (!client) {   // the ANTHROPIC_API_KEY secret has not been added yet
+  if (!client) {   // no GEMINI_API_KEY secret and no AI binding
     console.log(JSON.stringify({ path, error: 'no_key' }));
     return json({ error: 'no_key' }, 503, cors);
   }
@@ -65,13 +73,12 @@ export async function handle(request, env, client) {
   try { body = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
 
   // Rate limits: per device (a random id the app keeps), plus one shared ceiling for the whole app.
-  // Cloudflare counts these per location and approximately; the hard money cap is the monthly
-  // spend limit in the Anthropic Console.
+  // Cloudflare counts these per location and approximately. The AI is free: at its daily limit it answers 429.
   const device = String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) ||
     'ip-' + (request.headers.get('CF-Connecting-IP') || 'unknown');
   if (path === '/story') {
     try { const out = await story(body || {}, env, client, device); return json(out.body, out.status || 200, cors); }
-    catch (err) { console.log(JSON.stringify({ path, error: err instanceof Anthropic.APIError ? err.status : String(err && err.name) })); return json({ error: 'upstream' }, 502, cors); }
+    catch (err) { console.log(JSON.stringify({ path, error: errKind(err) })); return json({ error: err instanceof LLMError && err.status === 429 ? 'busy' : 'upstream' }, err instanceof LLMError && err.status === 429 ? 429 : 502, cors); }
   }
   if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: path + ':' + device })).success) return json({ error: 'limit' }, 429, cors);
   if (env.GLOBAL_LIMITER && !(await env.GLOBAL_LIMITER.limit({ key: 'all' })).success) return json({ error: 'busy' }, 429, cors);
@@ -81,9 +88,9 @@ export async function handle(request, env, client) {
     if (out.stream) return new Response(out.stream, { headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', ...cors } });
     return json(out.body, out.status || 200, cors);
   } catch (err) {
-    if (err instanceof Anthropic.RateLimitError) return json({ error: 'busy' }, 429, cors);
+    if (err instanceof LLMError && err.status === 429) return json({ error: 'busy' }, 429, cors);
     // Log the kind of failure only, never what the user wrote.
-    console.log(JSON.stringify({ path, error: err instanceof Anthropic.APIError ? err.status : String(err && err.name) }));
+    console.log(JSON.stringify({ path, error: errKind(err) }));
     return json({ error: 'upstream' }, 502, cors);
   }
 }
@@ -129,6 +136,63 @@ async function reports(request, env, path, cors) {
   }
   return json({ error: 'method' }, 405, cors);
 }
+// ---------- Visitors' stars, words and photos ----------
+// A sent one waits under "v:p:" (30 days) until the owner approves it at /yonetim.html (ADMIN_TOKEN). Approved ones
+// are kept per place in ONE key "v:a:<id>" (newest 12), so showing them costs one read. No device id, no IP is kept.
+const REV_BODY = 200000, REV_TEXT = 280, REV_KEEP = 12, REV_WAIT = 30 * 24 * 3600, REV_ID = /^[a-z0-9-]{1,40}$/;
+const JPEG = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
+async function visitorReviews(request, env, path, cors) {
+  if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
+  const admin = path === '/reviews/pending' || path === '/reviews/approve' || path === '/reviews/delete';
+  if (request.method !== 'POST' && !(path === '/reviews/pending' && request.method === 'GET')) return json({ error: 'method' }, 405, cors);
+  if (admin) {
+    const auth = request.headers.get('Authorization') || '';
+    if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401, cors);
+  }
+  if (path === '/reviews/pending') {
+    const list = await env.REPORTS.list({ prefix: 'v:p:', limit: 50 });
+    const items = await Promise.all(list.keys.map(async (k) => ({ key: k.name, ...JSON.parse((await env.REPORTS.get(k.name)) || '{}') })));
+    return json({ reviews: items, more: !list.list_complete }, 200, cors);
+  }
+  const raw = await request.text();
+  if (raw.length > REV_BODY) return json({ error: 'too_big' }, 413, cors);
+  let b; try { b = JSON.parse(raw) || {}; } catch { return json({ error: 'bad_json' }, 400, cors); }
+  if (path === '/review') {
+    if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/review:' + deviceOf(request) })).success) return json({ error: 'limit' }, 429, cors);
+    const id = typeof b.id === 'string' && REV_ID.test(b.id) ? b.id : null, stars = Number.isInteger(b.stars) && b.stars >= 1 && b.stars <= 5 ? b.stars : null;
+    const text = typeof b.text === 'string' ? b.text.trim() : '', photo = typeof b.photo === 'string' && b.photo ? b.photo : null;
+    if (!id || !stars || text.length > REV_TEXT) return json({ error: 'bad_review' }, 400, cors);
+    if (photo && !JPEG.test(photo)) return json({ error: 'bad_photo' }, 400, cors);
+    const item = { id, name: typeof b.name === 'string' ? b.name.trim().slice(0, 80) : '', stars, text, photo, lang: APP_LANGS.includes(b.lang) ? b.lang : 'tr', at: new Date().toISOString() };
+    await env.REPORTS.put('v:p:' + String(9999999999999 - Date.now()).padStart(13, '0') + ':' + Math.random().toString(36).slice(2, 8), JSON.stringify(item), { expirationTtl: REV_WAIT });
+    return json({ ok: true }, 200, cors);
+  }
+  if (path === '/reviews') {
+    const id = typeof b.id === 'string' && REV_ID.test(b.id) ? b.id : null;
+    if (!id) return json({ error: 'bad_id' }, 400, cors);
+    const v = await env.REPORTS.get('v:a:' + id);
+    return json({ reviews: v ? JSON.parse(v) : [] }, 200, cors);
+  }
+  const key = typeof b.key === 'string' && b.key.startsWith('v:p:') ? b.key : null;
+  if (path === '/reviews/approve') {
+    const v = key && await env.REPORTS.get(key);
+    if (!v) return json({ error: 'not_found' }, 404, cors);
+    const it = JSON.parse(v), shown = JSON.parse((await env.REPORTS.get('v:a:' + it.id)) || '[]');
+    shown.unshift({ stars: it.stars, text: it.text, photo: it.photo, lang: it.lang, at: it.at });
+    await env.REPORTS.put('v:a:' + it.id, JSON.stringify(shown.slice(0, REV_KEEP)));
+    await env.REPORTS.delete(key);
+    return json({ ok: true }, 200, cors);
+  }
+  // Delete: a waiting one by key, or a shown one by place id and time.
+  if (key) { await env.REPORTS.delete(key); return json({ ok: true }, 200, cors); }
+  if (typeof b.id === 'string' && REV_ID.test(b.id) && typeof b.at === 'string') {
+    const shown = JSON.parse((await env.REPORTS.get('v:a:' + b.id)) || '[]').filter((x) => x.at !== b.at);
+    await env.REPORTS.put('v:a:' + b.id, JSON.stringify(shown));
+    return json({ ok: true }, 200, cors);
+  }
+  return json({ error: 'bad_key' }, 400, cors);
+}
+
 // ---------- Shared: cache and a per-device limit for speech and routes ----------
 // Kept in Workers KV (the Cache API does nothing on workers.dev), under keys that start with "c:".
 // Only fixed content is kept (keep: true: phrasebook sentences, trips between places of the app); text a visitor
@@ -355,8 +419,8 @@ function chatStream(events) {
         logUsage('/chat', { model: usage.model, usage });
         put(stop === 'refusal' ? { err: 'refusal' } : { end: 1 });
       } catch (err) {
-        console.log(JSON.stringify({ path: '/chat', stream: true, error: err instanceof Anthropic.APIError ? err.status : String(err && err.name) }));
-        put({ err: 'upstream' });
+        console.log(JSON.stringify({ path: '/chat', stream: true, error: errKind(err) }));
+        put({ err: err instanceof LLMError && err.status === 429 ? 'busy' : 'upstream' });
       }
       ctrl.close();
     }
@@ -524,14 +588,12 @@ async function translate(body, env, client) {
   return { body: { text: textOf(res) } };
 }
 
-// ---------- Claude call ----------
+// ---------- AI call ----------
 async function callClaude(client, model, params) {
-  model = model || 'claude-opus-5-5';
-  if (FALLBACK_MODELS.includes(model)) {
-    return client.beta.messages.create({ ...params, model, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
-  }
-  return client.messages.create({ ...params, model });
+  return client.messages.create({ ...params, model: model || 'gemini-flash-lite-latest' });
 }
+// HTTP status from the AI, or the kind of error; never a message that could quote the user.
+function errKind(err) { return err instanceof LLMError ? err.status + (err.why ? ' ' + err.why : '') : String(err && err.name); }
 function textOf(res) {
   return res.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
 }
