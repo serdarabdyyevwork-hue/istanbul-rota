@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-03",
  "source": "Wikimedia Commons (free licences). Built by tools/build-photos.mjs.",
  "places": {
   "ayasofya": {
@@ -28,6 +28,14 @@
      "author": "A.Savin",
      "license": "FAL",
      "licenseUrl": "http://artlibre.org/licence/lal/en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/20231005_Replica_of_Hagia_Sophia_in_the_Window_of_the_World.jpg/960px-20231005_Replica_of_Hagia_Sophia_in_the_Window_of_the_World.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/20231005_Replica_of_Hagia_Sophia_in_the_Window_of_the_World.jpg/500px-20231005_Replica_of_Hagia_Sophia_in_the_Window_of_the_World.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/174742423",
+     "author": "Yumeto",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -57,6 +65,14 @@
      "author": "Diego Delso",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/20180115_BlueMosque_7839_%2839263215745%29.jpg/960px-20180115_BlueMosque_7839_%2839263215745%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/20180115_BlueMosque_7839_%2839263215745%29.jpg/500px-20180115_BlueMosque_7839_%2839263215745%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/81392711",
+     "author": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
    ]
   },
@@ -84,6 +100,14 @@
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/A_medusa_head_at_the_basilica_cistern.jpg/500px-A_medusa_head_at_the_basilica_cistern.jpg",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/175973554",
      "author": "Tcyagizefem",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Basilica_Cistern_10.jpg/960px-Basilica_Cistern_10.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Basilica_Cistern_10.jpg/500px-Basilica_Cistern_10.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176882423",
+     "author": "Interfase",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
@@ -157,6 +181,14 @@
      "author": "Maksym Kozlenko",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/2013-01-02_Grand_Bazaar%2C_Istanbul_02.jpg/960px-2013-01-02_Grand_Bazaar%2C_Istanbul_02.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/2013-01-02_Grand_Bazaar%2C_Istanbul_02.jpg/500px-2013-01-02_Grand_Bazaar%2C_Istanbul_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49830090",
+     "author": "Maksym Kozlenko",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -199,6 +231,14 @@
      "author": "mwanasimba from La Réunion",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Emin%C3%B6n%C3%BC_Pier_2026.jpg/960px-Emin%C3%B6n%C3%BC_Pier_2026.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Emin%C3%B6n%C3%BC_Pier_2026.jpg/500px-Emin%C3%B6n%C3%BC_Pier_2026.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/200844132",
+     "author": "Aykhan Zayedzadeh",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -228,6 +268,14 @@
      "author": "Gargarapalvin",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/BarrioDePeraTorreYPuenteDeG%C3%A1lataYMezquitaNueva-rectangular.jpg/960px-BarrioDePeraTorreYPuenteDeG%C3%A1lataYMezquitaNueva-rectangular.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/BarrioDePeraTorreYPuenteDeG%C3%A1lataYMezquitaNueva-rectangular.jpg/500px-BarrioDePeraTorreYPuenteDeG%C3%A1lataYMezquitaNueva-rectangular.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/10853526",
+     "author": "Rowanwindwhistler",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
    ]
   },
@@ -257,6 +305,14 @@
      "author": "qwesy qwesy",
      "license": "CC BY 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower%2C_March_2024_01.jpg/960px-Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower%2C_March_2024_01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower%2C_March_2024_01.jpg/500px-Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower%2C_March_2024_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/148610131",
+     "author": "Calistemon",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -286,6 +342,14 @@
      "author": "Maurice Flesier",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/4/44/%C4%B0stiklal-Caddesi-Istanbul.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/4/44/%C4%B0stiklal-Caddesi-Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/26449160",
+     "author": "Robokow",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
    ]
   },
@@ -315,6 +379,14 @@
      "author": "Tarikkaanmuslu",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/An_Aerial_View_of_Taksim_Artillery_Barracks_%2813080012085%29_%28Colourised%29.jpg/960px-An_Aerial_View_of_Taksim_Artillery_Barracks_%2813080012085%29_%28Colourised%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/An_Aerial_View_of_Taksim_Artillery_Barracks_%2813080012085%29_%28Colourised%29.jpg/500px-An_Aerial_View_of_Taksim_Artillery_Barracks_%2813080012085%29_%28Colourised%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/128102564",
+     "author": "Gargarapalvin",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
    ]
   },
@@ -341,6 +413,14 @@
      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.23.44_1791577135.JPG/960px-Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.23.44_1791577135.JPG",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.23.44_1791577135.JPG/500px-Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.23.44_1791577135.JPG",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/201412361",
+     "author": "Karakalem",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.25.32_1791577163.JPG/960px-Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.25.32_1791577163.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.25.32_1791577163.JPG/500px-Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.25.32_1791577163.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/201412405",
      "author": "Karakalem",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -373,6 +453,14 @@
      "author": "Diego Delso",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/%C4%B0stanbul_-_panoramio_%2823%29.jpg/960px-%C4%B0stanbul_-_panoramio_%2823%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/%C4%B0stanbul_-_panoramio_%2823%29.jpg/500px-%C4%B0stanbul_-_panoramio_%2823%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/56790567",
+     "author": "Андрей Бобровский",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     }
    ]
   },
@@ -402,6 +490,43 @@
      "author": "Antonina Vyshnevska",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Kadikoy_waterfront_Istanbul_%282834707789%29.jpg/960px-Kadikoy_waterfront_Istanbul_%282834707789%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Kadikoy_waterfront_Istanbul_%282834707789%29.jpg/500px-Kadikoy_waterfront_Istanbul_%282834707789%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24773854",
+     "author": "mwanasimba from La Réunion",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   ]
+  },
+  "kadikoy-carsi": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Long_shot_of_crowd_in_early_market_morning.jpg/960px-Long_shot_of_crowd_in_early_market_morning.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Long_shot_of_crowd_in_early_market_morning.jpg/500px-Long_shot_of_crowd_in_early_market_morning.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/106563426",
+     "author": "Hosna K",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg/960px-Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg/500px-Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184707492",
+     "author": "Jorge Franganillo",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg/960px-Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg/500px-Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/40531031",
+     "author": "William Neuheisel from DC, US",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
    ]
   },
@@ -431,6 +556,14 @@
      "author": "HalitBaris",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Istanbul_moda_-_panoramio.jpg/960px-Istanbul_moda_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Istanbul_moda_-_panoramio.jpg/500px-Istanbul_moda_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53259746",
+     "author": "yavuz taş",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
    ]
   },
@@ -460,6 +593,14 @@
      "author": "Alexxx Malev",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/K%C4%B1z_Kulesi%2C_Maiden%27s_Tower_%2852396121422%29.jpg/960px-K%C4%B1z_Kulesi%2C_Maiden%27s_Tower_%2852396121422%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/K%C4%B1z_Kulesi%2C_Maiden%27s_Tower_%2852396121422%29.jpg/500px-K%C4%B1z_Kulesi%2C_Maiden%27s_Tower_%2852396121422%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/123930159",
+     "author": "Sonse",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
    ]
   },
@@ -486,6 +627,14 @@
      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Emirgan_04346.jpg/960px-Emirgan_04346.jpg",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Emirgan_04346.jpg/500px-Emirgan_04346.jpg",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1454242",
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Emirgan_04397.jpg/960px-Emirgan_04397.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Emirgan_04397.jpg/500px-Emirgan_04397.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1454254",
      "author": "Nevit Dilmen",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -518,6 +667,14 @@
      "author": "Onurjuzelle",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Autumn_Belgrad_Forest_5.jpg/960px-Autumn_Belgrad_Forest_5.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Autumn_Belgrad_Forest_5.jpg/500px-Autumn_Belgrad_Forest_5.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/90927018",
+     "author": "Onurjuzelle",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -547,6 +704,35 @@
      "author": "Maher27777",
      "license": "Public domain",
      "licenseUrl": ""
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/A_view_from_inside_a_restaurant_in_B%C3%BCy%C3%BCkada.jpg/960px-A_view_from_inside_a_restaurant_in_B%C3%BCy%C3%BCkada.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/A_view_from_inside_a_restaurant_in_B%C3%BCy%C3%BCkada.jpg/500px-A_view_from_inside_a_restaurant_in_B%C3%BCy%C3%BCkada.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/116578188",
+     "author": "Maurice Flesier",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kirazli": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg/960px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg/500px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/152215431",
+     "author": "Kayra",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg/960px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg/500px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/149786903",
+     "author": "Kayra",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
    ]
   },
@@ -576,6 +762,14 @@
      "author": "VikiPicture",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Gilt_relief_panel_from_Ottoman_caique_Istanbul_Naval_Museum_2024.jpg/960px-Gilt_relief_panel_from_Ottoman_caique_Istanbul_Naval_Museum_2024.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Gilt_relief_panel_from_Ottoman_caique_Istanbul_Naval_Museum_2024.jpg/500px-Gilt_relief_panel_from_Ottoman_caique_Istanbul_Naval_Museum_2024.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/185864632",
+     "author": "Furkan Akkurt",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -602,6 +796,14 @@
      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Y%C4%B1ld%C4%B1z_Saray%C4%B1_Selaml%C4%B1k_Kasr%C4%B1_2026-11-06_17.01.55_1794004523.jpg/960px-Y%C4%B1ld%C4%B1z_Saray%C4%B1_Selaml%C4%B1k_Kasr%C4%B1_2026-11-06_17.01.55_1794004523.jpg",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Y%C4%B1ld%C4%B1z_Saray%C4%B1_Selaml%C4%B1k_Kasr%C4%B1_2026-11-06_17.01.55_1794004523.jpg/500px-Y%C4%B1ld%C4%B1z_Saray%C4%B1_Selaml%C4%B1k_Kasr%C4%B1_2026-11-06_17.01.55_1794004523.jpg",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202902513",
+     "author": "Chapultepec",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Y%C4%B1ld%C4%B1z_Saray%C4%B1_Telgrafhane_Binas%C4%B1_2026-11-06_17.00.31_1793998740.jpg/960px-Y%C4%B1ld%C4%B1z_Saray%C4%B1_Telgrafhane_Binas%C4%B1_2026-11-06_17.00.31_1793998740.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Y%C4%B1ld%C4%B1z_Saray%C4%B1_Telgrafhane_Binas%C4%B1_2026-11-06_17.00.31_1793998740.jpg/500px-Y%C4%B1ld%C4%B1z_Saray%C4%B1_Telgrafhane_Binas%C4%B1_2026-11-06_17.00.31_1793998740.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202897812",
      "author": "Chapultepec",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -634,6 +836,14 @@
      "author": "Ekolojist",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Y%C4%B1ld%C4%B1z_Korusu3.jpg/960px-Y%C4%B1ld%C4%B1z_Korusu3.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Y%C4%B1ld%C4%B1z_Korusu3.jpg/500px-Y%C4%B1ld%C4%B1z_Korusu3.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/155402190",
+     "author": "Ekolojist",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -663,6 +873,14 @@
      "author": "Myself",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/DSC04877_Istanbul_-_Ortak%C3%B6y_-_Foto_G._Dall%27Orto_30-5-2006.jpg/960px-DSC04877_Istanbul_-_Ortak%C3%B6y_-_Foto_G._Dall%27Orto_30-5-2006.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/DSC04877_Istanbul_-_Ortak%C3%B6y_-_Foto_G._Dall%27Orto_30-5-2006.jpg/500px-DSC04877_Istanbul_-_Ortak%C3%B6y_-_Foto_G._Dall%27Orto_30-5-2006.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1409943",
+     "author": "G.dallorto",
+     "license": "CC BY-SA 2.5 it",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/it/deed.en"
     }
    ]
   },
@@ -692,6 +910,14 @@
      "author": "Sadrettin",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Arnavutkoy.jpg/960px-Arnavutkoy.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Arnavutkoy.jpg/500px-Arnavutkoy.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/110829215",
+     "author": "Metuboy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -718,6 +944,14 @@
      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Bebek_Pier_01.jpg/960px-Bebek_Pier_01.jpg",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Bebek_Pier_01.jpg/500px-Bebek_Pier_01.jpg",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/128009594",
+     "author": "Sadrettin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bebek_Pier_03.jpg/960px-Bebek_Pier_03.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bebek_Pier_03.jpg/500px-Bebek_Pier_03.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/128009593",
      "author": "Sadrettin",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -750,6 +984,14 @@
      "author": "Jung Van",
      "license": "CC BY 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Rumeli_Fortress.jpg/960px-Rumeli_Fortress.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Rumeli_Fortress.jpg/500px-Rumeli_Fortress.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/128724865",
+     "author": "Julia Sumangil",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -776,6 +1018,14 @@
      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Istanbul_-_Sak%C4%B1p_Sabanc%C4%B1_Museum_Gardens_in_2006_3493.jpg/960px-Istanbul_-_Sak%C4%B1p_Sabanc%C4%B1_Museum_Gardens_in_2006_3493.jpg",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Istanbul_-_Sak%C4%B1p_Sabanc%C4%B1_Museum_Gardens_in_2006_3493.jpg/500px-Istanbul_-_Sak%C4%B1p_Sabanc%C4%B1_Museum_Gardens_in_2006_3493.jpg",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/185503037",
+     "author": "Dosseman",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Istanbul_Sakip_Sabanci_Museum_A_painted_ceramics_table%2C_19th_century_in_2014_8794.jpg/960px-Istanbul_Sakip_Sabanci_Museum_A_painted_ceramics_table%2C_19th_century_in_2014_8794.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Istanbul_Sakip_Sabanci_Museum_A_painted_ceramics_table%2C_19th_century_in_2014_8794.jpg/500px-Istanbul_Sakip_Sabanci_Museum_A_painted_ceramics_table%2C_19th_century_in_2014_8794.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/185502565",
      "author": "Dosseman",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -821,6 +1071,14 @@
      "author": "Mark Lowen",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Art_at_Istanbul_Modern%2C_Apr_9%2C_2015_c.jpg/960px-Art_at_Istanbul_Modern%2C_Apr_9%2C_2015_c.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Art_at_Istanbul_Modern%2C_Apr_9%2C_2015_c.jpg/500px-Art_at_Istanbul_Modern%2C_Apr_9%2C_2015_c.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/82766548",
+     "author": "Mark Lowen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -863,6 +1121,14 @@
      "author": "Mireia Saenz",
      "license": "CC BY 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Cafe_Babel_in_Cihangir_during_Gezi_Park_protests_2.jpg/960px-Cafe_Babel_in_Cihangir_during_Gezi_Park_protests_2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Cafe_Babel_in_Cihangir_during_Gezi_Park_protests_2.jpg/500px-Cafe_Babel_in_Cihangir_during_Gezi_Park_protests_2.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/82945191",
+     "author": "Jwslubbock",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
    ]
   },
@@ -892,6 +1158,14 @@
      "author": "Александр Сигачёв",
      "license": "CC0",
      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Istanbul_Rahmi_M_Koc_Museum_0522.jpg/960px-Istanbul_Rahmi_M_Koc_Museum_0522.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Istanbul_Rahmi_M_Koc_Museum_0522.jpg/500px-Istanbul_Rahmi_M_Koc_Museum_0522.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/76613212",
+     "author": "Dosseman",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -942,6 +1216,14 @@
      "author": "davidbenito",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/DSC_7799_Mihirimah_Sultan_Cami_%28Mihirimah_Sultan_Mosque%29_-_panoramio.jpg/960px-DSC_7799_Mihirimah_Sultan_Cami_%28Mihirimah_Sultan_Mosque%29_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/DSC_7799_Mihirimah_Sultan_Cami_%28Mihirimah_Sultan_Mosque%29_-_panoramio.jpg/500px-DSC_7799_Mihirimah_Sultan_Cami_%28Mihirimah_Sultan_Mosque%29_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53615308",
+     "author": "hüsamettin_alpaslan",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     }
    ]
   },
@@ -968,6 +1250,14 @@
      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Kuzguncuk_Bostan%C4%B101_%2833560720694%29.jpg/960px-Kuzguncuk_Bostan%C4%B101_%2833560720694%29.jpg",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Kuzguncuk_Bostan%C4%B101_%2833560720694%29.jpg/500px-Kuzguncuk_Bostan%C4%B101_%2833560720694%29.jpg",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58444514",
+     "author": "John Lubbock",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Kuzguncuk_Bostan%C4%B102_%2834360918296%29.jpg/960px-Kuzguncuk_Bostan%C4%B102_%2834360918296%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Kuzguncuk_Bostan%C4%B102_%2834360918296%29.jpg/500px-Kuzguncuk_Bostan%C4%B102_%2834360918296%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58444549",
      "author": "John Lubbock",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
@@ -1042,6 +1332,14 @@
      "author": "PlanetKorriban",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/201607_Kucuksu_Kasri_%284%29_%2833384960733%29.jpg/960px-201607_Kucuksu_Kasri_%284%29_%2833384960733%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/201607_Kucuksu_Kasri_%284%29_%2833384960733%29.jpg/500px-201607_Kucuksu_Kasri_%284%29_%2833384960733%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/62184199",
+     "author": "PlanetKorriban",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
    ]
   },
@@ -1092,6 +1390,51 @@
      "author": "Çokiyi",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/S%C3%BCreyya_Operas%C4%B1_%28eski_S%C3%BCreyya_Sinemas%C4%B1%29_02.jpg/960px-S%C3%BCreyya_Operas%C4%B1_%28eski_S%C3%BCreyya_Sinemas%C4%B1%29_02.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/S%C3%BCreyya_Operas%C4%B1_%28eski_S%C3%BCreyya_Sinemas%C4%B1%29_02.jpg/500px-S%C3%BCreyya_Operas%C4%B1_%28eski_S%C3%BCreyya_Sinemas%C4%B1%29_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177637143",
+     "author": "Çokiyi",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "fenerbahce": {
+   "qid": "Q6035259",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Fenerbahce_Park_05351.jpg/960px-Fenerbahce_Park_05351.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Fenerbahce_Park_05351.jpg/500px-Fenerbahce_Park_05351.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1456365",
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg/960px-A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg/500px-A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54025203",
+     "author": "M. PINARCI",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Fenerbahce_Park_05369.jpg/960px-Fenerbahce_Park_05369.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Fenerbahce_Park_05369.jpg/500px-Fenerbahce_Park_05369.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1456370",
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Fenerbahce_Park_05387.jpg/960px-Fenerbahce_Park_05387.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Fenerbahce_Park_05387.jpg/500px-Fenerbahce_Park_05387.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1456377",
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
     }
    ]
   },
@@ -1118,6 +1461,14 @@
      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Eyup_sultan_camii_interior_Istanbul_2013_2.jpg/960px-Eyup_sultan_camii_interior_Istanbul_2013_2.jpg",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Eyup_sultan_camii_interior_Istanbul_2013_2.jpg/500px-Eyup_sultan_camii_interior_Istanbul_2013_2.jpg",
      "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/28298379",
+     "author": "Karelj",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Eyup_sultan_camii_Istanbul_2013_6.jpg/960px-Eyup_sultan_camii_Istanbul_2013_6.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Eyup_sultan_camii_Istanbul_2013_6.jpg/500px-Eyup_sultan_camii_Istanbul_2013_6.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/28313964",
      "author": "Karelj",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -1171,6 +1522,14 @@
      "author": "Anil Öztas",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/AntigoniPittaChalkiELENTR.jpg/960px-AntigoniPittaChalkiELENTR.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/AntigoniPittaChalkiELENTR.jpg/500px-AntigoniPittaChalkiELENTR.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3648534",
+     "author": "User:FocalPoint (uploader)",
+     "license": "Public domain",
+     "licenseUrl": ""
     }
    ]
   },
@@ -1200,6 +1559,14 @@
      "author": "Ozan Kilic",
      "license": "CC BY 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Milyon_Beach_Kilyos.jpg/960px-Milyon_Beach_Kilyos.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Milyon_Beach_Kilyos.jpg/500px-Milyon_Beach_Kilyos.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93375146",
+     "author": "Louis Oelofse",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
    ]
   },
@@ -1229,696 +1596,6 @@
      "author": "Nevit Dilmen",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-    }
-   ]
-  },
-  "polonezkoy": {
-   "qid": "Q30588302",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Polonezk%C3%B6y_nature_panorama.jpg/960px-Polonezk%C3%B6y_nature_panorama.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Polonezk%C3%B6y_nature_panorama.jpg/500px-Polonezk%C3%B6y_nature_panorama.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6980025",
-     "author": "User:Darwinek",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg/960px-Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg/500px-Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/106330405",
-     "author": "RIFAT AĞAR",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Polonezkoypark.jpg/960px-Polonezkoypark.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Polonezkoypark.jpg/500px-Polonezkoypark.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91048225",
-     "author": "HanBatu95",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-   ]
-  },
-  "kilyos-sorf": {
-   "qid": "Q389921",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/TuerkeiKilyosSchwarzeMeer.jpg/960px-TuerkeiKilyosSchwarzeMeer.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/TuerkeiKilyosSchwarzeMeer.jpg/500px-TuerkeiKilyosSchwarzeMeer.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/112660543",
-     "author": "Udoweier",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg/960px-Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg/500px-Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/22907690",
-     "author": "VikiPicture",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Kilyos_Dalia_beach.jpg/960px-Kilyos_Dalia_beach.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Kilyos_Dalia_beach.jpg/500px-Kilyos_Dalia_beach.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6402857",
-     "author": "Ozan Kilic",
-     "license": "CC BY 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    }
-   ]
-  },
-  "balat": {
-   "qid": "Q985842",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_street_in_Phanar_-_P1030378.JPG/960px-A_street_in_Phanar_-_P1030378.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_street_in_Phanar_-_P1030378.JPG/500px-A_street_in_Phanar_-_P1030378.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11843450",
-     "author": "User:Vmenkov",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/A_street_in_Phanar_-_P1030372.JPG/960px-A_street_in_Phanar_-_P1030372.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/A_street_in_Phanar_-_P1030372.JPG/500px-A_street_in_Phanar_-_P1030372.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11843440",
-     "author": "User:Vmenkov",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_street_in_Phanar_-_P1030379.JPG/960px-A_street_in_Phanar_-_P1030379.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_street_in_Phanar_-_P1030379.JPG/500px-A_street_in_Phanar_-_P1030379.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11843460",
-     "author": "User:Vmenkov",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "cengelkoy": {
-   "qid": "Q2921300",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%C3%87engelk%C3%B6y.jpg/960px-%C3%87engelk%C3%B6y.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%C3%87engelk%C3%B6y.jpg/500px-%C3%87engelk%C3%B6y.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20827264",
-     "author": "İhsan Deniz Kılıçoğlu",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg/960px-Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg/500px-Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164571413",
-     "author": "Canercangul",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Old_houses_in_%C3%87engelk%C3%B6y.jpg/960px-Old_houses_in_%C3%87engelk%C3%B6y.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Old_houses_in_%C3%87engelk%C3%B6y.jpg/500px-Old_houses_in_%C3%87engelk%C3%B6y.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20827266",
-     "author": "İhsan Deniz Kılıçoğlu",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "anadolukavagi": {
-   "qid": "Q483717",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Istanbul_PB096519raw_%284118526087%29.jpg/960px-Istanbul_PB096519raw_%284118526087%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Istanbul_PB096519raw_%284118526087%29.jpg/500px-Istanbul_PB096519raw_%284118526087%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/61946603",
-     "author": "Javier Losa",
-     "license": "CC BY 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Anadolu_kavagi_-_panoramio_%282%29.jpg/960px-Anadolu_kavagi_-_panoramio_%282%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Anadolu_kavagi_-_panoramio_%282%29.jpg/500px-Anadolu_kavagi_-_panoramio_%282%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54171364",
-     "author": "Akrep Scorpion",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Anadolu_kavagi_-_panoramio_%283%29.jpg/960px-Anadolu_kavagi_-_panoramio_%283%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Anadolu_kavagi_-_panoramio_%283%29.jpg/500px-Anadolu_kavagi_-_panoramio_%283%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54171380",
-     "author": "Akrep Scorpion",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "gulhane": {
-   "qid": "Q1560106",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Autumn_in_G%C3%BClhane_Park.jpg/960px-Autumn_in_G%C3%BClhane_Park.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Autumn_in_G%C3%BClhane_Park.jpg/500px-Autumn_in_G%C3%BClhane_Park.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50672993",
-     "author": "Dan Beown",
-     "license": "CC BY 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bird_nests_at_G%C3%BClhane_Park.jpg/960px-Bird_nests_at_G%C3%BClhane_Park.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bird_nests_at_G%C3%BClhane_Park.jpg/500px-Bird_nests_at_G%C3%BClhane_Park.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/131174674",
-     "author": "Yair Haklai",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-   ]
-  },
-  "macka": {
-   "qid": "Q6098591",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg/960px-Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg/500px-Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/92677274",
-     "author": "A.Savin",
-     "license": "FAL",
-     "licenseUrl": "http://artlibre.org/licence/lal/en"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg/960px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg/500px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/111310705",
-     "author": "Jelican9",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg/960px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg/500px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/111310722",
-     "author": "Jelican9",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-   ]
-  },
-  "fethipasa": {
-   "qid": "Q5182750",
-   "photos": [
-    {
-     "u": "https://upload.wikimedia.org/wikipedia/commons/2/28/Fethipasakorusu1.jpg",
-     "t": "https://upload.wikimedia.org/wikipedia/commons/2/28/Fethipasakorusu1.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11122408",
-     "author": "Original uploaded by Hakantheone (Transfered by Stambouliote )",
-     "license": "Public domain",
-     "licenseUrl": ""
-    }
-   ]
-  },
-  "hidiv": {
-   "qid": "Q6401196",
-   "photos": [
-    {
-     "u": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Khedive_Palace.jpg",
-     "t": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Khedive_Palace.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/8497870",
-     "author": "Emre Ergin",
-     "license": "CC BY-SA 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Khedive_Palace_in_2026.jpg/960px-Khedive_Palace_in_2026.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Khedive_Palace_in_2026.jpg/500px-Khedive_Palace_in_2026.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/198332816",
-     "author": "Joseolgon",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    }
-   ]
-  },
-  "burgazada": {
-   "qid": "Q1014806",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Adalar_6964.jpg/960px-Adalar_6964.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Adalar_6964.jpg/500px-Adalar_6964.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/7591214",
-     "author": "User:Darwinek",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Burgazada_-_panoramio_%281%29.jpg/960px-Burgazada_-_panoramio_%281%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Burgazada_-_panoramio_%281%29.jpg/500px-Burgazada_-_panoramio_%281%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58996799",
-     "author": "Aziz Akbiyik",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Burgazada_-_panoramio_%282%29.jpg/960px-Burgazada_-_panoramio_%282%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Burgazada_-_panoramio_%282%29.jpg/500px-Burgazada_-_panoramio_%282%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58996804",
-     "author": "Aziz Akbiyik",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "ngbb": {
-   "qid": "Q17138662",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Asus_Flower_033_Nezahat_Gokyigit.jpg/960px-Asus_Flower_033_Nezahat_Gokyigit.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Asus_Flower_033_Nezahat_Gokyigit.jpg/500px-Asus_Flower_033_Nezahat_Gokyigit.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2539392",
-     "author": "Nevit",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg/960px-Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg/500px-Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2539412",
-     "author": "Nevit",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg/960px-Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg/500px-Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/90897353",
-     "author": "Abdullah Can Aldanmaz",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-   ]
-  },
-  "rumelikavagi-plaj": {
-   "qid": "Q133467991",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg/960px-Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg/500px-Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/193667914",
-     "author": "Özgür Arda BAYRAM",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG/960px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG/500px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23114196",
-     "author": "Moonik",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG/960px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG/500px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23114197",
-     "author": "Moonik",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "sedef": {
-   "qid": "Q677112",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg/960px-Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg/500px-Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/116578104",
-     "author": "Maurice Flesier",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Island_of_Sedef.jpg/960px-Island_of_Sedef.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Island_of_Sedef.jpg/500px-Island_of_Sedef.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50122793",
-     "author": "Maurice Flesier",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg/960px-Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg/500px-Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121730782",
-     "author": "John-Grégoire",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-   ]
-  },
-  "samatya": {
-   "qid": "Q3946429",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg/960px-Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg/500px-Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/41517237",
-     "author": "SALTOnline",
-     "license": "No restrictions",
-     "licenseUrl": "https://www.flickr.com/commons/usage/"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Samatya04.JPG/960px-Samatya04.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Samatya04.JPG/500px-Samatya04.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18570901",
-     "author": "Sadrettin",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "salacak": {
-   "qid": "Q7403368",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg/960px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg/500px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53985804",
-     "author": "A.Cihan CÖMERTEL",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg/960px-20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg/500px-20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/146190667",
-     "author": "HalitBaris",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg/960px-Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg/500px-Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118637912",
-     "author": "Vlyalcin",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-   ]
-  },
-  "validebag": {
-   "qid": "Q6043105",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Adile_Sultan_Kasr_2025-10-13_1760367647.JPG/960px-Adile_Sultan_Kasr_2025-10-13_1760367647.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Adile_Sultan_Kasr_2025-10-13_1760367647.JPG/500px-Adile_Sultan_Kasr_2025-10-13_1760367647.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176653852",
-     "author": "Canercangul",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/AdileSultanKasri_merdiven.jpg/960px-AdileSultanKasri_merdiven.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/AdileSultanKasri_merdiven.jpg/500px-AdileSultanKasri_merdiven.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/39864634",
-     "author": "The original uploader was Zeoxy at Turkish Wikipedia .",
-     "license": "CC BY 2.5",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/AdileSultanKasri.jpg/960px-AdileSultanKasri.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/AdileSultanKasri.jpg/500px-AdileSultanKasri.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/39864640",
-     "author": "The original uploader was Zeoxy at Turkish Wikipedia .",
-     "license": "CC BY 2.5",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
-    }
-   ]
-  },
-  "kucukcamlica": {
-   "qid": "Q6047027",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kucuk_Camlica_06465.jpg/960px-Kucuk_Camlica_06465.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kucuk_Camlica_06465.jpg/500px-Kucuk_Camlica_06465.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1454531",
-     "author": "Nevit Dilmen",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg/960px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg/500px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53738119",
-     "author": "aydın koç",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg/960px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg/500px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53738134",
-     "author": "aydın koç",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "yesilkoy": {
-   "qid": "Q1010949",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/HouseOfSanStefanoTreaty.jpg/960px-HouseOfSanStefanoTreaty.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/HouseOfSanStefanoTreaty.jpg/500px-HouseOfSanStefanoTreaty.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/882550",
-     "author": "A. Fabbretti",
-     "license": "Public domain",
-     "licenseUrl": ""
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Yesilkoy_Marina_%28Resim_079%29.jpg/960px-Yesilkoy_Marina_%28Resim_079%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Yesilkoy_Marina_%28Resim_079%29.jpg/500px-Yesilkoy_Marina_%28Resim_079%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16125791",
-     "author": "Emre Dogan / Aynali at en.wikipedia",
-     "license": "Public domain",
-     "licenseUrl": ""
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg/960px-20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg/500px-20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164672557",
-     "author": "Basak",
-     "license": "CC0",
-     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-    }
-   ]
-  },
-  "fenerbahce": {
-   "qid": "Q6035259",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Fenerbahce_Park_05351.jpg/960px-Fenerbahce_Park_05351.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Fenerbahce_Park_05351.jpg/500px-Fenerbahce_Park_05351.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1456365",
-     "author": "Nevit Dilmen",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg/960px-A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg/500px-A_basketball_court_in_the_Fenerbah%C3%A7e_Park.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54025203",
-     "author": "M. PINARCI",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Fenerbahce_Park_05369.jpg/960px-Fenerbahce_Park_05369.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Fenerbahce_Park_05369.jpg/500px-Fenerbahce_Park_05369.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1456370",
-     "author": "Nevit Dilmen",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
-    }
-   ]
-  },
-  "kumkapi": {
-   "qid": "Q2152551",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kumkap%C4%B1-night.JPG/960px-Kumkap%C4%B1-night.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kumkap%C4%B1-night.JPG/500px-Kumkap%C4%B1-night.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/9695403",
-     "author": "User:Not home",
-     "license": "Public domain",
-     "licenseUrl": ""
-    }
-   ]
-  },
-  "kanlica": {
-   "qid": "Q6645927",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kanl%C4%B1ca_Pier.jpg/960px-Kanl%C4%B1ca_Pier.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kanl%C4%B1ca_Pier.jpg/500px-Kanl%C4%B1ca_Pier.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121380884",
-     "author": "Kurmanbek",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Denizden_Kanl%C4%B1ca.jpg/960px-Denizden_Kanl%C4%B1ca.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Denizden_Kanl%C4%B1ca.jpg/500px-Denizden_Kanl%C4%B1ca.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164666927",
-     "author": "Canercangul",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG/960px-Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG/500px-Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23077347",
-     "author": "Moonik",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    }
-   ]
-  },
-  "bagdat": {
-   "qid": "Q2873544",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG/960px-Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG/500px-Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25830473",
-     "author": "CeeGee",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Bagdad_Caddesi-davidbenito.jpg/960px-Bagdad_Caddesi-davidbenito.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Bagdad_Caddesi-davidbenito.jpg/500px-Bagdad_Caddesi-davidbenito.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18108562",
-     "author": "davidbenito from istanbul, turkey",
-     "license": "CC BY-SA 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg/960px-Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg/500px-Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49268165",
-     "author": "EAydinceren",
-     "license": "CC BY 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-    }
-   ]
-  },
-  "rumelifeneri": {
-   "qid": "Q1891764",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG/960px-Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG/500px-Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/30801152",
-     "author": "VikiPicture",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Panoramik_Rumelifeneri_Liman%C4%B1.jpg/960px-Panoramik_Rumelifeneri_Liman%C4%B1.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Panoramik_Rumelifeneri_Liman%C4%B1.jpg/500px-Panoramik_Rumelifeneri_Liman%C4%B1.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/105227776",
-     "author": "Mtakak",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Rumelifeneri_liman%C4%B1.jpg/960px-Rumelifeneri_liman%C4%B1.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Rumelifeneri_liman%C4%B1.jpg/500px-Rumelifeneri_liman%C4%B1.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176186083",
-     "author": "Artemco",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-   ]
-  },
-  "kalamis": {
-   "qid": "Q31187689",
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kalam%C4%B1%C5%9F.jpg/960px-Kalam%C4%B1%C5%9F.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kalam%C4%B1%C5%9F.jpg/500px-Kalam%C4%B1%C5%9F.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16935850",
-     "author": "Ail Subway",
-     "license": "CC BY 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg/960px-Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg/500px-Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/120089327",
-     "author": "Kadı",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg/960px-Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg/500px-Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/187017381",
-     "author": "Kadı",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    }
-   ]
-  },
-  "kadikoy-carsi": {
-   "qid": null,
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Long_shot_of_crowd_in_early_market_morning.jpg/960px-Long_shot_of_crowd_in_early_market_morning.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Long_shot_of_crowd_in_early_market_morning.jpg/500px-Long_shot_of_crowd_in_early_market_morning.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/106563426",
-     "author": "Hosna K",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg/960px-Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg/500px-Istanbul_-_Kad%C4%B1k%C3%B6y_%2855107618018%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184707492",
-     "author": "Jorge Franganillo",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg/960px-Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg/500px-Shopping_the_Kad%C4%B1k%C3%B6y_Market_%286418910915%29.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/40531031",
-     "author": "William Neuheisel from DC, US",
-     "license": "CC BY 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
-    }
-   ]
-  },
-  "kirazli": {
-   "qid": null,
-   "photos": [
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg/960px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg/500px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M1%CA%99_2024.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/152215431",
-     "author": "Kayra",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-    },
-    {
-     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg/960px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg/500px-Kirazl%C4%B1_Metro_%C4%B0stasyonu_M8_2024_2.jpg",
-     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/149786903",
-     "author": "Kayra",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
    ]
   },
@@ -2027,6 +1704,80 @@
     }
    ]
   },
+  "polonezkoy": {
+   "qid": "Q30588302",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Polonezk%C3%B6y_nature_panorama.jpg/960px-Polonezk%C3%B6y_nature_panorama.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Polonezk%C3%B6y_nature_panorama.jpg/500px-Polonezk%C3%B6y_nature_panorama.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6980025",
+     "author": "User:Darwinek",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg/960px-Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg/500px-Polenezk%C3%B6y_Tabiat_Park%C4%B1%2C_%C4%B0stanbul%2C_EOS_60D.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/106330405",
+     "author": "RIFAT AĞAR",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Polonezkoypark.jpg/960px-Polonezkoypark.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Polonezkoypark.jpg/500px-Polonezkoypark.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91048225",
+     "author": "HanBatu95",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Polonezkoypark2.jpg/960px-Polonezkoypark2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Polonezkoypark2.jpg/500px-Polonezkoypark2.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91048224",
+     "author": "HanBatu95",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kilyos-sorf": {
+   "qid": "Q389921",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/TuerkeiKilyosSchwarzeMeer.jpg/960px-TuerkeiKilyosSchwarzeMeer.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/TuerkeiKilyosSchwarzeMeer.jpg/500px-TuerkeiKilyosSchwarzeMeer.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/112660543",
+     "author": "Udoweier",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg/960px-Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg/500px-Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_BURCBeach_Kilyos.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/22907690",
+     "author": "VikiPicture",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Kilyos_Dalia_beach.jpg/960px-Kilyos_Dalia_beach.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Kilyos_Dalia_beach.jpg/500px-Kilyos_Dalia_beach.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6402857",
+     "author": "Ozan Kilic",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Milyon_Beach_Kilyos.jpg/960px-Milyon_Beach_Kilyos.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Milyon_Beach_Kilyos.jpg/500px-Milyon_Beach_Kilyos.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93375146",
+     "author": "Louis Oelofse",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
   "aydos": {
    "qid": null,
    "photos": [
@@ -2111,6 +1862,19 @@
     }
    ]
   },
+  "kumkapi": {
+   "qid": "Q2152551",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kumkap%C4%B1-night.JPG/960px-Kumkap%C4%B1-night.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kumkap%C4%B1-night.JPG/500px-Kumkap%C4%B1-night.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/9695403",
+     "author": "User:Not home",
+     "license": "Public domain",
+     "licenseUrl": ""
+    }
+   ]
+  },
   "besiktas-carsi": {
    "qid": null,
    "photos": [
@@ -2150,6 +1914,431 @@
      "author": "Nikos Roussos from Athens, Greece",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   ]
+  },
+  "balat": {
+   "qid": "Q985842",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_street_in_Phanar_-_P1030378.JPG/960px-A_street_in_Phanar_-_P1030378.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_street_in_Phanar_-_P1030378.JPG/500px-A_street_in_Phanar_-_P1030378.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11843450",
+     "author": "User:Vmenkov",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/A_street_in_Phanar_-_P1030372.JPG/960px-A_street_in_Phanar_-_P1030372.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/A_street_in_Phanar_-_P1030372.JPG/500px-A_street_in_Phanar_-_P1030372.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11843440",
+     "author": "User:Vmenkov",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_street_in_Phanar_-_P1030379.JPG/960px-A_street_in_Phanar_-_P1030379.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_street_in_Phanar_-_P1030379.JPG/500px-A_street_in_Phanar_-_P1030379.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11843460",
+     "author": "User:Vmenkov",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/A_street_in_Phanar_-_P1030380.JPG/960px-A_street_in_Phanar_-_P1030380.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/A_street_in_Phanar_-_P1030380.JPG/500px-A_street_in_Phanar_-_P1030380.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11843467",
+     "author": "User:Vmenkov",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "cengelkoy": {
+   "qid": "Q2921300",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%C3%87engelk%C3%B6y.jpg/960px-%C3%87engelk%C3%B6y.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%C3%87engelk%C3%B6y.jpg/500px-%C3%87engelk%C3%B6y.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20827264",
+     "author": "İhsan Deniz Kılıçoğlu",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg/960px-Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg/500px-Denizden_%C3%87engelk%C3%B6y_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164571413",
+     "author": "Canercangul",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Old_houses_in_%C3%87engelk%C3%B6y.jpg/960px-Old_houses_in_%C3%87engelk%C3%B6y.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Old_houses_in_%C3%87engelk%C3%B6y.jpg/500px-Old_houses_in_%C3%87engelk%C3%B6y.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20827266",
+     "author": "İhsan Deniz Kılıçoğlu",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Old_mansion_in_%C3%87engelk%C3%B6y_2.JPG/960px-Old_mansion_in_%C3%87engelk%C3%B6y_2.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Old_mansion_in_%C3%87engelk%C3%B6y_2.JPG/500px-Old_mansion_in_%C3%87engelk%C3%B6y_2.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20762808",
+     "author": "İhsan Deniz Kılıçoğlu",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "kanlica": {
+   "qid": "Q6645927",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kanl%C4%B1ca_Pier.jpg/960px-Kanl%C4%B1ca_Pier.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kanl%C4%B1ca_Pier.jpg/500px-Kanl%C4%B1ca_Pier.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121380884",
+     "author": "Kurmanbek",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Denizden_Kanl%C4%B1ca.jpg/960px-Denizden_Kanl%C4%B1ca.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Denizden_Kanl%C4%B1ca.jpg/500px-Denizden_Kanl%C4%B1ca.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164666927",
+     "author": "Canercangul",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG/960px-Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG/500px-Jetty_in_Kanl%C4%B1ca_on_the_Bosphorus%2C_Turkey_003.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23077347",
+     "author": "Moonik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Kanl%C4%B1ca_Merkez.jpg/960px-Kanl%C4%B1ca_Merkez.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Kanl%C4%B1ca_Merkez.jpg/500px-Kanl%C4%B1ca_Merkez.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164666928",
+     "author": "Canercangul",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "anadolukavagi": {
+   "qid": "Q483717",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Istanbul_PB096519raw_%284118526087%29.jpg/960px-Istanbul_PB096519raw_%284118526087%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Istanbul_PB096519raw_%284118526087%29.jpg/500px-Istanbul_PB096519raw_%284118526087%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/61946603",
+     "author": "Javier Losa",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Anadolu_kavagi_-_panoramio_%282%29.jpg/960px-Anadolu_kavagi_-_panoramio_%282%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Anadolu_kavagi_-_panoramio_%282%29.jpg/500px-Anadolu_kavagi_-_panoramio_%282%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54171364",
+     "author": "Akrep Scorpion",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Anadolu_kavagi_-_panoramio_%283%29.jpg/960px-Anadolu_kavagi_-_panoramio_%283%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Anadolu_kavagi_-_panoramio_%283%29.jpg/500px-Anadolu_kavagi_-_panoramio_%283%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54171380",
+     "author": "Akrep Scorpion",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Anadolu_Kavagi_-_panoramio_-_Robert_Freeman_%281%29.jpg/960px-Anadolu_Kavagi_-_panoramio_-_Robert_Freeman_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Anadolu_Kavagi_-_panoramio_-_Robert_Freeman_%281%29.jpg/500px-Anadolu_Kavagi_-_panoramio_-_Robert_Freeman_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/48244378",
+     "author": "Robert Freeman",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "bagdat": {
+   "qid": "Q2873544",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG/960px-Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG/500px-Tour_of_Turkey_Stage_8_Ba%C4%9Fdat_Avenue_1.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25830473",
+     "author": "CeeGee",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Bagdad_Caddesi-davidbenito.jpg/960px-Bagdad_Caddesi-davidbenito.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Bagdad_Caddesi-davidbenito.jpg/500px-Bagdad_Caddesi-davidbenito.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18108562",
+     "author": "davidbenito from istanbul, turkey",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg/960px-Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg/500px-Bagdat_Caddesi_-_Caddeboston_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49268165",
+     "author": "EAydinceren",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bagdat_Caddesi_-_Saskinbakkal_-_panoramio.jpg/960px-Bagdat_Caddesi_-_Saskinbakkal_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bagdat_Caddesi_-_Saskinbakkal_-_panoramio.jpg/500px-Bagdat_Caddesi_-_Saskinbakkal_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49268167",
+     "author": "EAydinceren",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  "gulhane": {
+   "qid": "Q1560106",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Autumn_in_G%C3%BClhane_Park.jpg/960px-Autumn_in_G%C3%BClhane_Park.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Autumn_in_G%C3%BClhane_Park.jpg/500px-Autumn_in_G%C3%BClhane_Park.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50672993",
+     "author": "Dan Beown",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bird_nests_at_G%C3%BClhane_Park.jpg/960px-Bird_nests_at_G%C3%BClhane_Park.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bird_nests_at_G%C3%BClhane_Park.jpg/500px-Bird_nests_at_G%C3%BClhane_Park.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/131174674",
+     "author": "Yair Haklai",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "macka": {
+   "qid": "Q6098591",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg/960px-Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg/500px-Istanbul_asv2020-02_img71_Ma%C3%A7ka_Gondola.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/92677274",
+     "author": "A.Savin",
+     "license": "FAL",
+     "licenseUrl": "http://artlibre.org/licence/lal/en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg/960px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg/500px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/111310705",
+     "author": "Jelican9",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg/960px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg/500px-Ma%C3%A7ka_Demokrasi_Park%C4%B1%2C_October_2021_%285%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/111310722",
+     "author": "Jelican9",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Ma%C3%A7ka_Park_%28October_2009%29.jpg/960px-Ma%C3%A7ka_Park_%28October_2009%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Ma%C3%A7ka_Park_%28October_2009%29.jpg/500px-Ma%C3%A7ka_Park_%28October_2009%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/79798844",
+     "author": "Myaymaz",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   ]
+  },
+  "fethipasa": {
+   "qid": "Q5182750",
+   "photos": [
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/2/28/Fethipasakorusu1.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/2/28/Fethipasakorusu1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11122408",
+     "author": "Original uploaded by Hakantheone (Transfered by Stambouliote )",
+     "license": "Public domain",
+     "licenseUrl": ""
+    }
+   ]
+  },
+  "hidiv": {
+   "qid": "Q6401196",
+   "photos": [
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Khedive_Palace.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Khedive_Palace.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/8497870",
+     "author": "Emre Ergin",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Khedive_Palace_in_2026.jpg/960px-Khedive_Palace_in_2026.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Khedive_Palace_in_2026.jpg/500px-Khedive_Palace_in_2026.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/198332816",
+     "author": "Joseolgon",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  "burgazada": {
+   "qid": "Q1014806",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Adalar_6964.jpg/960px-Adalar_6964.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Adalar_6964.jpg/500px-Adalar_6964.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/7591214",
+     "author": "User:Darwinek",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Burgazada_-_panoramio_%281%29.jpg/960px-Burgazada_-_panoramio_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Burgazada_-_panoramio_%281%29.jpg/500px-Burgazada_-_panoramio_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58996799",
+     "author": "Aziz Akbiyik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Burgazada_-_panoramio_%282%29.jpg/960px-Burgazada_-_panoramio_%282%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Burgazada_-_panoramio_%282%29.jpg/500px-Burgazada_-_panoramio_%282%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58996804",
+     "author": "Aziz Akbiyik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Burgazada_-_panoramio_%283%29.jpg/960px-Burgazada_-_panoramio_%283%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Burgazada_-_panoramio_%283%29.jpg/500px-Burgazada_-_panoramio_%283%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58996817",
+     "author": "Aziz Akbiyik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "rumelifeneri": {
+   "qid": "Q1891764",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG/960px-Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG/500px-Rumeli_Feneri%2C_Sar%C4%B1yer_p2.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/30801152",
+     "author": "VikiPicture",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Panoramik_Rumelifeneri_Liman%C4%B1.jpg/960px-Panoramik_Rumelifeneri_Liman%C4%B1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Panoramik_Rumelifeneri_Liman%C4%B1.jpg/500px-Panoramik_Rumelifeneri_Liman%C4%B1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/105227776",
+     "author": "Mtakak",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Rumelifeneri_liman%C4%B1.jpg/960px-Rumelifeneri_liman%C4%B1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Rumelifeneri_liman%C4%B1.jpg/500px-Rumelifeneri_liman%C4%B1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176186083",
+     "author": "Artemco",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Rumelifeneri_%C3%87arp%C4%B1%C5%9Fan_Kayalar.jpg/960px-Rumelifeneri_%C3%87arp%C4%B1%C5%9Fan_Kayalar.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Rumelifeneri_%C3%87arp%C4%B1%C5%9Fan_Kayalar.jpg/500px-Rumelifeneri_%C3%87arp%C4%B1%C5%9Fan_Kayalar.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/141782697",
+     "author": "Dr.Suskun",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   ]
+  },
+  "ngbb": {
+   "qid": "Q17138662",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Asus_Flower_033_Nezahat_Gokyigit.jpg/960px-Asus_Flower_033_Nezahat_Gokyigit.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Asus_Flower_033_Nezahat_Gokyigit.jpg/500px-Asus_Flower_033_Nezahat_Gokyigit.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2539392",
+     "author": "Nevit",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg/960px-Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg/500px-Asus_Rock_Garden_029_Nezahat_Gokyigit.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2539412",
+     "author": "Nevit",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg/960px-Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg/500px-Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi_%C4%B0%C3%A7i.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/90897353",
+     "author": "Abdullah Can Aldanmaz",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi.jpg/960px-Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi.jpg/500px-Nezahat_G%C3%B6kyi%C4%9Fit_Botanik_Bah%C3%A7esi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/90897352",
+     "author": "Abdullah Can Aldanmaz",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "rumelikavagi-plaj": {
+   "qid": "Q133467991",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg/960px-Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg/500px-Rumelikava%C4%9F%C4%B1_%C4%B0skelesi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/193667914",
+     "author": "Özgür Arda BAYRAM",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG/960px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG/500px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_001.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23114196",
+     "author": "Moonik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG/960px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG/500px-Rumeli_Kava%C4%9F%C4%B1_on_the_Bosphorus%2C_Turkey_002.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23114197",
+     "author": "Moonik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Rumeli_Kava%C4%9F%C4%B1_on_the_northern_Bosphorus_in_Istanbul%2C_Turkey_001.jpg/960px-Rumeli_Kava%C4%9F%C4%B1_on_the_northern_Bosphorus_in_Istanbul%2C_Turkey_001.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Rumeli_Kava%C4%9F%C4%B1_on_the_northern_Bosphorus_in_Istanbul%2C_Turkey_001.jpg/500px-Rumeli_Kava%C4%9F%C4%B1_on_the_northern_Bosphorus_in_Istanbul%2C_Turkey_001.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23228984",
+     "author": "Moonik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
    ]
   },
@@ -2195,6 +2384,35 @@
     }
    ]
   },
+  "sedef": {
+   "qid": "Q677112",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg/960px-Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg/500px-Island_of_Sedef_from_B%C3%BCy%C3%BCkada.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/116578104",
+     "author": "Maurice Flesier",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Island_of_Sedef.jpg/960px-Island_of_Sedef.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Island_of_Sedef.jpg/500px-Island_of_Sedef.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50122793",
+     "author": "Maurice Flesier",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg/960px-Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg/500px-Sedef_Adas%C4%B1_vue_depuis_les_hauteurs_de_B%C3%BCy%C3%BCkada.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121730782",
+     "author": "John-Grégoire",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
   "denizkoskler": {
    "qid": null,
    "photos": [
@@ -2234,6 +2452,43 @@
      "author": "Abubakar Haruna Yole",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kalamis": {
+   "qid": "Q31187689",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kalam%C4%B1%C5%9F.jpg/960px-Kalam%C4%B1%C5%9F.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kalam%C4%B1%C5%9F.jpg/500px-Kalam%C4%B1%C5%9F.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16935850",
+     "author": "Ail Subway",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg/960px-Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg/500px-Fenerbah%C3%A7e_Yat_Liman%C4%B1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/120089327",
+     "author": "Kadı",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg/960px-Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg/500px-Kalam%C4%B1%C5%9F%2C_Kad%C4%B1k%C3%B6y.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/187017381",
+     "author": "Kadı",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Seagulls_in_Kalam%C4%B1%C5%9F_03.jpg/960px-Seagulls_in_Kalam%C4%B1%C5%9F_03.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Seagulls_in_Kalam%C4%B1%C5%9F_03.jpg/500px-Seagulls_in_Kalam%C4%B1%C5%9F_03.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/166029882",
+     "author": "Kadı",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
    ]
   },
@@ -2284,6 +2539,1012 @@
      "author": "PapaYoung89",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "samatya": {
+   "qid": "Q3946429",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg/960px-Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg/500px-Samatya%2C_%C4%B0stanbul_%2812966675513%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/41517237",
+     "author": "SALTOnline",
+     "license": "No restrictions",
+     "licenseUrl": "https://www.flickr.com/commons/usage/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Samatya04.JPG/960px-Samatya04.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Samatya04.JPG/500px-Samatya04.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18570901",
+     "author": "Sadrettin",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "salacak": {
+   "qid": "Q7403368",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg/960px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg/500px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%2861%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53985804",
+     "author": "A.Cihan CÖMERTEL",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg/960px-20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg/500px-20240307_093707_Salacaktan_Istanbul_Avrupa_Yakasi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/146190667",
+     "author": "HalitBaris",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg/960px-Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg/500px-Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118637912",
+     "author": "Vlyalcin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%291.jpg/960px-Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%291.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%291.jpg/500px-Fatih_%C3%87e%C5%9Fmesi_%28Salacak%2C_%C3%9Csk%C3%BCdar%291.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118638167",
+     "author": "vlyalcin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "validebag": {
+   "qid": "Q6043105",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Adile_Sultan_Kasr_2025-10-13_1760367647.JPG/960px-Adile_Sultan_Kasr_2025-10-13_1760367647.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Adile_Sultan_Kasr_2025-10-13_1760367647.JPG/500px-Adile_Sultan_Kasr_2025-10-13_1760367647.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176653852",
+     "author": "Canercangul",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/AdileSultanKasri_merdiven.jpg/960px-AdileSultanKasri_merdiven.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/AdileSultanKasri_merdiven.jpg/500px-AdileSultanKasri_merdiven.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/39864634",
+     "author": "The original uploader was Zeoxy at Turkish Wikipedia .",
+     "license": "CC BY 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/AdileSultanKasri.jpg/960px-AdileSultanKasri.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/AdileSultanKasri.jpg/500px-AdileSultanKasri.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/39864640",
+     "author": "The original uploader was Zeoxy at Turkish Wikipedia .",
+     "license": "CC BY 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/AD%C4%B0LE_SULTAN_KASRI%28HABABAM_SINIFI%29_-_panoramio.jpg/960px-AD%C4%B0LE_SULTAN_KASRI%28HABABAM_SINIFI%29_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/AD%C4%B0LE_SULTAN_KASRI%28HABABAM_SINIFI%29_-_panoramio.jpg/500px-AD%C4%B0LE_SULTAN_KASRI%28HABABAM_SINIFI%29_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/59817968",
+     "author": "Hüseyin Öcal",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  "kucukcamlica": {
+   "qid": "Q6047027",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kucuk_Camlica_06465.jpg/960px-Kucuk_Camlica_06465.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kucuk_Camlica_06465.jpg/500px-Kucuk_Camlica_06465.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1454531",
+     "author": "Nevit Dilmen",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg/960px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg/500px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53738119",
+     "author": "aydın koç",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg/960px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg/500px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%282%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53738134",
+     "author": "aydın koç",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%283%29.jpg/960px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%283%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%283%29.jpg/500px-K%C3%BCc%C3%BCk_%C3%A7aml%C4%B1ca_-_panoramio_%283%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/53738162",
+     "author": "aydın koç",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "yesilkoy": {
+   "qid": "Q1010949",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/HouseOfSanStefanoTreaty.jpg/960px-HouseOfSanStefanoTreaty.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/HouseOfSanStefanoTreaty.jpg/500px-HouseOfSanStefanoTreaty.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/882550",
+     "author": "A. Fabbretti",
+     "license": "Public domain",
+     "licenseUrl": ""
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Yesilkoy_Marina_%28Resim_079%29.jpg/960px-Yesilkoy_Marina_%28Resim_079%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Yesilkoy_Marina_%28Resim_079%29.jpg/500px-Yesilkoy_Marina_%28Resim_079%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16125791",
+     "author": "Emre Dogan / Aynali at en.wikipedia",
+     "license": "Public domain",
+     "licenseUrl": ""
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg/960px-20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg/500px-20250504_Ye%C5%9Filk%C3%B6y_Greek_Primary_School_01_%28cropped%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164672557",
+     "author": "Basak",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Foreshore_and_ships_in_Ye%C5%9Filk%C3%B6y%2C_Istanbul.jpg/960px-Foreshore_and_ships_in_Ye%C5%9Filk%C3%B6y%2C_Istanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Foreshore_and_ships_in_Ye%C5%9Filk%C3%B6y%2C_Istanbul.jpg/500px-Foreshore_and_ships_in_Ye%C5%9Filk%C3%B6y%2C_Istanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/178237944",
+     "author": "Sam Wilson (taken with Samsung Galaxy S21 FE 5G )",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   ]
+  },
+  "ist-havalimani": {
+   "qid": "Q3661908",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Istanbul_asv2021-11_img72_IST_Airport.jpg/960px-Istanbul_asv2021-11_img72_IST_Airport.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Istanbul_asv2021-11_img72_IST_Airport.jpg/500px-Istanbul_asv2021-11_img72_IST_Airport.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/116828400",
+     "author": "A.Savin",
+     "license": "FAL",
+     "licenseUrl": "http://artlibre.org/licence/lal/en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Istanbul_Airport_inside_hall.jpg/960px-Istanbul_Airport_inside_hall.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Istanbul_Airport_inside_hall.jpg/500px-Istanbul_Airport_inside_hall.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/77862150",
+     "author": "Elgaard",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/%C4%B0stanbul_Yeni_Havaliman%C4%B1_airport_Dec_2019.jpg/960px-%C4%B0stanbul_Yeni_Havaliman%C4%B1_airport_Dec_2019.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/%C4%B0stanbul_Yeni_Havaliman%C4%B1_airport_Dec_2019.jpg/500px-%C4%B0stanbul_Yeni_Havaliman%C4%B1_airport_Dec_2019.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/84911300",
+     "author": "Kulttuurinavigaattori",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Istanbul_Airport_Interior.jpg/960px-Istanbul_Airport_Interior.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Istanbul_Airport_Interior.jpg/500px-Istanbul_Airport_Interior.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/204027391",
+     "author": "Fatih Renkligil",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "saw-havalimani": {
+   "qid": "Q97208556",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sabiha_G%C3%B6k%C3%A7en_Metro_Station_Platform.jpg/960px-Sabiha_G%C3%B6k%C3%A7en_Metro_Station_Platform.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sabiha_G%C3%B6k%C3%A7en_Metro_Station_Platform.jpg/500px-Sabiha_G%C3%B6k%C3%A7en_Metro_Station_Platform.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/123759083",
+     "author": "Alikam1896",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/IstanbulMetroM4AirportStation.jpg/960px-IstanbulMetroM4AirportStation.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/IstanbulMetroM4AirportStation.jpg/500px-IstanbulMetroM4AirportStation.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/125020382",
+     "author": "Metuboy",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_-_%C4%B0stanbul.jpg/960px-M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_-_%C4%B0stanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_-_%C4%B0stanbul.jpg/500px-M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_-_%C4%B0stanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/147191592",
+     "author": "Kayra",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_2_-_%C4%B0stanbul.jpg/960px-M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_2_-_%C4%B0stanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_2_-_%C4%B0stanbul.jpg/500px-M10_Sabiha_G%C3%B6k%C3%A7en_istasyonu_2_-_%C4%B0stanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/147191590",
+     "author": "Kayra",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  "kanuni-koprusu": {
+   "qid": "Q1394625",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%2810%29.jpg/960px-B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%2810%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%2810%29.jpg/500px-B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%2810%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/78671686",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg/960px-B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg/500px-B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/78671678",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%285%29.jpg/960px-B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%285%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%285%29.jpg/500px-B%C3%BCy%C3%BCk%C3%A7ekmeceBridge_%285%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/78671681",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Kanuni_Sultan_S%C3%BCleyman_K%C3%B6pr%C3%BCs%C3%BC_%C3%9Cst%C3%BC.jpg/960px-Kanuni_Sultan_S%C3%BCleyman_K%C3%B6pr%C3%BCs%C3%BC_%C3%9Cst%C3%BC.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Kanuni_Sultan_S%C3%BCleyman_K%C3%B6pr%C3%BCs%C3%BC_%C3%9Cst%C3%BC.jpg/500px-Kanuni_Sultan_S%C3%BCleyman_K%C3%B6pr%C3%BCs%C3%BC_%C3%9Cst%C3%BC.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/108930788",
+     "author": "Muhsin Kadıoğlu",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "sokullu-buyukcekmece": {
+   "qid": "Q6049801",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Sokullu_Mehmet_Pa%C5%9Fa_Camii.JPG/960px-Sokullu_Mehmet_Pa%C5%9Fa_Camii.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Sokullu_Mehmet_Pa%C5%9Fa_Camii.JPG/500px-Sokullu_Mehmet_Pa%C5%9Fa_Camii.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2316115",
+     "author": "Maderibeyza",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Sokullu_Mehmet_Pa%C5%9Fa_Camii_%28B%C3%BCy%C3%BCk%C3%A7ekmece%29_2025-12-21_15.15.50_1793108802.jpg/960px-Sokullu_Mehmet_Pa%C5%9Fa_Camii_%28B%C3%BCy%C3%BCk%C3%A7ekmece%29_2025-12-21_15.15.50_1793108802.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Sokullu_Mehmet_Pa%C5%9Fa_Camii_%28B%C3%BCy%C3%BCk%C3%A7ekmece%29_2025-12-21_15.15.50_1793108802.jpg/500px-Sokullu_Mehmet_Pa%C5%9Fa_Camii_%28B%C3%BCy%C3%BCk%C3%A7ekmece%29_2025-12-21_15.15.50_1793108802.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202330469",
+     "author": "Ali Osman Dilekoğlu",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Sokullu_Mehmet_Pa%C5%9Fa_Camii_Mescidi.JPG/960px-Sokullu_Mehmet_Pa%C5%9Fa_Camii_Mescidi.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Sokullu_Mehmet_Pa%C5%9Fa_Camii_Mescidi.JPG/500px-Sokullu_Mehmet_Pa%C5%9Fa_Camii_Mescidi.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2316131",
+     "author": "Maderibeyza",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    }
+   ]
+  },
+  "buyukcekmece-kervansaray": {
+   "qid": "Q113570440",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray_-_Buyukcekmece_Caravanserai_-_panoramio.jpg/960px-B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray_-_Buyukcekmece_Caravanserai_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray_-_Buyukcekmece_Caravanserai_-_panoramio.jpg/500px-B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray_-_Buyukcekmece_Caravanserai_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/57360931",
+     "author": "buzkozan",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray%C4%B1_2025-12-21_15.17.56_1793108772.jpg/960px-B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray%C4%B1_2025-12-21_15.17.56_1793108772.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray%C4%B1_2025-12-21_15.17.56_1793108772.jpg/500px-B%C3%BCy%C3%BCk%C3%A7ekmece_Kervansaray%C4%B1_2025-12-21_15.17.56_1793108772.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202330451",
+     "author": "Ali Osman Dilekoğlu",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "sancaklar-camii": {
+   "qid": "Q21526905",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sancaklar_Mosque_and_its_minaret.jpg/960px-Sancaklar_Mosque_and_its_minaret.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sancaklar_Mosque_and_its_minaret.jpg/500px-Sancaklar_Mosque_and_its_minaret.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/133793401",
+     "author": "Bjelica",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Minaret_of_the_Sancaklar_Mosque_I.jpg/960px-Minaret_of_the_Sancaklar_Mosque_I.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Minaret_of_the_Sancaklar_Mosque_I.jpg/500px-Minaret_of_the_Sancaklar_Mosque_I.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/133793402",
+     "author": "Bjelica",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Minaret_of_the_Sancaklar_Mosque_II.jpg/960px-Minaret_of_the_Sancaklar_Mosque_II.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Minaret_of_the_Sancaklar_Mosque_II.jpg/500px-Minaret_of_the_Sancaklar_Mosque_II.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/133793400",
+     "author": "Bjelica",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Sancaklar_Camii_Minaresi.jpg/960px-Sancaklar_Camii_Minaresi.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Sancaklar_Camii_Minaresi.jpg/500px-Sancaklar_Camii_Minaresi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/133780885",
+     "author": "Bjelica",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kucukcekmece-koprusu": {
+   "qid": "Q60766863",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/75437316",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%282%29.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%282%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%282%29.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%282%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/75437317",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%284%29.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%284%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%284%29.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%284%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/75437318",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%286%29.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%286%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%286%29.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmeceBridge_%286%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/75437320",
+     "author": "CeeGee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "abdusselam-kulliyesi": {
+   "qid": "Q127418086",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_%C3%87elebi_Tomb_-_20241129172227.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_%C3%87elebi_Tomb_-_20241129172227.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_%C3%87elebi_Tomb_-_20241129172227.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_%C3%87elebi_Tomb_-_20241129172227.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/168578337",
+     "author": "Sadrettin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172303.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172303.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172303.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172303.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/168578394",
+     "author": "Sadrettin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172312.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172312.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172312.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172312.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/168578398",
+     "author": "Sadrettin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172326.jpg/960px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172326.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172326.jpg/500px-K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_-_Abd%C3%BCsselam_Social_Complex_Fountain_-_20241129172326.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/168578401",
+     "author": "Sadrettin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kucukcekmece-golu": {
+   "qid": "Q1797436",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_at_Golden_Hour.jpg/960px-Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_at_Golden_Hour.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_at_Golden_Hour.jpg/500px-Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_at_Golden_Hour.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/41416713",
+     "author": "sedatyetis",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_from_Shore.jpg/960px-Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_from_Shore.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_from_Shore.jpg/500px-Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_from_Shore.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/41427384",
+     "author": "Küçükçekmece",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_in_Winter.jpg/960px-Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_in_Winter.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_in_Winter.jpg/500px-Lake_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_in_Winter.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/41427465",
+     "author": "Küçükçekmece",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/IMG_6_Haziran_2020_%C4%B0stanbul_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_G%C3%BCn_Bat%C4%B1m%C4%B1.jpg/960px-IMG_6_Haziran_2020_%C4%B0stanbul_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_G%C3%BCn_Bat%C4%B1m%C4%B1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/IMG_6_Haziran_2020_%C4%B0stanbul_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_G%C3%BCn_Bat%C4%B1m%C4%B1.jpg/500px-IMG_6_Haziran_2020_%C4%B0stanbul_K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece_G%C3%BCn_Bat%C4%B1m%C4%B1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91029345",
+     "author": "Medeni Topaloğlu",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "yasam-vadisi": {
+   "qid": "Q12812584",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_26.jpg/960px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_26.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_26.jpg/500px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_26.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32512467",
+     "author": "buzkozan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_01.jpg/960px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_01.jpg/500px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32512434",
+     "author": "buzkozan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_05.jpg/960px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_05.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_05.jpg/500px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_05.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32512436",
+     "author": "buzkozan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_15.jpg/960px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_15.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_15.jpg/500px-Beylikduzu_Yesil_Vadi_Ya%C5%9Fam_Vadisi_Botanik_Sehir_Parki_Nisan_2014_-_15.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32512455",
+     "author": "buzkozan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   ]
+  },
+  "samlar-tabiat-parki": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/%C5%9Eamlar_Nature_park.jpg/960px-%C5%9Eamlar_Nature_park.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/%C5%9Eamlar_Nature_park.jpg/500px-%C5%9Eamlar_Nature_park.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91130257",
+     "author": "Azim 02",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/DSC_2947-02.jpg/960px-DSC_2947-02.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/DSC_2947-02.jpg/500px-DSC_2947-02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91436094",
+     "author": "Kurdînarius49",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "florya-ataturk-ormani": {
+   "qid": "Q131412096",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Florya_AKO6.jpg/960px-Florya_AKO6.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Florya_AKO6.jpg/500px-Florya_AKO6.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/163071870",
+     "author": "Dikkülah",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Florya_AKO7.jpg/960px-Florya_AKO7.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Florya_AKO7.jpg/500px-Florya_AKO7.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/163071867",
+     "author": "Dikkülah",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Florya_AKO8.jpg/960px-Florya_AKO8.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Florya_AKO8.jpg/500px-Florya_AKO8.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/163071869",
+     "author": "Dikkülah",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Florya_AKO10.jpg/960px-Florya_AKO10.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Florya_AKO10.jpg/500px-Florya_AKO10.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/163652116",
+     "author": "Karacehennem",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "istanbul-akvaryum": {
+   "qid": "Q2859182",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Istanbul_Aquarium_-_Modern_Architecture.jpg/960px-Istanbul_Aquarium_-_Modern_Architecture.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Istanbul_Aquarium_-_Modern_Architecture.jpg/500px-Istanbul_Aquarium_-_Modern_Architecture.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93316075",
+     "author": "Mostafameraji",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Istanbul_Aquarium_01.jpg/960px-Istanbul_Aquarium_01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Istanbul_Aquarium_01.jpg/500px-Istanbul_Aquarium_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93316066",
+     "author": "Mostafameraji",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Istanbul_Aquarium_-_Tourism_in_Turkey_-_%D8%A2%DA%A9%D9%88%D8%A7%D8%B1%DB%8C%D9%88%D9%85_%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%A8%D9%88%D9%84_01.jpg/960px-Istanbul_Aquarium_-_Tourism_in_Turkey_-_%D8%A2%DA%A9%D9%88%D8%A7%D8%B1%DB%8C%D9%88%D9%85_%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%A8%D9%88%D9%84_01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Istanbul_Aquarium_-_Tourism_in_Turkey_-_%D8%A2%DA%A9%D9%88%D8%A7%D8%B1%DB%8C%D9%88%D9%85_%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%A8%D9%88%D9%84_01.jpg/500px-Istanbul_Aquarium_-_Tourism_in_Turkey_-_%D8%A2%DA%A9%D9%88%D8%A7%D8%B1%DB%8C%D9%88%D9%85_%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%A8%D9%88%D9%84_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/81183177",
+     "author": "Mostafameraji",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Fish-Istanbul_Aquarium.jpg/960px-Fish-Istanbul_Aquarium.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Fish-Istanbul_Aquarium.jpg/500px-Fish-Istanbul_Aquarium.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/64668991",
+     "author": "باسم",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "istanbul-robot-muzesi": {
+   "qid": "Q123652871",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Robotmuseum.jpg/960px-Robotmuseum.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Robotmuseum.jpg/500px-Robotmuseum.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/143015417",
+     "author": "Cemalika",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Istanbul-robot-muzesi-birinci-kat-genis-aci.JPG/960px-Istanbul-robot-muzesi-birinci-kat-genis-aci.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Istanbul-robot-muzesi-birinci-kat-genis-aci.JPG/500px-Istanbul-robot-muzesi-birinci-kat-genis-aci.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/156209045",
+     "author": "İstanbul Robot Müzesi",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%C4%B0stanbul_Robot_M%C3%BCzesi.jpg/960px-%C4%B0stanbul_Robot_M%C3%BCzesi.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%C4%B0stanbul_Robot_M%C3%BCzesi.jpg/500px-%C4%B0stanbul_Robot_M%C3%BCzesi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/137238787",
+     "author": "İstanbul Robot Müzesi",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "aydos-kalesi": {
+   "qid": "Q1014724",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Aydos_Kalesi.jpg/960px-Aydos_Kalesi.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Aydos_Kalesi.jpg/500px-Aydos_Kalesi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/165057935",
+     "author": "BerkayRower",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aydos_Kalesi1.jpg/960px-Aydos_Kalesi1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aydos_Kalesi1.jpg/500px-Aydos_Kalesi1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/165057938",
+     "author": "BerkayRower",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Aydos_Kalesi04.jpg/960px-Aydos_Kalesi04.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Aydos_Kalesi04.jpg/500px-Aydos_Kalesi04.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/165057945",
+     "author": "BerkayRower",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Aydos_Kalesi12.jpg/960px-Aydos_Kalesi12.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Aydos_Kalesi12.jpg/500px-Aydos_Kalesi12.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/165057960",
+     "author": "BerkayRower",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   ]
+  },
+  "kayisdagi": {
+   "qid": "Q6056994",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Kay%C4%B1%C5%9F_Da%C4%9F%C4%B1.jpg/960px-Kay%C4%B1%C5%9F_Da%C4%9F%C4%B1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Kay%C4%B1%C5%9F_Da%C4%9F%C4%B1.jpg/500px-Kay%C4%B1%C5%9F_Da%C4%9F%C4%B1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176817800",
+     "author": "Artemco",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Kayisdagi.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Kayisdagi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/95228091",
+     "author": "Mirada",
+     "license": "CC BY-SA 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28437%29.jpg/960px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28437%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28437%29.jpg/500px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28437%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/59073209",
+     "author": "Mikhail Malykh",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28465%29.jpg/960px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28465%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28465%29.jpg/500px-Istanbul%2C_%C4%B0stanbul%2C_Turkey_-_panoramio_%28465%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/59073548",
+     "author": "Mikhail Malykh",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+   ]
+  },
+  "mimar-sinan-atasehir": {
+   "qid": "Q108000657",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mimar_Sinan_Camii.jpg/960px-Mimar_Sinan_Camii.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mimar_Sinan_Camii.jpg/500px-Mimar_Sinan_Camii.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/108265885",
+     "author": "Detta Priyandika",
+     "license": "Public domain",
+     "licenseUrl": ""
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mimar_Sinan_Camii_avlusu.jpg/960px-Mimar_Sinan_Camii_avlusu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mimar_Sinan_Camii_avlusu.jpg/500px-Mimar_Sinan_Camii_avlusu.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176804554",
+     "author": "Artemco",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Mimar_Sinan_Camii_i%C3%A7inde.jpg/960px-Mimar_Sinan_Camii_i%C3%A7inde.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Mimar_Sinan_Camii_i%C3%A7inde.jpg/500px-Mimar_Sinan_Camii_i%C3%A7inde.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176804563",
+     "author": "Artemco",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Mimar_Sinan_Camii_yukar%C4%B1dan.jpg/960px-Mimar_Sinan_Camii_yukar%C4%B1dan.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Mimar_Sinan_Camii_yukar%C4%B1dan.jpg/500px-Mimar_Sinan_Camii_yukar%C4%B1dan.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176804553",
+     "author": "Artemco",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kartal-masal-muzesi": {
+   "qid": "Q85971952",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/20250306_Kartal_Masal_M%C3%BCzesi_01.jpg/960px-20250306_Kartal_Masal_M%C3%BCzesi_01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/20250306_Kartal_Masal_M%C3%BCzesi_01.jpg/500px-20250306_Kartal_Masal_M%C3%BCzesi_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/161289327",
+     "author": "Basak",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/20250306_Kartal_Masal_M%C3%BCzesi_02.jpg/960px-20250306_Kartal_Masal_M%C3%BCzesi_02.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/20250306_Kartal_Masal_M%C3%BCzesi_02.jpg/500px-20250306_Kartal_Masal_M%C3%BCzesi_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/161289325",
+     "author": "Basak",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/20250306_Kartal_Masal_M%C3%BCzesi_-_Hansel_ve_Gretel.jpg/960px-20250306_Kartal_Masal_M%C3%BCzesi_-_Hansel_ve_Gretel.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/20250306_Kartal_Masal_M%C3%BCzesi_-_Hansel_ve_Gretel.jpg/500px-20250306_Kartal_Masal_M%C3%BCzesi_-_Hansel_ve_Gretel.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/161298934",
+     "author": "Basak",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/20250306_Kartal_Masal_M%C3%BCzesi_03_Dede_Korkut.jpg/960px-20250306_Kartal_Masal_M%C3%BCzesi_03_Dede_Korkut.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/20250306_Kartal_Masal_M%C3%BCzesi_03_Dede_Korkut.jpg/500px-20250306_Kartal_Masal_M%C3%BCzesi_03_Dede_Korkut.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/161289339",
+     "author": "Basak",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   ]
+  },
+  "polonezkoy-kilisesi": {
+   "qid": "Q6019583",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%C4%B0stanbul_6257.jpg/960px-%C4%B0stanbul_6257.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%C4%B0stanbul_6257.jpg/500px-%C4%B0stanbul_6257.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6980107",
+     "author": "User:Darwinek",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/%C4%B0stanbul_6260.jpg/960px-%C4%B0stanbul_6260.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/%C4%B0stanbul_6260.jpg/500px-%C4%B0stanbul_6260.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6980157",
+     "author": "User:Darwinek",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Wikiwyprawa_2015_Polonezkoy_29.jpg/960px-Wikiwyprawa_2015_Polonezkoy_29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Wikiwyprawa_2015_Polonezkoy_29.jpg/500px-Wikiwyprawa_2015_Polonezkoy_29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/44532926",
+     "author": "slawkuwal",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Wnetrze_ko%C5%9Bcio%C5%82a_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_w_Polonezkoy_%28Adampol%29.jpg/960px-Wnetrze_ko%C5%9Bcio%C5%82a_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_w_Polonezkoy_%28Adampol%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Wnetrze_ko%C5%9Bcio%C5%82a_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_w_Polonezkoy_%28Adampol%29.jpg/500px-Wnetrze_ko%C5%9Bcio%C5%82a_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_w_Polonezkoy_%28Adampol%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121434624",
+     "author": "gov.pl",
+     "license": "CC BY 3.0 pl",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"
+    }
+   ]
+  },
+  "yakacik-cesmeleri": {
+   "qid": "Q6091221",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Esma_Sultan_emesi_1761584116.jpg/960px-Esma_Sultan_emesi_1761584116.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Esma_Sultan_emesi_1761584116.jpg/500px-Esma_Sultan_emesi_1761584116.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177459025",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Soguk_%C3%87e%C5%9Fme.jpg/960px-Soguk_%C3%87e%C5%9Fme.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Soguk_%C3%87e%C5%9Fme.jpg/500px-Soguk_%C3%87e%C5%9Fme.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177459633",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ac_eme_Yakack_1761583838.jpg/960px-Ac_eme_Yakack_1761583838.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ac_eme_Yakack_1761583838.jpg/500px-Ac_eme_Yakack_1761583838.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177458828",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Mustafa_Halveti_Trbesi_1761584295.jpg/960px-Mustafa_Halveti_Trbesi_1761584295.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Mustafa_Halveti_Trbesi_1761584295.jpg/500px-Mustafa_Halveti_Trbesi_1761584295.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177459121",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "dragos": {
+   "qid": "Q97725306",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Dragos_Sahil_%C4%B0stanbul.jpg/960px-Dragos_Sahil_%C4%B0stanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Dragos_Sahil_%C4%B0stanbul.jpg/500px-Dragos_Sahil_%C4%B0stanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/119553907",
+     "author": "Ali Osman Çallı",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Dragos_2025-10-24_1761318997.jpg/960px-Dragos_2025-10-24_1761318997.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Dragos_2025-10-24_1761318997.jpg/500px-Dragos_2025-10-24_1761318997.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177307047",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "bakireler-aniti": {
+   "qid": "Q5996935",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Bakireler_An%C4%B1t%C4%B1.jpg/960px-Bakireler_An%C4%B1t%C4%B1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Bakireler_An%C4%B1t%C4%B1.jpg/500px-Bakireler_An%C4%B1t%C4%B1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176177480",
+     "author": "Aykabo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/The_Virgins_Monument_01.jpg/960px-The_Virgins_Monument_01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/The_Virgins_Monument_01.jpg/500px-The_Virgins_Monument_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/178259804",
+     "author": "Adem",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Bakireler_An%C4%B1t%C4%B1_Meydan%C4%B1.jpg/960px-Bakireler_An%C4%B1t%C4%B1_Meydan%C4%B1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Bakireler_An%C4%B1t%C4%B1_Meydan%C4%B1.jpg/500px-Bakireler_An%C4%B1t%C4%B1_Meydan%C4%B1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/176177481",
+     "author": "Aykabo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Maltepe_Sahil_Park%C4%B1_Maltepe_%C4%B0stanbul.jpg/960px-Maltepe_Sahil_Park%C4%B1_Maltepe_%C4%B0stanbul.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Maltepe_Sahil_Park%C4%B1_Maltepe_%C4%B0stanbul.jpg/500px-Maltepe_Sahil_Park%C4%B1_Maltepe_%C4%B0stanbul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/149094398",
+     "author": "Makalesta2",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "pendik-marina": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Marina_Pendik.jpg/960px-Marina_Pendik.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Marina_Pendik.jpg/500px-Marina_Pendik.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/19887661",
+     "author": "aachim3 ( https://www.panoramio.com/user/2349392?with_photo_id=31123125 )",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pendik_Marina_-_panoramio.jpg/960px-Pendik_Marina_-_panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pendik_Marina_-_panoramio.jpg/500px-Pendik_Marina_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/52809960",
+     "author": "aachim3",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0155.jpg/960px-Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0155.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0155.jpg/500px-Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0155.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/154181808",
+     "author": "Anil Öztas",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0154.jpg/960px-Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0154.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0154.jpg/500px-Istanbul_%28TR%29%2C_Pendik_Marina_--_2024_--_0154.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/154181812",
+     "author": "Anil Öztas",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+   ]
+  },
+  "sarigazi-turbesi": {
+   "qid": "Q131391479",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Sargazi_Trbesi_1761587059.jpg/960px-Sargazi_Trbesi_1761587059.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Sargazi_Trbesi_1761587059.jpg/500px-Sargazi_Trbesi_1761587059.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177461071",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Atik_Valide_Sultan_emesi_1761586917.jpg/960px-Atik_Valide_Sultan_emesi_1761586917.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Atik_Valide_Sultan_emesi_1761586917.jpg/500px-Atik_Valide_Sultan_emesi_1761586917.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177460914",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Evknihal_Usta_emesi_1761587333.jpg/960px-Evknihal_Usta_emesi_1761587333.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Evknihal_Usta_emesi_1761587333.jpg/500px-Evknihal_Usta_emesi_1761587333.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177461206",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Sargazi_Trbesi_Su_Kuyusu_1761587461.jpg/960px-Sargazi_Trbesi_Su_Kuyusu_1761587461.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Sargazi_Trbesi_Su_Kuyusu_1761587461.jpg/500px-Sargazi_Trbesi_Su_Kuyusu_1761587461.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177461290",
+     "author": "Mkurtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kartal-parki": {
+   "qid": "Q55887023",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Kartal_sahil.jpg/960px-Kartal_sahil.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Kartal_sahil.jpg/500px-Kartal_sahil.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/95228124",
+     "author": "Mirada",
+     "license": "CC BY-SA 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
     }
    ]
   }

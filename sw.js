@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v36';
+const CACHE = 'rota-v37';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -26,6 +26,12 @@ const SHELL = [
   'data/rail.json',
   'data/rail-access.json',
   'data/airports.json',
+  'data/cat-game.json',
+  'sounds/meow_hungry.mp3',
+  'sounds/meow_happy.mp3',
+  'sounds/purr.mp3',
+  'sounds/meow_sad.mp3',
+  'sounds/eat.mp3',
   'data/elev.bin',
   'data/safety.json',
   'data/info.json',
@@ -85,6 +91,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/voice/') || url.hostname === 'cdn.jsdelivr.net') return;
   // Place photos come straight from Wikimedia Commons, online only; they are not stored on the phone.
   if (url.hostname.endsWith('.wikimedia.org')) return;
+  // Wikipedia answers (photo and text of the map's sights) differ only by their query: never from the saved copies.
+  if (url.hostname.endsWith('.wikipedia.org')) return;
 
   // The page, the app code and the city data: always from the network when online, so the
   // page and app.js can never come from two different versions. The saved copy is the offline fallback.

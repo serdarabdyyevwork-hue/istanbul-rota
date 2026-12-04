@@ -2664,6 +2664,450 @@
       },
       "fees": [],
       "visitMin": 120
+    },
+    {
+      "id": "kanuni-koprusu",
+      "cat": "tarihi",
+      "district": "Büyükçekmece",
+      "lat": 41.0218,
+      "lng": 28.5706,
+      "name": {
+        "tr": "Kanuni Sultan Süleyman Köprüsü (Büyükçekmece Köprüsü)",
+        "en": "Kanuni Sultan Süleyman Bridge (Büyükçekmece Bridge)"
+      },
+      "note": {
+        "tr": "Mimar Sinan'ın 1567'de bitirdiği 636 m uzunluğundaki taş köprü, Büyükçekmece Gölü ile Marmara Denizi arasında. Sokullu Mehmet Paşa Camii ve kervansaray hemen doğu ucunda.",
+        "en": "Mimar Sinan's 636 m stone bridge, finished in 1567, between Lake Büyükçekmece and the Sea of Marmara. The Sokullu Mehmet Paşa Mosque and the caravanserai are right at its east end."
+      },
+      "fees": [
+        {
+          "tr": "Ücretsiz",
+          "en": "Free",
+          "verified": true
+        }
+      ],
+      "visitMin": 45
+    },
+    {
+      "id": "sokullu-buyukcekmece",
+      "cat": "cami",
+      "district": "Büyükçekmece",
+      "lat": 41.0221,
+      "lng": 28.5762,
+      "name": {
+        "tr": "Sokullu Mehmet Paşa Camii (Büyükçekmece)",
+        "en": "Sokullu Mehmet Paşa Mosque (Büyükçekmece)"
+      },
+      "note": {
+        "tr": "Mimar Sinan'ın Sadrazam Sokullu Mehmet Paşa için yaptığı küçük cami (1567), köprünün doğu ucunda. Giriş ücreti doğrulanmadı; namaz vakitlerinde ziyaretten kaçının.",
+        "en": "Small mosque by Mimar Sinan for Grand Vizier Sokullu Mehmet Paşa (1567), at the east end of the bridge. Entry fee not verified; avoid prayer times."
+      },
+      "fees": [],
+      "visitMin": 20
+    },
+    {
+      "id": "buyukcekmece-kervansaray",
+      "cat": "tarihi",
+      "district": "Büyükçekmece",
+      "lat": 41.022,
+      "lng": 28.5757,
+      "name": {
+        "tr": "Büyükçekmece Kervansarayı (Kurşunlu Han)",
+        "en": "Büyükçekmece Caravanserai (Kurşunlu Han)"
+      },
+      "note": {
+        "tr": "Köprü ve camiyle aynı Osmanlı menzil külliyesinin parçası olan kervansaray, Kültür Park alanında. İç mekânın ziyaret saatleri ve ücreti doğrulanmadı.",
+        "en": "Caravanserai belonging to the same Ottoman way-station complex as the bridge and mosque, inside the Kültür Park area. Interior opening hours and fees not verified."
+      },
+      "fees": [],
+      "visitMin": 20
+    },
+    {
+      "id": "sancaklar-camii",
+      "cat": "cami",
+      "district": "Büyükçekmece",
+      "lat": 41.089,
+      "lng": 28.6016,
+      "name": {
+        "tr": "Sancaklar Camii",
+        "en": "Sancaklar Mosque"
+      },
+      "note": {
+        "tr": "Emre Arolat'ın tasarladığı, yamaca gömülü kubbesiz modern cami (2012); 2018'de RIBA uluslararası mükemmellik ödülü aldı. Bir site yerleşiminin içinde, göle bakan yamaçta. Ücret doğrulanmadı.",
+        "en": "Domeless modern mosque set into a hillside, designed by Emre Arolat (2012); RIBA International Excellence Award 2018. It lies inside a gated neighbourhood on the slope above the lake. Fees not verified."
+      },
+      "fees": [],
+      "visitMin": 40
+    },
+    {
+      "id": "kucukcekmece-koprusu",
+      "cat": "tarihi",
+      "district": "Küçükçekmece",
+      "lat": 40.9892,
+      "lng": 28.7701,
+      "name": {
+        "tr": "Küçükçekmece Köprüsü",
+        "en": "Küçükçekmece Bridge"
+      },
+      "note": {
+        "tr": "Mimar Sinan'ın 1560'ta tamamladığı 13 kemerli taş köprü; bugün yaya köprüsü ve ortasındaki adacık park olarak kullanılıyor. Abdüsselam külliyesi birkaç yüz metre ötede.",
+        "en": "Thirteen-arch stone bridge completed by Mimar Sinan in 1560; today it is a footbridge and the islet in the middle is a park. The Abdüsselam complex is a few hundred metres away."
+      },
+      "fees": [],
+      "visitMin": 30
+    },
+    {
+      "id": "abdusselam-kulliyesi",
+      "cat": "cami",
+      "district": "Küçükçekmece",
+      "lat": 40.9919,
+      "lng": 28.7725,
+      "name": {
+        "tr": "Seyyid Abdüsselam Çelebi Külliyesi",
+        "en": "Seyyid Abdüsselam Çelebi Complex"
+      },
+      "note": {
+        "tr": "16. yüzyılda Mimar Sinan'ın yaptığı külliyeden cami, türbe ve çeşmeler Küçükçekmece meydanında duruyor. Ücret ve ziyaret saati doğrulanmadı.",
+        "en": "The mosque, tomb and fountains of a 16th-century complex by Mimar Sinan stand at Küçükçekmece square. Fees and hours not verified."
+      },
+      "fees": [],
+      "visitMin": 20
+    },
+    {
+      "id": "kucukcekmece-golu",
+      "cat": "doga",
+      "district": "Küçükçekmece",
+      "lat": 40.9996,
+      "lng": 28.7658,
+      "name": {
+        "tr": "Küçükçekmece Gölü ve Göl Parkı",
+        "en": "Lake Küçükçekmece and Lake Park"
+      },
+      "note": {
+        "tr": "Denize dar bir boğazla bağlı lagün gölü; doğu kıyısındaki parklarda yürüyüş ve koşu yolu var. Yüzme alanı olup olmadığı doğrulanmadı.",
+        "en": "Lagoon lake linked to the sea by a narrow channel; the parks on its east shore have walking and running paths. Whether swimming is allowed was not verified."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "yasam-vadisi",
+      "cat": "doga",
+      "district": "Beylikdüzü",
+      "lat": 40.9946,
+      "lng": 28.6427,
+      "name": {
+        "tr": "Beylikdüzü Yaşam Vadisi",
+        "en": "Beylikdüzü Life Valley"
+      },
+      "note": {
+        "tr": "İBB'nin işlettiği, 2017'de açılan altı etaplı uzun vadi parkı; gölet, Japon bahçesi (Ertuğrul Fırkateyni anı parkı) ve Kıbrıs Anıtı içinde. Ücret bilgisi doğrulanmadı.",
+        "en": "Six-section valley park run by the Istanbul municipality, opened in 2017, with a pond, a Japanese garden (Ertuğrul frigate memorial park) and the Cyprus Monument. Fee information not verified."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "basaksehir-millet-bahcesi",
+      "cat": "doga",
+      "district": "Başakşehir",
+      "lat": 41.1195,
+      "lng": 28.7773,
+      "name": {
+        "tr": "Başakşehir Millet Bahçesi",
+        "en": "Başakşehir Nation's Garden"
+      },
+      "note": {
+        "tr": "17 Kasım 2018'de açılan, yaklaşık 28 hektarlık park; ortasında biyolojik gölet var. Ücret ve saat bilgisi doğrulanmadı.",
+        "en": "Park of about 28 hectares opened on 17 November 2018, with a biological pond in the middle. Fees and hours not verified."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "samlar-tabiat-parki",
+      "cat": "doga",
+      "district": "Başakşehir",
+      "lat": 41.1432,
+      "lng": 28.7496,
+      "name": {
+        "tr": "Şamlar Tabiat Parkı",
+        "en": "Şamlar Nature Park"
+      },
+      "note": {
+        "tr": "Sazlıdere Barajı yakınında ormanlık tabiat parkı; piknik için gidilir. Tabiat parkları genelde ücretli; güncel ücret Doğa Koruma ve Milli Parklar tarifesinden doğrulanmalı (burada doğrulanmadı).",
+        "en": "Wooded nature park near the Sazlıdere reservoir, used for picnics. Nature parks usually charge entry; the current fee was not verified (see the national parks tariff)."
+      },
+      "fees": [],
+      "visitMin": 120
+    },
+    {
+      "id": "florya-ataturk-ormani",
+      "cat": "doga",
+      "district": "Bakırköy",
+      "lat": 40.9775,
+      "lng": 28.7875,
+      "name": {
+        "tr": "Florya Atatürk Kent Ormanı",
+        "en": "Florya Atatürk Urban Forest"
+      },
+      "note": {
+        "tr": "İBB'nin yönettiği yaklaşık 67 hektarlık kent ormanı, Florya Marmaray istasyonunun yanında. Ücret ve saat bilgisi doğrulanmadı.",
+        "en": "Urban forest of about 67 hectares managed by the Istanbul municipality, next to Florya Marmaray station. Fees and hours not verified."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "istanbul-akvaryum",
+      "cat": "aktivite",
+      "district": "Bakırköy",
+      "lat": 40.9642,
+      "lng": 28.8,
+      "name": {
+        "tr": "İstanbul Akvaryum",
+        "en": "Istanbul Aquarium"
+      },
+      "note": {
+        "tr": "Aqua Florya kompleksindeki büyük akvaryum; hafta içi 10:00–19:00, hafta sonu 10:00–20:00 açık. 0–24 ay bebekler ücretsiz; online bilet bir ay geçerli.",
+        "en": "Large aquarium in the Aqua Florya complex; open weekdays 10:00–19:00, weekends 10:00–20:00. Babies 0–24 months free; online tickets are valid for one month."
+      },
+      "fees": [
+        {
+          "tr": "Yetişkin: 1.000 ₺",
+          "en": "Adult: ₺1,000",
+          "verified": true,
+          "checked": "2026-12-03"
+        },
+        {
+          "tr": "2–18 yaş, öğrenci, öğretmen, engelli, 65+, gazi: 900 ₺ (kimlikle)",
+          "en": "Ages 2–18, students, teachers, disabled, 65+, veterans: ₺900 (with ID)",
+          "verified": true,
+          "checked": "2026-12-03"
+        }
+      ],
+      "visitMin": 120
+    },
+    {
+      "id": "istanbul-robot-muzesi",
+      "cat": "muze",
+      "district": "Avcılar",
+      "lat": 40.9825,
+      "lng": 28.7285,
+      "name": {
+        "tr": "İstanbul Robot Müzesi",
+        "en": "Istanbul Robot Museum"
+      },
+      "note": {
+        "tr": "Avcılar'da AKINSOFT Plaza içindeki insansı robot müzesi; Şükrübey metrobüs durağına yürüme mesafesinde. Saat ve bilet fiyatı resmî kaynaktan doğrulanamadı.",
+        "en": "Humanoid-robot museum in AKINSOFT Plaza, Avcılar, a short walk from Şükrübey metrobus stop. Hours and ticket price could not be verified from an official source."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "aydos-kalesi",
+      "cat": "tarihi",
+      "district": "Sultanbeyli",
+      "lat": 40.9501,
+      "lng": 29.2586,
+      "name": {
+        "tr": "Aydos Kalesi",
+        "en": "Aydos Castle"
+      },
+      "note": {
+        "tr": "Aydos Tepesi'nin uzantısındaki Bizans dönemi kale kalıntıları; birinci derece arkeolojik sit alanı. Uygulamadaki Aydos Ormanı noktasından yaklaşık 2 km kuzeydedir; ziyaret saatleri ve giriş düzeni doğrulanamadı.",
+        "en": "Byzantine-era castle ruins on a spur of Aydos Hill, a first-degree archaeological site. About 2 km north of the app's Aydos Forest point; visiting hours and access rules could not be verified."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "kayisdagi",
+      "cat": "doga",
+      "district": "Maltepe",
+      "lat": 40.9711,
+      "lng": 29.1642,
+      "name": {
+        "tr": "Kayış Dağı",
+        "en": "Kayış Dağı (Mount Auxentius)"
+      },
+      "note": {
+        "tr": "438 m ile İstanbul'un üçüncü en yüksek noktası; Bizans döneminde keşişlerin yaşadığı Auxentius Dağı. Ücret ve erişim bilgisi doğrulanamadı.",
+        "en": "At 438 m, Istanbul's third-highest point; the Byzantine-era Mount Auxentius, once home to monks. Fees and access details could not be verified."
+      },
+      "fees": [],
+      "visitMin": 90
+    },
+    {
+      "id": "mimar-sinan-atasehir",
+      "cat": "cami",
+      "district": "Ataşehir",
+      "lat": 40.9959,
+      "lng": 29.1123,
+      "name": {
+        "tr": "Mimar Sinan Camii (Ataşehir)",
+        "en": "Mimar Sinan Mosque (Ataşehir)"
+      },
+      "note": {
+        "tr": "2012'de açılan, Hilmi Şenalp tasarımı büyük cami; kubbe 42 m, minareler 72 m. Namaz vakitlerinde ziyaretten kaçının; ücret bilgisi resmi kaynakta doğrulanamadı.",
+        "en": "Large mosque opened in 2012, designed by Hilmi Şenalp; 42 m dome, 72 m minarets. Avoid prayer times; no official source on fees was found."
+      },
+      "fees": [],
+      "visitMin": 30
+    },
+    {
+      "id": "kartal-masal-muzesi",
+      "cat": "muze",
+      "district": "Kartal",
+      "lat": 40.9167,
+      "lng": 29.2203,
+      "name": {
+        "tr": "Kartal Belediyesi Masal Müzesi",
+        "en": "Kartal Fairy-Tale Museum"
+      },
+      "note": {
+        "tr": "Yakacık'ta, 2017'de açılan masal kitapları ve oyuncak müzesi; bahçede masal kahramanı heykelleri var. Belediye sayfasına göre hafta içi 08.30–17.00, hafta sonu 09.00–17.00 açık, pazartesi ve resmi tatillerde kapalı; ücret resmi sayfada yazmıyor.",
+        "en": "Museum of fairy-tale books and toys in Yakacık, opened 2017; the garden has statues of tale characters. Per the municipality page: weekdays 08:30–17:00, weekends 09:00–17:00, closed Mondays and public holidays; the official page does not state a fee."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "polonezkoy-kilisesi",
+      "cat": "tarihi",
+      "district": "Beykoz",
+      "lat": 41.1099,
+      "lng": 29.2074,
+      "name": {
+        "tr": "Polonezköy Czestochova Meryem Ana Kilisesi",
+        "en": "Church of Our Lady of Częstochowa, Polonezköy"
+      },
+      "note": {
+        "tr": "Polonezköy köy merkezindeki kilise 1914'te, 1894 depreminde yıkılan eski kilisenin yerine yapıldı. Yakınındaki Zofia Rizi Anı Evi de köyün tarihini anlatır; iki yerin saatleri doğrulanamadı.",
+        "en": "Church in Polonezköy village centre, built in 1914 to replace one destroyed in the 1894 earthquake. The nearby Zofia Rizi Memorial House covers village history; hours for both could not be verified."
+      },
+      "fees": [],
+      "visitMin": 30
+    },
+    {
+      "id": "yakacik-cesmeleri",
+      "cat": "tarihi",
+      "district": "Kartal",
+      "lat": 40.9185,
+      "lng": 29.2258,
+      "name": {
+        "tr": "Yakacık çarşısı ve tarihi çeşmeleri",
+        "en": "Yakacık village centre and historic fountains"
+      },
+      "note": {
+        "tr": "Menba sularıyla bilinen Yakacık'ın merkezinde Esma Sultan, Soğuk Çeşme, Acı Çeşme gibi Osmanlı çeşmeleri ve Mustafa Halveti Türbesi birkaç yüz metre içinde. Masal Müzesi ile birlikte yürüyerek gezilebilir.",
+        "en": "Yakacık, known for its spring water, has Ottoman fountains (Esma Sultan, Soğuk Çeşme, Acı Çeşme) and the Tomb of Mustafa Halveti within a few hundred metres. Easy to combine on foot with the Fairy-Tale Museum."
+      },
+      "fees": [],
+      "visitMin": 45
+    },
+    {
+      "id": "dragos",
+      "cat": "sakin",
+      "district": "Maltepe",
+      "lat": 40.9041,
+      "lng": 29.1411,
+      "name": {
+        "tr": "Dragos sahili",
+        "en": "Dragos coast"
+      },
+      "note": {
+        "tr": "Maltepe–Kartal arasında, Adalar ve Marmara manzaralı sahil semti; \"İstanbul'un balkonu\" diye anılır. Yakındaki Geç Roma–Erken Bizans kilise ve hamam kazı alanının ziyarete açık olup olmadığı doğrulanamadı.",
+        "en": "Coastal area between Maltepe and Kartal with views of the Princes' Islands; nicknamed \"Istanbul's balcony\". Whether the nearby Late Roman/Early Byzantine church and bath excavation can be visited could not be verified."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "bakireler-aniti",
+      "cat": "tarihi",
+      "district": "Maltepe",
+      "lat": 40.9263,
+      "lng": 29.1236,
+      "name": {
+        "tr": "Bakireler Anıtı ve Maltepe sahil parkı",
+        "en": "Virgins Monument and Maltepe seaside park"
+      },
+      "note": {
+        "tr": "Süreyya Plajı için 1939–1946'da yapılan altı sütunlu kubbeli anıt; deniz doldurulunca karada kaldı ve 2023'te İBB tarafından yeni yerine taşındı. Çevresi Maltepe sahil dolgu parkı ve yürüyüş yolu.",
+        "en": "Six-column domed monument built 1939–1946 for Süreyya Beach; land reclamation left it ashore and the city moved it to a new spot in 2023. Surrounded by Maltepe's reclaimed seaside park and promenade."
+      },
+      "fees": [],
+      "visitMin": 45
+    },
+    {
+      "id": "kucukyali-arkeopark",
+      "cat": "tarihi",
+      "district": "Maltepe",
+      "lat": 40.9436,
+      "lng": 29.1155,
+      "name": {
+        "tr": "Küçükyalı ArkeoPark (Satyros Manastırı)",
+        "en": "Küçükyalı ArkeoPark (Satyros Monastery)"
+      },
+      "note": {
+        "tr": "9. yüzyıl Bizans yapısının kalıntıları; eskiden Bryas Sarayı sanılan, bugün çoğunlukla Satyros Manastırı kabul edilen alan. Kazıyı Koç Üniversitesi yürütüyor; ziyaret günleri kaynaklarda çelişkili, gitmeden kyap.ku.edu.tr'den kontrol edin.",
+        "en": "Ruins of a 9th-century Byzantine complex, once thought to be the Bryas Palace and now mostly identified as the Satyros Monastery. Excavated by Koç University; sources disagree on visiting days, so check kyap.ku.edu.tr first."
+      },
+      "fees": [],
+      "visitMin": 45
+    },
+    {
+      "id": "pendik-marina",
+      "cat": "semt",
+      "district": "Pendik",
+      "lat": 40.8717,
+      "lng": 29.234,
+      "name": {
+        "tr": "Pendik Marina ve sahili",
+        "en": "Pendik Marina and seafront"
+      },
+      "note": {
+        "tr": "Pendik iskelesi ve balıkçı barınağının yanındaki yat limanı; sahil yürüyüş yolu boyunca balık restoranları var. Marmaray Pendik istasyonu yakın.",
+        "en": "Yacht marina beside Pendik pier and fishing harbour, with fish restaurants along the seaside path. Close to Pendik Marmaray station."
+      },
+      "fees": [],
+      "visitMin": 60
+    },
+    {
+      "id": "sarigazi-turbesi",
+      "cat": "tarihi",
+      "district": "Sancaktepe",
+      "lat": 41.0061,
+      "lng": 29.2111,
+      "name": {
+        "tr": "Sarıgazi Türbesi ve çeşmeleri",
+        "en": "Sarıgazi Tomb and fountains"
+      },
+      "note": {
+        "tr": "Sarıgazi semtindeki türbe; hemen yanında Atik Valide Sultan ve Şevknihal Usta çeşmeleri ile eski bir su kuyusu var. Kısa bir durak; tarihçesi güvenilir kaynakta doğrulanamadı.",
+        "en": "Tomb in the Sarıgazi quarter, with the Atik Valide Sultan and Şevknihal Usta fountains and an old well next to it. A short stop; its history could not be verified in a reliable source."
+      },
+      "fees": [],
+      "visitMin": 20
+    },
+    {
+      "id": "kartal-parki",
+      "cat": "doga",
+      "district": "Kartal",
+      "lat": 40.8861,
+      "lng": 29.1819,
+      "name": {
+        "tr": "Kartal Parkı (sis parkı)",
+        "en": "Kartal Park (mist park)"
+      },
+      "note": {
+        "tr": "Kartal sahilinde İBB'ye ait park; 2018'den beri havuzların çevresinde ışık ve müzikli sis püskürtülen bir bölümü var, sıcak yaz günlerinde özellikle çocuklu ailelerle kalabalık olur.",
+        "en": "City-owned park on the Kartal seafront; since 2018 part of it has mist sprays with lights and music around the pools, popular with families on hot summer days."
+      },
+      "fees": [],
+      "visitMin": 40
     }
   ],
   "routes": [

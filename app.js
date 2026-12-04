@@ -374,6 +374,22 @@ var UI = {
   aiByMetro: { tr: 'Metro ile git', en: 'Go by metro' },
   aiStations: { tr: 'Tüm duraklar', en: 'All stations' },
   aiInside: { tr: 'İstasyon terminale kapalı geçitle bağlı: tabelaları izle.', en: 'The station is joined to the terminal by an indoor passage: follow the signs.' },
+  gmBasket: { tr: 'Mama sepeti', en: 'Food basket' },
+  gmCoins: { tr: '{n} jeton', en: '{n} jetons' },
+  gmTest: { tr: '+10 / +100: şimdilik ücretsiz deneme jetonu, gerçek ödeme yok.', en: '+10 / +100: free test jetons for now, no real payment.' },
+  gmPhoto: { tr: 'Fotoğraf çek', en: 'Take a photo' },
+  gmSaved: { tr: 'Fotoğraf ve puan yalnızca bu telefonda saklandı (Anılarım).', en: 'Photo and stars are kept only on this phone (Memories).' },
+  stopLines: { tr: 'Buradan geçen hatlar', en: 'Lines stopping here' },
+  stRail: { tr: 'Raylı sistem istasyonu', en: 'Rail station' },
+  poiNoInfo: { tr: 'Bu yer için kısa bilgi bulunamadı.', en: 'No short information found for this place.' },
+  kAttraction: { tr: 'Görülecek yer', en: 'Sight' },
+  kMuseum: { tr: 'Müze', en: 'Museum' },
+  kPark: { tr: 'Park', en: 'Park' },
+  kLibrary: { tr: 'Kütüphane / kitapçı', en: 'Library / bookshop' },
+  kUniversity: { tr: 'Üniversite', en: 'University' },
+  kHospital: { tr: 'Hastane', en: 'Hospital' },
+  kTheatre: { tr: 'Tiyatro', en: 'Theatre' },
+  catSfx: { tr: 'Kedi sesleri gerçek kayıtlardır (Wikimedia Commons):', en: 'The cat sounds are real recordings (Wikimedia Commons):' },
   catTip: { tr: 'Dokun: konuş. Basılı tut: uyur. Okşa: mırlar. Sesi yapay zekâ ile üretildi. Konuşman telefonunun ses tanıma hizmetine, sorun yapay zekâ sunucumuza gider. Ses paketi yoksa kedinin cevabı seslendirilmek için Google’a gidebilir.', en: 'Tap: talk. Hold: it sleeps. Stroke: it purrs. Its voice is machine generated. Your speech goes to your phone’s speech service, your question to our AI server. Without the voice pack the cat’s answer may go to Google to be spoken.' },
   sfTitle: { tr: 'En yakın yardım', en: 'Nearest help' },
   sfMe: { tr: 'Konumumu kullan', en: 'Use my location' },
@@ -942,7 +958,7 @@ function fitGuide(a, p, line) {
 function guideMoved(p) {
   if (!guide) return;
   var d = place(guide.id);
-  if (!d || haversineKm(p, d) < 0.06) { guide = null; return; }
+  if (!d || haversineKm(p, d) < 0.06) { if (d) cat('arrive', d); guide = null; return; }
   if (p.acc <= 35) for (var q = guide.told; q < Math.min(guide.steps.length, guide.told + 4); q++) {
     var st = guide.steps[q];
     if (q && st.at && st.kind !== 'car' && haversineKm(p, { lng: st.at[0], lat: st.at[1] }) < 0.03) { guide.told = q + 1; cat('turn', st.txt); break; }
@@ -1141,14 +1157,14 @@ function addOverlays() {
   map.addLayer({ id: 'me', type: 'circle', source: 'me', paint: { 'circle-radius': 8, 'circle-color': '#E5484D', 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 3 } });
   // One tap handler for everything we draw. A finger is wide, so look in a box around the tap and take the
   // nearest marker: numbered stops first, then places, then markets, then rail stations (only when nothing else is there).
-  var TAP_LAYERS = ['route-stops', 'places', 'places-mark', 'rail-route-st', 'rail-st'];
+  var TAP_LAYERS = ['route-stops', 'places', 'places-mark', 'rail-route-st', 'rail-st', 'tr-stop', 'pois'];
   map.on('click', function (e) {
     var r = 18, layers = TAP_LAYERS.filter(function (l) { return map.getLayer(l); });
     var feats = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: layers });
     if (!feats.length) return;
     var rank = function (f) {
       var l = f.layer.id;
-      return l === 'route-stops' ? 0 : (l === 'places' || l === 'places-mark') ? (f.properties.kind === 'market' ? 2 : 1) : 3;
+      return l === 'route-stops' ? 0 : (l === 'places' || l === 'places-mark') ? (f.properties.kind === 'market' ? 2 : 1) : l === 'tr-stop' ? 4 : l === 'pois' ? 5 : 3;
     };
     var dist = function (f) { var p = map.project(f.geometry.coordinates); return Math.hypot(p.x - e.point.x, p.y - e.point.y); };
     feats.sort(function (a, b) { return rank(a) - rank(b) || dist(a) - dist(b); });
@@ -1166,6 +1182,8 @@ function addOverlays() {
       if (f.properties.kind === 'market') { location.hash = '#pazarlar'; show(); return; }
       openPlace(f.properties.id); return;
     }
+    if (l === 'tr-stop') { showTransitStop(f); return; }
+    if (l === 'pois') { if (f.properties.name) showPoi(f); return; }
     var n = f.properties.n || nearestStop({ lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }).stop.n;
     showStationPopup(n);
   });
@@ -1481,6 +1499,7 @@ function loadTransit() {
     d.stops.forEach(function (c, i) { var g = Math.floor(c[0] / 0.004) + ':' + Math.floor(c[1] / 0.004); (grid[g] = grid[g] || []).push(i); });
     TRANSIT = { stops: d.stops, lines: lines, byStop: byStop, grid: grid, busDate: d.busDate, miniDate: d.miniDate };
     transitMemo = {};
+    addTransitLayers();
     renderPlan(); if (currentTab === 'plan') drawPlan();
   }).catch(function () { TRANSIT = null; });
 }
@@ -1571,6 +1590,125 @@ function decodeLine(str) {
   var next = function () { var r = 0, sh = 0, c; do { c = str.charCodeAt(i++) - 63; r |= (c & 31) << sh; sh += 5; } while (c >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
   while (i < str.length) { y += next(); x += next(); out.push([x / 1e5, y / 1e5]); }
   return out;
+}
+// The lines on the map: Metrobüs always, minibuses and shared taxis from closer in; their stops when zoomed in.
+var STPH = null;     // station photos: data/station-photos.json (Wikimedia Commons)
+function loadStationPhotos() {
+  if (!STPH) STPH = fetch('data/station-photos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return { metrobus: [], rail: {} }; });
+  return STPH;
+}
+// A card in the bottom sheet for things on the map that are not our own places: stations, stops, the map's sights.
+// o: { title, kind, color, body (html), at: [lng, lat], photos: Promise<[{ t, u, page, by }]> }
+function showMapCard(o) {
+  document.querySelectorAll('.maplibregl-popup').forEach(function (p) { p.remove(); });
+  $('view-yer').innerHTML = '<button type="button" class="back" id="place-back">' + esc(t('back')) + '</button>' +
+    (o.kind ? '<span class="cat" style="background:' + (o.color || '#5A6472') + '">' + esc(o.kind) + '</span>' : '') +
+    '<div class="head"><h2>' + esc(o.title) + '</h2></div><div id="place-photos"></div>' + (o.body || '') +
+    '<div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + o.at[1] + ',' + o.at[0] + '">' + esc(t('streetView')) + '</a></div>';
+  showView('yer');
+  if ($('sheet').dataset.size === 'peek') setSheet('half');
+  $('place-back').addEventListener('click', function () { showView(currentTab); });
+  var mine = $('view-yer').firstChild;
+  if (o.photos && navigator.onLine) o.photos.then(function (list) {
+    var box = $('place-photos'); if (!box || !list || !list.length || $('view-yer').firstChild !== mine) return;
+    box.className = 'photos' + (list.length === 1 ? ' one' : '');
+    box.innerHTML = list.map(function (ph, i) {
+      return '<figure><button type="button" class="ph" data-ph="' + i + '" aria-label="' + esc(t('photoBig')) + '"><img loading="lazy" decoding="async" src="' + esc(ph.t) + '" alt="' + esc(o.title) + '" onerror="this.closest(\'figure\').remove()"></button>' +
+        '<figcaption><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(ph.by) + '</a></figcaption></figure>';
+    }).join('');
+    box.onclick = function (e) {
+      var b = e.target.closest('[data-ph]'); if (!b) return;
+      var ph = list[+b.getAttribute('data-ph')], lb = document.createElement('div');
+      lb.className = 'lightbox'; lb.setAttribute('role', 'dialog');
+      lb.innerHTML = '<img src="' + esc(ph.u) + '" alt="' + esc(o.title) + '"><p><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(ph.by) + '</a></p><button type="button" class="btn">' + esc(t('photoClose')) + '</button>';
+      lb.addEventListener('click', function (ev) { if (ev.target.tagName !== 'A') lb.remove(); });
+      document.body.appendChild(lb);
+    };
+  });
+  if (map) setTimeout(function () { map.easeTo({ center: o.at, zoom: Math.max(map.getZoom(), 15), padding: mapPadding() }); }, 260);
+}
+function commonsPhotos(files) {
+  return (files || []).map(function (f) {
+    var p = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f);
+    return { t: p + '?width=480', u: p + '?width=1600', page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f), by: 'Wikimedia Commons' };
+  });
+}
+// The map's own sights (museums, mosques, towers: the star icons) carry only a name. Their photo and two lines of text
+// come from Wikipedia, in the visitor's language when it has the article, else Turkish, else English.
+var WIKI = {};
+function wikiOf(props) {
+  var key = props.name; if (WIKI[key]) return WIKI[key];
+  var tries = [[lang, props['name:' + lang]], ['tr', props.name], ['en', props['name:en']]].filter(function (x) { return x[1]; }).filter(function (x, i, a) { return a.findIndex(function (y) { return y[0] === x[0]; }) === i; });
+  WIKI[key] = tries.reduce(function (pr, x) {
+    return pr.then(function (r) {
+      if (r || !navigator.onLine) return r;
+      return fetch('https://' + x[0] + '.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages%7Cextracts%7Cinfo&inprop=url&piprop=thumbnail%7Coriginal&pithumbsize=480&exintro=1&explaintext=1&exsentences=3&titles=' + encodeURIComponent(x[1]))
+        .then(function (res) { return res.json(); })
+        .then(function (d) {
+          var pg = d.query && d.query.pages && d.query.pages[Object.keys(d.query.pages)[0]];
+          if (!pg || 'missing' in pg || !pg.extract || /may refer to|anlamlara gelebilir|может означать/i.test(pg.extract)) return null;
+          return { text: pg.extract, url: pg.fullurl, img: pg.thumbnail && pg.thumbnail.source, big: pg.original && pg.original.source };
+        }).catch(function () { return null; });
+    });
+  }, Promise.resolve(null));
+  return WIKI[key];
+}
+function showPoi(f) {
+  var p = f.properties, c = f.geometry.coordinates, at = { lng: c[0], lat: c[1] };
+  // One of our own places right there: open its full card instead.
+  var own = DATA.places.filter(function (x) { return haversineKm(at, x) < 0.15; }).sort(function (a, b) { return haversineKm(at, a) - haversineKm(at, b); })[0];
+  if (own) { openPlace(own.id); return; }
+  var name = p['name:' + lang] || p.name, w = wikiOf(p);
+  showMapCard({ title: name, kind: (p.name !== name ? p.name + ' · ' : '') + (KIND_NAMES[p.kind] ? t(KIND_NAMES[p.kind]) : String(p.kind || '').replace(/_/g, ' ')), color: '#7C5CBF', at: c,
+    body: '<div class="head"><p id="poi-text" class="where">…</p></div>',
+    photos: w.then(function (r) { return r && r.img ? [{ t: r.img, u: r.big || r.img, page: r.url, by: 'Wikipedia' }] : []; }) });
+  var mine = $('view-yer').firstChild;
+  w.then(function (r) {
+    var el = $('poi-text'); if (!el || $('view-yer').firstChild !== mine) return;
+    if (r) { el.className = ''; el.innerHTML = esc(r.text) + ' <a target="_blank" rel="noopener" href="' + esc(r.url) + '">Wikipedia</a>'; }
+    else el.textContent = t('poiNoInfo');
+  });
+}
+var KIND_NAMES = { attraction: 'kAttraction', museum: 'kMuseum', park: 'kPark', library: 'kLibrary', university: 'kUniversity', hospital: 'kHospital', theatre: 'kTheatre' };
+function addTransitLayers() {
+  if (!map || !overlaysReady || !TRANSIT || map.getSource('tr-lines')) return;
+  loadTransitGeo().then(function (geo) {
+    if (!map || !overlaysReady || map.getSource('tr-lines')) return;
+    var lines = [], stops = {}, mb = function (l) { return l.kind === 'b' && /^34[A-Z]*$/.test(l.no || ''); };
+    TRANSIT.lines.forEach(function (l) {
+      var kind = mb(l) ? 'mb' : l.kind === 'm' ? 'm' : l.kind === 'd' ? 'd' : null;
+      if (!kind || !geo[l.i]) return;
+      lines.push({ type: 'Feature', properties: { k: kind, no: l.no || '' }, geometry: { type: 'LineString', coordinates: decodeLine(geo[l.i]) } });
+      l.st.forEach(function (si) { var s = stops[si] || (stops[si] = { k: kind, lines: [] }); if (kind === 'mb') s.k = 'mb'; if (s.lines.indexOf(l.no) < 0) s.lines.push(l.no); });
+    });
+    var pts = Object.keys(stops).map(function (si) { var c = TRANSIT.stops[si]; return { type: 'Feature', properties: { k: stops[si].k, n: c[2] || '', lines: stops[si].lines.slice(0, 12).join(' · ') }, geometry: { type: 'Point', coordinates: [c[0], c[1]] } }; });
+    map.addSource('tr-lines', { type: 'geojson', data: { type: 'FeatureCollection', features: lines } });
+    map.addSource('tr-stops', { type: 'geojson', data: { type: 'FeatureCollection', features: pts } });
+    var below = map.getLayer('rail-lines') ? 'rail-lines' : 'route-line';
+    if (!map.getLayer(below)) below = undefined;
+    map.addLayer({ id: 'tr-mini', type: 'line', source: 'tr-lines', minzoom: 11.5, filter: ['!=', ['get', 'k'], 'mb'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['match', ['get', 'k'], 'm', '#1B7F5C', '#B7791F'], 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 1, 15, 3], 'line-opacity': 0.55 } }, below);
+    map.addLayer({ id: 'tr-mb-case', type: 'line', source: 'tr-lines', filter: ['==', ['get', 'k'], 'mb'], layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#FFFFFF', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 9] } }, below);
+    map.addLayer({ id: 'tr-mb', type: 'line', source: 'tr-lines', filter: ['==', ['get', 'k'], 'mb'], layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#D7191C', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 14, 6], 'line-dasharray': [2, 1.2] } }, below);
+    var top = map.getLayer('places') ? 'places' : undefined;
+    map.addLayer({ id: 'tr-stop', type: 'circle', source: 'tr-stops', filter: ['any', ['all', ['==', ['get', 'k'], 'mb'], ['>=', ['zoom'], 11.5]], ['>=', ['zoom'], 14.5]],
+      paint: { 'circle-radius': ['match', ['get', 'k'], 'mb', 5, 3.5], 'circle-color': '#FFFFFF', 'circle-stroke-width': 2, 'circle-stroke-color': ['match', ['get', 'k'], 'mb', '#D7191C', 'm', '#1B7F5C', '#B7791F'] } }, top);
+    map.addLayer({ id: 'tr-stop-label', type: 'symbol', source: 'tr-stops', minzoom: 13, filter: ['==', ['get', 'k'], 'mb'],
+      layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
+      paint: { 'text-color': '#B21016', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } }, top);
+  });
+}
+function showTransitStop(f) {
+  var p = f.properties, c = f.geometry.coordinates, mb = p.k === 'mb';
+  showMapCard({ title: p.n || t('wRoadside'), kind: mb ? 'Metrobüs' : t('wMini'), color: mb ? '#D7191C' : p.k === 'm' ? '#1B7F5C' : '#B7791F', at: c,
+    body: '<p class="label" style="margin-top:12px">' + esc(t('stopLines')) + '</p><p>' + esc(p.lines) + '</p>',
+    photos: mb ? loadStationPhotos().then(function (d) {
+      var best = null, bd = 0.35;
+      (d.metrobus || []).forEach(function (s) { var k = haversineKm({ lng: c[0], lat: c[1] }, { lng: s.c[0], lat: s.c[1] }); if (k < bd) { bd = k; best = s; } });
+      return commonsPhotos(best && best.files);
+    }) : null });
 }
 function loadTransitGeo() {
   if (!transitGeo) transitGeo = fetch('data/transit-geo.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { transitGeo = null; return []; });
@@ -2113,7 +2251,7 @@ function toggleVisit(id) {
   saveVisits();
   var after = memStats(), msgs = [];
   if (visits[id]) {
-    cat('visit');
+    cat('visit', place(id));
     msgs.push(t('toastVisit', { name: tx(place(id).name) }));
     after.routes.forEach(function (rid) { if (before.routes.indexOf(rid) < 0) msgs.push(t('toastRoute', { name: tx(DATA.routes.filter(function (r) { return r.id === rid; })[0].name) })); });
     BADGES.forEach(function (b) { if (b.ok(after) && !b.ok(before)) msgs.push(t('toastBadge', { name: tx(b.name) })); });
@@ -2140,9 +2278,13 @@ function renderMemories() {
     var p = place(id), d = new Date(visits[id].date);
     return '<div class="vitem"><span class="d">' + esc(d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' })) + '</span>' +
       '<button type="button" class="open" data-open="' + esc(id) + '" style="border:0;background:transparent;text-align:left;padding:0;cursor:pointer;color:inherit;font-weight:600">' + esc(tx(p.name)) + '</button>' +
-      '<button type="button" class="tool" style="width:auto;padding:0 8px" data-unvisit="' + esc(id) + '">' + esc(t('undo')) + '</button></div>';
+      '<button type="button" class="tool" style="width:auto;padding:0 8px" data-unvisit="' + esc(id) + '">' + esc(t('undo')) + '</button></div>' + reviewHtml(id);
   }).join('') + '</div>' : '<p class="where">' + esc(t('noVisits')) + '</p>') + '</div><p class="where">' + esc(t('memNote')) + '</p>';
   $('view-anilar').innerHTML = html;
+}
+function reviewHtml(id) {
+  var r = window.RotaCat && RotaCat.review(id); if (!r) return '';
+  return '<div class="vitem" style="padding-top:0">' + (r.photo ? '<img src="' + r.photo + '" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:10px">' : '') + (r.stars ? '<span aria-label="' + r.stars + '/5" style="color:#E0A100;font-size:18px">' + '★★★★★'.slice(0, r.stars) + '<span style="opacity:.3">' + '★★★★★'.slice(r.stars) + '</span></span>' : '') + '</div>';
 }
 function onMemClick(e) {
   var b = e.target.closest('button'); if (!b) return;
@@ -3038,12 +3180,14 @@ function addRailLayers() {
   map.addLayer({ id: 'rail-route-st', type: 'circle', source: 'rail-route', filter: ['==', ['geometry-type'], 'Point'],
     paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } }, 'places');
   if (railResult && railResult.steps) drawRailRoute(railResult);
+  addTransitLayers();
 }
 // Tap a station: which lines stop there.
 function showStationPopup(n) {
   var s = railIdx && railIdx.stops[n]; if (!s) return;
   var badges = s.nodes.map(function (k) { return railLine(k.split(':')[0]); }).filter(function (l, i, arr) { return arr.indexOf(l) === i; }).map(lineBadge).join(' ');
-  new maplibregl.Popup({ closeButton: true }).setLngLat(s.c).setHTML('<b>' + esc(n) + '</b><div style="margin-top:4px">' + badges + '</div>').addTo(map);
+  showMapCard({ title: n, kind: t('stRail'), color: '#1F48A8', at: s.c, body: '<div style="margin-top:12px">' + badges + '</div>',
+    photos: loadStationPhotos().then(function (d) { return commonsPhotos(d.rail && d.rail[n]); }) });
 }
 var railTurn = 0;
 function clearRailFeatures() { if (map && map.getSource('rail-route')) map.getSource('rail-route').setData(emptyFC()); }
@@ -3163,7 +3307,7 @@ function renderSettings() {
   if (window.RotaCat) {
     $('cat-set').innerHTML = '<p class="label">' + esc(t('catSetH')) + '</p>' + [['on', 'catShow'], ['sound', 'catSound']].map(function (x) {
       return '<label class="catopt"><input type="checkbox" data-cat="' + x[0] + '"' + (window.RotaCat.prefs[x[0]] ? ' checked' : '') + '> ' + esc(t(x[1])) + '</label>';
-    }).join('') + '<p class="where" id="cat-pack"></p><p class="where">' + esc(t('catTip')) + '</p>';
+    }).join('') + '<p class="where" id="cat-pack"></p><p class="where">' + esc(t('catTip')) + '</p><p class="where">' + esc(t('catSfx')) + ' ' + '<a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Weibliche_Britisch_Kurzhaar_will_Futter_C1277_MIAUEN.wav\">PantheraLeo1359531</a> (CC BY 4.0), <a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg\">George Miquilena</a> (CC0), <a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Purring_cat_bertie.ogg\">jim_mowatt</a> (Public domain), <a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga\">Heismark</a> (Public domain), <a target=\"_blank\" rel=\"noopener\" href=\"https://commons.wikimedia.org/wiki/File:Cat_making_noises_at_the_birds_outside.webm\">Ali T</a> (CC BY 2.0)' + '</p>';
     window.RotaCat.packRow($('cat-pack'), true);
     $('cat-set').onchange = function (e) { var k = e.target.getAttribute('data-cat'); if (k && k !== 'x') window.RotaCat.toggle(k, e.target.checked); };
     window.RotaCat.relabel();

@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'rota-photo-builder/1.0 (offline build script)';
-const MAX = 3;
+const MAX = 4;
 const THUMB = 500, LARGE = 960;     // Wikimedia's standard thumbnail widths
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
