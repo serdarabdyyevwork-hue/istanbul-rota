@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { handle, pick, aiClient } from './src/worker.js';
-import { LLMError, geminiClient, sseEvents } from './src/llm.js';
+import { LLMError, geminiClient, sseEvents, withFallback } from './src/llm.js';
 
 const DATA = fs.readFileSync(new URL('../data/istanbul.json', import.meta.url), 'utf8');
 globalThis.fetch = async () => new Response(DATA, { headers: { 'Content-Type': 'application/json' } });
@@ -383,12 +383,22 @@ await test('stories: made once, then kept; bad ids and unknown places are refuse
   assert.equal(c.calls.length, 1); assert.equal(kv.size, 1);
 });
 
+await test('Gemini 5xx is retried once, then the backup answers; 429 goes straight to the backup', async () => {
+  const mk = (errs) => { let calls = 0; return { get calls() { return calls; }, messages: { async create() { calls++; const e = errs.shift(); if (e) throw new LLMError(e); return { from: 'main' }; } } }; };
+  const backup = { messages: { async create() { return { from: 'backup' }; } } };
+  let m = mk([503]); assert.equal((await withFallback(m, backup).messages.create({})).from, 'main'); assert.equal(m.calls, 2);
+  m = mk([503, 503]); assert.equal((await withFallback(m, backup).messages.create({})).from, 'backup'); assert.equal(m.calls, 2);
+  m = mk([429]); assert.equal((await withFallback(m, backup).messages.create({})).from, 'backup'); assert.equal(m.calls, 1);
+  m = mk([400]); assert.equal((await withFallback(m, backup).messages.create({})).from, 'backup');
+  await assert.rejects(withFallback(mk([429]), null).messages.create({}), (e) => e.status === 429);
+});
+
 await test('visitor reviews: wait for the owner, then shown per place; bad input and strangers are refused', async () => {
   const kv = new Map(), e7 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); },
     list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) } };
   const photo = 'data:image/jpeg;base64,' + btoa('jpegbytes');
   const admin = (path, body) => handle(new Request('https://w.test' + path, { method: body ? 'POST' : 'GET', headers: { Origin: ORIGIN, Authorization: 'Bearer pw' }, body: body ? JSON.stringify(body) : undefined }), e7, null);
-  assert.equal((await handle(req('/review', { id: 'galata', stars: 5, text: 'Harika', photo }), e7, null)).status, 200);
+  assert.equal((await handle(req('/review', { id: 'galata', stars: 5, text: 'Harika', photo, here: 'yes' }), e7, null)).status, 200);
   assert.deepEqual(await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json(), { reviews: [] });   // not before approval
   for (const bad of [{ id: 'galata', stars: 6 }, { id: 'BAD id', stars: 3 }, { id: 'galata', stars: 3, text: 'x'.repeat(281) }, { id: 'galata', stars: 3, photo: 'data:text/html;base64,PHNjcmlwdD4=' }, { id: 'galata', stars: 3, photo: photo + '"><script>' }])
     assert.equal((await handle(req('/review', bad), e7, null)).status, 400, JSON.stringify(bad));
@@ -397,7 +407,7 @@ await test('visitor reviews: wait for the owner, then shown per place; bad input
   assert.equal(waiting.length, 1); assert.equal(waiting[0].text, 'Harika'); assert.equal(waiting[0].device, undefined);
   assert.equal((await admin('/reviews/approve', { key: waiting[0].key })).status, 200);
   const shown = (await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json()).reviews;
-  assert.equal(shown.length, 1); assert.equal(shown[0].stars, 5); assert.equal(shown[0].photo, photo);
+  assert.equal(shown.length, 1); assert.equal(shown[0].stars, 5); assert.equal(shown[0].here, false);   // only a real true counts assert.equal(shown[0].photo, photo);
   assert.equal((await admin('/reviews/delete', { id: 'galata', at: shown[0].at })).status, 200);
   assert.deepEqual(await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json(), { reviews: [] });
 });

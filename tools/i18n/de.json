@@ -203,6 +203,7 @@
   "today": "Heute",
   "unknownDay": "Tag?",
   "noMarkets": "Für diesen Bezirk gibt es noch keine Marktinfos.",
+  "checkedOn": "Zuletzt geprüft:",
   "toVerify": "zu prüfen",
   "approx": "Ungefähre Lage",
   "look": "Aussehen",
@@ -453,6 +454,7 @@
   "rateSaved": "In deinen Erinnerungen gespeichert.",
   "rateSent": "Danke! Nach einer Prüfung sieht es jeder.",
   "rateFail": "Gespeichert, aber nicht geteilt (Internet?).",
+  "revHere": "Vor Ort geschrieben",
   "revsH": "Sterne und Fotos von Besuchern"
  },
  "content": [

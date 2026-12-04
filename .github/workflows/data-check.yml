@@ -1,0 +1,33 @@
+# Every Monday: looks for broken source links and old price checks (tools/check-data.mjs).
+# When something needs a look, it writes the report into ONE open issue (opens it the first time).
+name: Veri kontrolü
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check
+        id: run
+        run: |
+          set +e
+          node tools/check-data.mjs > report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.md
+      - name: Report in an issue
+        if: steps.run.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Haftalık veri kontrolü"
+          N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" --body-file report.md; else gh issue create --title "$TITLE" --body-file report.md; fi

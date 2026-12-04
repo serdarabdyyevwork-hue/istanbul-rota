@@ -98,6 +98,19 @@ export function geminiClient(key, fetchFn) {
   } } };
 }
 
+// Gemini fails now and then (5xx) or hits its free daily limit (429): retry a 5xx once, then ask the backup.
+export function withFallback(primary, backup) {
+  return { messages: { async create(p) {
+    try { return await primary.messages.create(p); }
+    catch (e) {
+      if (!(e instanceof LLMError)) throw e;
+      if (e.status >= 500) { try { return await primary.messages.create(p); } catch (e2) { if (!backup) throw e2; } }
+      if (!backup) throw e;
+      return backup.messages.create(p);
+    }
+  } } };
+}
+
 export function workersAiClient(ai, model) {
   return { messages: { async create(p) {
     let d;

@@ -95,7 +95,7 @@
         $('rv-status').textContent = revs.length + ' bekleyen' + (d.more ? ' (daha fazlası var)' : '');
         $('rv-list').innerHTML = revs.map(function (r, i) {
           return '<div class="item">' + (r.photo && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo) ? '<img src="' + r.photo + '" alt="" style="max-width:220px;border-radius:8px">' : '') +
-            '<span class="meta">' + esc(new Date(r.at).toLocaleString('tr-TR')) + ' · ' + esc(r.name || r.id) + ' (' + esc(r.id) + ') · ' + '★'.repeat(r.stars || 0) + ' · dil: ' + esc(r.lang || '?') + '</span>' +
+            '<span class="meta">' + esc(new Date(r.at).toLocaleString('tr-TR')) + ' · ' + esc(r.name || r.id) + ' (' + esc(r.id) + ') · ' + '★'.repeat(r.stars || 0) + ' · dil: ' + esc(r.lang || '?') + (r.here ? ' · ✓ yerinde' : '') + '</span>' +
             '<span class="text">' + esc(r.text || '') + '</span><div><button data-ok="' + i + '">Onayla</button> <button class="ghost" data-no="' + i + '">Sil</button></div></div>';
         }).join('') || '<p class="muted">Bekleyen yok.</p>';
       }, function (e) { $('rv-status').textContent = e.message || 'Sunucuya ulaşılamadı.'; });

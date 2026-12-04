@@ -154,6 +154,7 @@ var UI = {
   rateSaved: { tr: 'Anılarına kaydedildi.', en: 'Saved to your memories.' },
   rateSent: { tr: 'Teşekkürler! Kontrol edildikten sonra herkes görecek.', en: 'Thank you! Everyone will see it after a check.' },
   rateFail: { tr: 'Kaydedildi ama paylaşılamadı (internet?).', en: 'Saved, but it could not be shared (internet?).' },
+  revHere: { tr: 'Yerinde yazıldı', en: 'Written on the spot' },
   revsH: { tr: 'Turistlerin puan ve fotoğrafları', en: 'Visitors’ stars and photos' },
   searchPh: { tr: 'Yer, semt veya tür ara (ör. müze, Kadıköy)…', en: 'Search a place, district or type (e.g. museum, Kadıköy)…' },
   fOpenToday: { tr: 'Bugün açık', en: 'Open today' },
@@ -488,6 +489,7 @@ var UI = {
   today: { tr: 'Bugün', en: 'Today' },
   unknownDay: { tr: 'Gün?', en: 'Day?' },
   noMarkets: { tr: 'Bu ilçe için henüz pazar bilgisi yok.', en: 'No market info for this district yet.' },
+  checkedOn: { tr: 'Son kontrol:', en: 'Last checked:' },
   toVerify: { tr: 'doğrulanacak', en: 'to be verified' },
   approx: { tr: 'Konum yaklaşık', en: 'Approximate location' },
   look: { tr: 'Görünüm', en: 'Appearance' },
@@ -567,6 +569,8 @@ function haversineKm(a, b) {
 function factsHtml(p) {
   var out = (p.fees || []).map(function (f) { return '<span class="fact' + (f.verified ? '' : ' check') + '">' + esc(tx(f)) + '</span>'; });
   if (p.approx) out.push('<span class="fact check">' + esc(t('approx')) + '</span>');
+  var last = (p.fees || []).map(function (f) { return f.checked || ''; }).sort().pop();   // newest date a fee was checked at its source
+  if (last) out.push('<span class="fact">' + esc(t('checkedOn') + ' ' + new Date(last + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })) + '</span>');
   return '<div class="facts">' + out.join('') + '</div>';
 }
 
@@ -1657,7 +1661,7 @@ function loadRevs(id) {
     var box = $('tour-revs'); if (!box || box.getAttribute('data-id') !== id || !d.reviews || !d.reviews.length) return;
     box.innerHTML = '<p class="label" style="margin-top:16px">' + esc(t('revsH')) + '</p>' + d.reviews.map(function (r) {
       var ok = typeof r.photo === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo);
-      return '<div class="trev">' + (ok ? '<img src="' + r.photo + '" alt="" loading="lazy">' : '') + '<div><span class="st" aria-label="' + (+r.stars) + '/5">' + '★★★★★'.slice(0, +r.stars) + '<i>' + '★★★★★'.slice(+r.stars) + '</i></span>' +
+      return '<div class="trev">' + (ok ? '<img src="' + r.photo + '" alt="" loading="lazy">' : '') + '<div><span class="st" aria-label="' + (+r.stars) + '/5">' + '★★★★★'.slice(0, +r.stars) + '<i>' + '★★★★★'.slice(+r.stars) + '</i></span>' + (r.here === true ? ' <span class="here">✓ ' + esc(t('revHere')) + '</span>' : '') +
         (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '<small>' + esc(new Date(r.at).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })) + '</small></div></div>';
     }).join('');
   }).catch(function () {});
@@ -1681,7 +1685,7 @@ function onExtraClick(e) {
   if (b.id === 'rate-here') {
     var rb = $('rate-box'); if (rb.firstChild) { rb.innerHTML = ''; rateDraft = null; return; }
     var old = window.RotaCat && RotaCat.review(b.getAttribute('data-id'));
-    rateDraft = { id: b.getAttribute('data-id'), name: b.getAttribute('data-name'), stars: old && old.stars || 0, small: null, big: null };
+    rateDraft = { id: b.getAttribute('data-id'), name: b.getAttribute('data-name'), lat: +b.getAttribute('data-lat'), lng: +b.getAttribute('data-lng'), stars: old && old.stars || 0, small: null, big: null };
     rb.innerHTML = '<div class="rateform"><div class="rstars">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rstar="' + n + '" aria-label="' + n + ' / 5"' + (n <= rateDraft.stars ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>' +
       '<textarea id="rate-text" maxlength="280" rows="2" placeholder="' + esc(t('rateText')) + '"></textarea>' +
       '<label class="btn ghost small" style="cursor:pointer">' + esc(t('ratePhoto')) + '<input id="rate-file" type="file" accept="image/*" capture="environment" hidden></label><img id="rate-prev" alt="" hidden>' +
@@ -1701,7 +1705,10 @@ function onExtraClick(e) {
   if (window.RotaCat && RotaCat.saveReview) RotaCat.saveReview(d.id, { stars: d.stars, photo: d.small });
   rateDraft = null; $('rate-box').innerHTML = '';
   if (!share) { toast(t('rateSaved')); return; }
-  serverPost('/review', { id: d.id, name: d.name, stars: d.stars, text: text, photo: d.big, lang: lang }, 25000).then(function () { toast(t('rateSent')); }, function () { toast(t('rateFail')); });
+  // A fresh position decides the "written on the spot" mark; only yes/no is sent, never the position.
+  var send = function (here) { serverPost('/review', { id: d.id, name: d.name, stars: d.stars, text: text, photo: d.big, lang: lang, here: here }, 25000).then(function () { toast(t('rateSent')); }, function () { toast(t('rateFail')); }); };
+  if (!navigator.geolocation) { send(false); return; }
+  navigator.geolocation.getCurrentPosition(function (g) { send(g.coords.accuracy < 200 && haversineKm({ lat: g.coords.latitude, lng: g.coords.longitude }, d) <= 0.3); }, function () { send(false); }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 120000 });
 }
 function onExtraChange(e) {
   if (e.target.id !== 'rate-file' || !rateDraft) return;
@@ -3604,6 +3611,9 @@ function start() {
   loadSavedMap().then(ensureMap, ensureMap);
   loadRail();
   sendReports();   // reports written earlier while offline
+  // Opened from a place's web page (yer/<id>.html): show that place, then drop ?yer= so a reload starts normally.
+  var deep = new URLSearchParams(location.search).get('yer');
+  if (deep && place(deep)) { history.replaceState(null, '', location.pathname + location.hash); openPlace(deep); }
 }
 
 fetch('data/istanbul.json')

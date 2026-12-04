@@ -129,3 +129,8 @@ Kendi alan adını (örneğin `istanbulrota.com`) sonra bağlarsın. Yılda birk
 | `tools/serve.mjs` | Bilgisayarda test için küçük sunucu |
 
 Harita verisi: © OpenStreetMap katkıcıları (ODbL), Protomaps. Kaynak gösterimi zorunludur ve haritanın köşesinde yer alır.
+
+## Arama sayfaları ve veri kontrolü
+
+- `node tools/build-pages.mjs`: her yer için `yer/<id>.html` (Türkçe) ve `yer/<id>.en.html` (İngilizce) sayfası, `yer/index.html` ve `sitemap.xml` üretir. `data/istanbul.json` her değiştiğinde tekrar çalıştır. `sitemap.xml` adresini bir kez Google Search Console'a gönder.
+- `node tools/check-data.mjs`: bozuk kaynak linklerini ve 120 günden eski fiyat kontrollerini listeler. GitHub Actions bunu her pazartesi çalıştırır (`.github/workflows/data-check.yml`) ve sorun varsa "Haftalık veri kontrolü" kaydına (issue) yazar.

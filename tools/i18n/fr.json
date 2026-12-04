@@ -203,6 +203,7 @@
   "today": "Aujourd'hui",
   "unknownDay": "Jour ?",
   "noMarkets": "Pas encore d'info sur les marchés de ce quartier.",
+  "checkedOn": "Vérifié le",
   "toVerify": "à vérifier",
   "approx": "Emplacement approximatif",
   "look": "Apparence",
@@ -453,6 +454,7 @@
   "rateSaved": "Enregistré dans tes souvenirs.",
   "rateSent": "Merci ! Tout le monde le verra après vérification.",
   "rateFail": "Enregistré, mais pas partagé (Internet ?).",
+  "revHere": "Écrit sur place",
   "revsH": "Étoiles et photos des visiteurs"
  },
  "content": [

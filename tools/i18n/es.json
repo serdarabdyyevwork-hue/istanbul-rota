@@ -203,6 +203,7 @@
   "today": "Hoy",
   "unknownDay": "¿Día?",
   "noMarkets": "Aún no hay información de mercados para este distrito.",
+  "checkedOn": "Revisado el",
   "toVerify": "por verificar",
   "approx": "Ubicación aproximada",
   "look": "Apariencia",
@@ -453,6 +454,7 @@
   "rateSaved": "Guardado en tus recuerdos.",
   "rateSent": "¡Gracias! Todos lo verán tras una revisión.",
   "rateFail": "Guardado, pero no se pudo compartir (¿internet?).",
+  "revHere": "Escrito en el lugar",
   "revsH": "Estrellas y fotos de visitantes"
  },
  "content": [

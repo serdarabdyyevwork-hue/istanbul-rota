@@ -7,7 +7,7 @@
 // POST /translate  { text, from, to }                                                                   -> { text }
 // Errors: 403 wrong site, 400 bad input, 413 too big, 429 too many requests, 502/503 upstream problem.
 
-import { LLMError, geminiClient, workersAiClient } from './llm.js';
+import { LLMError, geminiClient, workersAiClient, withFallback } from './llm.js';
 
 const MAX_BODY = 20000;        // bytes
 const MAX_TURNS = 10;          // messages kept from the chat history
@@ -29,9 +29,9 @@ export default {
 // Gemini's free tier may not serve visitors in the EEA, the UK or Switzerland: they get Workers AI instead.
 export function aiClient(request, env) {
   const free = env.GEMINI_PAID === '1' || !NO_FREE.has((request.cf && request.cf.country) || '');
-  if (env.GEMINI_API_KEY && free) return geminiClient(env.GEMINI_API_KEY);
-  if (env.AI) return workersAiClient(env.AI, env.AI_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct');
-  return null;
+  const backup = env.AI ? workersAiClient(env.AI, env.AI_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct') : null;
+  if (env.GEMINI_API_KEY && free) return withFallback(geminiClient(env.GEMINI_API_KEY), backup);
+  return backup;
 }
 
 // Separate from fetch() so tests can pass a stand-in client instead of calling the real API.
@@ -163,7 +163,7 @@ async function visitorReviews(request, env, path, cors) {
     const text = typeof b.text === 'string' ? b.text.trim() : '', photo = typeof b.photo === 'string' && b.photo ? b.photo : null;
     if (!id || !stars || text.length > REV_TEXT) return json({ error: 'bad_review' }, 400, cors);
     if (photo && !JPEG.test(photo)) return json({ error: 'bad_photo' }, 400, cors);
-    const item = { id, name: typeof b.name === 'string' ? b.name.trim().slice(0, 80) : '', stars, text, photo, lang: APP_LANGS.includes(b.lang) ? b.lang : 'tr', at: new Date().toISOString() };
+    const item = { id, name: typeof b.name === 'string' ? b.name.trim().slice(0, 80) : '', stars, text, photo, lang: APP_LANGS.includes(b.lang) ? b.lang : 'tr', here: b.here === true, at: new Date().toISOString() };   // here: the phone says it was within 300 m
     await env.REPORTS.put('v:p:' + String(9999999999999 - Date.now()).padStart(13, '0') + ':' + Math.random().toString(36).slice(2, 8), JSON.stringify(item), { expirationTtl: REV_WAIT });
     return json({ ok: true }, 200, cors);
   }
@@ -178,7 +178,7 @@ async function visitorReviews(request, env, path, cors) {
     const v = key && await env.REPORTS.get(key);
     if (!v) return json({ error: 'not_found' }, 404, cors);
     const it = JSON.parse(v), shown = JSON.parse((await env.REPORTS.get('v:a:' + it.id)) || '[]');
-    shown.unshift({ stars: it.stars, text: it.text, photo: it.photo, lang: it.lang, at: it.at });
+    shown.unshift({ stars: it.stars, text: it.text, photo: it.photo, lang: it.lang, here: it.here === true, at: it.at });
     await env.REPORTS.put('v:a:' + it.id, JSON.stringify(shown.slice(0, REV_KEEP)));
     await env.REPORTS.delete(key);
     return json({ ok: true }, 200, cors);
