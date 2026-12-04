@@ -55,7 +55,7 @@
     '#cat-bubble{position:fixed;z-index:17;max-width:min(250px,60vw);background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}#cat-bubble[hidden]{display:none}' +
     '#cat-panel{position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:20px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:10px}' +
     '#cat-panel .cp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-left:' + (SIZE + 4) + 'px}#cat-panel .cp-log{max-height:34vh;overflow:auto;display:grid;gap:8px;font-size:15px}#cat-panel .cp-log p{margin:0;padding:8px 11px;border-radius:13px;background:var(--bg);white-space:pre-wrap}#cat-panel .cp-log p.me{justify-self:end;background:var(--primary);color:var(--on-primary)}' +
-    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:24vh;font-size:14px}#cat-panel .cp-log ol{margin:0;padding:0 0 0 4px;list-style:none;font-size:14px}#cat-panel .cp-log li{padding:7px 8px;border-left:4px solid var(--primary);margin:0 0 5px;background:var(--bg);border-radius:0 10px 10px 0;cursor:pointer}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-left:auto}#cat-panel .cp-share{margin-left:auto}#cat-panel .cp-share+.cp-x{margin-left:0}[dir=rtl] #cat-panel .cp-share{margin-left:0;margin-right:auto}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-food{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}#cat-panel .cp-food button{border:1.5px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 4px;font:inherit;font-size:13px;cursor:pointer;display:grid;gap:2px;justify-items:center}#cat-panel .cp-food button b{display:block;width:34px;height:34px}#cat-panel .cp-food button b svg{width:100%;height:100%}#cat-panel .cp-coins{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13.5px}#cat-panel .cp-stars button{border:0;background:transparent;font-size:30px;color:#C9CED6;cursor:pointer;padding:0 2px}#cat-panel .cp-stars button.on{color:#E0A100}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
+    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:24vh;font-size:14px}#cat-panel .cp-log ol{margin:0;padding:0 0 0 4px;list-style:none;font-size:14px}#cat-panel .cp-log li{padding:7px 8px;border-left:4px solid var(--primary);margin:0 0 5px;background:var(--bg);border-radius:0 10px 10px 0;cursor:pointer}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-left:auto}#cat-panel .cp-share{margin-left:auto}#cat-panel .cp-share+.cp-x{margin-left:0}[dir=rtl] #cat-panel .cp-share{margin-left:0;margin-right:auto}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-food{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}#cat-panel .cp-food button{border:1.5px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 4px;font:inherit;font-size:13px;cursor:pointer;display:grid;gap:2px;justify-items:center}#cat-panel .cp-food button b{display:block;width:34px;height:34px}#cat-panel .cp-food button b svg{width:100%;height:100%}#cat-panel .cp-coins{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13.5px}#cat-panel .cp-stars button{border:0;background:transparent;font-size:30px;color:#C9CED6;cursor:pointer;padding:0 2px;min-width:44px;min-height:44px}#cat-panel .cp-stars button.on{color:#E0A100}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
 
   function el(tag, id, html) { var e = document.createElement(tag); e.id = id; e.innerHTML = html || ''; document.body.appendChild(e); return e; }
   var bubble, bubbleTimer = null;
@@ -412,12 +412,13 @@
   }
 
   // ---------- Conversation, on top of the map ----------
-  var rec = null, about = null, waiting = false;
+  var rec = null, about = null, waiting = false, opener = null;   // opener: what had focus before the panel, to get it back on close
   function note(text) { var p = document.createElement('small'); p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); }
   function log() { return panel.querySelector('.cp-log'); }
   function add(cls, text) { var p = document.createElement('p'); p.className = cls; p.dir = 'auto'; p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); return p; }
   function status(k) { var s = panel.querySelector('.cp-st'); if (s) s.textContent = k ? t(k) : ''; }
   function open(place0) {
+    if (!panel.contains(document.activeElement)) opener = document.activeElement;
     about = place0 || null; hush(); warm(); if (window.RotaNames) RotaNames.load(); panel.classList.remove('mini'); bubble.hidden = true; purr(false);
     panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x cp-share" aria-label="' + esc(t('catShare')) + '" title="' + esc(t('catShare')) + '">📸</button><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
       '<div class="cp-log" aria-live="polite"></div><div class="cp-chips"></div><small class="cp-st"></small><div class="cp-pack" hidden></div>' +
@@ -462,7 +463,11 @@
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
   }
-  function close() { stopMic(); hush(); panel.hidden = true; about = null; box.style.zIndex = ''; set(''); settle(); idle(); clearTimeout(restTimer); restTimer = setTimeout(function () { if (!tour) rest(); }, 180000); }
+  function close() {
+    var had = panel.contains(document.activeElement);
+    stopMic(); hush(); panel.hidden = true;
+    if (had && opener && opener !== document.body && document.body.contains(opener)) opener.focus();
+    opener = null; about = null; box.style.zIndex = ''; set(''); settle(); idle(); clearTimeout(restTimer); restTimer = setTimeout(function () { if (!tour) rest(); }, 180000); }
   function stopMic() { if (rec) { var r = rec; rec = null; try { r.abort(); } catch (e) {} } var b = panel.querySelector('.cp-mic'); if (b) b.classList.remove('on'); if (mood === 'listen') set(''); status(''); }
   function micTap() { if (rec) { stopMic(); status(panel.querySelector('input').value.trim() ? 'catSend' : ''); } else { hush(); listen(); } }
   // Writes down what is said until the visitor presses Send: pauses do not end it. Phones stop listening at every pause,
@@ -941,7 +946,7 @@
       if (panel.hidden) open();
       say('ask_photo').then(function () { return say('ask_rating'); });
       var b = document.createElement('div'); b.className = 'cp-review';
-      b.innerHTML = '<b>' + esc(tx(p.name)) + '</b><div class="cp-stars">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-star="' + n + '" aria-label="' + n + ' / 5">★</button>'; }).join('') + '</div>' +
+      b.innerHTML = '<b>' + esc(tx(p.name)) + '</b><div class="cp-stars" role="group" aria-label="' + esc(t('rateStars')) + '">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-star="' + n + '" aria-label="' + n + ' / 5">★</button>'; }).join('') + '</div>' +
         '<label class="btn ghost small" style="cursor:pointer">📷 ' + esc(t('gmPhoto')) + '<input type="file" accept="image/*" capture="environment" hidden></label>';
       log().appendChild(b); placePanel();
       b.addEventListener('click', function (e) {
@@ -980,6 +985,7 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     box = el('div', 'cat', SVG.replace(' aria-hidden="true"', '')); bubble = el('div', 'cat-bubble'); panel = el('div', 'cat-panel');
     bubble.hidden = true; panel.hidden = true; panel.setAttribute('role', 'dialog');
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
     bindTouch(); relabel(); settle(); packCheck();
     window.addEventListener('resize', settle);
     new MutationObserver(function () { settle(); setTimeout(settle, 420); }).observe($('sheet'), { attributes: true });

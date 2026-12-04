@@ -396,20 +396,47 @@ await test('Gemini 5xx is retried once, then the backup answers; 429 goes straig
 await test('visitor reviews: wait for the owner, then shown per place; bad input and strangers are refused', async () => {
   const kv = new Map(), e7 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); },
     list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) } };
-  const photo = 'data:image/jpeg;base64,' + btoa('jpegbytes');
+  const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRg==';
   const admin = (path, body) => handle(new Request('https://w.test' + path, { method: body ? 'POST' : 'GET', headers: { Origin: ORIGIN, Authorization: 'Bearer pw' }, body: body ? JSON.stringify(body) : undefined }), e7, null);
   assert.equal((await handle(req('/review', { id: 'galata', stars: 5, text: 'Harika', photo, here: 'yes' }), e7, null)).status, 200);
   assert.deepEqual(await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json(), { reviews: [] });   // not before approval
-  for (const bad of [{ id: 'galata', stars: 6 }, { id: 'BAD id', stars: 3 }, { id: 'galata', stars: 3, text: 'x'.repeat(281) }, { id: 'galata', stars: 3, photo: 'data:text/html;base64,PHNjcmlwdD4=' }, { id: 'galata', stars: 3, photo: photo + '"><script>' }])
+  for (const bad of [{ id: 'galata', stars: 6 }, { id: 'BAD id', stars: 3 }, { id: 'galata', stars: 3, text: 'x'.repeat(281) }, { id: 'galata', stars: 3, photo: 'data:text/html;base64,PHNjcmlwdD4=' }, { id: 'galata', stars: 3, photo: photo + '"><script>' },
+    { id: 'galata', stars: 3, photo: 'data:image/jpeg;base64,' + btoa('<svg onload=alert(1)>') }])   // a "JPEG" that does not start with FF D8 FF
     assert.equal((await handle(req('/review', bad), e7, null)).status, 400, JSON.stringify(bad));
+  assert.equal((await handle(req('/review', { id: 'galata', stars: 3, photo: 'data:image/jpeg;base64,/9j/' + 'A'.repeat(60000) }), e7, null)).status, 413);
   assert.equal((await handle(new Request('https://w.test/reviews/pending', { headers: { Origin: ORIGIN } }), e7, null)).status, 401);
+  assert.equal((await handle(req('/reviews/photo', { key: 'v:p:x' }), e7, null)).status, 401);
+  assert.equal((await handle(req('/reviews/other', { key: [...kv.keys()].find((k) => k.startsWith('v:p:')) }), e7, null)).status, 404);   // no unchecked admin paths
   const waiting = (await (await admin('/reviews/pending')).json()).reviews;
   assert.equal(waiting.length, 1); assert.equal(waiting[0].text, 'Harika'); assert.equal(waiting[0].device, undefined);
+  assert.ok(!('photo' in waiting[0])); assert.equal(waiting[0].hasPhoto, true);   // photos are fetched one by one
+  assert.deepEqual(await (await admin('/reviews/photo', { key: waiting[0].key })).json(), { photo });
+  assert.equal((await admin('/reviews/photo', { key: 'v:p:none' })).status, 404);
   assert.equal((await admin('/reviews/approve', { key: waiting[0].key })).status, 200);
   const shown = (await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json()).reviews;
   assert.equal(shown.length, 1); assert.equal(shown[0].stars, 5); assert.equal(shown[0].here, false);   // only a real true counts assert.equal(shown[0].photo, photo);
   assert.equal((await admin('/reviews/delete', { id: 'galata', at: shown[0].at })).status, 200);
   assert.deepEqual(await (await handle(req('/reviews', { id: 'galata' }), e7, null)).json(), { reviews: [] });
+});
+
+await test('limits count per address: a new X-Device from the same IP does not get a fresh allowance', async () => {
+  const seen = new Map(), once = { limit: async ({ key }) => { seen.set(key, (seen.get(key) || 0) + 1); return { success: seen.get(key) <= 1 }; } };
+  const kv = new Map(), e8 = { ...env, DEVICE_LIMITER: once, GET_LIMITER: once, REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
+  const from = (path, body, dev, ip) => handle(new Request('https://w.test' + path, { method: 'POST', headers: { Origin: ORIGIN, 'X-Device': dev, 'CF-Connecting-IP': ip }, body: JSON.stringify(body) }), e8, fakeClient('x'));
+  for (const [path, body] of [['/chat', chatBody], ['/report', { text: 'a' }], ['/reviews', { id: 'galata' }]]) {
+    assert.equal((await from(path, body, 'dev-a', '203.0.113.7')).status, 200, path);
+    assert.equal((await from(path, body, 'dev-b', '203.0.113.7')).status, 429, path);
+    assert.equal((await from(path, body, 'dev-b', '203.0.113.8')).status, 200, path);   // another address still gets in
+  }
+  assert.ok([...seen.keys()].every((k) => !k.includes('dev-')));
+});
+await test('reviews: at most 10 a day from one address, and the address is not stored as text', async () => {
+  const kv = new Map(), e9 = { ...env, REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
+  const send = (ip) => handle(new Request('https://w.test/review', { method: 'POST', headers: { Origin: ORIGIN, 'CF-Connecting-IP': ip }, body: JSON.stringify({ id: 'galata', stars: 4 }) }), e9, null);
+  for (let i = 0; i < 10; i++) assert.equal((await send('198.51.100.1')).status, 200);
+  assert.equal((await send('198.51.100.1')).status, 429);
+  assert.equal((await send('198.51.100.2')).status, 200);
+  assert.ok([...kv.keys()].every((k) => !k.includes('198.51')));
 });
 
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;

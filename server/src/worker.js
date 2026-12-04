@@ -72,10 +72,9 @@ export async function handle(request, env, client) {
   let body;
   try { body = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
 
-  // Rate limits: per device (a random id the app keeps), plus one shared ceiling for the whole app.
+  // Rate limits: per visitor (see clientOf), plus one shared ceiling for the whole app.
   // Cloudflare counts these per location and approximately. The AI is free: at its daily limit it answers 429.
-  const device = String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) ||
-    'ip-' + (request.headers.get('CF-Connecting-IP') || 'unknown');
+  const device = clientOf(request);
   if (path === '/story') {
     try { const out = await story(body || {}, env, client, device); return json(out.body, out.status || 200, cors); }
     catch (err) { console.log(JSON.stringify({ path, error: errKind(err) })); return json({ error: err instanceof LLMError && err.status === 429 ? 'busy' : 'upstream' }, err instanceof LLMError && err.status === 429 ? 429 : 502, cors); }
@@ -103,8 +102,7 @@ async function reports(request, env, path, cors) {
   if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
   if (path === '/report') {
     if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
-    const device = String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) || 'ip-' + (request.headers.get('CF-Connecting-IP') || 'unknown');
-    if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/report:' + device })).success) return json({ error: 'limit' }, 429, cors);
+    if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/report:' + clientOf(request) })).success) return json({ error: 'limit' }, 429, cors);
     const raw = await request.text();
     if (raw.length > MAX_BODY) return json({ error: 'too_big' }, 413, cors);
     let b; try { b = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
@@ -138,31 +136,39 @@ async function reports(request, env, path, cors) {
 }
 // ---------- Visitors' stars, words and photos ----------
 // A sent one waits under "v:p:" (30 days) until the owner approves it at /yonetim.html (ADMIN_TOKEN). Approved ones
-// are kept per place in ONE key "v:a:<id>" (newest 12), so showing them costs one read. No device id, no IP is kept.
-const REV_BODY = 200000, REV_TEXT = 280, REV_KEEP = 12, REV_WAIT = 30 * 24 * 3600, REV_ID = /^[a-z0-9-]{1,40}$/;
-const JPEG = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
+// are kept per place in ONE key "v:a:<id>" (newest 12), so showing them costs one read. No device id, no IP is kept
+// with a review; only a daily count per hashed address ("n:rev:", gone after 2 days) to stop spam.
+const REV_BODY = 64000, REV_PHOTO = 60000, REV_DAY = 10, REV_TEXT = 280, REV_KEEP = 12, REV_WAIT = 30 * 24 * 3600, REV_ID = /^[a-z0-9-]{1,40}$/;
+const JPEG = /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/;   // "/9j/" is the JPEG start bytes FF D8 FF
 async function visitorReviews(request, env, path, cors) {
   if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
-  const admin = path === '/reviews/pending' || path === '/reviews/approve' || path === '/reviews/delete';
+  const admin = path === '/reviews/pending' || path === '/reviews/photo' || path === '/reviews/approve' || path === '/reviews/delete';
+  if (!admin && path !== '/review' && path !== '/reviews') return json({ error: 'not_found' }, 404, cors);
   if (request.method !== 'POST' && !(path === '/reviews/pending' && request.method === 'GET')) return json({ error: 'method' }, 405, cors);
   if (admin) {
     const auth = request.headers.get('Authorization') || '';
     if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401, cors);
   }
-  if (path === '/reviews/pending') {
+  if (path === '/reviews/pending') {   // without the photos (fetched one by one at /reviews/photo), so the list stays small
     const list = await env.REPORTS.list({ prefix: 'v:p:', limit: 50 });
-    const items = await Promise.all(list.keys.map(async (k) => ({ key: k.name, ...JSON.parse((await env.REPORTS.get(k.name)) || '{}') })));
+    const items = await Promise.all(list.keys.map(async (k) => { const { photo, ...it } = JSON.parse((await env.REPORTS.get(k.name)) || '{}'); return { key: k.name, ...it, hasPhoto: !!photo }; }));
     return json({ reviews: items, more: !list.list_complete }, 200, cors);
   }
   const raw = await request.text();
   if (raw.length > REV_BODY) return json({ error: 'too_big' }, 413, cors);
   let b; try { b = JSON.parse(raw) || {}; } catch { return json({ error: 'bad_json' }, 400, cors); }
   if (path === '/review') {
-    if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/review:' + deviceOf(request) })).success) return json({ error: 'limit' }, 429, cors);
+    if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/review:' + clientOf(request) })).success) return json({ error: 'limit' }, 429, cors);
     const id = typeof b.id === 'string' && REV_ID.test(b.id) ? b.id : null, stars = Number.isInteger(b.stars) && b.stars >= 1 && b.stars <= 5 ? b.stars : null;
     const text = typeof b.text === 'string' ? b.text.trim() : '', photo = typeof b.photo === 'string' && b.photo ? b.photo : null;
     if (!id || !stars || text.length > REV_TEXT) return json({ error: 'bad_review' }, 400, cors);
+    if (photo && photo.length > REV_PHOTO) return json({ error: 'too_big' }, 413, cors);
     if (photo && !JPEG.test(photo)) return json({ error: 'bad_photo' }, 400, cors);
+    // shortcut: KV counts a little late when many requests come at once, so a burst can pass the cap by a few; fine for spam.
+    const dayKey = 'n:rev:' + new Date().toISOString().slice(0, 10) + ':' + (await sha(clientOf(request)));
+    const sent = Number(await env.REPORTS.get(dayKey)) || 0;
+    if (sent >= REV_DAY) return json({ error: 'limit' }, 429, cors);
+    await env.REPORTS.put(dayKey, String(sent + 1), { expirationTtl: 2 * 24 * 3600 });
     const item = { id, name: typeof b.name === 'string' ? b.name.trim().slice(0, 80) : '', stars, text, photo, lang: APP_LANGS.includes(b.lang) ? b.lang : 'tr', here: b.here === true, at: new Date().toISOString() };   // here: the phone says it was within 300 m
     await env.REPORTS.put('v:p:' + String(9999999999999 - Date.now()).padStart(13, '0') + ':' + Math.random().toString(36).slice(2, 8), JSON.stringify(item), { expirationTtl: REV_WAIT });
     return json({ ok: true }, 200, cors);
@@ -170,10 +176,16 @@ async function visitorReviews(request, env, path, cors) {
   if (path === '/reviews') {
     const id = typeof b.id === 'string' && REV_ID.test(b.id) ? b.id : null;
     if (!id) return json({ error: 'bad_id' }, 400, cors);
+    if (env.GET_LIMITER && !(await env.GET_LIMITER.limit({ key: '/reviews:' + clientOf(request) })).success) return json({ error: 'limit' }, 429, cors);
     const v = await env.REPORTS.get('v:a:' + id);
     return json({ reviews: v ? JSON.parse(v) : [] }, 200, cors);
   }
   const key = typeof b.key === 'string' && b.key.startsWith('v:p:') ? b.key : null;
+  if (path === '/reviews/photo') {
+    const v = key && await env.REPORTS.get(key);
+    if (!v) return json({ error: 'not_found' }, 404, cors);
+    return json({ photo: JSON.parse(v).photo || null }, 200, cors);
+  }
   if (path === '/reviews/approve') {
     const v = key && await env.REPORTS.get(key);
     if (!v) return json({ error: 'not_found' }, 404, cors);
@@ -197,9 +209,11 @@ async function visitorReviews(request, env, path, cors) {
 // Kept in Workers KV (the Cache API does nothing on workers.dev), under keys that start with "c:".
 // Only fixed content is kept (keep: true: phrasebook sentences, trips between places of the app); text a visitor
 // typed and a visitor's own position are never stored. Only a miss costs an API call, so only misses are limited.
-function deviceOf(request) {
-  return String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) ||
-    'ip-' + (request.headers.get('CF-Connecting-IP') || 'unknown');
+// Limits count per address Cloudflare saw: X-Device is chosen by the phone, so a new one each time would never be limited.
+// The device id is only used where there is no address (local tests).
+function clientOf(request) {
+  const ip = request.headers.get('CF-Connecting-IP');
+  return ip ? 'ip-' + ip : 'd-' + (String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) || 'unknown');
 }
 const CACHE_TTL = 30 * 24 * 3600;
 async function cachedCall(cacheKey, keep, request, env, cors, make) {
@@ -208,7 +222,7 @@ async function cachedCall(cacheKey, keep, request, env, cors, make) {
     const hit = await store.getWithMetadata('c:' + cacheKey, { type: 'arrayBuffer' });
     if (hit && hit.value) return new Response(hit.value, { status: 200, headers: { 'Content-Type': (hit.metadata && hit.metadata.type) || 'application/octet-stream', ...cors } });
   }
-  if (env.GET_LIMITER && !(await env.GET_LIMITER.limit({ key: new URL(request.url).pathname + ':' + deviceOf(request) })).success) return json({ error: 'limit' }, 429, cors);
+  if (env.GET_LIMITER && !(await env.GET_LIMITER.limit({ key: new URL(request.url).pathname + ':' + clientOf(request) })).success) return json({ error: 'limit' }, 429, cors);
   let out;
   try { out = await make(); } catch (e) { console.log(JSON.stringify({ path: cacheKey.split('/')[0], error: String(e && e.name) })); return json({ error: 'upstream' }, 502, cors); }
   if (!out.bytes) return json(out.body, out.status, cors);   // an error to pass on, not kept

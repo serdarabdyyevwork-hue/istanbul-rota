@@ -459,7 +459,8 @@
   "catShare": "Compartir como imagen",
   "catShareDef": "¡Recorro Estambul con un gato!",
   "fRide": "Toma el ferry: {s} → {e} ({l})",
-  "fTimes": "Primera salida {f}, última {l} (datos abiertos de İBB; puede cambiar)"
+  "fTimes": "Primera salida {f}, última {l} (datos abiertos de İBB; puede cambiar)",
+  "rateStars": "Valoración con estrellas"
  },
  "content": [
   "Museo",

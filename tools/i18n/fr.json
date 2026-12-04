@@ -459,7 +459,8 @@
   "catShare": "Partager en image",
   "catShareDef": "Je découvre Istanbul avec un chat !",
   "fRide": "Prends le ferry : {s} → {e} ({l})",
-  "fTimes": "Premier départ {f}, dernier {l} (données ouvertes İBB ; peut changer)"
+  "fTimes": "Premier départ {f}, dernier {l} (données ouvertes İBB ; peut changer)",
+  "rateStars": "Note en étoiles"
  },
  "content": [
   "Musée",

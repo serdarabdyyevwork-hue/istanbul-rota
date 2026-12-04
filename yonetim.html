@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Rota İstanbul · Gelen bildirimler</h1>
-  <p class="muted">Kullanıcıların "Eksik veya yanlış bilgi bildir" kutusuna yazdıkları burada görünür. Şifre sadece bu cihazda saklanır.</p>
+  <p class="muted">Kullanıcıların "Eksik veya yanlış bilgi bildir" kutusuna yazdıkları burada görünür. Şifre sadece bu sekme açıkken saklanır.</p>
   <div class="row">
     <input type="password" id="pw" placeholder="Yönetici şifresi (ADMIN_TOKEN)" autocomplete="current-password">
     <button id="load">Bildirimleri getir</button>
@@ -48,7 +48,12 @@
   var items = [];
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  try { $('pw').value = localStorage.getItem('rota-admin') || ''; } catch (e) {}
+  // The password lives only while this tab is open (sessionStorage); an old copy in localStorage is moved once and removed.
+  try {
+    var oldPw = localStorage.getItem('rota-admin');
+    if (oldPw !== null) { if (!sessionStorage.getItem('rota-admin')) sessionStorage.setItem('rota-admin', oldPw); localStorage.removeItem('rota-admin'); }
+    $('pw').value = sessionStorage.getItem('rota-admin') || '';
+  } catch (e) {}
   function headers() { return { 'Authorization': 'Bearer ' + $('pw').value.trim(), 'Content-Type': 'application/json' }; }
   function render() {
     $('list').innerHTML = items.length ? items.map(function (r, i) {
@@ -58,7 +63,7 @@
     }).join('') : '<p class="muted">Bildirim yok.</p>';
   }
   function load() {
-    try { localStorage.setItem('rota-admin', $('pw').value.trim()); } catch (e) {}
+    try { sessionStorage.setItem('rota-admin', $('pw').value.trim()); } catch (e) {}
     $('status').textContent = 'Yükleniyor…';
     fetch(SERVER + '/reports', { headers: headers() }).then(function (r) {
       if (r.status === 401) throw new Error('Şifre yanlış.');
@@ -94,14 +99,25 @@
         revs = d.reviews || [];
         $('rv-status').textContent = revs.length + ' bekleyen' + (d.more ? ' (daha fazlası var)' : '');
         $('rv-list').innerHTML = revs.map(function (r, i) {
-          return '<div class="item">' + (r.photo && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo) ? '<img src="' + r.photo + '" alt="" style="max-width:220px;border-radius:8px">' : '') +
-            '<span class="meta">' + esc(new Date(r.at).toLocaleString('tr-TR')) + ' · ' + esc(r.name || r.id) + ' (' + esc(r.id) + ') · ' + '★'.repeat(r.stars || 0) + ' · dil: ' + esc(r.lang || '?') + (r.here ? ' · ✓ yerinde' : '') + '</span>' +
+          return '<div class="item">' + (r.hasPhoto ? '<div data-box="' + i + '"><button class="ghost" data-ph="' + i + '">Fotoğrafı göster</button></div>' : '') +
+            '<span class="meta">' + esc(new Date(r.at).toLocaleString('tr-TR')) + ' · ' + esc(r.name || r.id) + ' (' + esc(r.id) + ') · ' + '★'.repeat(r.stars || 0) + ' · dil: ' + esc(r.lang || '?') + (r.here ? ' · 📍 yerinde (ziyaretçi beyanı)' : '') + '</span>' +
             '<span class="text">' + esc(r.text || '') + '</span><div><button data-ok="' + i + '">Onayla</button> <button class="ghost" data-no="' + i + '">Sil</button></div></div>';
         }).join('') || '<p class="muted">Bekleyen yok.</p>';
       }, function (e) { $('rv-status').textContent = e.message || 'Sunucuya ulaşılamadı.'; });
   }
   $('rv-load').addEventListener('click', rvLoad);
   $('rv-list').addEventListener('click', function (e) {
+    var p = e.target.closest('[data-ph]');
+    if (p) {   // the photo is fetched only when asked for
+      var box = p.parentNode; p.disabled = true;
+      fetch(SERVER + '/reviews/photo', { method: 'POST', headers: headers(), body: JSON.stringify({ key: revs[+p.getAttribute('data-ph')].key }) })
+        .then(function (x) { if (!x.ok) throw new Error(); return x.json(); })
+        .then(function (d) {
+          if (!(typeof d.photo === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.photo))) throw new Error();
+          box.innerHTML = '<img src="' + d.photo + '" alt="" style="max-width:220px;border-radius:8px">';
+        }).catch(function () { p.disabled = false; $('rv-status').textContent = 'Fotoğraf yüklenemedi.'; });
+      return;
+    }
     var b = e.target.closest('[data-ok],[data-no]'); if (!b) return;
     var ok = b.hasAttribute('data-ok'), r = revs[+b.getAttribute(ok ? 'data-ok' : 'data-no')];
     fetch(SERVER + (ok ? '/reviews/approve' : '/reviews/delete'), { method: 'POST', headers: headers(), body: JSON.stringify({ key: r.key }) })

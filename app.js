@@ -151,6 +151,7 @@ var UI = {
   rateShareNote: { tr: 'Paylaşırsan puanın, yorumun ve fotoğrafın sunucumuza gider; kontrol edildikten sonra herkes görür. Yüz, plaka, kişisel bilgi koyma. İsmin ve cihaz bilgin saklanmaz.', en: 'If you share, your stars, words and photo go to our server and everyone sees them after a check. No faces, number plates or personal details. Your name and device are not kept.' },
   rateSave: { tr: 'Kaydet', en: 'Save' },
   rateNeedStar: { tr: 'Önce yıldız seç.', en: 'Pick the stars first.' },
+  rateStars: { tr: 'Yıldız puanı', en: 'Star rating' },
   rateSaved: { tr: 'Anılarına kaydedildi.', en: 'Saved to your memories.' },
   rateSent: { tr: 'Teşekkürler! Kontrol edildikten sonra herkes görecek.', en: 'Thank you! Everyone will see it after a check.' },
   rateFail: { tr: 'Kaydedildi ama paylaşılamadı (internet?).', en: 'Saved, but it could not be shared (internet?).' },
@@ -761,6 +762,22 @@ function loadPhotos() {
     .then(function (d) { PHOTOS = d.places || {}; return PHOTOS; }, function () { photosLoading = null; return {}; });
   return photosLoading;
 }
+// A photo full size, as a modal dialog: focus on Close, Escape closes, Tab stays inside, focus goes back to the photo button.
+function lightbox(html, opener) {
+  var lb = document.createElement('div');
+  lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', t('photoBig'));
+  lb.innerHTML = html + '<button type="button" class="btn">' + esc(t('photoClose')) + '</button>';
+  var shut = function () { lb.remove(); if (opener && document.body.contains(opener)) opener.focus(); };
+  lb.addEventListener('click', function (ev) { if (ev.target.tagName !== 'A') shut(); });
+  lb.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); shut(); return; }
+    if (ev.key !== 'Tab') return;
+    var f = lb.querySelectorAll('a,button'), a = f[0], z = f[f.length - 1];
+    if (ev.shiftKey ? document.activeElement === a : document.activeElement === z) { ev.preventDefault(); (ev.shiftKey ? z : a).focus(); }
+  });
+  document.body.appendChild(lb);
+  lb.querySelector('button').focus();
+}
 function fillPhotos(p) {
   if (!navigator.onLine) return;
   loadPhotos().then(function (all) {
@@ -774,11 +791,7 @@ function fillPhotos(p) {
     box.onclick = function (e) {
       var b = e.target.closest('[data-ph]'); if (!b) return;
       var ph = list[+b.getAttribute('data-ph')];
-      var lb = document.createElement('div');
-      lb.className = 'lightbox'; lb.setAttribute('role', 'dialog');
-      lb.innerHTML = '<img src="' + esc(ph.u) + '" alt="' + esc(tx(p.name)) + '"><p><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(t('photoBy', { a: ph.author, l: ph.license })) + ' · Wikimedia Commons</a></p><button type="button" class="btn">' + esc(t('photoClose')) + '</button>';
-      lb.addEventListener('click', function (ev) { if (ev.target.tagName !== 'A') lb.remove(); });
-      document.body.appendChild(lb);
+      lightbox('<img src="' + esc(ph.u) + '" alt="' + esc(tx(p.name)) + '"><p><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(t('photoBy', { a: ph.author, l: ph.license })) + ' · Wikimedia Commons</a></p>', b);
     };
   });
 }
@@ -948,11 +961,12 @@ function tripSteps(a, p, way) {
 }
 function tripStepsHtml(steps) {
   return '<ol class="rail-steps ts">' + steps.map(function (s, i) {
-    return '<li class="rstep ' + (s.kind === 'ride' ? 'ride' : 'walk') + '"' + (s.color ? ' style="border-left-color:' + esc(s.color) + '"' : '') + ' data-ts="' + i + '" tabindex="0"><span><b>' + (i + 1) + '.</b> ' + esc(s.txt) + '</span>' + (s.more ? '<small>' + esc(s.more) + '</small>' : '') + '</li>';
+    return '<li class="rstep ' + (s.kind === 'ride' ? 'ride' : 'walk') + '"' + (s.color ? ' style="border-left-color:' + esc(s.color) + '"' : '') + ' data-ts="' + i + '" tabindex="0" role="button"><span><b>' + (i + 1) + '.</b> ' + esc(s.txt) + '</span>' + (s.more ? '<small>' + esc(s.more) + '</small>' : '') + '</li>';
   }).join('') + '</ol>';
 }
 // Tap a step: the map goes there.
 function bindSteps(node, steps) {
+  node.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-ts')) { e.preventDefault(); e.target.click(); } });
   node.addEventListener('click', function (e) {
     var li = e.target.closest('[data-ts]'); if (!li || !map) return;
     var s = steps[+li.getAttribute('data-ts')]; if (!s || !s.at) return;
@@ -1248,6 +1262,10 @@ function isMine(p) { return !!myPos && p.lat === myPos.lat && p.lng === myPos.ln
 function knownStreet(m, a, b) { return STREETS[streetKey(m, a, b)] || (m === 'foot' && walkMemo[walkKey(a, b)]) || null; }
 // Walks from the streets in our own map file (walk.js): nothing leaves the phone.
 var walkMemo = {}, walkTiles = null, walkTilesOf = null;
+// Keeps a memo from growing forever: drops the oldest key when full.
+function memoPut(m, k, v) { var ks = Object.keys(m); if (ks.length >= 200) delete m[ks[0]]; m[k] = v; return v; }
+// Istanbul is UTC+3 all year (no DST). A Date whose local getters read Istanbul wall time, whatever the phone's zone.
+function istNow() { return new Date(Date.now() + (180 + new Date().getTimezoneOffset()) * 60000); }
 function walkTile(z, x, y) {
   if (!walkTiles || walkTilesOf !== mapFile) {
     walkTilesOf = mapFile;
@@ -1278,7 +1296,7 @@ function elevAt(lng, lat) {
 }
 // 'easy': flat, lively streets; 'short': the shortest way. After dark lonely paths count more.
 function walkPref() { return prefs.walk === 'short' ? 'short' : 'easy'; }
-function isNight() { var h = new Date().getHours(); return h >= 20 || h < 7; }
+function isNight() { var h = istNow().getHours(); return h >= 20 || h < 7; }
 function walkKey(a, b, pref) { pref = pref || walkPref(); return streetKey('foot', a, b) + pref + (isNight() && pref === 'easy' ? 'n' : ''); }
 function localWalk(a, b, pref) {
   pref = pref || walkPref();
@@ -1286,7 +1304,7 @@ function localWalk(a, b, pref) {
   if (walkMemo[key]) return Promise.resolve(walkMemo[key]);
   if (!window.RotaWalk || typeof window.pmtiles === 'undefined' || haversineKm(a, b) > RotaWalk.MAX_KM) return Promise.resolve(null);
   return loadElev().then(function () { return RotaWalk.route(walkTile, a, b, { easy: pref === 'easy', night: isNight(), elev: ELEV ? elevAt : null }); })
-    .then(function (r) { if (r) walkMemo[key] = r; return r; }).catch(function (e) { console.warn('walk', e); return null; });
+    .then(function (r) { if (r) memoPut(walkMemo, key, r); return r; }).catch(function (e) { console.warn('walk', e); return null; });
 }
 function nearPublic(p) {
   var best = null, bd = 1.2;
@@ -1442,7 +1460,7 @@ function airPt(w) { var c = AIR.airports[w.line.air].c; return { lng: c[0], lat:
 function mins(s) { return +s.slice(0, 2) * 60 + +s.slice(3); }
 // Departures from the line's first stop (or from the airport) that can still be caught, in order.
 function airNext(w, when) {
-  var l = w.line, list = w.toAir ? l.out : l.back, at = when || new Date(), now = at.getHours() * 60 + at.getMinutes() + (when ? 0 : w.walk || 0);
+  var l = w.line, list = w.toAir ? l.out : l.back, at = when || istNow(), now = at.getHours() * 60 + at.getMinutes() + (when ? 0 : w.walk || 0);
   if (!list) return [l.first[w.toAir ? 0 : 1] + '–' + l.last[w.toAir ? 0 : 1]];
   var s = list.slice().sort(function (x, y) { return (mins(x) - now + 1440) % 1440 - (mins(y) - now + 1440) % 1440; });
   return s.slice(0, 3);
@@ -1489,7 +1507,7 @@ function renderAir() {
       '<div class="actions"><button type="button" class="btn small" data-airgo="' + pl.id + '">' + esc(t('directions')) + '</button><button type="button" class="btn small" data-airmetro="' + pl.id + '">' + esc(t('aiByMetro')) + '</button><button type="button" class="btn ghost small" data-airopen="' + pl.id + '">' + esc(t('aiShow')) + '</button></div>' +
       '<p><b>' + esc(t('aiMetro')) + '</b> ' + esc(t(k === 'ist' ? 'aiM11' : 'aiM4')) + '</p>' + airMetroHtml(k === 'ist' ? 'M11' : 'M4') + '<p><b>' + esc(t('wTaxi')) + '</b> ' + esc(t('aiTaxi', { p: money(price) })) + '</p>' +
       AIR.lines.filter(function (l) { return l.air === k; }).map(function (l) {
-        var next = function (toAir) { return airNext({ line: l, toAir: toAir }, new Date()).join(', '); };
+        var next = function (toAir) { return airNext({ line: l, toAir: toAir }, istNow()).join(', '); };
         return '<details class="wayd"><summary><b>' + esc(l.op + ' ' + l.code) + '</b> · ' + esc(l.name) + '<br>' + esc((l.price ? money(l.price) : t('aiCity')) + ' · ' + t('aiMin', { m: l.min })) + '<span>' + esc(t('aiTimes')) + '</span></summary>' +
           '<p>' + esc(t('aiStops', { s: l.stops.map(function (s) { return s[0]; }).join(' → ') + ' → ' + ap.name })) + '</p>' +
           '<p><b>' + esc(t('aiTo')) + '</b> ' + esc(t('aiNext', { t: next(true) })) + '</p>' + (l.out ? '<p class="where">' + esc(l.out.join(' · ')) + '</p>' : '') +
@@ -1531,7 +1549,7 @@ function railWay(a, b) {
     var wx = stopWalk(a, x, false);
     B.forEach(function (y) {
       if (x.stop === y.stop) return;
-      var key = x.stop.n + '>' + y.stop.n, base = key in railMemo ? railMemo[key] : (railMemo[key] = railRoute(x.stop, y.stop));
+      var key = x.stop.n + '>' + y.stop.n, base = key in railMemo ? railMemo[key] : memoPut(railMemo, key, railRoute(x.stop, y.stop));
       if (!base) return;
       var rides = base.steps.filter(function (s) { return s.ride; }); if (!rides.length) return;
       var wy = stopWalk(b, y, true), in1 = accessMin(rides[0].line, rides[0].from), out1 = accessMin(rides[rides.length - 1].line, rides[rides.length - 1].to);
@@ -1645,7 +1663,7 @@ function transitSearch(a, b) {
     var walk = o.walks.reduce(function (x, y) { return x + y; }, 0) * 1.3;
     best[m] = { mode: m, min: Math.max(5, Math.round(o.cost)), km: walk + o.legs.reduce(function (x, g) { return x + g.km; }, 0), legs: o.legs };
   });
-  return (transitMemo[key] = best);
+  return memoPut(transitMemo, key, best);
 }
 // The part of a line's real path between two of its stops.
 function decodeLine(str) {
@@ -1681,11 +1699,8 @@ function showMapCard(o) {
     }).join('');
     box.onclick = function (e) {
       var b = e.target.closest('[data-ph]'); if (!b) return;
-      var ph = list[+b.getAttribute('data-ph')], lb = document.createElement('div');
-      lb.className = 'lightbox'; lb.setAttribute('role', 'dialog');
-      lb.innerHTML = '<img src="' + esc(ph.u) + '" alt="' + esc(o.title) + '"><p><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(ph.by) + '</a></p><button type="button" class="btn">' + esc(t('photoClose')) + '</button>';
-      lb.addEventListener('click', function (ev) { if (ev.target.tagName !== 'A') lb.remove(); });
-      document.body.appendChild(lb);
+      var ph = list[+b.getAttribute('data-ph')];
+      lightbox('<img src="' + esc(ph.u) + '" alt="' + esc(o.title) + '"><p><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(ph.by) + '</a></p>', b);
     };
   });
   if (map) setTimeout(function () { map.easeTo({ center: o.at, zoom: Math.max(map.getZoom(), 15), padding: mapPadding() }); }, 260);
@@ -1732,7 +1747,7 @@ function onExtraClick(e) {
     var rb = $('rate-box'); if (rb.firstChild) { rb.innerHTML = ''; rateDraft = null; return; }
     var old = window.RotaCat && RotaCat.review(b.getAttribute('data-id'));
     rateDraft = { id: b.getAttribute('data-id'), name: b.getAttribute('data-name'), lat: +b.getAttribute('data-lat'), lng: +b.getAttribute('data-lng'), stars: old && old.stars || 0, small: null, big: null };
-    rb.innerHTML = '<div class="rateform"><div class="rstars">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rstar="' + n + '" aria-label="' + n + ' / 5"' + (n <= rateDraft.stars ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>' +
+    rb.innerHTML = '<div class="rateform"><div class="rstars" role="group" aria-label="' + esc(t('rateStars')) + '">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-rstar="' + n + '" aria-label="' + n + ' / 5" aria-pressed="' + (n <= rateDraft.stars) + '"' + (n <= rateDraft.stars ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>' +
       '<textarea id="rate-text" maxlength="280" rows="2" placeholder="' + esc(t('rateText')) + '"></textarea>' +
       '<label class="btn ghost small" style="cursor:pointer">' + esc(t('ratePhoto')) + '<input id="rate-file" type="file" accept="image/*" capture="environment" hidden></label><img id="rate-prev" alt="" hidden>' +
       (ASSIST_URL ? '<label class="rshare"><input type="checkbox" id="rate-share"> ' + esc(t('rateShare')) + '</label><p class="where">' + esc(t('rateShareNote')) + '</p>' : '') +
@@ -1742,7 +1757,7 @@ function onExtraClick(e) {
   if (!rateDraft) return;
   if (b.hasAttribute('data-rstar')) {
     rateDraft.stars = +b.getAttribute('data-rstar');
-    document.querySelectorAll('[data-rstar]').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-rstar') <= rateDraft.stars); });
+    document.querySelectorAll('[data-rstar]').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-rstar') <= rateDraft.stars); x.setAttribute('aria-pressed', +x.getAttribute('data-rstar') <= rateDraft.stars); });
     return;
   }
   // Save: always on this phone (memories); to the server only when "share" is ticked.
@@ -1762,7 +1777,7 @@ function onExtraChange(e) {
   var img = new Image(), url = URL.createObjectURL(f), d = rateDraft;
   img.onload = function () {
     URL.revokeObjectURL(url);
-    d.small = shrinkPhoto(img, 360, 0.7); d.big = shrinkPhoto(img, 720, 0.72);   // small for memories, bigger for others to see
+    d.small = shrinkPhoto(img, 360, 0.7); d.big = [[720, 0.7], [600, 0.62], [480, 0.6], [360, 0.55]].reduce(function (b, s) { return b && b.length <= 60000 ? b : shrinkPhoto(img, s[0], s[1]); }, '');   // small for memories, bigger for others to see; the server takes at most 60000 characters
     var pv = $('rate-prev'); if (pv) { pv.src = d.small; pv.hidden = false; }
   };
   img.src = url;
@@ -1895,6 +1910,13 @@ function transitNote(o, when) {
   return html + (o.legs.length > 1 ? esc(t('wChanges', { n: o.legs.length - 1 })) : esc(t('wDirect'))) + (late ? ' <b>' + esc(t('wLate')) + '</b>' : '');
 }
 function onIsland(p) { return p.district === 'Adalar'; }
+// Princes' Islands: a place belongs to the nearest centre. No walking between islands, even close ones.
+var ISLANDS = [[40.862, 29.123], [40.876, 29.095], [40.881, 29.065], [40.909, 29.051], [40.851, 29.15]];   // Büyükada, Heybeliada, Burgazada, Kınalıada, Sedef
+function islandOf(p) {
+  var best = 0, bd = Infinity;
+  ISLANDS.forEach(function (c, i) { var d = haversineKm(p, { lat: c[0], lng: c[1] }); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
 // Asian side or European side: no walking across the Bosphorus (its bridges have no footpath).
 // A place knows its district; any other point (the traveller) is checked against the middle of the strait.
 var ASIA_DISTRICTS = /^(Kadıköy|Üsküdar|Beykoz|Ataşehir|Maltepe|Kartal|Pendik|Tuzla|Ümraniye|Çekmeköy|Sancaktepe|Sultanbeyli|Şile|Adalar)$/;
@@ -1911,7 +1933,7 @@ function asiaSide(p) {
 function wayOptions(a, b) {
   var hav = haversineKm(a, b), f = knownStreet('foot', a, b), c = knownStreet('car', a, b), out = [];
   var wkm = f ? f.km : hav * 1.3, ckm = c ? c.km : hav * DATA.fares.roadFactor;
-  var ia = onIsland(a), ib = onIsland(b), sea = ia !== ib || (ia && ib && hav > 4);
+  var ia = onIsland(a), ib = onIsland(b), sea = ia !== ib || (ia && ib && islandOf(a) !== islandOf(b));
   if (!sea && wkm <= 6 && asiaSide(a) === asiaSide(b)) out.push({ mode: 'walk', km: wkm, min: f ? f.min : Math.max(3, Math.round(wkm / 4.5 * 60)) });
   var fw = ferryWay(a, b), guess = { mode: 'ferry', km: hav, min: Math.round(hav / 25 * 60) + 30 };   // guess: no line in the data
   if (sea) { out.push(fw || guess); return out; }
@@ -2092,7 +2114,7 @@ function renderExplore() {
   $('explore-district').innerHTML = '<option value="all">' + esc(t('allDistricts')) + '</option>' + districts.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
   $('explore-district').value = filt.district;
   // Search looks at the name in every language, the district, the category and the note.
-  var q = fold(filt.q || '').trim(), today = new Date().getDay();
+  var q = fold(filt.q || '').trim(), today = istNow().getDay();
   var list = DATA.places.filter(function (p) {
     if (q) {
       var hay = fold([tx(p.name), p.name.tr, p.name.en, p.district, tx(DATA.categories[p.cat]), tx(p.note)].join(' '));
@@ -2106,7 +2128,7 @@ function renderExplore() {
   $('explore-list').innerHTML = list.length ? list.map(function (p) {
     var on = inPlan(p.id);
     return '<div class="pitem"><button type="button" class="open" data-open="' + esc(p.id) + '"><h3>' + esc(tx(p.name)) + (isFree(p) ? '<span class="badge">' + esc(t('free')) + '</span>' : '') + '</h3><span class="where">' +
-      esc(tx(DATA.categories[p.cat])) + ' · ' + esc(p.district) + (filt.near && myPos ? ' · ' + esc(num(dist(p), 1)) + ' km' : '') + '</span></button><button type="button" class="add" data-add="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(on ? t('inPlanRemove') : t('addToPlan')) + '">' + (on ? '✓' : '+') + '</button></div>';
+      esc(tx(DATA.categories[p.cat])) + ' · ' + esc(p.district) + (filt.near && myPos ? ' · ' + esc(num(dist(p), 1)) + ' km' : '') + '</span></button><button type="button" class="add" data-add="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc((on ? t('inPlanRemove') : t('addToPlan')) + ': ' + tx(p.name)) + '">' + (on ? '✓' : '+') + '</button></div>';
   }).join('') : '<p class="where">' + esc(t('noResults')) + '</p>';
 }
 
@@ -2133,7 +2155,7 @@ function addRouteToPlan(r) {
 }
 function visitMin(p) { return p.visitMin || VISIT_MIN[p.cat] || 60; }
 function planStartDate() {
-  var d = new Date();
+  var d = istNow();   // a custom start is parsed as local time, so it reads as Istanbul wall time too
   if (plan.start === 'now') { d.setSeconds(0, 0); return d; }
   if (!plan.start || plan.start === 'tomorrow') { d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d; }
   var c = new Date(plan.start);
@@ -2191,10 +2213,10 @@ function renderPlan() {
       '<button type="button" class="open" data-open="' + esc(it.p.id) + '" style="border:0;background:transparent;text-align:left;padding:0;cursor:pointer;min-width:0;color:inherit">' +
       '<h3>' + esc(tx(it.p.name)) + '</h3><span class="where">' + esc(tx(DATA.categories[it.p.cat])) + ' · ' + esc(it.p.district) + ' · ' + esc(t('stayMin', { m: visitMin(it.p) })) + '</span>' +
       (it.closed ? '<p class="warn">' + esc(t('closedWarn', { d: dayName(it.arrive.getDay()) })) + '</p>' : '') + '</button>' +
-      '<div class="tools"><button type="button" class="tool' + (isVisited(it.p.id) ? ' done' : '') + '" data-visit="' + esc(it.p.id) + '" aria-label="' + esc(t('markVisit')) + '" aria-pressed="' + (isVisited(it.p.id) ? 'true' : 'false') + '">✓</button>' +
-      '<button type="button" class="tool" data-up="' + i + '" aria-label="' + esc(t('moveUp')) + '">↑</button>' +
-      '<button type="button" class="tool" data-down="' + i + '" aria-label="' + esc(t('moveDown')) + '">↓</button>' +
-      '<button type="button" class="tool" data-del="' + i + '" aria-label="' + esc(t('remove')) + '">×</button></div></div>';
+      '<div class="tools"><button type="button" class="tool' + (isVisited(it.p.id) ? ' done' : '') + '" data-visit="' + esc(it.p.id) + '" aria-label="' + esc(t('markVisit') + ': ' + tx(it.p.name)) + '" aria-pressed="' + (isVisited(it.p.id) ? 'true' : 'false') + '">✓</button>' +
+      '<button type="button" class="tool" data-up="' + i + '" aria-label="' + esc(t('moveUp') + ': ' + tx(it.p.name)) + '">↑</button>' +
+      '<button type="button" class="tool" data-down="' + i + '" aria-label="' + esc(t('moveDown') + ': ' + tx(it.p.name)) + '">↓</button>' +
+      '<button type="button" class="tool" data-del="' + i + '" aria-label="' + esc(t('remove') + ': ' + tx(it.p.name)) + '">×</button></div></div>';
   });
   html += '<div class="actions"><button type="button" class="btn" data-act="map">' + esc(t('planMap')) + '</button>' +
     '<button type="button" class="btn ghost" data-act="opt">' + esc(t('planOptimize')) + '</button>' +
@@ -2491,7 +2513,7 @@ function stopTrip() {
   window.removeEventListener('devicemotion', onMotion);
   if (trip.wake) { trip.wake.release().catch(function () {}); trip.wake = null; }
   clearInterval(trip.timer);
-  $('nearby').hidden = true;
+  hideNearby();
   renderTrip();
   cat('stop');
 }
@@ -2522,6 +2544,7 @@ function showNearby(c) {
   var el = $('nearby');
   el.innerHTML = '<b>' + esc(t('nearbyQ', { name: tx(c.name) })) + '</b><div class="row"><button type="button" class="btn" data-nvisit="' + esc(c.id) + '">' + esc(t('nearbyVisit')) + '</button>' +
     '<button type="button" class="btn ghost" data-nlater="' + esc(c.id) + '">' + esc(t('later')) + '</button></div>';
+  el.setAttribute('aria-label', t('nearbyQ', { name: tx(c.name) }));
   el.hidden = false;
   cat('near', c);
 }
@@ -2529,7 +2552,13 @@ function onNearbyClick(e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.hasAttribute('data-nvisit')) toggleVisit(b.getAttribute('data-nvisit'));
   else trip.dismissed[b.getAttribute('data-nlater')] = true;
-  $('nearby').hidden = true;
+  hideNearby();
+}
+// Focus inside the popup would be lost when it hides: put it on the open tab.
+function hideNearby() {
+  var el = $('nearby'), had = el.contains(document.activeElement);
+  el.hidden = true;
+  if (had) { var f = document.querySelector('.tabs a[aria-current="page"]'); if (f) f.focus(); }
 }
 function fmtDur(ms) { var m = Math.floor(ms / 60000); return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
 function metroState() {
@@ -2891,7 +2920,7 @@ function langName(c) { var l = TR_LANGS.filter(function (x) { return x.c === c; 
 
 // What the server may see: only what the user ticked. Location is rounded (3 decimals ≈ 100 m).
 function asstContext() {
-  var ctx = { lang: lang, today: new Date().toISOString().slice(0, 10), weekday: new Date().getDay() };
+  var ctx = { lang: lang, today: new Date(Date.now() + 108e5).toISOString().slice(0, 10), weekday: istNow().getDay() };
   if (asst.share.plan && plan.stops.length) {
     var s = schedule();
     ctx.plan = s.items.map(function (it) { return { id: it.p.id, arrive: hhmm(it.arrive), day: it.arrive.getDay() }; });
@@ -3192,7 +3221,7 @@ function lineBadge(l) {
 function minutesOfDay(hhmm) { var p = String(hhmm || '').split(':'); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : null; }
 function lineRunningNow(l) {
   if (!l.hours) return null;
-  var f = minutesOfDay(l.hours.first), last = minutesOfDay(l.hours.last), d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+  var f = minutesOfDay(l.hours.first), last = minutesOfDay(l.hours.last), d = istNow(), now = d.getHours() * 60 + d.getMinutes();
   if (f === null || last === null) return null;
   if (last < f) last += 24 * 60;                  // last train after midnight
   if (now < f && now + 24 * 60 <= last) return true;
@@ -3428,7 +3457,7 @@ function calc() {
 
 // ---------- Markets ----------
 function renderMarkets() {
-  var d = new Date().getDay();
+  var d = istNow().getDay();
   $('today-line').textContent = t('todayIs', { d: dayName(d) });
   var sel = $('district'), cur = sel.value || 'all';
   var districts = DATA.markets.map(function (m) { return m.district; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();

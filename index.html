@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rota İstanbul</title>
-<meta name="description" content="İstanbul için hazır gezi rotaları, internetsiz harita, ulaşım ücreti hesaplayıcı ve semt pazarları.">
+<title>Rota İstanbul: ücretsiz İstanbul gezi rehberi, internetsiz harita ve rotalar</title>
+<meta name="description" content="Ücretsiz İstanbul gezi rehberi: hazır rotalar, internetsiz harita, metro, vapur ve otobüs yol tarifi, müze saatleri ve giriş ücretleri, semt pazarları. 7 dil.">
+<link rel="canonical" href="https://serdarabdyyevwork-hue.github.io/istanbul-rota/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serdarabdyyevwork-hue.github.io/istanbul-rota/">
+<meta property="og:title" content="Rota İstanbul: ücretsiz İstanbul gezi rehberi">
+<meta property="og:description" content="Hazır rotalar, internetsiz harita, ulaşım tarifi, müze saatleri ve ücretleri. Free Istanbul travel guide with offline map.">
+<meta property="og:image" content="https://serdarabdyyevwork-hue.github.io/istanbul-rota/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rota İstanbul","url":"https://serdarabdyyevwork-hue.github.io/istanbul-rota/","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["tr","en","ru","de","ar","fr","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
 <meta name="theme-color" content="#0B5563">
 <!-- The app has its own light and dark themes; this stops browsers (e.g. Samsung Internet) from darkening it by force. -->
 <meta name="color-scheme" content="light dark">
@@ -48,7 +55,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; font-weight: 700; font-size: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .brand img { width: 30px; height: 30px; border-radius: 50%; }
 .top-actions { display: flex; align-items: center; gap: 6px; }
-.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--primary); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--primary); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .icon-btn svg { width: 20px; height: 20px; }
 .chip-off { background: var(--warn-bg); color: var(--warn-ink); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 
@@ -60,7 +67,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .handle { border: 0; background: transparent; padding: 10px 0 4px; cursor: pointer; display: grid; place-items: center; }
 .handle span { width: 44px; height: 5px; border-radius: 3px; background: var(--line); display: block; }
 .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px max(12px, env(safe-area-inset-left, 0px)) 8px; border-bottom: 1px solid var(--line); }
-.tabs a { text-align: center; text-decoration: none; color: var(--muted); font-size: 11.5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; padding: 6px 2px; border-radius: 10px; display: grid; gap: 2px; justify-items: center; }
+.tabs a { text-align: center; text-decoration: none; color: var(--muted); font-size: 11.5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; padding: 6px 2px; min-height: 44px; border-radius: 10px; display: grid; gap: 2px; justify-items: center; }
 .tabs a svg { width: 22px; height: 22px; }
 .tabs a[aria-current="page"] { color: var(--primary); background: var(--soft); }
 .sheet-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
@@ -154,7 +161,7 @@ textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid va
 .pitem { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 10px 14px; }
 .pitem .open { border: 0; background: transparent; text-align: left; padding: 0; cursor: pointer; min-width: 0; }
 .pitem h3 { font-size: 15.5px; }
-.add { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary); background: transparent; color: var(--primary); font: 700 20px var(--font); cursor: pointer; display: grid; place-items: center; }
+.add { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--primary); background: transparent; color: var(--primary); font: 700 20px var(--font); cursor: pointer; display: grid; place-items: center; }
 .add[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
 .badge { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 1px 7px; background: var(--soft); color: var(--primary); margin-inline-start: 6px; vertical-align: 1px; }
 .starts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -163,8 +170,9 @@ textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid va
 .pstop .time { font: 700 14px var(--mono); color: var(--primary); }
 .pstop .time small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
 .pstop h3 { font-size: 15.5px; }
-.pstop .tools { display: flex; flex-direction: column; gap: 4px; }
-.tool { width: 32px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; line-height: 1; }
+.pstop .tools { grid-column: 2 / -1; display: flex; gap: 8px; justify-content: flex-end; }   /* a row under the name: 44px buttons in a column made each stop 188px tall */
+.pstop .tools [data-del] { margin-inline-start: 12px; }
+.tool { min-width: 44px; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 14px; line-height: 1; }
 .ways { display: grid; gap: 8px; margin: 8px 0; }
 .wayb { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: left; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-decoration: none; font: inherit; font-size: 14px; }
 .wayb small { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; }
@@ -320,7 +328,7 @@ details.hsec[open] > summary::after { content: "–"; }
 .maplibregl-popup-content .lbadge { font-size: 13px; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .lang button { border: 0; background: transparent; padding: 8px 11px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--muted); }
-.lang { align-items: center; gap: 4px; padding: 0 4px 0 10px; height: 40px; color: var(--primary); position: relative; }
+.lang { align-items: center; gap: 4px; padding: 0 4px 0 10px; height: 44px; color: var(--primary); position: relative; }
 .lang svg { width: 18px; height: 18px; flex: none; }
 /* The select shows only the 2-letter code; the open list shows the full language names. */
 .lang { padding: 0 12px 0 10px; font-weight: 700; font-size: 13px; color: var(--ink); cursor: pointer; }
@@ -330,12 +338,18 @@ details.hsec[open] > summary::after { content: "–"; }
 .lang select option { color: #111; }
 .sv{width:100%;height:300px;border:0;border-radius:12px;margin-top:10px;background:#ddd}
 .rateform{display:grid;gap:8px;margin-top:10px}.rateform textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #ccc}
-.rstars button{font-size:30px;border:0;background:none;color:#bbb;cursor:pointer;padding:0 2px}.rstars button.on{color:#E0A100}
+.rstars button{font-size:30px;border:0;background:none;color:#bbb;cursor:pointer;padding:0 2px;min-width:44px;min-height:44px}.rstars button.on{color:#E0A100}
 #rate-prev{width:96px;height:96px;object-fit:cover;border-radius:10px}.rshare{display:flex;gap:8px;align-items:center;font-weight:600}
 .trev{display:flex;gap:10px;margin:10px 0}.trev img{width:88px;height:88px;object-fit:cover;border-radius:10px;flex:none}.trev .st{color:#E0A100}.trev .st i{opacity:.3;font-style:normal}.trev p{margin:2px 0}.trev .here{color:#1E8E3E;font-size:.85em;white-space:nowrap}
 </style>
 </head>
 <body>
+<!-- For search engines and screen readers: what this page is, and links to the plain place pages (hidden on screen). -->
+<div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
+<h1>Rota İstanbul: ücretsiz İstanbul gezi rehberi</h1>
+<p>Hazır gezi rotaları, internetsiz harita, metro, tramvay, vapur ve otobüs yol tarifi, müze açılış saatleri ve giriş ücretleri.</p>
+<nav aria-label="Yerler"><a href="yer/index.html" tabindex="-1">İstanbul'da gezilecek yerler</a> <a href="yer/ayasofya.html" tabindex="-1">Ayasofya</a> <a href="yer/topkapi.html" tabindex="-1">Topkapı Sarayı</a> <a href="yer/yerebatan.html" tabindex="-1">Yerebatan Sarnıcı</a> <a href="yer/sultanahmet.html" tabindex="-1">Sultanahmet Camii</a> <a href="yer/suleymaniye.html" tabindex="-1">Süleymaniye Camii</a> <a href="yer/kapalicarsi.html" tabindex="-1">Kapalıçarşı</a> <a href="yer/galata.html" tabindex="-1">Galata Kulesi</a> <a href="yer/dolmabahce.html" tabindex="-1">Dolmabahçe Sarayı</a> <a href="yer/kizkulesi.html" tabindex="-1">Kız Kulesi</a></nav>
+</div>
 <div id="map" role="region" aria-label="Harita"></div>
 
 <header class="topbar">
@@ -493,7 +507,7 @@ details.hsec[open] > summary::after { content: "–"; }
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<div class="nearby" id="nearby" role="alertdialog" aria-live="assertive" hidden></div>
+<div class="nearby" id="nearby" role="status" aria-live="polite" hidden></div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@4.4.1/dist/pmtiles.js"></script>

@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v41';
+const CACHE = 'rota-v42';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -10,15 +10,14 @@ const FONTS = ['Noto Sans Regular', 'Noto Sans Medium', 'Noto Sans Italic'];
 const RANGES = ['0-255', '256-511', '768-1023', '8192-8447'];
 // Spoken phrasebook sentences (audio/tr/<name>.mp3). The list is written by tools/build-audio.mjs.
 const AUDIO = ['03dd4cb9', '0552e2c6', '05ede5ac', '0724b493', '0e4a368e', '19198a5c', '1af1bbb9', '1c6665f2', '2526ab6d', '25aac1e4', '26949bfb', '27b98ca4', '2e1e0ed6', '2e4c6264', '35fb2ea2', '3b9d3bdc', '4d385e9b', '4d47d13d', '549a1c4a', '5862c4f7', '596aa816', '5f5fa1b6', '6302b60e', '63d6488f', '645af8e3', '69b0596b', '6a4d9719', '6d8a54d5', '6e2770ec', '7210ac1f', '77da22b4', '7d575e66', '804e6436', '80f42830', '81b3280c', '826321cc', '839734aa', '86a164aa', '95b5adf1', '9bcb2d7f', '9f8e3aba', 'a4c15c60', 'a7d3894f', 'ac1c96be', 'af5c6f9a', 'b2b630b1', 'b316857a', 'b4011bdd', 'b4287238', 'ba0bde9d', 'ba7f6c8e', 'c3d28244', 'cb0a3040', 'cb6638ca', 'd79253e0', 'd93ba763', 'd9edec19', 'dfaec8d5', 'e045217e', 'eb46f1e3', 'f10dece2', 'f644238d', 'fa7d080e', 'fb6b59c4'];
+// CORE: saved during install, all or nothing (the app cannot start offline without them).
 const SHELL = [
-  ...AUDIO.map((n) => `audio/tr/${n}.mp3`),
   './',
   'index.html',
   'app.js',
   'cat.js',
   'walk.js',
   'names.js',
-  'data/names.json',
   'voice-worker.js',
   'data/cat.json',
   'manifest.webmanifest',
@@ -27,17 +26,7 @@ const SHELL = [
   'data/rail-access.json',
   'data/airports.json',
   'data/cat-game.json',
-  'sounds/meow_hungry.mp3',
-  'sounds/meow_happy.mp3',
-  'sounds/purr.mp3',
-  'sounds/meow_sad.mp3',
-  'sounds/eat.mp3',
-  'data/elev.bin',
-  'data/safety.json',
   'data/info.json',
-  'data/transit.json',
-  'data/ferry.json',
-  'data/transit-geo.json',
   'data/i18n/ru.json',
   'data/i18n/de.json',
   'data/i18n/ar.json',
@@ -49,12 +38,47 @@ const SHELL = [
   'maps/sprites/light.png',
   'maps/sprites/light@2x.json',
   'maps/sprites/light@2x.png',
-  ...FONTS.flatMap((f) => RANGES.map((r) => `maps/fonts/${f}/${r}.pbf`)),
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
   'https://unpkg.com/pmtiles@4.4.1/dist/pmtiles.js',
   'https://unpkg.com/@protomaps/basemaps@5.7.2/dist/basemaps.js'
 ];
+// HEAVY (~5 MB): saved one by one after install; a failed file is skipped and tried again next time.
+const HEAVY = [
+  'data/transit.json',
+  'data/names.json',
+  'data/elev.bin',
+  'data/transit-geo.json',
+  'data/safety.json',
+  'data/ferry.json',
+  ...FONTS.flatMap((f) => RANGES.map((r) => `maps/fonts/${f}/${r}.pbf`)),
+  ...AUDIO.map((n) => `audio/tr/${n}.mp3`),
+  'sounds/meow_hungry.mp3',
+  'sounds/meow_happy.mp3',
+  'sounds/purr.mp3',
+  'sounds/meow_sad.mp3',
+  'sounds/eat.mp3'
+];
+let heavyRun = null;
+// Big files are fetched fresh once per version, one at a time; a failed file keeps the copy carried over from the
+// old version (see activate) and is tried again when the worker next starts. HEAVY_DONE marks a complete run.
+const HEAVY_DONE = 'heavy-done';
+function saveHeavy() {
+  if (!heavyRun) {
+    heavyRun = caches.open(CACHE).then((c) => c.match(HEAVY_DONE).then((done) => {
+      if (done) return;
+      let ok = true;
+      return HEAVY.reduce((prev, u) => prev.then(() => c.add(new Request(u, { cache: 'reload' })).catch(() => { ok = false; })), Promise.resolve())
+        .then(() => ok && c.put(HEAVY_DONE, new Response('1')));
+    }));
+  }
+  return heavyRun;
+}
+// Copies the big files from the old version's cache, so they still work offline while the new ones download.
+function carryHeavy(oldKeys) {
+  return caches.open(CACHE).then((c) => Promise.all(HEAVY.map((u) => c.match(u).then((hit) => hit || oldKeys.reduce((p, k) => p.then((r) => r || caches.open(k).then((o) => o.match(u))), Promise.resolve(undefined))
+    .then((r) => r && c.put(u, r))))));
+}
 
 // With these two headers the browser lets the voice pack use several processor cores. Browsers that do not know
 // "credentialless" (Safari) ignore it and the voice uses one core.
@@ -76,14 +100,19 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== MAP_CACHE && k !== VOICE_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => keys.filter((k) => k !== CACHE && k !== MAP_CACHE && k !== VOICE_CACHE))
+      .then((old) => carryHeavy(old).catch(() => {}).then(() => Promise.all(old.map((k) => caches.delete(k)))))
       .then(() => self.clients.claim())
+      // Not awaited: the big files must not hold up the app. Fetch events below keep the worker alive for them.
+      .then(() => { saveHeavy(); })
   );
 });
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Keep the worker alive until the big files are saved (the browser may stop an idle worker).
+  event.waitUntil(saveHeavy());
   const url = new URL(req.url);
 
   // The map file is read in small pieces (Range requests). Let those go straight to the
@@ -100,18 +129,22 @@ self.addEventListener('fetch', (event) => {
   const sameOrigin = url.origin === self.location.origin;
   const isAppFile = req.mode === 'navigate' || (sameOrigin && (url.pathname.endsWith('/') || /\.(html|js|json|webmanifest)$/.test(url.pathname)));
   if (isAppFile) {
-    event.respondWith(
-      fetch(req, { cache: 'no-store' })
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return isolated(res);
-        })
-        .catch(() => caches.match(req, { ignoreSearch: true })
-          .then((cached) => cached || (req.mode === 'navigate' ? caches.match('index.html') : undefined)).then(isolated))
-    );
+    const network = fetch(req, { cache: 'no-store' });
+    // Registered before the response below, so the copy is made before the page reads the body.
+    event.waitUntil(network.then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        return caches.open(CACHE).then((c) => c.put(req, copy));
+      }
+    }).catch(() => {}));
+    const saved = () => caches.match(req, { ignoreSearch: true })
+      .then((cached) => cached || (req.mode === 'navigate' ? caches.match('index.html') : undefined));
+    event.respondWith(new Promise((resolve) => {
+      // Hanging network (one bar, captive Wi-Fi): after 3 s use the saved copy if there is one, else keep waiting.
+      const timer = setTimeout(() => saved().then((cached) => { if (cached) resolve(cached); }), 3000);
+      network.then((res) => { clearTimeout(timer); resolve(res); },
+        () => { clearTimeout(timer); saved().then(resolve); });
+    }).then(isolated));
     return;
   }
 
