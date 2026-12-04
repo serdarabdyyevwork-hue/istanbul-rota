@@ -134,3 +134,13 @@ Harita verisi: © OpenStreetMap katkıcıları (ODbL), Protomaps. Kaynak göster
 
 - `node tools/build-pages.mjs`: her yer için `yer/<id>.html` (Türkçe) ve `yer/<id>.en.html` (İngilizce) sayfası, `yer/index.html` ve `sitemap.xml` üretir. `data/istanbul.json` her değiştiğinde tekrar çalıştır. `sitemap.xml` adresini bir kez Google Search Console'a gönder.
 - `node tools/check-data.mjs`: bozuk kaynak linklerini ve 120 günden eski fiyat kontrollerini listeler. GitHub Actions bunu her pazartesi çalıştırır (`.github/workflows/data-check.yml`) ve sorun varsa "Haftalık veri kontrolü" kaydına (issue) yazar.
+
+## Vapur verisi
+
+İBB Açık Veri, "Public Transport GTFS Data" setinden `routes.csv`, `trips.csv`, `stops.csv`, `stop_times.csv` dosyalarını bir klasöre indir, sonra:
+
+```
+node tools/build-ferry.mjs <klasör>
+```
+
+`data/ferry.json` (iskeleler ve hatlar) üretilir. Açık verideki sefer sayıları kaba olduğu için uygulama bekleme süresini 15 dakika sayar ve günde 3 seferden az olan iskele çiftlerini önermez.

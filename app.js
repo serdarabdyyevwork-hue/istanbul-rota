@@ -265,6 +265,8 @@ var UI = {
   wDirect: { tr: 'aktarmasız', en: 'no change' },
   wChanges: { tr: '{n} aktarma', en: '{n} change(s)' },
   wBusNote: { tr: 'Canlı saatler ve başka hatlar (internet gerekir)', en: 'Live times and other lines (needs internet)' },
+  fRide: { tr: 'Vapura bin: {s} → {e} ({l})', en: 'Take the ferry: {s} → {e} ({l})' },
+  fTimes: { tr: 'İlk kalkış {f}, son {l} (İBB açık verisi; değişebilir)', en: 'First departure {f}, last {l} (İBB open data; may change)' },
   wFerryNote: { tr: 'süre tahminidir, saatler için iskeleye bak', en: 'the time is an estimate, check departures at the pier' },
   wFromMe: { tr: 'Konumumdan ilk durağa', en: 'From my location to the first stop' },
   mineOff: { tr: 'Gizlilik için konumun dış servise gönderilmez; bu yüzden konumundan başlayan sokak yolu çizilmez.', en: 'For privacy your location is not sent to an outside service, so the street route from your location is not drawn.' },
@@ -287,6 +289,8 @@ var UI = {
   catMic: { tr: 'Konuş', en: 'Talk' },
   catType: { tr: 'Konuş veya yaz', en: 'Speak or type' },
   catClose: { tr: 'Kapat', en: 'Close' },
+  catShare: { tr: 'Resim olarak paylaş', en: 'Share as a picture' },
+  catShareDef: { tr: 'İstanbul’u bir kediyle geziyorum!', en: 'I am exploring Istanbul with a cat!' },
   catHint: { tr: 'Duyamadım. "Konuş"a bas veya kediye dokun.', en: 'I did not hear you. Press "Talk" or tap the cat.' },
   catNoMic: { tr: 'Bu tarayıcıda ses tanıma yok; yazabilirsin.', en: 'This browser has no speech recognition; you can type.' },
   catShort: { tr: 'sesli okunacak, en fazla 3 kısa cümle', en: 'will be read aloud, at most 3 short sentences' },
@@ -926,6 +930,12 @@ function tripSteps(a, p, way) {
       return (way.toAir ? w.concat(ride) : ride.concat(w)).concat([end]);
     });
   }
+  if (way.mode === 'ferry' && way.fer) {
+    var fq = ferryParts(way);
+    return Promise.all([walkSteps(a, fq.s), walkSteps(fq.e, p)]).then(function (w) {
+      return w[0].concat([{ kind: 'ride', color: WAY_COLORS.ferry, txt: t('fRide', { s: fq.s.name.tr, e: fq.e.name.tr, l: fq.l[0] + ' · ' + fq.l[1] }), more: t('fTimes', { f: clock(fq.l[4]), l: clock(fq.l[5]) }) + ' · ' + t('wFerryNote'), at: fq.path[0] }], w[1], [end]);
+    });
+  }
   if (way.mode === 'ferry') return Promise.resolve([{ kind: 'note', txt: t('wFerryNote'), at: [a.lng, a.lat] }, end]);
   var pa = isPublic(a) ? a : nearPublic(a);
   return street('car', a, p).then(function (d) {
@@ -1362,8 +1372,12 @@ function railWalks(r, a, b) {
   if (b) out.push([ptOf(railLine(last.line).stations[last.to].c), b]);
   return out;
 }
-var WAY_COLORS = { air: '#0091D5', taxi: '#E0A100', car: '#7A5AF8', moto: '#D9480F' };
+var WAY_COLORS = { ferry: '#0E7C86', air: '#0091D5', taxi: '#E0A100', car: '#7A5AF8', moto: '#D9480F' };
 function wayFeatures(a, b, way) {
+  if (way && way.mode === 'ferry' && way.fer) {
+    var fz = ferryParts(way);
+    return Promise.all([footFeature(a, fz.s), footFeature(fz.e, b)]).then(function (r) { return [lineFeature(fz.path, { color: WAY_COLORS.ferry })].concat(r[0], r[1]); });
+  }
   if (!way || way.mode === 'ferry') return Promise.resolve([]);
   if (way.mode === 'walk') return footFeature(a, b);
   if (way.mode === 'air') {
@@ -1380,6 +1394,38 @@ function wayFeatures(a, b, way) {
   }
   return street('car', a, b).then(function (d) { return d ? [lineFeature(d.line, { color: WAY_COLORS[way.mode] })] : []; });
 }
+// ---------- Ferries (data/ferry.json, made by tools/build-ferry.mjs from İBB open data) ----------
+var FERRY = null, ferryWait = null;
+function loadFerry() {
+  if (!ferryWait) ferryWait = fetch('data/ferry.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    // Departures a day per pier pair over all lines: the open data splits one service into several lines.
+    d.runs = {};
+    d.lines.forEach(function (l) { for (var i = 0; i < l[2].length; i++) for (var j = i + 1; j < l[2].length; j++) { var k = l[2][i] + '>' + l[2][j]; d.runs[k] = (d.runs[k] || 0) + l[6]; } });
+    FERRY = d;
+  }).catch(function () { ferryWait = null; });
+  return ferryWait;
+}
+function pierPt(i) { var p = FERRY.piers[i]; return { lat: p[2], lng: p[1], name: { tr: p[0], en: p[0] } }; }
+// Best trip with one ferry: a pier within 1.5 km walk of each end, the line calls at both in that order.
+// shortcut: waiting is taken as 15 minutes and pier pairs with fewer than 3 departures a day are left out, because the open data's counts are rough; use real timetables when the data has them.
+function ferryWay(a, b) {
+  if (!FERRY) return null;
+  var near = function (x) { var o = {}; FERRY.piers.forEach(function (p, i) { var km = haversineKm(x, pierPt(i)) * 1.3; if (km <= 1.5) o[i] = km; }); return o; };
+  var na = near(a), nb = near(b), best = null;
+  FERRY.lines.forEach(function (l, li) {
+    for (var i = 0; i < l[2].length; i++) {
+      if (!(l[2][i] in na)) continue;
+      for (var j = i + 1; j < l[2].length; j++) {
+        var s = l[2][i], e = l[2][j];
+        if (!(e in nb) || e === s || (FERRY.runs[s + '>' + e] || 0) < 3) continue;
+        var min = Math.round((na[s] + nb[e]) / 4.5 * 60 + 15 + (l[3][j] - l[3][i]));
+        if (!best || min < best.min) best = { mode: 'ferry', km: na[s] + nb[e] + haversineKm(pierPt(s), pierPt(e)), min: min, fer: { line: li, i: i, j: j } };
+      }
+    }
+  });
+  return best;
+}
+function ferryParts(way) { var l = FERRY.lines[way.fer.line]; return { l: l, s: pierPt(l[2][way.fer.i]), e: pierPt(l[2][way.fer.j]), path: l[2].slice(way.fer.i, way.fer.j + 1).map(function (k) { var p = FERRY.piers[k]; return [p[1], p[2]]; }) }; }
 // ---------- Airports: Havaist, Havabüs and İETT (data/airports.json, from the companies' own sites) ----------
 var AIR = null, airWait = null;
 function loadAir() {
@@ -1855,10 +1901,12 @@ function wayOptions(a, b) {
   var wkm = f ? f.km : hav * 1.3, ckm = c ? c.km : hav * DATA.fares.roadFactor;
   var ia = onIsland(a), ib = onIsland(b), sea = ia !== ib || (ia && ib && hav > 4);
   if (!sea && wkm <= 6) out.push({ mode: 'walk', km: wkm, min: f ? f.min : Math.max(3, Math.round(wkm / 4.5 * 60)) });
-  if (sea) { out.push({ mode: 'ferry', km: hav, min: Math.round(hav / 25 * 60) + 30 }); return out; }
-  if (ia) { if (!out.length) out.push({ mode: 'ferry', km: hav, min: Math.round(hav / 25 * 60) + 30 }); return out; }   // no taxis or cars on the islands
+  var fw = ferryWay(a, b), guess = { mode: 'ferry', km: hav, min: Math.round(hav / 25 * 60) + 30 };   // guess: no line in the data
+  if (sea) { out.push(fw || guess); return out; }
+  if (ia) { if (!out.length) out.push(fw || guess); return out; }   // no taxis or cars on the islands
   var r = railWay(a, b);
   if (r) out.push({ mode: 'rail', km: hav * 1.2, min: r.total, rail: r });
+  if (fw) out.push(fw);
   var tr = transitSearch(a, b);
   ['bus', 'mini'].forEach(function (m) { if (tr[m] && tr[m].min <= ckm / 18 * 60 * 3 + 45) out.push(tr[m]); });
   var tx0 = DATA.fares.taxi, fuel = DATA.fares.car, drive = Math.round((Math.min(ckm, 10) / 18 + Math.max(0, ckm - 10) / 42) * 60 + 8);   // long trips use fast roads
@@ -1878,6 +1926,8 @@ function chosenWay(a, b) {
   var walk = by('walk'), rail = by('rail'), taxi = by('taxi'), bus = by('bus');
   if (walk && walk.km <= 2) return walk;
   if (bus && (!rail || bus.min < rail.min)) rail = bus;
+  var fe = by('ferry');
+  if (fe && fe.fer && (!rail || fe.min < rail.min)) rail = fe;
   var bus2 = by('air');
   if (bus2 && (!rail || bus2.min + 10 < rail.min)) rail = bus2;
   if (rail && (!taxi || rail.min <= taxi.min * 1.8 + 10 || bus2)) return rail;
@@ -1889,6 +1939,7 @@ function wayNote(o, when) {
   if (o.legs) return transitNote(o, when);
   if (o.mode === 'car') return esc(t('wFuel', { p: money(o.price) }));
   if (o.mode === 'moto') return esc(t('wMotoNote'));
+  if (o.mode === 'ferry' && o.fer) { var fp = ferryParts(o); return esc(t('fRide', { s: fp.s.name.tr, e: fp.e.name.tr, l: fp.l[0] })) + '<br>' + esc(t('fTimes', { f: clock(fp.l[4]), l: clock(fp.l[5]) })); }
   if (o.mode === 'ferry') return esc(t('wFerryNote'));
   if (o.mode === 'air') return esc(o.line.op + ' ' + o.line.code + ' · ' + (o.toAir ? o.stop[0] : t('aiPlat', { n: o.line.peron || '' }))) + '<br>' + esc(t('aiNext', { t: airNext(o, when).join(', ') }));
   if (o.mode !== 'rail') return '';
@@ -3606,6 +3657,7 @@ function start() {
   if (window.RotaCat) window.RotaCat.start();
   loadTransit();
   loadAir();
+  loadFerry();
   if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
   // Map first: open it right away (from the saved offline copy when the phone has one).
   loadSavedMap().then(ensureMap, ensureMap);

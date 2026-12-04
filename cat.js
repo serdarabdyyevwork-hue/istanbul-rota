@@ -55,7 +55,7 @@
     '#cat-bubble{position:fixed;z-index:17;max-width:min(250px,60vw);background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}#cat-bubble[hidden]{display:none}' +
     '#cat-panel{position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:20px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:10px}' +
     '#cat-panel .cp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-left:' + (SIZE + 4) + 'px}#cat-panel .cp-log{max-height:34vh;overflow:auto;display:grid;gap:8px;font-size:15px}#cat-panel .cp-log p{margin:0;padding:8px 11px;border-radius:13px;background:var(--bg);white-space:pre-wrap}#cat-panel .cp-log p.me{justify-self:end;background:var(--primary);color:var(--on-primary)}' +
-    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:24vh;font-size:14px}#cat-panel .cp-log ol{margin:0;padding:0 0 0 4px;list-style:none;font-size:14px}#cat-panel .cp-log li{padding:7px 8px;border-left:4px solid var(--primary);margin:0 0 5px;background:var(--bg);border-radius:0 10px 10px 0;cursor:pointer}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-left:auto}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-food{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}#cat-panel .cp-food button{border:1.5px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 4px;font:inherit;font-size:13px;cursor:pointer;display:grid;gap:2px;justify-items:center}#cat-panel .cp-food button b{display:block;width:34px;height:34px}#cat-panel .cp-food button b svg{width:100%;height:100%}#cat-panel .cp-coins{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13.5px}#cat-panel .cp-stars button{border:0;background:transparent;font-size:30px;color:#C9CED6;cursor:pointer;padding:0 2px}#cat-panel .cp-stars button.on{color:#E0A100}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
+    '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:24vh;font-size:14px}#cat-panel .cp-log ol{margin:0;padding:0 0 0 4px;list-style:none;font-size:14px}#cat-panel .cp-log li{padding:7px 8px;border-left:4px solid var(--primary);margin:0 0 5px;background:var(--bg);border-radius:0 10px 10px 0;cursor:pointer}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-left:auto}#cat-panel .cp-share{margin-left:auto}#cat-panel .cp-share+.cp-x{margin-left:0}[dir=rtl] #cat-panel .cp-share{margin-left:0;margin-right:auto}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-food{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}#cat-panel .cp-food button{border:1.5px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 4px;font:inherit;font-size:13px;cursor:pointer;display:grid;gap:2px;justify-items:center}#cat-panel .cp-food button b{display:block;width:34px;height:34px}#cat-panel .cp-food button b svg{width:100%;height:100%}#cat-panel .cp-coins{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13.5px}#cat-panel .cp-stars button{border:0;background:transparent;font-size:30px;color:#C9CED6;cursor:pointer;padding:0 2px}#cat-panel .cp-stars button.on{color:#E0A100}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
 
   function el(tag, id, html) { var e = document.createElement(tag); e.id = id; e.innerHTML = html || ''; document.body.appendChild(e); return e; }
   var bubble, bubbleTimer = null;
@@ -419,12 +419,13 @@
   function status(k) { var s = panel.querySelector('.cp-st'); if (s) s.textContent = k ? t(k) : ''; }
   function open(place0) {
     about = place0 || null; hush(); warm(); if (window.RotaNames) RotaNames.load(); panel.classList.remove('mini'); bubble.hidden = true; purr(false);
-    panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
+    panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x cp-share" aria-label="' + esc(t('catShare')) + '" title="' + esc(t('catShare')) + '">📸</button><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
       '<div class="cp-log" aria-live="polite"></div><div class="cp-chips"></div><small class="cp-st"></small><div class="cp-pack" hidden></div>' +
-      '<form><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><button class="btn small cp-send">' + esc(t('catSendBtn')) + ' ➤</button><button type="button" class="btn ghost small cp-feed" aria-label="' + esc(t('gmBasket')) + '">🥫</button></form>';
+      '<form><input type="text" maxlength="400" autocomplete="off" placeholder="' + esc(t('catType')) + '" aria-label="' + esc(t('catType')) + '"><button type="button" class="btn ghost small cp-mic">' + esc(t('catMic')) + '</button><button class="btn small cp-send">' + esc(t('catSendBtn')) + ' <span class="flip">➤</span></button><button type="button" class="btn ghost small cp-feed" aria-label="' + esc(t('gmBasket')) + '">🥫</button></form>';
     panel.hidden = false; box.hidden = false; unlock(); packRow(panel.querySelector('.cp-pack'), false);
     panel.querySelector('input').addEventListener('input', function () { if (rec) { stopMic(); status('catSend'); } });      // typing takes over from the microphone
-    panel.querySelector('.cp-x').addEventListener('click', close);
+    panel.querySelector('.cp-x:not(.cp-share)').addEventListener('click', close);
+    panel.querySelector('.cp-share').addEventListener('click', shareCard);
     panel.querySelector('.cp-feed').addEventListener('click', function () { game.basket(); });
     panel.querySelector('.cp-mic').addEventListener('click', micTap);
     panel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var i = panel.querySelector('input'), v = i.value.trim(); if (!v || waiting) return; stopMic(); i.value = ''; hush(); ask(v); });
@@ -432,6 +433,34 @@
     if (!navigator.onLine) { add('', line('offline')); playLine(line('offline')); return; }
     // The microphone opens by itself, inside the same tap.
     listen();
+  }
+  // A 1080×1350 picture: what the cat said last, the cat, the app's address. Shared as a file where the phone can, else saved.
+  function shareCard() {
+    var said = Array.prototype.filter.call(panel.querySelectorAll('.cp-log p'), function (p) { return !p.classList.contains('me') && p.textContent.trim(); }).pop();
+    var text = said ? said.textContent.trim() : t('catShareDef'), url = 'serdarabdyyevwork-hue.github.io/istanbul-rota';
+    var c = document.createElement('canvas'), g = c.getContext('2d'), W = c.width = 1080, H = c.height = 1350, rtl = lang === 'ar';
+    var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1F48A8'); bg.addColorStop(1, '#0E2A63'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '600 54px system-ui, sans-serif';
+    var words = text.length > 220 ? (text.slice(0, 217) + '…').split(' ') : text.split(' '), rows = [], row = '';
+    words.forEach(function (w) { var n = row ? row + ' ' + w : w; if (g.measureText(n).width > W - 200 && row) { rows.push(row); row = w; } else row = n; }); if (row) rows.push(row);
+    var top = 150, lh = 72, bh = rows.length * lh + 90;
+    g.fillStyle = '#fff'; g.beginPath(); if (g.roundRect) g.roundRect(70, top, W - 140, bh, 40); else g.rect(70, top, W - 140, bh); g.fill();
+    g.beginPath(); g.moveTo(W / 2 - 40, top + bh); g.lineTo(W / 2 + 40, top + bh); g.lineTo(W / 2, top + bh + 50); g.fill();
+    g.fillStyle = '#16213A'; rows.forEach(function (r, i) { g.fillText(r, W / 2, top + 75 + i * lh); });
+    var img = new Image();
+    img.onload = function () {
+      var s = Math.min(520, H - (top + bh + 90) - 230), cw = s * 120 / 130; g.drawImage(img, (W - cw) / 2, top + bh + 80, cw, s);
+      g.fillStyle = '#fff'; g.font = '700 64px system-ui, sans-serif'; g.fillText('Rota İstanbul', W / 2, H - 130);
+      g.font = '400 36px system-ui, sans-serif'; g.fillStyle = '#C9D6F5'; g.fillText(url, W / 2, H - 70);
+      c.toBlob(function (blob) {
+        if (!blob) return;
+        var file = typeof File === 'function' ? new File([blob], 'rota-istanbul-kedi.png', { type: 'image/png' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: 'https://' + url + '/' }).catch(function () {}); return; }
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rota-istanbul-kedi.png'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      }, 'image/png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
   }
   function close() { stopMic(); hush(); panel.hidden = true; about = null; box.style.zIndex = ''; set(''); settle(); idle(); clearTimeout(restTimer); restTimer = setTimeout(function () { if (!tour) rest(); }, 180000); }
   function stopMic() { if (rec) { var r = rec; rec = null; try { r.abort(); } catch (e) {} } var b = panel.querySelector('.cp-mic'); if (b) b.classList.remove('on'); if (mood === 'listen') set(''); status(''); }
@@ -820,6 +849,14 @@
         if (!s || S.spots[s.id] === d || !once('catspot', 10 * 60000)) return;
         S.spots[s.id] = d; save();
         mood0('joy', 6000); say('spot_here');
+      });
+      // Crowded tourist area: a pickpocket and scam reminder, once a day per area.
+      lines().then(function (L) {
+        var d = new Date().toISOString().slice(0, 10), z = (L.crowds || []).filter(function (x) { return haversineKm(p, x) * 1000 < x.r; })[0];
+        S.crowds = S.crowds || {};
+        if (!z || S.crowds[z.id] === d || !once('catcrowd', 10 * 60000)) return;
+        S.crowds[z.id] = d; save();
+        say('crowd_here');
       });
     }
     // A new route that passes a cat street (not where it starts): a reminder to pet the cats there.

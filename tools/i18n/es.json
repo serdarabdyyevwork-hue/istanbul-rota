@@ -455,7 +455,11 @@
   "rateSent": "¡Gracias! Todos lo verán tras una revisión.",
   "rateFail": "Guardado, pero no se pudo compartir (¿internet?).",
   "revHere": "Escrito en el lugar",
-  "revsH": "Estrellas y fotos de visitantes"
+  "revsH": "Estrellas y fotos de visitantes",
+  "catShare": "Compartir como imagen",
+  "catShareDef": "¡Recorro Estambul con un gato!",
+  "fRide": "Toma el ferry: {s} → {e} ({l})",
+  "fTimes": "Primera salida {f}, última {l} (datos abiertos de İBB; puede cambiar)"
  },
  "content": [
   "Museo",
@@ -1062,6 +1066,23 @@
   "Completa una ruta",
   "Todas las rutas",
   "Completa todas las rutas listas",
-  "Terminar todas las rutas listas"
+  "Terminar todas las rutas listas",
+  "Cuidado: estafas",
+  "Desconocidos que te invitan a un bar",
+  "Ten cuidado con desconocidos que ofrecen cambiar dinero o quieren llevarte a un bar, discoteca o restaurante. Compra tus bebidas tú mismo y no las pierdas de vista.",
+  "Alcohol ilegal (metanol)",
+  "En Estambul ha muerto o enfermado gravemente gente por beber alcohol ilegal y botellas falsas. Incluso un poco puede matar. Bebe botellas cerradas en lugares de confianza.",
+  "Taxis no oficiales",
+  "No tomes taxis no oficiales. Anota la matrícula y asegúrate de que el taxímetro esté encendido. Calcula la tarifa aproximada en la pestaña Transporte.",
+  "Billetes de dólar falsos",
+  "Circulan billetes falsos. Bancos y casas de cambio pueden rechazar billetes de 50 y 100 dólares; no los aceptes como cambio.",
+  "Carteristas",
+  "Los robos de carteras y tirones son comunes en zonas turísticas. Lleva el móvil y la cartera delante y el bolso cerrado entre la multitud.",
+  "Pagar un taxi",
+  "Di la cantidad en voz alta al pagar («doscientas liras»). Se cuenta que algunos conductores cambian un billete grande por uno pequeño y dicen que pagaste de menos.",
+  "Cartas sin precios",
+  "No pidas de una carta sin precios; pregunta antes el precio. Revisa la cuenta línea por línea antes de pagar.",
+  "El cepillo de limpiabotas caído",
+  "Un limpiabotas deja caer un cepillo; cuando se lo devuelves, te limpia los zapatos «como agradecimiento» y luego pide dinero. Devuélvelo y rechaza con amabilidad."
  ]
 }

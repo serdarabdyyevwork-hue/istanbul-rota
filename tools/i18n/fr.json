@@ -455,7 +455,11 @@
   "rateSent": "Merci ! Tout le monde le verra après vérification.",
   "rateFail": "Enregistré, mais pas partagé (Internet ?).",
   "revHere": "Écrit sur place",
-  "revsH": "Étoiles et photos des visiteurs"
+  "revsH": "Étoiles et photos des visiteurs",
+  "catShare": "Partager en image",
+  "catShareDef": "Je découvre Istanbul avec un chat !",
+  "fRide": "Prends le ferry : {s} → {e} ({l})",
+  "fTimes": "Premier départ {f}, dernier {l} (données ouvertes İBB ; peut changer)"
  },
  "content": [
   "Musée",
@@ -1062,6 +1066,23 @@
   "Terminer un itinéraire",
   "Tous les itinéraires",
   "Terminer tous les itinéraires prêts",
-  "Terminer tous les itinéraires prêts"
+  "Terminer tous les itinéraires prêts",
+  "Attention : arnaques",
+  "Des inconnus qui t’invitent dans un bar",
+  "Méfie-toi des inconnus qui proposent de changer de l’argent ou veulent t’emmener dans un bar, une boîte de nuit ou un restaurant. Achète tes boissons toi-même et ne les quitte jamais des yeux.",
+  "Alcool illégal (méthanol)",
+  "À Istanbul, des personnes sont mortes ou tombées gravement malades après avoir bu de l’alcool illégal et de fausses bouteilles. Même une petite quantité peut tuer. Bois des bouteilles scellées dans des lieux sûrs.",
+  "Taxis non officiels",
+  "Ne prends pas de taxi non officiel. Note la plaque et vérifie que le compteur tourne. Calcule le prix estimé dans l’onglet Transports.",
+  "Faux billets de dollar",
+  "De faux billets circulent. Banques et bureaux de change peuvent refuser les billets de 50 et 100 dollars ; ne les accepte pas en monnaie.",
+  "Pickpockets",
+  "Vols à la tire et à l’arraché sont fréquents dans les zones touristiques. Garde téléphone et portefeuille devant toi et ton sac fermé dans la foule.",
+  "Payer un taxi",
+  "Dis le montant à voix haute en payant (« deux cents livres »). Certains chauffeurs échangeraient un gros billet contre un petit en disant que tu n’as pas assez payé.",
+  "Menus sans prix",
+  "Ne commande pas sur un menu sans prix ; demande d’abord le prix. Vérifie l’addition ligne par ligne avant de payer.",
+  "La brosse de cireur tombée",
+  "Un cireur fait tomber sa brosse ; quand tu la lui rends, il cire tes chaussures « pour te remercier » puis demande de l’argent. Rends-la et refuse poliment."
  ]
 }

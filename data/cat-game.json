@@ -895,5 +895,63 @@
    "lng": 29.1283,
    "r": 500
   }
+ ],
+ "crowds": [
+  {
+   "id": "sultanahmet",
+   "lat": 41.0054,
+   "lng": 28.9768,
+   "r": 400
+  },
+  {
+   "id": "kapalicarsi",
+   "lat": 41.0107,
+   "lng": 28.9681,
+   "r": 400
+  },
+  {
+   "id": "eminonu",
+   "lat": 41.0175,
+   "lng": 28.9735,
+   "r": 400
+  },
+  {
+   "id": "istiklal",
+   "lat": 41.0337,
+   "lng": 28.9779,
+   "r": 400
+  },
+  {
+   "id": "taksim",
+   "lat": 41.037,
+   "lng": 28.985,
+   "r": 400
+  },
+  {
+   "id": "galata",
+   "lat": 41.0256,
+   "lng": 28.9742,
+   "r": 400
+  }
+ ],
+ "crowd_here": [
+  {
+   "tr": "Burası çok kalabalık. Telefonunu ve cüzdanını önde taşı, tamam mı?",
+   "en": "It is very crowded here. Keep your phone and wallet in front, okay?",
+   "ru": "Здесь очень людно. Держи телефон и кошелёк спереди, ладно?",
+   "de": "Hier ist es sehr voll. Trag Handy und Geldbörse vorne, ja?",
+   "ar": "المكان مزدحم جدًا. احمل هاتفك ومحفظتك أمامك، اتفقنا؟",
+   "fr": "Il y a beaucoup de monde ici. Garde ton téléphone et ton portefeuille devant toi, d’accord ?",
+   "es": "Aquí hay mucha gente. Lleva el móvil y la cartera delante, ¿vale?"
+  },
+  {
+   "tr": "Biri seni bara ya da dükkâna davet ederse dikkat et. Ben hep yanındayım!",
+   "en": "If someone invites you to a bar or a shop, be careful. I am right here with you!",
+   "ru": "Если кто-то зовёт тебя в бар или магазин, будь осторожен. Я рядом!",
+   "de": "Wenn dich jemand in eine Bar oder einen Laden einlädt, sei vorsichtig. Ich bin bei dir!",
+   "ar": "إذا دعاك أحد إلى حانة أو متجر فانتبه. أنا معك دائمًا!",
+   "fr": "Si quelqu’un t’invite dans un bar ou une boutique, méfie-toi. Je suis là avec toi !",
+   "es": "Si alguien te invita a un bar o a una tienda, ten cuidado. ¡Estoy contigo!"
+  }
  ]
 }

@@ -455,7 +455,11 @@
   "rateSent": "Danke! Nach einer Prüfung sieht es jeder.",
   "rateFail": "Gespeichert, aber nicht geteilt (Internet?).",
   "revHere": "Vor Ort geschrieben",
-  "revsH": "Sterne und Fotos von Besuchern"
+  "revsH": "Sterne und Fotos von Besuchern",
+  "catShare": "Als Bild teilen",
+  "catShareDef": "Ich erkunde Istanbul mit einer Katze!",
+  "fRide": "Nimm die Fähre: {s} → {e} ({l})",
+  "fTimes": "Erste Abfahrt {f}, letzte {l} (offene Daten der İBB; kann sich ändern)"
  },
  "content": [
   "Museum",
@@ -1062,6 +1066,23 @@
   "Schließe eine Route ab",
   "Alle Routen",
   "Schließe jede fertige Route ab",
-  "Alle fertigen Routen abschließen"
+  "Alle fertigen Routen abschließen",
+  "Vorsicht: Betrug",
+  "Fremde, die dich in eine Bar einladen",
+  "Sei vorsichtig bei Fremden, die Geld wechseln wollen oder dich in eine Bar, einen Nachtclub oder ein Restaurant mitnehmen möchten. Kauf deine Getränke selbst und lass sie nie aus den Augen.",
+  "Illegaler Alkohol (Methanol)",
+  "In Istanbul sind Menschen nach illegal gebranntem Alkohol und gefälschten Flaschen gestorben oder schwer erkrankt. Schon wenig kann tödlich sein. Trink verschlossene Flaschen an vertrauenswürdigen Orten.",
+  "Inoffizielle Taxis",
+  "Steig nicht in inoffizielle Taxis. Notier das Kennzeichen und achte darauf, dass das Taxameter läuft. Den ungefähren Preis zeigt der Tab Verkehr.",
+  "Falsche Dollarscheine",
+  "Es sind Falschgeldscheine im Umlauf. Banken und Wechselstuben nehmen 50- und 100-Dollar-Scheine oft nicht an; nimm sie nicht als Wechselgeld.",
+  "Taschendiebe",
+  "In Touristengegenden sind Taschendiebstahl und Handtaschenraub häufig. Trag Handy und Geldbörse vorne und halte die Tasche im Gedränge geschlossen.",
+  "Taxi bezahlen",
+  "Sag den Betrag beim Bezahlen laut („zweihundert Lira“). Manche Fahrer sollen einen großen Schein gegen einen kleinen tauschen und behaupten, du hättest zu wenig gegeben.",
+  "Speisekarten ohne Preise",
+  "Bestell nicht von einer Karte ohne Preise; frag zuerst nach dem Preis. Prüf die Rechnung vor dem Zahlen Zeile für Zeile.",
+  "Die fallen gelassene Schuhputzbürste",
+  "Ein Schuhputzer lässt eine Bürste fallen; gibst du sie zurück, putzt er dir „zum Dank“ die Schuhe und will Geld. Gib sie zurück und lehne höflich ab."
  ]
 }
