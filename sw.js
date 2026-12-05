@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v43';
+const CACHE = 'rota-v44';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -38,10 +38,10 @@ const SHELL = [
   'maps/sprites/light.png',
   'maps/sprites/light@2x.json',
   'maps/sprites/light@2x.png',
-  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
-  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
-  'https://unpkg.com/pmtiles@4.4.1/dist/pmtiles.js',
-  'https://unpkg.com/@protomaps/basemaps@5.7.2/dist/basemaps.js'
+  'lib/maplibre-gl.css',
+  'lib/maplibre-gl.js',
+  'lib/pmtiles.js',
+  'lib/basemaps.js'
 ];
 // HEAVY (~5 MB): saved one by one after install; a failed file is skipped and tried again next time.
 const HEAVY = [

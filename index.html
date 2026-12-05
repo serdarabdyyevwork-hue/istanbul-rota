@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<!-- Security policy: scripts only from this site and unpkg (the map libraries), no inline scripts, so injected text cannot run code. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://*.wikimedia.org https://*.wikipedia.org; connect-src 'self' data: blob: https://istanbul-rota-asistan.istanbul-rota.workers.dev https://*.wikipedia.org https://*.wikimedia.org https://unpkg.com; worker-src 'self' blob:; media-src 'self' data: blob:; font-src 'self' data:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- Security policy: scripts only from this site, no inline scripts, so injected text cannot run code. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org https://*.wikipedia.org; connect-src 'self' data: blob: https://istanbul-rota-asistan.istanbul-rota.workers.dev https://*.wikipedia.org https://*.wikimedia.org; worker-src 'self' blob:; media-src 'self' data: blob:; font-src 'self' data:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rota İstanbul: ücretsiz İstanbul gezi rehberi, internetsiz harita ve rotalar</title>
 <meta name="description" content="Ücretsiz İstanbul gezi rehberi: hazır rotalar, internetsiz harita, metro, vapur ve otobüs yol tarifi, müze saatleri ve giriş ücretleri, semt pazarları. 7 dil.">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rota İstanbul">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
 /* Layout: the map fills the screen; a bottom sheet (peek / half / full) holds routes, transport,
    markets, place cards and settings. Colours come from the palette tokens that app.js sets on :root;
@@ -511,9 +511,9 @@ details.hsec[open] > summary::after { content: "–"; }
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="nearby" id="nearby" role="status" aria-live="polite" hidden></div>
 
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/pmtiles@4.4.1/dist/pmtiles.js"></script>
-<script src="https://unpkg.com/@protomaps/basemaps@5.7.2/dist/basemaps.js"></script>
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/pmtiles.js"></script>
+<script src="lib/basemaps.js"></script>
 <script src="walk.js"></script>
 <script src="names.js"></script>
 <script src="cat.js"></script>
