@@ -1,33 +1,9 @@
 [
  {
-  "name": "meow_hungry",
-  "file": "meow_hungry.mp3",
-  "source": "https://commons.wikimedia.org/wiki/File:Weibliche_Britisch_Kurzhaar_will_Futter_C1277_MIAUEN.wav",
-  "author": "PantheraLeo1359531",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
- },
- {
-  "name": "meow_happy",
-  "file": "meow_happy.mp3",
-  "source": "https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg",
-  "author": "George Miquilena",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
- },
- {
   "name": "purr",
   "file": "purr.mp3",
   "source": "https://commons.wikimedia.org/wiki/File:Purring_cat_bertie.ogg",
   "author": "jim_mowatt",
-  "license": "Public domain",
-  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
- },
- {
-  "name": "meow_sad",
-  "file": "meow_sad.mp3",
-  "source": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga",
-  "author": "Heismark",
   "license": "Public domain",
   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
  },

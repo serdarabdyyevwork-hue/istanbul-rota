@@ -161,9 +161,22 @@
       .catch(function () { delete SFX[name]; return null; });
     return SFX[name];
   }
+  // A short, quiet "mrr": a slice of the purr that swells and fades. It replaced the recorded meows, which came out as
+  // a loud "waaa" on a phone speaker (startling in a crowd, or next to a sleeping baby).
+  function mrr() {
+    return sound('purr').then(function (buf) {
+      if (!buf) return;
+      var src = actx.createBufferSource(), g = actx.createGain(), t0 = actx.currentTime, len = 0.75;
+      src.buffer = buf; src.connect(g); g.connect(soft());
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.7, t0 + 0.2); g.gain.linearRampToValueAtTime(0, t0 + len);
+      src.start(t0, 0.3, len);
+      return new Promise(function (ok) { setTimeout(ok, len * 1000 + 100); });
+    });
+  }
   // Plays one sound; resolves when it is over (at once when sound is off or it cannot play).
   function sfx(name) {
     if (!prefs.sound) return Promise.resolve();
+    if (name === 'mrr') return mrr();
     return sound(name).then(function (buf) {
       if (!buf) return;
       var src = actx.createBufferSource(); src.buffer = buf; src.connect(soft()); src.start();
@@ -340,7 +353,7 @@
     try { audio.onended = audio.onerror = null; audio.src = SILENT1; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
     if ('speechSynthesis' in window) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
   }
-  // A cat says "mrrp" before it talks: a short soft meow first (not more than once in 20 s), then the words.
+  // A cat says "mrr" before it talks: a short soft purr first (not more than once in 20 s), then the words.
   var chirpAt = 0;
   function speakFree(text, then) {
     text = text.replace(/[⁦-⁩]/g, '');
@@ -349,7 +362,7 @@
     if (Date.now() - chirpAt < 20000) { say(); return; }
     chirpAt = Date.now();
     var turn = talkTurn;
-    sfx('meow_happy').then(function () { if (turn === talkTurn) say(); });
+    sfx('mrr').then(function () { if (turn === talkTurn) say(); });
   }
   function speakServer(text, then) {
     filler = false;
@@ -847,9 +860,10 @@
     }
     function pick(L, key) { var list = L[key]; if (!list || !list.length) return ''; var v = list[Math.floor(Math.random() * list.length)]; return v[lang] || v.en || v.tr; }
     // Which real sound goes before each kind of line: begging, sulking, eating, happy.
-    var SOUND_OF = { hungry_place: 'meow_hungry', hungry_food_place: 'meow_hungry', want_fish: 'meow_hungry', ask_food: 'meow_hungry',
-      refuse_wet: 'meow_sad', refuse_fish: 'meow_sad', no_tokens: 'meow_sad', full: 'purr1',
-      thanks_food: 'eat', earned_token: 'meow_happy', goal_reached: 'meow_happy', congrats_streak: 'meow_happy', thanks_rating: 'meow_happy', basket_added: 'meow_happy', spot_here: 'meow_happy', spot_route: 'meow_happy' };
+    // Which sound goes before each kind of line: a soft "mrr" (no loud meows), eating, a longer purr when full.
+    var SOUND_OF = { hungry_place: 'mrr', hungry_food_place: 'mrr', want_fish: 'mrr', ask_food: 'mrr',
+      refuse_wet: 'mrr', refuse_fish: 'mrr', no_tokens: 'mrr', full: 'purr1',
+      thanks_food: 'eat', earned_token: 'mrr', goal_reached: 'mrr', congrats_streak: 'mrr', thanks_rating: 'mrr', basket_added: 'mrr', spot_here: 'mrr', spot_route: 'mrr' };
     function say(key, vars) {
       return lines().then(function (L) {
         var s = pick(L, key); if (!s) return '';
