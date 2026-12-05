@@ -60,7 +60,12 @@ function tokens() { var p = PALETTES[prefs.palette] || PALETTES.bogaz; return is
 function applyTheme() {
   var t = tokens(), root = document.documentElement;
   Object.keys(t).forEach(function (k) { root.style.setProperty('--' + k, t[k]); });
-  root.style.colorScheme = isDark() ? 'dark' : 'light';
+  // "only light": browsers with a forced dark mode for websites (Samsung Internet, Chrome's auto dark) must not
+  // darken the page over the visitor's choice; a forced dark filter also washes out the colours.
+  var scheme = isDark() ? 'dark' : 'only light';
+  root.style.colorScheme = scheme;
+  var cs = document.querySelector('meta[name="color-scheme"]');
+  if (cs) cs.setAttribute('content', scheme);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', isDark() ? t.surface : t.primary);
 }

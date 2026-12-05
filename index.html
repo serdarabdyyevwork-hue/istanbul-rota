@@ -66,8 +66,9 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .sheet[data-size="peek"] { height: calc(150px + var(--bottom)); }
 .sheet[data-size="full"] { height: calc(100vh - 72px - var(--top)); height: calc(100dvh - 72px - var(--top)); }
 @media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
-.handle { border: 0; background: transparent; padding: 10px 0 4px; cursor: pointer; display: grid; place-items: center; }
-.handle span { width: 44px; height: 5px; border-radius: 3px; background: var(--line); display: block; }
+.handle { border: 0; background: transparent; padding: 12px 0 6px; cursor: pointer; display: grid; place-items: center; }
+/* --muted, not --line: a --line bar vanished on the dark panel, so people could not find what to pull. */
+.handle span { width: 56px; height: 6px; border-radius: 3px; background: var(--muted); opacity: .75; display: block; }
 .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px max(12px, env(safe-area-inset-left, 0px)) 8px; border-bottom: 1px solid var(--line); }
 .tabs a { text-align: center; text-decoration: none; color: var(--muted); font-size: .71875rem; line-height: 1.15; min-width: 0; white-space: normal; overflow-wrap: anywhere; hyphens: auto; font-weight: 600; padding: 6px 2px; min-height: 44px; border-radius: 10px; display: grid; gap: 2px; justify-items: center; }
 .tabs a svg { width: 22px; height: 22px; }
