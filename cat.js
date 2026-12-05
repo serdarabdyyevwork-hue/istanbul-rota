@@ -21,7 +21,9 @@
     '<g class="k-earr"><path d="M92 34 L95 4 L70 22Z" fill="#E39A4F"/><path d="M89 28 L90 13 L77 22Z" fill="#F8C3C3"/></g>' +
     '<ellipse cx="60" cy="50" rx="37" ry="31" fill="#E39A4F"/><ellipse cx="60" cy="61" rx="21" ry="15" fill="#FFF3E0"/>' +
     '<path d="M60 20 V32 M52 22 L54 31 M68 22 L66 31" stroke="#B86F2A" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
-    '<g class="k-eo"><ellipse cx="46" cy="47" rx="6" ry="7.5" fill="#22313F"/><ellipse cx="74" cy="47" rx="6" ry="7.5" fill="#22313F"/><g class="k-pup"><circle cx="48" cy="44" r="2.4" fill="#fff"/><circle cx="76" cy="44" r="2.4" fill="#fff"/></g></g>' +
+    // Cat eyes: green-gold iris, upright slit pupil, a dark rim and a shine (the pupils and shine move when it looks).
+    '<g class="k-eo"><ellipse cx="46" cy="47" rx="6.5" ry="7.5" fill="#B9CF4A" stroke="#3A2A12" stroke-width="1.4"/><ellipse cx="74" cy="47" rx="6.5" ry="7.5" fill="#B9CF4A" stroke="#3A2A12" stroke-width="1.4"/>' +
+    '<g class="k-pup"><ellipse cx="46" cy="47.5" rx="2" ry="4.8" fill="#1A1410"/><ellipse cx="74" cy="47.5" rx="2" ry="4.8" fill="#1A1410"/><circle cx="48.6" cy="43.6" r="1.7" fill="#fff"/><circle cx="76.6" cy="43.6" r="1.7" fill="#fff"/></g></g>' +
     '<g class="k-ec"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
     '<g class="k-eh"><path d="M39 50 Q46 41 53 50 M67 50 Q74 41 81 50" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
     '<circle cx="36" cy="58" r="4.5" fill="#F3B08B"/><circle cx="84" cy="58" r="4.5" fill="#F3B08B"/><path d="M55.5 56 H64.5 L60 61Z" fill="#D9534F"/>' +
@@ -135,9 +137,20 @@
       var src = actx.createBufferSource(), g = actx.createGain();
       // MP3 adds a little silence at both ends: loop only the middle, so the purr never stops for a moment.
       src.buffer = buf; src.loop = true; src.loopStart = 0.06; src.loopEnd = buf.duration - 0.06;
-      g.gain.value = 0.9; src.connect(g); g.connect(actx.destination); src.start(0, 0.06);
+      g.gain.value = 0.45; src.connect(g); g.connect(soft()); src.start(0, 0.06);
       purrStop = function () { g.gain.setTargetAtTime(0, actx.currentTime, .15); setTimeout(function () { try { src.stop(); } catch (e) {} }, 700); };
     });
+  }
+  // Every cat sound goes through this: about 9 dB quieter, and the harsh top cut (on a phone speaker the recordings
+  // rang like a loudspeaker). No compressor: the browser's one adds its own make-up gain back.
+  var softOut = null;
+  function soft() {
+    if (softOut) return softOut;
+    var lp = actx.createBiquadFilter(), g = actx.createGain();
+    lp.type = 'lowpass'; lp.frequency.value = 3200; lp.Q.value = 0.5;
+    g.gain.value = 0.35;
+    lp.connect(g); g.connect(actx.destination);
+    return (softOut = lp);
   }
   // Real cat sounds, recorded (Wikimedia Commons, see sounds/credits.json). Decoded once, kept in memory.
   var SFX = {};
@@ -153,7 +166,7 @@
     if (!prefs.sound) return Promise.resolve();
     return sound(name).then(function (buf) {
       if (!buf) return;
-      var src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); src.start();
+      var src = actx.createBufferSource(); src.buffer = buf; src.connect(soft()); src.start();
       return new Promise(function (ok) { setTimeout(ok, buf.duration * 1000 + 150); });
     });
   }
@@ -327,10 +340,16 @@
     try { audio.onended = audio.onerror = null; audio.src = SILENT1; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
     if ('speechSynthesis' in window) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
   }
+  // A cat says "mrrp" before it talks: a short soft meow first (not more than once in 20 s), then the words.
+  var chirpAt = 0;
   function speakFree(text, then) {
     text = text.replace(/[⁦-⁩]/g, '');
     if (!prefs.sound) { if (then) then(); return; }
-    if (pack.state === 'ready') speakLocal(text, then); else speakServer(text, then);
+    var say = function () { if (pack.state === 'ready') speakLocal(text, then); else speakServer(text, then); };
+    if (Date.now() - chirpAt < 20000) { say(); return; }
+    chirpAt = Date.now();
+    var turn = talkTurn;
+    sfx('meow_happy').then(function () { if (turn === talkTurn) say(); });
   }
   function speakServer(text, then) {
     filler = false;
@@ -352,7 +371,8 @@
       set(''); status(''); speakPhone(text, then);
     });
   }
-  // The phone's own voice in this language, a little higher and softer.
+  // The phone's own voice in this language, a little higher, softer and slower. Not much higher: at 1.55 the
+  // phone voices sounded like a robot, not a cat.
   function speakPhone(text, then) {
     filler = false;
     var turn = ++talkTurn, done = function () { if (turn !== talkTurn) return; if (mood === 'talk') set(''); if (then) then(); };
@@ -369,7 +389,7 @@
       if (i >= parts.length) { done(); return; }
       var u = new SpeechSynthesisUtterance(parts[i++]);
       u.lang = v ? v.lang : (VOICE_TAGS[lang] || lang); if (v) u.voice = v;
-      u.pitch = 1.55; u.rate = 1; u.volume = .95; u.onend = next; u.onerror = next;
+      u.pitch = 1.2; u.rate = .95; u.volume = .9; u.onend = next; u.onerror = next;
       speechSynthesis.speak(u);
     })();
   }

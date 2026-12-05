@@ -300,7 +300,7 @@ async function catVoice(l, text, request, env, cors) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
         model: env.CAT_TTS_MODEL || CAT_MODEL, store: false,
-        input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: 'soft, warm and cheerful' }] }] }],
+        input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: 'a friendly little house cat talking: playful, curious and gentle, a soft purr in the voice, unhurried, never loud' }] }] }],
         response_format: { type: 'audio' },   // a complete WAV, 24 kHz mono (a sample_rate here is refused)
         generation_config: { speech_config: [{ voice: env.CAT_VOICE || 'Leda' }] }
       })
