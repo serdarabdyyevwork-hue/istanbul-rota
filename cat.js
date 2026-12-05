@@ -119,12 +119,14 @@
   // Latin words are matched whole ("eat" not inside "great", "tea" not inside "team"); Turkish stems may take endings.
   var FEEL = [['hungry', /aç(ım|ıktım|lık)|yemek|simit|çay|kahve|balık|lokum|kebap|dondurma|\b(hungry|food|eat|snack|tea|coffee|hunger|hungrig|essen|faim|manger|hambre|comida|comer)\b|голод|еда|ча[йю]|جائع|طعام|شاي/i],
     ['love', /kedi|sev(gi|iyor|dim|me|in)|tatlı|❤|🐾|\b(cats?|love|cute|aww|katzen?|lieb|chats?|aime|amour|gatos?|amor)\b|кот|люб|мил|قط|حب/i],
-    ['excited', /harika|muhteşem|vay|aaa|çok güzel|sevindim|heyecan|\b(wow|ooh|great|amazing|lovely|wonderful|glad|toll|schön|génial|ravie|genial|bonito)\b|здорово|рада|радост|رائع|سعيد/i]], feelTimer = null;
+    ['excited', /harika|muhteşem|vay|aaa|çok güzel|sevindim|heyecan|\b(wow|ooh|great|amazing|lovely|wonderful|glad|toll|schön|génial|ravie|genial|bonito)\b|здорово|рада|радост|رائع|سعيد/i]], feelTimer = null, feeling = '';
   function feel(text) {
     if (!box) return;
     var f = FEEL.filter(function (x) { return x[1].test(text); })[0];
+    feeling = f ? f[0] : '';
     ['hungry', 'love', 'excited'].forEach(function (k) { box.classList.toggle('f-' + k, !!f && f[0] === k); });
-    clearTimeout(feelTimer); if (f) feelTimer = setTimeout(function () { feel(''); }, 9000);
+    // The face relaxes after a while; the voice keeps the feeling to the end of a long answer.
+    clearTimeout(feelTimer); if (f) feelTimer = setTimeout(function () { box.classList.remove('f-hungry', 'f-love', 'f-excited'); }, 9000);
   }
   function brief(m, ms) { set(m); setTimeout(function () { if (mood === m) set(''); }, ms); }
   function idle() {
@@ -304,9 +306,11 @@
     w.onerror = function (e) { if (w === vw) { console.warn('voice', e.message); failed(); } };
     function failed() { w.terminate(); vw = null; packTry(2); packSet('broken'); var j = job; job = null; if (j) j.fallback(); }
   }
-  // 16-bit wav; the rate is written 1.5 semitones higher, which gives the soft, childlike tone.
+  // 16-bit wav; the rate is written 1.5 semitones higher, which gives the soft, childlike tone. The feeling moves it:
+  // excited a little higher and quicker, loving a touch higher, hungry lower and slower.
+  var LIFT = { excited: 3, love: 2.2, hungry: 0.8 };
   function wavUrl(a, rate) {
-    var n = a.length, b = new DataView(new ArrayBuffer(44 + n * 2)), sr = Math.round(rate * Math.pow(2, 1.5 / 12)), peak = 0.05, i, y = 0;
+    var n = a.length, b = new DataView(new ArrayBuffer(44 + n * 2)), sr = Math.round(rate * Math.pow(2, (LIFT[feeling] || 1.5) / 12)), peak = 0.05, i, y = 0;
     for (i = 0; i < n; i++) { y += 0.45 * (a[i] - y); a[i] = a[i] * 0.45 + y * 0.55; }        // takes the edge off the highest tones
     for (i = 0; i < n; i++) peak = Math.max(peak, Math.abs(a[i]));
     // Every piece gets the same average loudness (not the same peak), the loudest peaks are rounded off, the ends faded.
@@ -385,7 +389,7 @@
     if (!ASSIST_URL || !navigator.onLine || Date.now() < serverOff) { speakPhone(text, then); return; }
     var turn = ++talkTurn, plain = text.replace(/[*_#`]/g, '').slice(0, 690);
     set('think'); status('catThinking');
-    serverPost('/tts', { l: lang, t: plain, cat: true }, 25000).then(function (r) { return r.blob(); }).then(function (b) {
+    serverPost('/tts', { l: lang, t: plain, cat: true, f: feeling }, 25000).then(function (r) { return r.blob(); }).then(function (b) {
       if (turn !== talkTurn) return;
       status('');
       var url = URL.createObjectURL(b), done = function () { URL.revokeObjectURL(url); if (turn !== talkTurn) return; if (mood === 'talk') set(''); if (then) then(); };
@@ -418,7 +422,8 @@
       if (i >= parts.length) { done(); return; }
       var u = new SpeechSynthesisUtterance(parts[i++]);
       u.lang = v ? v.lang : (VOICE_TAGS[lang] || lang); if (v) u.voice = v;
-      u.pitch = 1.2; u.rate = .95; u.volume = .9; u.onend = next; u.onerror = next;
+      var tone = { excited: [1.32, 1.05], love: [1.25, .9], hungry: [1.15, .85] }[feeling] || [1.2, .95];
+      u.pitch = tone[0]; u.rate = tone[1]; u.volume = .9; u.onend = next; u.onerror = next;
       speechSynthesis.speak(u);
     })();
   }

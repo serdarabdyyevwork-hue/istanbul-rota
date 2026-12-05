@@ -263,7 +263,7 @@ async function underCap(env, chars) {
 async function tts(body, request, env, cors) {
   const l = typeof body.l === 'string' ? body.l : '', text = typeof body.t === 'string' ? body.t.trim() : '';
   if (!Object.hasOwn(TTS_VOICES, l)) return json({ error: 'no_voice' }, 404, cors);
-  if (body.cat === true) return catVoice(l, text, request, env, cors);
+  if (body.cat === true) return catVoice(l, text, request, env, cors, (Object.hasOwn(CAT_FEEL, body.f) ? CAT_FEEL[body.f] : ''));
   if (!text || text.length > TTS_MAX) return json({ error: 'bad_text' }, 400, cors);
   if (!env.GOOGLE_TTS_KEY) return json({ error: 'no_key' }, 503, cors);
   return cachedCall('tts/' + l + '/' + (await sha(text)), body.keep === true, request, env, cors, async () => {
@@ -288,8 +288,10 @@ async function tts(body, request, env, cors) {
 // (GEMINI_PAID is not "1") Google's terms do not allow serving visitors in the EEA, the UK or Switzerland, so those get
 // 451 and the phone's own voice is used. The free tier may use the text to improve Google products (told in the app).
 const CAT_MAX = 700, CAT_MODEL = 'gemini-3.8-flash-lite-tts';
+// The feeling the app read in the words (f); anything else is the plain voice.
+const CAT_FEEL = { love: '; right now warm and tender, smiling, full of affection', excited: '; right now bright and delighted, a little quicker, happily excited', hungry: '; right now a little pleading and whiny, like a cat asking for food, slower' };
 const NO_FREE = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' '));
-async function catVoice(l, text, request, env, cors) {
+async function catVoice(l, text, request, env, cors, feel) {
   text = text.replace(/[<>|]/g, ' ').trim();                       // the model reads <tags> as acting directions
   if (!text || text.length > CAT_MAX) return json({ error: 'bad_text' }, 400, cors);
   if (!env.GEMINI_API_KEY) return json({ error: 'no_key' }, 503, cors);
@@ -300,7 +302,7 @@ async function catVoice(l, text, request, env, cors) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
         model: env.CAT_TTS_MODEL || CAT_MODEL, store: false,
-        input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: 'a friendly little house cat talking: playful, curious and gentle, a soft purr in the voice, unhurried, never loud' }] }] }],
+        input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: 'a friendly little house cat talking: playful, curious and gentle, a soft purr in the voice, unhurried, never loud' + feel }] }] }],
         response_format: { type: 'audio' },   // a complete WAV, 24 kHz mono (a sample_rate here is refused)
         generation_config: { speech_config: [{ voice: env.CAT_VOICE || 'Leda' }] }
       })

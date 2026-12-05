@@ -323,6 +323,11 @@ await test('the cat: Gemini reads its answers; nothing is stored; the key is in 
     assert.equal(calls[0].init.headers['x-goog-api-key'], 'g');
     assert.equal(calls[0].body.input[0].content[0].text, 'Merhaba  laugh  gezgin');
     assert.equal(e4.kv.size, 0);
+    assert.doesNotMatch(calls[0].body.input[0].content[0].annotations[0].style, /right now/);
+    await handle(req('/tts', { l: 'tr', t: 'Kediler', cat: true, f: 'love' }), e4, null);
+    assert.match(calls[1].body.input[0].content[0].annotations[0].style, /tender/);
+    await handle(req('/tts', { l: 'tr', t: 'Kediler', cat: true, f: 'toString' }), e4, null);
+    assert.doesNotMatch(calls[2].body.input[0].content[0].annotations[0].style, /right now|function/);
   });
 });
 await test('the cat: no key, too long, busy, and regions the free tier may not serve', async () => {
