@@ -1,8 +1,11 @@
-// Builds one plain web page per place (Turkish and English) so search engines can find the app:
+// Builds one plain web page per place and language so search engines can find the app:
 // someone who searches "Topkapı Sarayı salı açık mı" lands on yer/topkapi.html, which opens the app at that place.
-//   yer/<id>.html, yer/<id>.en.html, yer/index.html, sitemap.xml (send it once in Google Search Console;
+//   yer/<id>.html (tr), yer/<id>.en.html, yer/<id>.ru.html, yer/<id>.de.html, yer/index[.<lang>].html,
+//   hub pages (closed on a weekday, one per category, free entry), sitemap.xml (send it once in Google Search Console;
 //   robots.txt would not help: crawlers read it only at the root of github.io, which this site does not own)
-// Run after data/istanbul.json changes:  node tools/build-pages.mjs
+// Russian and German texts come from tools/i18n/<lang>.json (see tools/i18n.mjs); a place gets a ru/de page only
+// when its name and note have a real translation that passes the alignment check below.
+// Run after data/istanbul.json or the translations change:  node tools/build-pages.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
 
@@ -10,17 +13,71 @@ const BASE = 'https://serdarabdyyevwork-hue.github.io/istanbul-rota/';
 const root = new URL('..', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('data/istanbul.json', root), 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const DAYS = { tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
-const T = {
-  tr: { file: (id) => id + '.html', title: (n) => n + ', İstanbul: saatler, giriş ücreti', city: 'İstanbul', shut: 'Kapalı:', closed: 'Kapalı günler', fees: 'Giriş', check: 'doğrulanacak', checked: 'son kontrol', visit: 'Gezme süresi', min: 'dk', open: 'Uygulamada aç: harita, yol tarifi, internetsiz rota', near: 'Yakındaki yerler', all: 'Tüm yerler', map: 'Haritada gör', src: 'kaynak', lead: 'Ücretsiz İstanbul gezi rehberi: internetsiz harita, rota, ulaşım.', other: 'English' },
-  en: { file: (id) => id + '.en.html', title: (n) => n + ', Istanbul: hours, tickets', city: 'Istanbul', shut: 'Closed on', closed: 'Closed on', fees: 'Tickets', check: 'to be verified', checked: 'last checked', visit: 'Time to visit', min: 'min', open: 'Open in the app: map, directions, offline route', near: 'Nearby places', all: 'All places', map: 'See on the map', src: 'source', lead: 'Free Istanbul travel guide: offline map, routes, transport.', other: 'Türkçe' }
+const LANGS = ['tr', 'en', 'ru', 'de'], EXTRA = ['ru', 'de'];
+const NATIVE = { tr: 'Türkçe', en: 'English', ru: 'Русский', de: 'Deutsch' };
+const DAYS = {
+  tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  ru: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+  de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
 };
-const tx = (o, l) => (o && (o[l] || o.en || o.tr)) || '';
+const DAY_SLUG = { tr: ['pazar', 'pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi'], en: DAYS.en.map((d) => d.toLowerCase()) };
+const T = {
+  tr: { title: (n) => n + ', İstanbul: saatler, giriş ücreti', city: 'İstanbul', shut: 'Kapalı:', closed: 'Kapalı günler', fees: 'Giriş', check: 'doğrulanacak', checked: 'son kontrol', visit: 'Gezme süresi', min: 'dk', open: 'Uygulamada aç: harita, yol tarifi, internetsiz rota', near: 'Yakındaki yerler', all: 'Tüm yerler', map: 'Haritada gör', src: 'kaynak', lead: 'Ücretsiz İstanbul gezi rehberi: internetsiz harita, rota, ulaşım.',
+    idxTitle: "İstanbul'da gezilecek yerler: saat ve ücretler", idxH1: "İstanbul'da gezilecek yerler", idxDesc: (n) => `İstanbul'da ${n} yer: açılış saatleri, giriş ücretleri, kapalı günler ve nasıl gidilir.`,
+    hubs: 'Listeler', byDay: 'Kapalı günlere göre', byCat: 'Kategorilere göre',
+    dayTitle: (d) => `İstanbul'da ${d} günü kapalı yerler`, dayDesc: (d, n) => `İstanbul'da ${d} günü kapalı ${n} yer: açılış saatleri ve giriş ücretleri. Gezinizi buna göre planlayın.`,
+    catTitle: (c, n) => `${c}, İstanbul: ${n} yer`, catDesc: (c, n) => `İstanbul'da ${n} yer, kategori: ${c}. Açılış saatleri, giriş ücretleri, kapalı günler ve haritada konum.`,
+    freeTitle: "İstanbul'da ücretsiz gezilecek yerler", freeDesc: (n) => `İstanbul'da girişi ücretsiz ${n} yer: açılış saatleri, kapalı günler ve haritada konum.` },
+  en: { title: (n) => n + ', Istanbul: hours, tickets', city: 'Istanbul', shut: 'Closed on', closed: 'Closed on', fees: 'Tickets', check: 'to be verified', checked: 'last checked', visit: 'Time to visit', min: 'min', open: 'Open in the app: map, directions, offline route', near: 'Nearby places', all: 'All places', map: 'See on the map', src: 'source', lead: 'Free Istanbul travel guide: offline map, routes, transport.',
+    idxTitle: 'Places to visit in Istanbul: hours and tickets', idxH1: 'Places to visit in Istanbul', idxDesc: (n) => `${n} places in Istanbul: opening hours, tickets, closed days and how to get there.`,
+    hubs: 'Lists', byDay: 'By closed day', byCat: 'By category',
+    dayTitle: (d) => `Places closed on ${d} in Istanbul`, dayDesc: (d, n) => `${n} Istanbul places closed on ${d}s: opening hours and tickets, so you can plan your days around them.`,
+    catTitle: (c, n) => `${c} in Istanbul: ${n} places`, catDesc: (c, n) => `${n} places in Istanbul in the category ${c}: opening hours, tickets, closed days and map location.`,
+    freeTitle: 'Free places to visit in Istanbul', freeDesc: (n) => `${n} places in Istanbul with free entry: opening hours, closed days and map location.` },
+  ru: { title: (n) => n + ', Стамбул: часы работы, билеты', city: 'Стамбул', shut: 'Выходной:', closed: 'Выходные дни', fees: 'Билеты', check: 'требует проверки', checked: 'проверено', visit: 'Время на осмотр', min: 'мин', open: 'Открыть в приложении: карта, маршрут, офлайн-навигация', near: 'Рядом', all: 'Все места', map: 'Показать на карте', src: 'источник', lead: 'Бесплатный путеводитель по Стамбулу: офлайн-карта, маршруты, транспорт.',
+    idxTitle: 'Что посмотреть в Стамбуле: часы работы и билеты', idxH1: 'Что посмотреть в Стамбуле', idxDesc: (n) => `${n} мест в Стамбуле: часы работы, цены билетов, выходные дни и как добраться.`, hubs: 'Списки', byDay: 'По выходным дням', byCat: 'По категориям' },
+  de: { title: (n) => n + ', Istanbul: Öffnungszeiten, Tickets', city: 'Istanbul', shut: 'Geschlossen:', closed: 'Ruhetage', fees: 'Eintritt', check: 'noch zu prüfen', checked: 'zuletzt geprüft', visit: 'Besuchsdauer', min: 'Min.', open: 'In der App öffnen: Karte, Wegbeschreibung, Offline-Route', near: 'In der Nähe', all: 'Alle Orte', map: 'Auf der Karte ansehen', src: 'Quelle', lead: 'Kostenloser Istanbul-Reiseführer: Offline-Karte, Routen, Verkehr.',
+    idxTitle: 'Sehenswürdigkeiten in Istanbul: Öffnungszeiten, Tickets', idxH1: 'Sehenswürdigkeiten in Istanbul', idxDesc: (n) => `${n} Orte in Istanbul: Öffnungszeiten, Eintrittspreise, Ruhetage und Anfahrt.`, hubs: 'Listen', byDay: 'Nach Ruhetag', byCat: 'Nach Kategorie' }
+};
+const file = (id, l) => id + (l === 'tr' ? '' : '.' + l) + '.html';
+
+// Same mapping as tools/i18n.mjs build: content[i] translates tools/i18n/source.json content[i] (an English text).
+const source = JSON.parse(fs.readFileSync(new URL('tools/i18n/source.json', root), 'utf8'));
+const TR = {}, RAW = {};
+for (const l of EXTRA) {
+  TR[l] = {};
+  const f = new URL('tools/i18n/' + l + '.json', root);
+  RAW[l] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).content || [] : [];
+  RAW[l].forEach((v, i) => { if (source.content[i] !== undefined && v) TR[l][source.content[i]] = v; });
+}
+// A translation must keep the numbers (hours, prices) of its English text, or it belongs to another line of the list.
+const digits = (s) => (String(s).match(/\d/g) || []).join('');
+const fits = (en, v) => !!v && digits(v) === digits(en) && v.length <= en.length * 3 + 20;
+// The list is matched by position, so one missing line shifts everything after it. Trust a place's texts only when
+// the lines around its name that carry numbers all keep them (at least one such line must exist).
+function aligned(en, l) {
+  const i = source.content.indexOf(en);
+  if (i < 0) return false;
+  const near = source.content.slice(Math.max(0, i - 4), i + 9).map((s, k) => [s, RAW[l][Math.max(0, i - 4) + k]]).filter(([s]) => digits(s));
+  return near.length > 0 && near.every(([s, v]) => v && digits(v) === digits(s));
+}
+const tx = (o, l) => {
+  if (!o) return '';
+  if (l === 'tr' || l === 'en') return o[l] || o.en || o.tr || '';
+  const v = TR[l][o.en];
+  return fits(o.en, v) ? v : (o.en || o.tr || '');
+};
+const realTr = (o, l) => { const v = TR[l][o.en]; return fits(o.en, v) && v !== o.en; };
+
 const km = (a, b) => { const r = (x) => x * Math.PI / 180, h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 const ID = /^[a-z0-9-]+$/;
 const places = data.places.filter((p) => ID.test(p.id));
+const langsOf = (p) => LANGS.filter((l) => l === 'tr' || l === 'en' || (p.name && p.note && aligned(p.name.en, l) && realTr(p.name, l) && realTr(p.note, l)));
+const LANGS_OF = new Map(places.map((p) => [p.id, langsOf(p)]));
 const OG_IMG = BASE + (fs.existsSync(new URL('icons/icon-512.png', root)) ? 'icons/icon-512.png' : 'icons/icon-192.png');
 const SUFFIX = ' | Rota İstanbul';
+const withSuffix = (t) => (t.length + SUFFIX.length <= 60 ? t + SUFFIX : t);
 // Cut at a word boundary to <= max chars, with "…" only when cut; the assert keeps it from ending mid-word.
 function clip(s, max = 155) {
   s = s.replace(/\s+/g, ' ').trim();
@@ -29,34 +86,55 @@ function clip(s, max = 155) {
   assert(head.length < max && s.startsWith(head) && /[\s,.;:–-]/.test(s[head.length]), 'mid-word cut: ' + head);
   return head + '…';
 }
+// Free only when every fee line says just "Free" / "Free entry" (no "to be verified", no prices); empty fees prove nothing.
+const FREE = /^Free( entry)?( \(open area\))?\.?$/;
+const isFree = (p) => (p.fees || []).length > 0 && p.fees.every((f) => FREE.test((f.en || '').trim()));
+const isPaid = (p) => !isFree(p) && (p.fees || []).some((f) => /\d.*(TL|€|\$|£)|(TL|€|\$|£)\s*\d/.test(f.en || ''));
 
 const CSS = 'body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#1d1d1f}a{color:#0b57d0}.cat{display:inline-block;color:#fff;border-radius:6px;padding:2px 8px;font-size:14px}.btn{display:inline-block;background:#0b57d0;color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;margin:12px 0}li{margin:4px 0}small{color:#666}';
-
-function page(p, l) {
-  const t = T[l], other = l === 'tr' ? 'en' : 'tr', name = tx(p.name, l), cat = data.categories[p.cat] || {};
-  const fees = (p.fees || []).map((f) => `<li>${esc(tx(f, l))}${f.verified ? '' : ` <small>(${t.check})</small>`}${f.checked ? ` <small>(${t.checked} ${esc(f.checked)}${f.source ? `, <a href="${esc(f.source)}" rel="nofollow noopener">${t.src}</a>` : ''})</small>` : ''}</li>`).join('');
-  const near = places.filter((q) => q.id !== p.id).map((q) => [km(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 6)
-    .map(([d, q]) => `<li><a href="${T[l].file(q.id)}">${esc(tx(q.name, l))}</a> <small>${d < 1 ? Math.round(d * 1000) + ' m' : d.toFixed(1) + ' km'}</small></li>`).join('');
-  const closed = p.closedDays && p.closedDays.length ? `${t.shut} ${p.closedDays.map((d) => DAYS[l][d]).join(', ')}.` : '';
-  // Tourists search the foreign-visitor price, so that fee goes first; the opening hours come from the note.
-  const pf = p.fees || [], fee = pf.find((f) => /yabancı|foreign/i.test((f.tr || '') + (f.en || ''))) || pf[0];
-  const hours = (tx(p.note, l).match(/\d{1,2}[:.]\d{2}\s*[–-]\s*\d{1,2}[:.]\d{2}/) || [''])[0];
-  const first = fee ? [hours, tx(fee, l)].filter(Boolean).join('. ') : tx(p.note, l);
-  const desc = clip([`${name}, ${p.district}, ${t.city}.`, closed, first].filter(Boolean).join(' '));
-  const title = t.title(name).length + SUFFIX.length <= 60 ? t.title(name) + SUFFIX : t.title(name);
-  const url = BASE + 'yer/' + t.file(p.id);
-  const ld = { '@context': 'https://schema.org', '@type': p.cat === 'otel' ? 'Hotel' : 'TouristAttraction', name, description: tx(p.note, l), address: { '@type': 'PostalAddress', addressLocality: p.district + ', İstanbul', addressCountry: 'TR' }, geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng }, ...(p.web ? { url: p.web } : {}) };
+const ldTag = (ld) => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+// alts: [[lang, file], ...] of the same page in every language that exists; x-default is the English one.
+function head(l, title, desc, f, alts, extra = '') {
+  const url = BASE + 'yer/' + f, xd = (alts.find((a) => a[0] === 'en') || alts[0])[1];
   return `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${OG_IMG}">
-<link rel="alternate" hreflang="${l}" href="${BASE}yer/${t.file(p.id)}"><link rel="alternate" hreflang="${other}" href="${BASE}yer/${T[other].file(p.id)}"><link rel="alternate" hreflang="x-default" href="${BASE}yer/${T.en.file(p.id)}">
+${alts.map(([al, af]) => `<link rel="alternate" hreflang="${al}" href="${BASE}yer/${af}">`).join('')}<link rel="alternate" hreflang="x-default" href="${BASE}yer/${xd}">
 <link rel="icon" href="../icons/icon-192.png"><style>${CSS}</style>
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-</head><body>
-<p><a href="../">Rota İstanbul</a> · <a href="${l === 'tr' ? 'index.html' : 'index.html#en'}">${t.all}</a> · <a href="${T[other].file(p.id)}" hreflang="${other}">${t.other}</a></p>
+${extra}</head><body>`;
+}
+const switcher = (l, alts) => alts.filter((a) => a[0] !== l).map(([al, af]) => `<a href="${af}" hreflang="${al}" lang="${al}">${NATIVE[al]}</a>`).join(' · ');
+const altsFor = (ls, f) => ls.map((l) => [l, f(l)]);
+const INDEX_LANGS = LANGS.filter((l) => l === 'tr' || l === 'en' || places.some((p) => LANGS_OF.get(p.id).includes(l)));
+const indexFile = (l) => file('index', l);
+const INDEX_ALTS = altsFor(INDEX_LANGS, indexFile);
+
+function page(p, l) {
+  const t = T[l], name = tx(p.name, l), cat = data.categories[p.cat] || {}, ls = LANGS_OF.get(p.id), alts = altsFor(ls, (x) => file(p.id, x));
+  const fees = (p.fees || []).map((f) => `<li>${esc(tx(f, l))}${f.verified ? '' : ` <small>(${t.check})</small>`}${f.checked ? ` <small>(${t.checked} ${esc(f.checked)}${f.source ? `, <a href="${esc(f.source)}" rel="nofollow noopener">${t.src}</a>` : ''})</small>` : ''}</li>`).join('');
+  // Nearby links stay in this language when the other place has a page in it, otherwise English.
+  const near = places.filter((q) => q.id !== p.id).map((q) => [km(p, q), q]).sort((a, b) => a[0] - b[0]).slice(0, 6)
+    .map(([d, q]) => { const ql = LANGS_OF.get(q.id).includes(l) ? l : 'en'; return `<li><a href="${file(q.id, ql)}">${esc(tx(q.name, ql))}</a> <small>${d < 1 ? Math.round(d * 1000) + ' m' : d.toFixed(1) + ' km'}</small></li>`; }).join('');
+  const closed = p.closedDays && p.closedDays.length ? `${t.shut} ${p.closedDays.map((d) => DAYS[l][d]).join(', ')}.` : '';
+  // Tourists search the foreign-visitor price, so that fee goes first; the opening hours come from the note.
+  const pf = p.fees || [], fee = pf.find((f) => /yabancı|foreign/i.test((f.tr || '') + (f.en || ''))) || pf[0];
+  const hours = (tx(p.note, l).match(/\d{1,2}[:.]\d{2}\s*[–-]\s*\d{1,2}[:.]\d{2}/) || [''])[0];
+  const first = fee ? [hours, tx(fee, l)].filter(Boolean).join('. ') : tx(p.note, l);
+  const desc = clip([`${name}, ${p.district}, ${t.city}.`, closed, first].filter(Boolean).join(' '));
+  const title = withSuffix(t.title(name));
+  const url = BASE + 'yer/' + file(p.id, l);
+  const place = { '@type': p.cat === 'otel' ? 'Hotel' : 'TouristAttraction', '@id': url + '#place', name, description: tx(p.note, l),
+    address: { '@type': 'PostalAddress', addressLocality: p.district, addressRegion: 'İstanbul', addressCountry: 'TR' },
+    geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
+    ...(isFree(p) ? { isAccessibleForFree: true } : isPaid(p) ? { isAccessibleForFree: false } : {}),
+    ...(p.image ? { image: p.image } : {}), ...(p.web ? { url: p.web } : {}) };
+  const crumbs = { '@type': 'BreadcrumbList', itemListElement: [['Rota İstanbul', BASE], [t.all, BASE + 'yer/' + indexFile(INDEX_LANGS.includes(l) ? l : 'en')], [name, url]]
+    .map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) };
+  return head(l, title, desc, file(p.id, l), alts, ldTag({ '@context': 'https://schema.org', '@graph': [place, crumbs] }) + '\n') + `
+<p><a href="../">Rota İstanbul</a> · <a href="${indexFile(INDEX_LANGS.includes(l) ? l : 'en')}">${t.all}</a> · ${switcher(l, alts)}</p>
 <span class="cat" style="background:${esc(cat.color || '#555')}">${esc(tx(cat, l))} · ${esc(p.district)}</span>
 <h1>${esc(name)}</h1>
 <p>${esc(tx(p.note, l))}</p>
@@ -71,25 +149,80 @@ ${p.visitMin ? `<p><b>${t.visit}:</b> ~${p.visitMin} ${t.min}</p>` : ''}
 `;
 }
 
-fs.mkdirSync(new URL('yer/', root), { recursive: true });
-for (const f of fs.readdirSync(new URL('yer/', root))) if (f.endsWith('.html')) fs.unlinkSync(new URL('yer/' + f, root));   // places that were removed
-const urls = [BASE];
-for (const p of places) for (const l of ['tr', 'en']) {
-  fs.writeFileSync(new URL('yer/' + T[l].file(p.id), root), page(p, l));
-  urls.push(BASE + 'yer/' + T[l].file(p.id));
+// Hub pages (tr and en): one per weekday with closed places, one per category, one for free places.
+const HUB_LANGS = ['tr', 'en'];
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hubs = [];
+for (let d = 0; d < 7; d++) {
+  const ps = places.filter((p) => (p.closedDays || []).includes(d));
+  if (ps.length) hubs.push({ ps, file: (l) => (l === 'tr' ? `kapali-${DAY_SLUG.tr[d]}.html` : `closed-${DAY_SLUG.en[d]}.en.html`), title: (l) => T[l].dayTitle(DAYS[l][d]), desc: (l) => T[l].dayDesc(DAYS[l][d], ps.length), group: 'byDay', label: (l) => DAYS[l][d] });
 }
-const list = (l) => places.slice().sort((a, b) => tx(a.name, l).localeCompare(tx(b.name, l), l)).map((p) => `<li><a href="${T[l].file(p.id)}">${esc(tx(p.name, l))}</a> <small>${esc(tx(data.categories[p.cat], l))} · ${esc(p.district)}</small></li>`).join('');
-fs.writeFileSync(new URL('yer/index.html', root), `<!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>İstanbul'da gezilecek yerler: saat ve ücretler | Rota İstanbul</title>
-<meta name="description" content="İstanbul'da ${places.length} yer: açılış saatleri, giriş ücretleri, kapalı günler ve nasıl gidilir.">
-<link rel="canonical" href="${BASE}yer/index.html"><style>${CSS}</style></head><body>
-<p><a href="../">Rota İstanbul</a></p>
-<h1>İstanbul'da gezilecek yerler</h1><ul>${list('tr')}</ul>
-<h1 id="en" lang="en">Places to visit in Istanbul</h1><ul lang="en">${list('en')}</ul>
+for (const [k, c] of Object.entries(data.categories)) {
+  const ps = places.filter((p) => p.cat === k);
+  if (ps.length) hubs.push({ ps, file: (l) => (l === 'tr' ? `kategori-${slug(k)}.html` : `category-${slug(c.en)}.en.html`), title: (l) => T[l].catTitle(c[l], ps.length), desc: (l) => T[l].catDesc(c[l], ps.length), group: 'byCat', label: (l) => c[l] });
+}
+const freePs = places.filter(isFree);
+if (freePs.length) hubs.push({ ps: freePs, file: (l) => (l === 'tr' ? 'ucretsiz.html' : 'free.en.html'), title: (l) => T[l].freeTitle, desc: (l) => T[l].freeDesc(freePs.length), group: null, label: (l) => T[l].freeTitle });
+
+const list = (ps, l) => ps.slice().sort((a, b) => tx(a.name, l).localeCompare(tx(b.name, l), l))
+  .map((p) => `<li><a href="${file(p.id, l)}">${esc(tx(p.name, l))}</a> <small>${esc(tx(data.categories[p.cat], l))} · ${esc(p.district)}</small></li>`).join('');
+function hubPage(h, l) {
+  const alts = altsFor(HUB_LANGS, h.file), title = h.title(l);
+  return head(l, withSuffix(title), clip(h.desc(l)), h.file(l), alts) + `
+<p><a href="../">Rota İstanbul</a> · <a href="${indexFile(l)}">${T[l].all}</a> · ${switcher(l, alts)}</p>
+<h1>${esc(title)}</h1><ul>${list(h.ps, l)}</ul>
+<p><small>${T[l].lead}</small></p>
 </body></html>
-`);
-urls.push(BASE + 'yer/index.html');
+`;
+}
+function indexPage(l) {
+  const t = T[l], ps = places.filter((p) => LANGS_OF.get(p.id).includes(l)), hl = HUB_LANGS.includes(l) ? l : 'en';
+  const hubLinks = (g) => hubs.filter((h) => h.group === g).map((h) => `<a href="${h.file(hl)}">${esc(h.label(hl))}</a>`).join(' · ');
+  const free = hubs.find((h) => h.group === null);
+  return head(l, withSuffix(t.idxTitle), clip(t.idxDesc(ps.length)), indexFile(l), INDEX_ALTS) + `
+<p><a href="../">Rota İstanbul</a> · ${switcher(l, INDEX_ALTS)}</p>
+<h1>${esc(t.idxH1)}</h1>
+<h2>${t.hubs}</h2>
+<p><b>${t.byDay}:</b> ${hubLinks('byDay')}</p>
+<p><b>${t.byCat}:</b> ${hubLinks('byCat')}</p>
+${free ? `<p><a href="${free.file(hl)}">${esc(free.label(hl))}</a></p>` : ''}
+<ul>${list(ps, l)}</ul>
+</body></html>
+`;
+}
+
+const yer = new URL('yer/', root);
+fs.mkdirSync(yer, { recursive: true });
+for (const f of fs.readdirSync(yer)) if (f.endsWith('.html')) fs.unlinkSync(new URL(f, yer));   // places that were removed
+const entries = [[BASE, null]];   // [url, alts]
+const write = (f, html, alts) => { fs.writeFileSync(new URL(f, yer), html); entries.push([BASE + 'yer/' + f, alts]); };
+const count = Object.fromEntries(LANGS.map((l) => [l, 0]));
+for (const p of places) {
+  const ls = LANGS_OF.get(p.id), alts = altsFor(ls, (x) => file(p.id, x));
+  for (const l of ls) { write(file(p.id, l), page(p, l), alts); count[l]++; }
+}
+for (const l of INDEX_LANGS) write(indexFile(l), indexPage(l), INDEX_ALTS);
+for (const h of hubs) for (const l of HUB_LANGS) write(h.file(l), hubPage(h, l), altsFor(HUB_LANGS, h.file));
+
 const day = (data.updated || new Date().toISOString()).slice(0, 10);
-fs.writeFileSync(new URL('sitemap.xml', root), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => `<url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n') + '\n</urlset>\n');
-console.log(places.length + ' places, ' + (urls.length) + ' urls');
+const xd = (alts) => (alts.find((a) => a[0] === 'en') || alts[0])[1];
+fs.writeFileSync(new URL('sitemap.xml', root), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+  + entries.map(([u, alts]) => `<url><loc>${u}</loc><lastmod>${day}</lastmod>${alts ? alts.map(([al, af]) => `<xhtml:link rel="alternate" hreflang="${al}" href="${BASE}yer/${af}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}yer/${xd(alts)}"/>` : ''}</url>`).join('\n') + '\n</urlset>\n');
+
+// Self-check of what was just written.
+const onDisk = (u) => { assert(u.startsWith(BASE), 'foreign url ' + u); const rel = u.slice(BASE.length); return rel === '' || fs.existsSync(new URL(rel, root)); };
+for (const f of fs.readdirSync(yer).filter((x) => x.endsWith('.html'))) {
+  const html = fs.readFileSync(new URL(f, yer), 'utf8');
+  const canon = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
+  assert.strictEqual(canon.length, 1, f + ': canonical count');
+  assert.strictEqual(canon[0][1], BASE + 'yer/' + f, f + ': canonical is not itself');
+  for (const [, u] of html.matchAll(/hreflang="[^"]+" href="([^"]+)"/g)) assert(onDisk(u), f + ': hreflang target missing ' + u);
+  for (const [, j] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(j);
+  const desc = html.match(/<meta name="description" content="([^"]*)">/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  assert(desc.length <= 155, f + ': description ' + desc.length + ' chars');
+}
+const sm = fs.readFileSync(new URL('sitemap.xml', root), 'utf8');
+for (const [, u] of sm.matchAll(/(?:<loc>|href=")([^<"]+)/g)) assert(onDisk(u), 'sitemap url missing on disk: ' + u);
+const skipped = EXTRA.map((l) => l + ' skipped ' + places.filter((p) => !LANGS_OF.get(p.id).includes(l)).length).join(', ');
+console.log(places.length + ' places; pages ' + LANGS.map((l) => l + ' ' + count[l]).join(', ') + ' (' + skipped + '); index ' + INDEX_LANGS.join('/')
+  + '; hubs ' + hubs.length + ' x ' + HUB_LANGS.length + '; ' + entries.length + ' urls; self-check OK');

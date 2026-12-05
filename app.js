@@ -284,6 +284,7 @@ var UI = {
   leave: { tr: 'çıkış {t}', en: 'leave {t}' },
   stayMin: { tr: '~{m} dk', en: '~{m} min' },
   closedWarn: { tr: 'Bu yer {d} günleri kapalı. Başka bir güne al ya da plandan çıkar.', en: 'This place is closed on {d}. Move it to another day or remove it.' },
+  lateWarn: { tr: 'Bu saatte kapalı olabilir (açık {o}–{c})', en: 'May be closed at this time (open {o}–{c})' },
   catAsk: { tr: 'Kediye sor', en: 'Ask the cat' },
   catListening: { tr: 'Seni dinliyorum… Bitirince Gönder’e bas.', en: 'I am listening… Press Send when you are done.' },
   catThinking: { tr: 'Bir bakayım…', en: 'Let me see…' },
@@ -778,6 +779,8 @@ function lightbox(html, opener) {
   document.body.appendChild(lb);
   lb.querySelector('button').focus();
 }
+// A photo that fails to load takes its frame with it (no inline onerror: the page's security policy blocks inline code).
+document.addEventListener('error', function (e) { var f = e.target.tagName === 'IMG' && e.target.closest('.ph') && e.target.closest('figure'); if (f) f.remove(); }, true);
 function fillPhotos(p) {
   if (!navigator.onLine) return;
   loadPhotos().then(function (all) {
@@ -785,7 +788,7 @@ function fillPhotos(p) {
     if (!box || !list.length) return;
     box.className = 'photos' + (list.length === 1 ? ' one' : '');
     box.innerHTML = list.map(function (ph, i) {
-      return '<figure><button type="button" class="ph" data-ph="' + i + '" aria-label="' + esc(t('photoBig')) + '"><img loading="lazy" decoding="async" src="' + esc(ph.t) + '" alt="' + esc(tx(p.name)) + '" onerror="this.closest(\'figure\').remove()"></button>' +
+      return '<figure><button type="button" class="ph" data-ph="' + i + '" aria-label="' + esc(t('photoBig')) + '"><img loading="lazy" decoding="async" src="' + esc(ph.t) + '" alt="' + esc(tx(p.name)) + '"></button>' +
         '<figcaption><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(t('photoBy', { a: ph.author, l: ph.license })) + '</a></figcaption></figure>';
     }).join('');
     box.onclick = function (e) {
@@ -961,7 +964,7 @@ function tripSteps(a, p, way) {
 }
 function tripStepsHtml(steps) {
   return '<ol class="rail-steps ts">' + steps.map(function (s, i) {
-    return '<li class="rstep ' + (s.kind === 'ride' ? 'ride' : 'walk') + '"' + (s.color ? ' style="border-left-color:' + esc(s.color) + '"' : '') + ' data-ts="' + i + '" tabindex="0" role="button"><span><b>' + (i + 1) + '.</b> ' + esc(s.txt) + '</span>' + (s.more ? '<small>' + esc(s.more) + '</small>' : '') + '</li>';
+    return '<li class="rstep ' + (s.kind === 'ride' ? 'ride' : 'walk') + '"' + (s.color ? ' style="border-inline-start-color:' + esc(s.color) + '"' : '') + ' data-ts="' + i + '" tabindex="0" role="button"><span><b>' + (i + 1) + '.</b> ' + esc(s.txt) + '</span>' + (s.more ? '<small>' + esc(s.more) + '</small>' : '') + '</li>';
   }).join('') + '</ol>';
 }
 // Tap a step: the map goes there.
@@ -1492,7 +1495,7 @@ function airMetroHtml(id) {
   return '<details class="wayd"><summary>' + lineBadge(l) + ' <b>' + esc(tx(l.name)) + '</b><span>' + esc(t('aiStations')) + '</span></summary><ol class="rail-steps">' + l.stations.map(function (s, i) {
     var m = 0, a = Math.min(i, at), b = Math.max(i, at);
     for (var k = a; k < b; k++) m += railIdx.adj[id + ':' + k].filter(function (e) { return e.to === id + ':' + (k + 1); })[0].w;
-    return '<li class="rstep ride" style="border-left-color:' + esc(l.color) + '"><span>' + (i === at ? '<b>✈ ' + esc(s.n) + '</b>' : esc(s.n) + ' · ' + esc(t('aiMin', { m: Math.round(m) }))) + '</span></li>';
+    return '<li class="rstep ride" style="border-inline-start-color:' + esc(l.color) + '"><span>' + (i === at ? '<b>✈ ' + esc(s.n) + '</b>' : esc(s.n) + ' · ' + esc(t('aiMin', { m: Math.round(m) }))) + '</span></li>';
   }).join('') + '</ol></details>';
 }
 // The airport cards on the transport screen.
@@ -1694,7 +1697,7 @@ function showMapCard(o) {
     var box = $('place-photos'); if (!box || !list || !list.length || $('view-yer').firstChild !== mine) return;
     box.className = 'photos' + (list.length === 1 ? ' one' : '');
     box.innerHTML = list.map(function (ph, i) {
-      return '<figure><button type="button" class="ph" data-ph="' + i + '" aria-label="' + esc(t('photoBig')) + '"><img loading="lazy" decoding="async" src="' + esc(ph.t) + '" alt="' + esc(o.title) + '" onerror="this.closest(\'figure\').remove()"></button>' +
+      return '<figure><button type="button" class="ph" data-ph="' + i + '" aria-label="' + esc(t('photoBig')) + '"><img loading="lazy" decoding="async" src="' + esc(ph.t) + '" alt="' + esc(o.title) + '"></button>' +
         '<figcaption><a target="_blank" rel="noopener" href="' + esc(ph.page) + '">' + esc(ph.by) + '</a></figcaption></figure>';
     }).join('');
     box.onclick = function (e) {
@@ -1978,7 +1981,7 @@ function wayNote(o, when) {
   if (o.mode === 'air') return esc(o.line.op + ' ' + o.line.code + ' · ' + (o.toAir ? o.stop[0] : t('aiPlat', { n: o.line.peron || '' }))) + '<br>' + esc(t('aiNext', { t: airNext(o, when).join(', ') }));
   if (o.mode !== 'rail') return '';
   var rides = o.rail.steps.filter(function (x) { return x.ride; });
-  return rides.map(function (x) { return lineBadge(railLine(x.line)); }).join(' → ') + ' ' + esc(rides.length > 1 ? t('wChanges', { n: rides.length - 1 }) : t('wDirect'));
+  return rides.map(function (x) { return lineBadge(railLine(x.line)); }).join(' <span class="flip">→</span> ') + ' ' + esc(rides.length > 1 ? t('wChanges', { n: rides.length - 1 }) : t('wDirect'));
 }
 // The list of ways, as buttons. attr names the data attribute the caller listens to.
 function waysHtml(a, b, current, when) {
@@ -2051,36 +2054,44 @@ function renderMapStatus() {
 }
 function downloadMap() {
   $('map-download').disabled = true;
-  fetch(MAP_URL, { cache: 'no-store' })
+  // The file streams straight into the cache (counted on the way for the progress bar), so the ~50 MB
+  // never sits in JS memory. The saved copy is read back as a browser-managed Blob, like loadSavedMap does.
+  var url = absUrl(MAP_URL), cache = null, total = 0, got = 0;
+  caches.open(MAP_CACHE)
+    .then(function (c) { cache = c; return fetch(MAP_URL, { cache: 'no-store' }); })
     .then(function (res) {
       if (!res.ok || !res.body) throw new Error('HTTP ' + res.status);
-      var total = Number(res.headers.get('content-length')) || 0, got = 0, chunks = [];
+      total = Number(res.headers.get('content-length')) || 0;
       var reader = res.body.getReader();
-      function pump() {
-        return reader.read().then(function (r) {
-          if (r.done) {
-            var blob = new Blob(chunks, { type: 'application/octet-stream' });
-            if (total && got < total) throw new Error('short');   // never save a cut-off file
-            return mapComplete(blob).then(function (ok) { if (!ok) throw new Error('short'); return blob; });
-          }
-          chunks.push(r.value); got += r.value.length;
-          $('map-status').textContent = t('mapDownloading', { p: total ? Math.round(got / total * 100) + '%' : Math.round(got / 1e6) + ' MB' });
-          return pump();
-        });
-      }
-      return pump();
+      var counted = new ReadableStream({
+        pull: function (ctl) {
+          return reader.read().then(function (r) {
+            if (r.done) { ctl.close(); return; }
+            got += r.value.length;
+            $('map-status').textContent = t('mapDownloading', { p: total ? Math.round(got / total * 100) + '%' : Math.round(got / 1e6) + ' MB' });
+            ctl.enqueue(r.value);
+          });
+        },
+        cancel: function (why) { return reader.cancel(why); }
+      });
+      return cache.put(url, new Response(counted, { headers: { 'Content-Type': 'application/octet-stream' } }));
+    })
+    .then(function () {
+      if (total && got < total) throw new Error('short');   // never keep a cut-off file
+      return cache.match(url).then(function (r) { return r ? r.blob() : null; });
     })
     .then(function (blob) {
-      return caches.open(MAP_CACHE)
-        .then(function (c) { return c.put(absUrl(MAP_URL), new Response(blob, { headers: { 'Content-Type': 'application/octet-stream' } })); })
-        .then(function () { return blob; });
+      return mapComplete(blob).then(function (ok) { if (!ok) throw new Error('short'); return blob; });
     })
     .then(function (blob) {
       mapFile = blob;
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
       renderMapStatus(); resetMap();
     })
-    .catch(function () { $('map-status').textContent = t('mapDownloadFail'); $('map-download').disabled = false; });
+    .catch(function () {
+      if (cache) cache.delete(url).catch(function () {});   // drop a partial or broken copy
+      $('map-status').textContent = t('mapDownloadFail'); $('map-download').disabled = false;
+    });
 }
 function removeMap() {
   caches.open(MAP_CACHE).then(function (c) { return c.delete(absUrl(MAP_URL)); }).then(function () { mapFile = null; renderMapStatus(); resetMap(); });
@@ -2146,7 +2157,7 @@ function togglePlan(id) {
   var i = plan.stops.indexOf(id);
   if (i >= 0) plan.stops.splice(i, 1); else plan.stops.push(id);
   planChanged();
-  if (i < 0) { if (schedule().items.some(function (it) { return it.closed; })) cat('closed'); cat('add'); }
+  if (i < 0) { if (schedule().items.some(function (it) { return it.closed || it.late; })) cat('closed'); cat('add'); }
 }
 function addRouteToPlan(r) {
   r.stops.forEach(function (s) { if (s.place && !inPlan(s.place)) plan.stops.push(s.place); });
@@ -2162,6 +2173,15 @@ function planStartDate() {
   return isNaN(c.getTime()) ? d : c;
 }
 function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+// hours: { open, close, last? } in minutes after midnight, Istanbul time. Late = arriving before opening or after
+// the last entry (close - 30 when not given), or still inside at closing. A close at/before open runs past midnight.
+function lateAt(h, arrive, leave) {
+  if (!h) return false;
+  var o = h.open, c = h.close <= o ? h.close + 1440 : h.close, a = arrive.getHours() * 60 + arrive.getMinutes();
+  if (a < o && a + 1440 < c) a += 1440;   // after midnight at a place that is open overnight
+  var last = h.last == null ? c - 30 : h.last < o ? h.last + 1440 : h.last;
+  return a < o || a > last || a + (leave - arrive) / 60000 > c;
+}
 function fmtDay(d) { return d.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }); }
 function schedule() {
   var start = planStartDate(), cur = new Date(start), items = [], walkKm = 0;
@@ -2174,7 +2194,8 @@ function schedule() {
       if (leg.mode === 'walk') walkKm += leg.km;
     }
     var arrive = new Date(cur), leave = new Date(cur.getTime() + visitMin(p) * 60000);
-    items.push({ p: p, leg: leg, arrive: arrive, leave: leave, closed: (p.closedDays || []).indexOf(arrive.getDay()) >= 0 });
+    var closed = (p.closedDays || []).indexOf(arrive.getDay()) >= 0;
+    items.push({ p: p, leg: leg, arrive: arrive, leave: leave, closed: closed, late: !closed && lateAt(p.hours, arrive, leave) });
     cur = leave;
   });
   return { items: items, start: start, end: cur, walkKm: walkKm };
@@ -2210,9 +2231,10 @@ function renderPlan() {
   s.items.forEach(function (it, i) {
     if (it.leg) html += wayDetails(it.leg.from, it.p, it.leg);
     html += '<div class="pstop"><div class="time">' + hhmm(it.arrive) + '<small>' + esc(t('leave', { t: hhmm(it.leave) })) + '</small></div>' +
-      '<button type="button" class="open" data-open="' + esc(it.p.id) + '" style="border:0;background:transparent;text-align:left;padding:0;cursor:pointer;min-width:0;color:inherit">' +
+      '<button type="button" class="open" data-open="' + esc(it.p.id) + '" style="border:0;background:transparent;text-align:start;padding:0;cursor:pointer;min-width:0;color:inherit">' +
       '<h3>' + esc(tx(it.p.name)) + '</h3><span class="where">' + esc(tx(DATA.categories[it.p.cat])) + ' · ' + esc(it.p.district) + ' · ' + esc(t('stayMin', { m: visitMin(it.p) })) + '</span>' +
-      (it.closed ? '<p class="warn">' + esc(t('closedWarn', { d: dayName(it.arrive.getDay()) })) + '</p>' : '') + '</button>' +
+      (it.closed ? '<p class="warn">' + esc(t('closedWarn', { d: dayName(it.arrive.getDay()) })) + '</p>' : '') +
+      (it.late ? '<p class="warn">' + esc(t('lateWarn', { o: clock(it.p.hours.open), c: clock(it.p.hours.close) })) + '</p>' : '') + '</button>' +
       '<div class="tools"><button type="button" class="tool' + (isVisited(it.p.id) ? ' done' : '') + '" data-visit="' + esc(it.p.id) + '" aria-label="' + esc(t('markVisit') + ': ' + tx(it.p.name)) + '" aria-pressed="' + (isVisited(it.p.id) ? 'true' : 'false') + '">✓</button>' +
       '<button type="button" class="tool" data-up="' + i + '" aria-label="' + esc(t('moveUp') + ': ' + tx(it.p.name)) + '">↑</button>' +
       '<button type="button" class="tool" data-down="' + i + '" aria-label="' + esc(t('moveDown') + ': ' + tx(it.p.name)) + '">↓</button>' +
@@ -2466,7 +2488,7 @@ function renderMemories() {
   html += '<div class="section"><h3>' + esc(t('historyH')) + '</h3>' + (list.length ? '<div class="vlist">' + list.map(function (id) {
     var p = place(id), d = new Date(visits[id].date);
     return '<div class="vitem"><span class="d">' + esc(d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' })) + '</span>' +
-      '<button type="button" class="open" data-open="' + esc(id) + '" style="border:0;background:transparent;text-align:left;padding:0;cursor:pointer;color:inherit;font-weight:600">' + esc(tx(p.name)) + '</button>' +
+      '<button type="button" class="open" data-open="' + esc(id) + '" style="border:0;background:transparent;text-align:start;padding:0;cursor:pointer;color:inherit;font-weight:600">' + esc(tx(p.name)) + '</button>' +
       '<button type="button" class="tool" style="width:auto;padding:0 8px" data-unvisit="' + esc(id) + '">' + esc(t('undo')) + '</button></div>' + reviewHtml(id);
   }).join('') + '</div>' : '<p class="where">' + esc(t('noVisits')) + '</p>') + '</div><p class="where">' + esc(t('memNote')) + '</p>';
   $('view-anilar').innerHTML = html;
@@ -3301,10 +3323,10 @@ function railStepsHtml(r) {
     var alts = rideAlternatives(s), run = lineRunningNow(l);
     var between = [];
     if (!l.loop) { var st = s.from < s.to ? 1 : -1; for (var i = s.from + st; i !== s.to; i += st) between.push(l.stations[i].n); }
-    html += '<li class="rstep ride" style="border-left-color:' + esc(l.color) + '">' +
+    html += '<li class="rstep ride" style="border-inline-start-color:' + esc(l.color) + '">' +
       '<div class="rhead">' + lineBadge(l) + alts.map(function (a) { return ' ' + lineBadge(a.line); }).join('') + ' <span>' + esc(tx(l.name)) + '</span></div>' +
-      (dir ? '<div class="sign" aria-label="' + esc(t('railSignLabel')) + '"><small>' + esc(t('railSignLabel')) + '</small><b>→ ' + esc(dir) + '</b>' +
-        alts.filter(function (a) { return a.dir && a.dir !== dir; }).map(function (a) { return '<b class="alt">' + esc(t('railOr')) + ' → ' + esc(a.dir) + '</b>'; }).join('') + '</div>'
+      (dir ? '<div class="sign" aria-label="' + esc(t('railSignLabel')) + '"><small>' + esc(t('railSignLabel')) + '</small><b><span class="flip">→</span> ' + esc(dir) + '</b>' +
+        alts.filter(function (a) { return a.dir && a.dir !== dir; }).map(function (a) { return '<b class="alt">' + esc(t('railOr')) + ' <span class="flip">→</span> ' + esc(a.dir) + '</b>'; }).join('') + '</div>'
         : '<div class="sign"><b>' + esc(t('railLoop')) + '</b></div>') +
       '<p>' + esc(t('railRide', { from: l.stations[s.from].n, n: n, to: l.stations[s.to].n })) + '</p>' +
       (between.length ? '<details><summary>' + esc(t('railStops', { n: between.length })) + '</summary><p class="where">' + esc(between.join(' · ')) + '</p></details>' : '') +
@@ -3696,7 +3718,8 @@ function start() {
   show();
   // The browser fills the voice list a moment after the page opens.
   if (window.RotaCat) window.RotaCat.start();
-  loadTransit();
+  // transit.json is big (~1.2 MB to parse and index): wait until the first paint is done. Asking for a route loads it itself.
+  (window.requestIdleCallback || function (f) { setTimeout(f, 2000); })(function () { if (!TRANSIT) loadTransit(); }, { timeout: 5000 });
   loadAir();
   loadFerry();
   if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }

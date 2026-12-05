@@ -180,7 +180,13 @@
      "en": "Current price to be verified (the new operator has not published a tariff)",
      "verified": false
     }
-   ]
+   ],
+   "hours": {
+    "open": 540,
+    "close": 1080,
+    "checked": "2026-12-05",
+    "source": "note"
+   }
   },
   {
    "id": "arkeoloji",
@@ -209,7 +215,14 @@
      "en": "Turkish citizens: with the Museum Card (300 TL a year from 1 Dec 2026)",
      "verified": false
     }
-   ]
+   ],
+   "hours": {
+    "open": 540,
+    "close": 1110,
+    "last": 1050,
+    "checked": "2026-12-05",
+    "source": "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR"
+   }
   },
   {
    "id": "topkapi",
@@ -251,7 +264,14 @@
    "closedDays": [
     2
    ],
-   "visitMin": 150
+   "visitMin": 150,
+   "hours": {
+    "open": 540,
+    "close": 1050,
+    "last": 1020,
+    "checked": "2026-12-05",
+    "source": "https://www.millisaraylar.gov.tr/Lokasyon/2/topkapi-sarayi"
+   }
   },
   {
    "id": "kapalicarsi",
@@ -384,7 +404,14 @@
      "checked": "2026-11-26"
     }
    ],
-   "visitMin": 45
+   "visitMin": 45,
+   "hours": {
+    "open": 510,
+    "close": 1380,
+    "last": 1320,
+    "checked": "2026-12-05",
+    "source": "https://galatakulesi.gov.tr/ziyaret"
+   }
   },
   {
    "id": "istiklal",
@@ -492,7 +519,14 @@
    "closedDays": [
     1
    ],
-   "visitMin": 120
+   "visitMin": 120,
+   "hours": {
+    "open": 540,
+    "close": 1050,
+    "last": 1020,
+    "checked": "2026-12-05",
+    "source": "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi"
+   }
   },
   {
    "id": "kadikoy-iskele",
@@ -590,7 +624,14 @@
      "verified": false
     }
    ],
-   "visitMin": 75
+   "visitMin": 75,
+   "hours": {
+    "open": 540,
+    "close": 1080,
+    "last": 1020,
+    "checked": "2026-12-05",
+    "source": "https://muze.gov.tr/muze-detay?SectionId=KZK02&DistId=MRK"
+   }
   },
   {
    "id": "emirgan",
@@ -767,7 +808,14 @@
    "closedDays": [
     3
    ],
-   "visitMin": 90
+   "visitMin": 90,
+   "hours": {
+    "open": 540,
+    "close": 1050,
+    "last": 1020,
+    "checked": "2026-12-05",
+    "source": "https://www.millisaraylar.gov.tr/Lokasyon/5/Yildiz-Sarayi"
+   }
   },
   {
    "id": "yildizparki",
@@ -935,7 +983,14 @@
    "closedDays": [
     1
    ],
-   "visitMin": 90
+   "visitMin": 90,
+   "hours": {
+    "open": 600,
+    "close": 1080,
+    "last": 1050,
+    "checked": "2026-12-05",
+    "source": "https://www.sakipsabancimuzesi.org/ziyaret"
+   }
   },
   {
    "id": "pera",
@@ -977,7 +1032,13 @@
    "closedDays": [
     1
    ],
-   "visitMin": 75
+   "visitMin": 75,
+   "hours": {
+    "open": 600,
+    "close": 1140,
+    "checked": "2026-12-05",
+    "source": "https://www.peramuzesi.org.tr/ziyaret"
+   }
   },
   {
    "id": "istanbulmodern",
@@ -1026,7 +1087,14 @@
    "closedDays": [
     1
    ],
-   "visitMin": 90
+   "visitMin": 90,
+   "hours": {
+    "open": 600,
+    "close": 1080,
+    "last": 1050,
+    "checked": "2026-12-05",
+    "source": "https://www.istanbulmodern.org/ziyaret/muze"
+   }
   },
   {
    "id": "masumiyet",
@@ -1068,7 +1136,14 @@
    "closedDays": [
     1
    ],
-   "visitMin": 60
+   "visitMin": 60,
+   "hours": {
+    "open": 600,
+    "close": 1080,
+    "last": 1050,
+    "checked": "2026-12-05",
+    "source": "https://www.masumiyetmuzesi.org/zi-yaret-g%C3%BCn-ve-saatleri"
+   }
   },
   {
    "id": "cihangir",
@@ -1115,7 +1190,13 @@
      "verified": false
     }
    ],
-   "visitMin": 120
+   "visitMin": 120,
+   "hours": {
+    "open": 570,
+    "close": 1050,
+    "checked": "2026-12-05",
+    "source": "https://www.rmk-museum.org.tr/istanbul"
+   }
   },
   {
    "id": "miniaturk",
@@ -1157,7 +1238,13 @@
    "closedDays": [
     1
    ],
-   "visitMin": 90
+   "visitMin": 90,
+   "hours": {
+    "open": 600,
+    "close": 1080,
+    "checked": "2026-12-05",
+    "source": "https://www.miniaturk.com.tr/"
+   }
   },
   {
    "id": "mihrimah",
@@ -1253,7 +1340,14 @@
    "closedDays": [
     1
    ],
-   "visitMin": 90
+   "visitMin": 90,
+   "hours": {
+    "open": 540,
+    "close": 1050,
+    "last": 1020,
+    "checked": "2026-12-05",
+    "source": "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi"
+   }
   },
   {
    "id": "camlica",
@@ -1325,7 +1419,14 @@
    "closedDays": [
     1
    ],
-   "visitMin": 45
+   "visitMin": 45,
+   "hours": {
+    "open": 540,
+    "close": 1050,
+    "last": 1020,
+    "checked": "2026-12-05",
+    "source": "https://www.millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri"
+   }
   },
   {
    "id": "yeldegirmeni",
@@ -2891,7 +2992,13 @@
      "checked": "2026-12-03"
     }
    ],
-   "visitMin": 120
+   "visitMin": 120,
+   "hours": {
+    "open": 600,
+    "close": 1140,
+    "checked": "2026-12-05",
+    "source": "note"
+   }
   },
   {
    "id": "istanbul-robot-muzesi",
@@ -2976,7 +3083,13 @@
     "en": "Museum of fairy-tale books and toys in Yakacık, opened 2017; the garden has statues of tale characters. Per the municipality page: weekdays 08:30–17:00, weekends 09:00–17:00, closed Mondays and public holidays; the official page does not state a fee."
    },
    "fees": [],
-   "visitMin": 60
+   "visitMin": 60,
+   "hours": {
+    "open": 510,
+    "close": 1020,
+    "checked": "2026-12-05",
+    "source": "note"
+   }
   },
   {
    "id": "polonezkoy-kilisesi",
