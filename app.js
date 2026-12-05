@@ -39,8 +39,8 @@ var WARN_D = { 'warn-bg': '#3A2A10', 'warn-ink': '#F5D29A' };
 function pal(o, w) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k]; }); Object.keys(w).forEach(function (k) { r[k] = w[k]; }); return r; }
 var PALETTES = {
   bogaz: { name: { tr: 'Boğaz', en: 'Bosphorus' },
-    light: pal({ bg: '#F2F7F6', surface: '#FFFFFF', ink: '#0E2A2F', muted: '#557072', primary: '#0B5563', 'on-primary': '#FFFFFF', accent: '#E07A5F', line: '#D5E4E1', soft: '#E3F0ED' }, WARN_L),
-    dark: pal({ bg: '#071B1F', surface: '#0F2A30', ink: '#E6F2F0', muted: '#8FAEAB', primary: '#5DCAA5', 'on-primary': '#04241F', accent: '#F0997B', line: '#1E3D43', soft: '#133238' }, WARN_D) },
+    light: pal({ bg: '#F5F7F8', surface: '#FFFFFF', ink: '#10232A', muted: '#4F6268', primary: '#006F80', 'on-primary': '#FFFFFF', accent: '#E8694A', line: '#DDE4E6', soft: '#E2F3F4' }, WARN_L),
+    dark: pal({ bg: '#0E1215', surface: '#171C20', ink: '#EEF3F4', muted: '#A2B0B4', primary: '#4FD6C0', 'on-primary': '#04211C', accent: '#FF9475', line: '#2A3238', soft: '#1D2A2E' }, WARN_D) },
   iznik: { name: { tr: 'İznik', en: 'Iznik' },
     light: pal({ bg: '#F3F6FB', surface: '#FFFFFF', ink: '#12233D', muted: '#5A6779', primary: '#1F48A8', 'on-primary': '#FFFFFF', accent: '#2A9D8F', line: '#DCE3EC', soft: '#E7EEF8' }, WARN_L),
     dark: pal({ bg: '#0C1424', surface: '#142036', ink: '#EAF0F8', muted: '#9DAABD', primary: '#6E95F0', 'on-primary': '#0C1424', accent: '#5DCAA5', line: '#24324C', soft: '#1B2A46' }, WARN_D) },
@@ -1121,8 +1121,23 @@ function mapStyle() {
     sources: { protomaps: { type: 'vector', url: url, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>' } },
     // The offline map fonts only cover Latin/Turkish letters, so Russian and Arabic users get Latin (English) labels,
     // which also match the street and station signs.
-    layers: basemaps.layers('protomaps', basemaps.namedFlavor(isDark() ? 'dark' : 'light'), { lang: lang === 'ru' || lang === 'ar' ? 'en' : lang })
+    layers: basemaps.layers('protomaps', mapFlavor(), { lang: lang === 'ru' || lang === 'ar' ? 'en' : lang })
   };
+}
+// The stock flavors are greyish (the dark one even has grey water), which read as washed out on a phone in the sun:
+// clear blue water, green parks and woods, a clean light ground.
+function mapFlavor() {
+  var f = Object.assign({}, basemaps.namedFlavor(isDark() ? 'dark' : 'light'));
+  Object.assign(f, isDark() ? {
+    background: '#15181b', earth: '#1b1f23', water: '#123a57', buildings: '#262b31',
+    park_a: '#173326', park_b: '#1c4630', wood_a: '#183325', wood_b: '#1d4a31', zoo: '#1a3a2e',
+    beach: '#3a3424', sand: '#2e2b22', major: '#3c434c', highway: '#4d5560', minor_a: '#30363d', other: '#2b3036'
+  } : {
+    background: '#ece8e0', earth: '#f5f2eb', water: '#6cc3ee', buildings: '#dcd6cc',
+    park_a: '#cde9cf', park_b: '#8ed39c', wood_a: '#cfe9cf', wood_b: '#8fd196', zoo: '#bfe3d0',
+    beach: '#f3e6b8', sand: '#efe6c8', pedestrian: '#ece6d6'
+  });
+  return f;
 }
 
 function ensureMap() {
