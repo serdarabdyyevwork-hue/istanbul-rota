@@ -22,6 +22,7 @@
   .item input { width: 20px; height: 20px; margin-top: 2px; }
   .item .meta { color: var(--muted); font-size: 13px; }
   .item .text { grid-column: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { border-collapse: collapse; margin-top: 8px; } th, td { padding: 4px 10px; border-bottom: 1px solid #ddd; text-align: right; }
 </style>
 </head>
 <body>
@@ -42,6 +43,10 @@
   <p class="muted">Onaylanana kadar kimse görmez. Uygunsuz fotoğraf veya yazıyı sil.</p>
   <div class="row"><button id="rv-load">Bekleyenleri getir</button> <span class="muted" id="rv-status"></span></div>
   <div id="rv-list"></div>
+  <h1 style="margin-top:28px">Kullanım (son 3 ay)</h1>
+  <p class="muted">Günlük toplamlar: açan telefon, ilk kez açan, ana ekrandan açan, yol tarifi açan, kediye soran. Her telefon her sayıya günde en fazla 1 ekler.</p>
+  <div class="row"><button id="st-load">Sayıları getir</button> <span class="muted" id="st-status"></span></div>
+  <div id="st-list"></div>
 </main>
 <script src="yonetim.js"></script>
 </body>

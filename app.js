@@ -310,7 +310,7 @@ var UI = {
   catHint: { tr: 'Duyamadım. "Konuş"a bas veya kediye dokun.', en: 'I did not hear you. Press "Talk" or tap the cat.' },
   catNoMic: { tr: 'Bu tarayıcıda ses tanıma yok; yazabilirsin.', en: 'This browser has no speech recognition; you can type.' },
   catShort: { tr: 'sesli okunacak, en fazla 3 kısa cümle', en: 'will be read aloud, at most 3 short sentences' },
-  catSetH: { tr: 'Rehber kedi', en: 'Guide cat' },
+  catSetH: { tr: 'Gezi kedisi', en: 'Guide cat' },
   catShow: { tr: 'Haritada görünsün', en: 'Show on the map' },
   catSound: { tr: 'Sesli konuşsun', en: 'Speak aloud' },
   catNoVoice: { tr: 'Bu cihazda bu dilin sesi yok, sunucu sesi de şu an kapalı. Ses paketini indirirsen her cevabı sesli söylerim.', en: 'This device has no voice for this language and the server voice is off now. With the voice pack I can speak every answer.' },
@@ -535,8 +535,9 @@ var UI = {
   installIos: { tr: 'iPhone\'da: Safari\'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.', en: 'On iPhone: tap Share in Safari, then "Add to Home Screen".' },
   installOther: { tr: 'Tarayıcı menüsünden "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seç.', en: 'Choose "Add to Home screen" or "Install app" from the browser menu.' },
   installed: { tr: 'Uygulama telefonda yüklü.', en: 'The app is installed.' },
-  reportH: { tr: 'Eksik ya da yanlış bilgi bildir', en: 'Report missing or wrong info' },
-  reportLabel: { tr: 'Ne eksik ya da yanlış? (örnek: "Kirazlı pazarı perşembe kuruluyor")', en: 'What is missing or wrong? (e.g. "This market is on Thursdays")' },
+  reportH: { tr: 'Hata bildir ya da fikrini yaz', en: 'Report a mistake or send feedback' },
+  privacyLink: { tr: 'Gizlilik: hangi bilgi nereye gider', en: 'Privacy: what data goes where' },
+  reportLabel: { tr: 'Ne eksik ya da yanlış? Fikrini de yazabilirsin. (örnek: "Kirazlı pazarı perşembe kuruluyor")', en: 'What is missing or wrong? Ideas are welcome too. (e.g. "This market is on Thursdays")' },
   reportSend: { tr: 'Kaydet', en: 'Save' },
   reportCopy: { tr: 'Kopyala', en: 'Copy' },
   reportSaved: { tr: 'Kaydedildi. Bu telefonda bekleyen bildirim: {n}. İnternet gelince kendiliğinden gönderilecek.', en: 'Saved. Reports waiting on this phone: {n}. They will be sent automatically when you are online.' },
@@ -2041,6 +2042,7 @@ function waysHtml(a, b, current, when) {
 }
 var drawnStops = [];   // place ids of the numbered stops now on the map
 function drawRoute(r) {
+  countUse('route');
   // The map is created once at start-up (so it can use the saved offline copy); until then, remember the request.
   if (!map || !overlaysReady) { pendingRoute = r; return; }
   drawnStops = r.stops.filter(function (s) { return s.place && place(s.place); }).map(function (s) { return s.place; });
@@ -2450,7 +2452,7 @@ function isVisited(id) { return !!visits[id]; }
 var LEVELS = [
   { min: 0, name: { tr: 'Yolcu', en: 'Traveller' } },
   { min: 60, name: { tr: 'Seyyah', en: 'Explorer' } },
-  { min: 150, name: { tr: 'Rehber', en: 'Guide' } },
+  { min: 150, name: { tr: 'Gezgin', en: 'Guide' } },
   { min: 300, name: { tr: 'İstanbul ustası', en: 'Istanbul master' } }
 ];
 var ASIA = ['Kadıköy', 'Üsküdar', 'Adalar', 'Beykoz', 'Şile', 'Kartal', 'Pendik', 'Ataşehir'];
@@ -3043,6 +3045,7 @@ function deviceId() {
 }
 // One request to the app's server. Errors come back as a short code the screen can explain.
 function askServer(path, body) {
+  if (path === '/chat') countUse('ask');
   var ctrl = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
   var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
@@ -3058,6 +3061,7 @@ function askServer(path, body) {
 }
 // The cat's question: the answer arrives in pieces. on(o) gets {t} text, {act, input}, {reset}.
 function askStream(body, on) {
+  countUse('ask');
   var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 40000);
   var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
   if (dev) headers['X-Device'] = dev;
@@ -3659,6 +3663,33 @@ function sendReports() {
   return next().catch(function () {}).then(function () { reportSending = false; return readReports().length; });
 }
 
+// ---------- Usage counter ----------
+// The server keeps only daily totals per event (see gizlilik.html). Each event is sent at most once a day per phone,
+// with no id and no place. Events of a day that could not be sent are dropped the next day.
+var useSending = false;
+function readUse() {
+  var day = new Date(Date.now() + 108e5).toISOString().slice(0, 10), s = null;
+  try { s = JSON.parse(localStorage.getItem('rota-hits') || 'null'); } catch (e) {}
+  return s && s.day === day && Array.isArray(s.done) && Array.isArray(s.wait) ? s : { day: day, done: [], wait: [] };
+}
+function countUse(e) {
+  var s = readUse();
+  if (s.done.indexOf(e) >= 0) return;
+  s.done.push(e); s.wait.push(e);
+  try { localStorage.setItem('rota-hits', JSON.stringify(s)); } catch (x) { return; }
+  sendUse();
+}
+function sendUse() {
+  var s = readUse(), sent = s.wait.slice();
+  if (!ASSIST_URL || !navigator.onLine || useSending || !sent.length) return;
+  useSending = true;
+  serverPost('/hit', { e: sent }).then(function () {
+    var cur = readUse();
+    cur.wait = cur.wait.filter(function (e) { return sent.indexOf(e) < 0; });
+    try { localStorage.setItem('rota-hits', JSON.stringify(cur)); } catch (x) {}
+  }, function () {}).then(function () { useSending = false; if (readUse().wait.length && readUse().wait.length !== sent.length) sendUse(); });
+}
+
 // ---------- Text, language ----------
 function renderText() {
   document.documentElement.lang = lang;
@@ -3676,7 +3707,7 @@ function renderText() {
   $('t-offline-map').textContent = t('offlineMap');
   $('t-package').textContent = t('package'); $('t-package-name').textContent = t('packageName'); $('t-package-note').textContent = t('packageNote');
   $('t-install-h').textContent = t('installH'); $('install').textContent = t('install');
-  $('t-report-h').textContent = t('reportH'); $('t-report-label').textContent = t('reportLabel');
+  $('t-report-h').textContent = t('reportH'); $('privacy-link').textContent = t('privacyLink'); $('t-report-label').textContent = t('reportLabel');
   $('t-report-send').textContent = t('reportSend'); $('report-copy').textContent = t('reportCopy');
   $('lang-sel').value = lang;
   $('lang-code').textContent = lang.toUpperCase();
@@ -3693,7 +3724,7 @@ function setLang(l) {
     if (map) resetMap();   // map labels follow the chosen language
   }, function () { $('lang-sel').value = lang; toast(UI.loadError[lang] || UI.loadError.en); });
 }
-function updateOnline() { $('offline').hidden = navigator.onLine; renderMapStatus(); renderAssistant(); sendReports(); }
+function updateOnline() { $('offline').hidden = navigator.onLine; renderMapStatus(); renderAssistant(); sendReports(); sendUse(); }
 
 function bind() {
   $('lang-sel').innerHTML = APP_LANGS.map(function (c) { return '<option value="' + c + '">' + c.toUpperCase() + ' · ' + LANG_LABEL[c] + '</option>'; }).join('');
@@ -3804,6 +3835,10 @@ function start() {
   loadSavedMap().then(ensureMap, ensureMap);
   loadRail();
   sendReports();   // reports written earlier while offline
+  var firstOpen = !['rota-hits', 'rota-device', 'rota-visits'].some(function (k) { try { return localStorage.getItem(k) !== null; } catch (e) { return true; } });
+  countUse('open');
+  if (firstOpen) countUse('new');
+  if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) countUse('app');
   // Opened from a place's web page (yer/<id>.html): show that place, then drop ?yer= so a reload starts normally.
   var deep = new URLSearchParams(location.search).get('yer');
   if (deep && place(deep)) { history.replaceState(null, '', location.pathname + location.hash); openPlace(deep); }

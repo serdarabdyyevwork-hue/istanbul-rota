@@ -443,6 +443,22 @@ await test('reviews: at most 10 a day from one address, and the address is not s
   assert.equal((await send('198.51.100.2')).status, 200);
   assert.ok([...kv.keys()].every((k) => !k.includes('198.51')));
 });
+await test('usage counter: daily totals only, unknown events refused, totals need the password', async () => {
+  const kv = new Map(), meta = new Map();
+  const e10 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v, o) => { kv.set(k, v); meta.set(k, o.metadata); },
+    list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name, metadata: meta.get(name) })) }) } };
+  const hit = (e, ip) => handle(new Request('https://w.test/hit', { method: 'POST', headers: { Origin: ORIGIN, 'CF-Connecting-IP': ip, 'X-Device': 'dev-z' }, body: JSON.stringify({ e }) }), e10, null);
+  assert.equal((await hit(['open', 'new', 'open'], '198.51.100.7')).status, 200);
+  assert.equal((await hit(['open', 'app'], '198.51.100.8')).status, 200);
+  assert.equal((await hit(['evil'], '198.51.100.9')).status, 400);
+  assert.equal((await hit('open', '198.51.100.9')).status, 400);
+  assert.ok([...kv.keys()].every((k) => /^m:[0-9-]{10}:(open|new|app)$/.test(k)));
+  assert.ok([...kv.values()].every((v) => !v.includes('198.51') && !v.includes('dev-')));
+  const stats = (auth) => handle(new Request('https://w.test/stats', { headers: { Origin: ORIGIN, Authorization: auth } }), e10, null);
+  assert.equal((await stats('Bearer nope')).status, 401);
+  const days = (await (await stats('Bearer pw')).json()).days, today = Object.values(days)[0];
+  assert.deepEqual(today, { open: 2, new: 1, app: 1 });
+});
 
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;
 silence(n + ' tests passed. Turkish data block ≈ ' + size + ' characters.');

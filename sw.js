@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v55';
+const CACHE = 'rota-v56';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -14,6 +14,7 @@ const AUDIO = ['03dd4cb9', '0552e2c6', '05ede5ac', '0724b493', '0e4a368e', '1919
 const SHELL = [
   './',
   'index.html',
+  'gizlilik.html',
   'app.js',
   'cat.js',
   'walk.js',

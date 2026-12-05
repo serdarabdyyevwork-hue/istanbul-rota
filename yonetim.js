@@ -79,3 +79,18 @@ $('rv-list').addEventListener('click', function (e) {
   fetch(SERVER + (ok ? '/reviews/approve' : '/reviews/delete'), { method: 'POST', headers: headers(), body: JSON.stringify({ key: r.key }) })
     .then(function (x) { if (!x.ok) throw new Error(); rvLoad(); }, function () { $('rv-status').textContent = 'Olmadı, tekrar dene.'; });
 });
+
+// ---------- Usage: daily totals from /stats ----------
+$('st-load').addEventListener('click', function () {
+  $('st-status').textContent = 'Yükleniyor…';
+  fetch(SERVER + '/stats', { headers: headers() }).then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); }).then(function (d) {
+    var cols = ['open', 'new', 'app', 'route', 'ask'], names = ['Açan', 'Yeni', 'Ana ekran', 'Yol tarifi', 'Soru'];
+    var days = Object.keys(d.days || {}).sort().reverse(), sum = cols.map(function () { return 0; });
+    var rows = days.map(function (day) {
+      return '<tr><td>' + esc(day) + '</td>' + cols.map(function (c, i) { var n = Number(d.days[day][c]) || 0; sum[i] += n; return '<td>' + n + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    $('st-list').innerHTML = days.length ? '<table><tr><th>Gün</th>' + names.map(function (n) { return '<th>' + n + '</th>'; }).join('') + '</tr>' +
+      '<tr><th>Toplam</th>' + sum.map(function (n) { return '<th>' + n + '</th>'; }).join('') + '</tr>' + rows + '</table>' : '<p class="muted">Henüz sayı yok.</p>';
+    $('st-status').textContent = '';
+  }).catch(function (e) { $('st-status').textContent = String(e.message) === '401' ? 'Şifre yanlış.' : 'Yüklenemedi.'; });
+});

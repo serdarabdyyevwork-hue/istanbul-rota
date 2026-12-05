@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota İstanbul: Gizlilik / Privacy</title>
+<meta name="description" content="Rota İstanbul hangi bilgileri nereye gönderir, ne kadar saklar.">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; color: #1f2933; background: #fbfaf7; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  .small { color: #5f6b76; font-size: .9rem; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 36px 0; }
+  a { color: #0b6e57; }
+</style>
+</head>
+<body>
+<p class="small"><a href="./">← Rota İstanbul</a> · <a href="#en">English</a></p>
+
+<h1>Gizlilik</h1>
+<p class="small">Son güncelleme: 6 Aralık 2026</p>
+
+<h2>Kısaca</h2>
+<ul>
+  <li>Hesap yok, çerez yok, reklam yok, seni takip eden bir araç yok.</li>
+  <li>Ayarların, gezdiğin yerler, planın ve rozetlerin yalnızca <b>kendi telefonunda</b> saklanır.</li>
+  <li>Konumun telefonunda kullanılır. Sunucuya yalnızca aşağıda yazan durumda gider.</li>
+</ul>
+
+<h2>Sunucuya ne gider?</h2>
+<p>Uygulamanın küçük bir sunucusu var (Cloudflare Workers). Şu durumlarda ona bilgi gider:</p>
+<ul>
+  <li><b>Kediye soru sorduğunda:</b> yazdıkların ve dil, tarih gibi bilgiler. Planını veya konumunu paylaşmayı açtıysan, planındaki yerler ve yaklaşık konumun da gider (yaklaşık 100 metreye yuvarlanır). Cevap için bu bilgiler ücretsiz bir yapay zekâ hizmetine (Google Gemini veya Cloudflare Workers AI) iletilir. Ücretsiz hizmetler, gönderilen metni kendi ürünlerini geliştirmek için kullanabilir. Bu yüzden isim, pasaport numarası gibi kişisel bilgi yazma.</li>
+  <li><b>Çeviri ve sesli okuma:</b> çevrilecek veya okunacak metin Google'a (Gemini veya Google Cloud Text-to-Speech) gönderilir. Okunan metnin sesi, aynı metin tekrar istenince yeniden sorulmasın diye sunucuda en fazla 30 gün saklanır.</li>
+  <li><b>Sokak yol tarifi:</b> iki yerin koordinatı openrouteservice'e (HeiGIT) gönderilir ve çizilen yol 30 gün saklanır. Kendi konumundan başlayan sokak yolu dış servise gönderilmez.</li>
+  <li><b>Hata bildirimi ve geri bildirim:</b> yazdığın metin, dil, yer ve tarih sunucuda en fazla 1 yıl saklanır. Yalnızca uygulamanın sahibi okuyabilir.</li>
+  <li><b>Yorum ve fotoğraf:</b> yazdığın isim, puan, metin ve fotoğraf onay beklerken en fazla 30 gün saklanır. Onaylanırsa silinene kadar uygulamada herkes görebilir. Aynı adresten günde gelen yorum sayısını sınırlamak için, internet adresinin geri çevrilemeyen bir özeti (hash) 2 gün saklanır.</li>
+  <li><b>Kullanım sayacı:</b> uygulama her gün yalnızca toplam sayıları tutar (örnek: bugün kaç telefon açtı, kaç kişi ana ekrana ekledi). Kim olduğun, internet adresin veya konumun bu sayaca yazılmaz.</li>
+</ul>
+<p>Her istekle birlikte telefonun ürettiği rastgele bir numara gider. Bu numara yalnızca bir telefonun dakikada kaç soru sorabileceğini sınırlamak içindir; senin kim olduğunu söylemez.</p>
+
+<h2>Telefonunun kendi özellikleri</h2>
+<ul>
+  <li><b>Mikrofon:</b> sesli soru için tarayıcının konuşma tanıma özelliği kullanılır. Chrome gibi bazı tarayıcılar sesi tanımak için kendi sunucusuna gönderebilir. Bu, tarayıcının kendi kuralına bağlıdır.</li>
+  <li><b>Harita ve fotoğraflar:</b> harita telefonuna indirilir ve internetsiz çalışır. Yer fotoğrafları Wikimedia Commons'tan gelir.</li>
+</ul>
+
+<h2>Silmek istersen</h2>
+<p>Telefonundaki her şeyi silmek için tarayıcı ayarlarından bu sitenin verilerini sil ya da uygulamayı ana ekrandan kaldır. Gönderdiğin bir bildirimin veya yorumun silinmesini istersen, uygulamadaki "Hata bildir ya da fikrini yaz" kutusundan yaz.</p>
+
+<hr>
+
+<h1 id="en">Privacy</h1>
+<p class="small">Last updated: 6 December 2026</p>
+
+<h2>In short</h2>
+<ul>
+  <li>No account, no cookies, no ads, no tracking tools.</li>
+  <li>Your settings, visited places, plan and badges are stored only <b>on your own phone</b>.</li>
+  <li>Your location is used on your phone. It reaches the server only in the case described below.</li>
+</ul>
+
+<h2>What goes to the server?</h2>
+<p>The app has a small server (Cloudflare Workers). It receives data in these cases:</p>
+<ul>
+  <li><b>When you ask the cat:</b> what you type, plus language and date. If you turned on sharing your plan or location, the places in your plan and your approximate location (rounded to about 100 metres) are sent too. To answer, this is passed to a free AI service (Google Gemini or Cloudflare Workers AI). Free services may use what is sent to improve their products, so do not type personal details such as your name or passport number.</li>
+  <li><b>Translation and reading aloud:</b> the text is sent to Google (Gemini or Google Cloud Text-to-Speech). The audio is kept on the server for at most 30 days, so the same text is not requested again.</li>
+  <li><b>Street directions:</b> the coordinates of two places are sent to openrouteservice (HeiGIT), and the route is kept for 30 days. A street route starting from your own location is not sent to an outside service.</li>
+  <li><b>Mistake reports and feedback:</b> your text, language, place and date are kept for at most 1 year. Only the app's owner can read them.</li>
+  <li><b>Reviews and photos:</b> the name, stars, text and photo you send are kept for at most 30 days while waiting for approval. Once approved, everyone can see them in the app until they are deleted. To limit reviews per day from one address, a one-way summary (hash) of your internet address is kept for 2 days.</li>
+  <li><b>Usage counter:</b> each day the app keeps only totals (for example how many phones opened it today, how many added it to the home screen). Who you are, your internet address and your location are not written to this counter.</li>
+</ul>
+<p>Each request carries a random number made by your phone. It is used only to limit how often one phone can ask; it does not say who you are.</p>
+
+<h2>Your phone's own features</h2>
+<ul>
+  <li><b>Microphone:</b> spoken questions use your browser's speech recognition. Some browsers, such as Chrome, may send the audio to their own servers to recognise it. That follows the browser's own rules.</li>
+  <li><b>Map and photos:</b> the map is downloaded to your phone and works offline. Place photos come from Wikimedia Commons.</li>
+</ul>
+
+<h2>Deleting</h2>
+<p>To delete everything on your phone, clear this site's data in your browser settings or remove the app from your home screen. To have a report or review you sent deleted, write in the app's "Report a mistake or send feedback" box.</p>
+</body>
+</html>

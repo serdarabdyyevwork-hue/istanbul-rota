@@ -230,8 +230,8 @@
   "installIos": "En iPhone: toca Compartir en Safari y luego «Añadir a pantalla de inicio».",
   "installOther": "Elige «Añadir a pantalla de inicio» o «Instalar aplicación» en el menú del navegador.",
   "installed": "La app está instalada.",
-  "reportH": "Avisar de información que falta o es errónea",
-  "reportLabel": "¿Qué falta o está mal? (p. ej., «Este mercado es los jueves»)",
+  "reportH": "Avisar de un error o dar tu opinión",
+  "reportLabel": "¿Qué falta o está mal? También puedes escribir una idea. (p. ej., «Este mercado es los jueves»)",
   "reportSend": "Guardar",
   "reportCopy": "Copiar",
   "reportSaved": "Guardado. Avisos pendientes en este teléfono: {n}. Se enviarán automáticamente cuando tengas conexión.",
@@ -470,7 +470,8 @@
   "tipFerry": "¡Vamos en el ferry, qué bonito! Sube a la cubierta de arriba y siente la brisa. Pide un té; palacios y mezquitas pasarán a ambos lados. ¡Saluda a las gaviotas!",
   "tipRail": "¡Vamos sobre raíles, hora de descansar un poco! Bebe un sorbo de agua; nuestra parada está en la lista de pasos. ¿Te cuento mientras del próximo sitio? ¡Te va a encantar!",
   "tipBus": "¡Vamos en autobús! Si hay asiento junto a la ventana, cógelo: Estambul se ve distinta desde ahí. Pulsa el botón de parada una antes de la nuestra, ¿vale?",
-  "tipTaxi": "Vamos en taxi. Comprueba que el taxímetro esté encendido. Si esperamos en el tráfico, ¿contamos gatos callejeros por la ventana? ¡Yo ya he visto tres!"
+  "tipTaxi": "Vamos en taxi. Comprueba que el taxímetro esté encendido. Si esperamos en el tráfico, ¿contamos gatos callejeros por la ventana? ¡Yo ya he visto tres!",
+  "privacyLink": "Privacidad: qué datos van a dónde"
  },
  "content": [
   "Museo",

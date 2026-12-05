@@ -230,8 +230,8 @@
   "installIos": "Auf dem iPhone: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“.",
   "installOther": "Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“ im Browsermenü.",
   "installed": "Die App ist installiert.",
-  "reportH": "Fehlende oder falsche Infos melden",
-  "reportLabel": "Was fehlt oder stimmt nicht? (z. B. „Dieser Markt ist donnerstags“)",
+  "reportH": "Fehler melden oder Feedback geben",
+  "reportLabel": "Was fehlt oder stimmt nicht? Auch Ideen sind willkommen. (z. B. „Dieser Markt ist donnerstags“)",
   "reportSend": "Speichern",
   "reportCopy": "Kopieren",
   "reportSaved": "Gespeichert. Meldungen auf diesem Handy: {n}. Sie werden automatisch gesendet, sobald du online bist.",
@@ -470,7 +470,8 @@
   "tipFerry": "Wir sind auf der Fähre, wie schön! Geh aufs Oberdeck und spür den Wind. Hol dir einen Tee; Paläste und Moscheen ziehen an beiden Seiten vorbei. Wink den Möwen!",
   "tipRail": "Wir sind auf Schienen, Zeit für eine kleine Pause! Trink einen Schluck Wasser; unsere Haltestelle steht in der Schrittliste. Soll ich dir solange vom nächsten Ort erzählen? Du wirst ihn lieben!",
   "tipBus": "Wir sind im Bus! Schnapp dir einen Fensterplatz, Istanbul sieht von dort ganz anders aus. Drück den Haltewunsch eine Station vor unserer, ja?",
-  "tipTaxi": "Wir sind im Taxi. Schau kurz, ob das Taxameter läuft. Wenn wir im Stau stehen, zählen wir Straßenkatzen aus dem Fenster? Ich hab schon drei gesehen!"
+  "tipTaxi": "Wir sind im Taxi. Schau kurz, ob das Taxameter läuft. Wenn wir im Stau stehen, zählen wir Straßenkatzen aus dem Fenster? Ich hab schon drei gesehen!",
+  "privacyLink": "Datenschutz: welche Daten wohin gehen"
  },
  "content": [
   "Museum",

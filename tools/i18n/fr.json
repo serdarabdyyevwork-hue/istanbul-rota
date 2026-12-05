@@ -230,8 +230,8 @@
   "installIos": "Sur iPhone : touchez Partager dans Safari, puis « Sur l'écran d'accueil ».",
   "installOther": "Choisissez « Ajouter à l'écran d'accueil » ou « Installer l'application » dans le menu du navigateur.",
   "installed": "L'appli est installée.",
-  "reportH": "Signaler une info manquante ou fausse",
-  "reportLabel": "Qu'est-ce qui manque ou est faux ? (ex. « Ce marché a lieu le jeudi »)",
+  "reportH": "Signaler une erreur ou donner ton avis",
+  "reportLabel": "Qu'est-ce qui manque ou est faux ? Une idée est aussi la bienvenue. (ex. « Ce marché a lieu le jeudi »)",
   "reportSend": "Enregistrer",
   "reportCopy": "Copier",
   "reportSaved": "Enregistré. Signalements en attente sur ce téléphone : {n}. Ils seront envoyés automatiquement dès que vous serez en ligne.",
@@ -470,7 +470,8 @@
   "tipFerry": "On est sur le bateau, quel bonheur ! Monte sur le pont supérieur et sens la brise. Prends un thé ; palais et mosquées défileront des deux côtés. Fais coucou aux mouettes !",
   "tipRail": "On est sur les rails, petite pause ! Bois une gorgée d'eau ; notre arrêt est dans la liste des étapes. Je te parle du prochain lieu en attendant ? Tu vas adorer !",
   "tipBus": "On est dans le bus ! Prends une place côté fenêtre si tu peux, Istanbul y est toute différente. Appuie sur le bouton d'arrêt un arrêt avant le nôtre, d'accord ?",
-  "tipTaxi": "On est en taxi. Vérifie juste que le compteur tourne. Si on attend dans les bouchons, on compte les chats des rues par la fenêtre ? J'en ai déjà vu trois !"
+  "tipTaxi": "On est en taxi. Vérifie juste que le compteur tourne. Si on attend dans les bouchons, on compte les chats des rues par la fenêtre ? J'en ai déjà vu trois !",
+  "privacyLink": "Confidentialité : quelles données vont où"
  },
  "content": [
   "Musée",

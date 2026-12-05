@@ -51,6 +51,7 @@ export async function handle(request, env, client) {
   // "Report missing or wrong info": visitors send, only the app owner (with ADMIN_TOKEN) reads.
   if (path === '/report' || path === '/reports' || path === '/reports/delete') return reports(request, env, path, cors);
   if (path === '/review' || path.startsWith('/reviews')) return visitorReviews(request, env, path, cors);
+  if (path === '/hit' || path === '/stats') return usage(request, env, path, cors);
   // Spoken text and street routes.
   // The text and the positions travel in the request body, never in the address (addresses end up in logs).
   if (path === '/tts' || path === '/route') {
@@ -92,6 +93,44 @@ export async function handle(request, env, client) {
     console.log(JSON.stringify({ path, error: errKind(err) }));
     return json({ error: 'upstream' }, 502, cors);
   }
+}
+
+// ---------- Usage counter ----------
+// Daily totals per event, nothing else: no device id, no IP, no place. The phone sends each event at most once a day.
+// shortcut: KV read-then-write can lose a count when two phones send the same event at the same moment, and the free
+// plan allows 1000 KV writes a day; fine below ~300 visitors a day, then move to Workers Analytics Engine.
+const HIT_EVENTS = ['open', 'new', 'app', 'route', 'ask'];
+const istDay = (ms) => new Date(ms + 108e5).toISOString().slice(0, 10);   // Istanbul date (UTC+3)
+async function usage(request, env, path, cors) {
+  if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
+  if (path === '/hit') {
+    if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
+    if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/hit:' + clientOf(request) })).success) return json({ error: 'limit' }, 429, cors);
+    const raw = await request.text();
+    if (raw.length > 300) return json({ error: 'too_big' }, 413, cors);
+    let b; try { b = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
+    const events = Array.isArray(b && b.e) ? [...new Set(b.e)].filter((e) => HIT_EVENTS.includes(e)) : [];
+    if (!events.length) return json({ error: 'bad_event' }, 400, cors);
+    const day = istDay(Date.now());
+    try {
+      for (const e of events) {
+        const key = 'm:' + day + ':' + e, n = (Number(await env.REPORTS.get(key)) || 0) + 1;
+        await env.REPORTS.put(key, String(n), { expirationTtl: 400 * 24 * 3600, metadata: { n } });
+      }
+    } catch (e) { return json({ error: 'busy' }, 503, cors); }   // daily KV write limit reached
+    return json({ ok: true }, 200, cors);
+  }
+  if (request.method !== 'GET') return json({ error: 'method' }, 405, cors);
+  const auth = request.headers.get('Authorization') || '';
+  if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401, cors);
+  // The last three months, read from the key list (the count is kept in each key's metadata).
+  const days = {}, now = Date.now(), months = new Set();
+  for (let back = 92; back >= 0; back--) months.add(istDay(now - back * 864e5).slice(0, 7));
+  for (const month of months) {
+    const list = await env.REPORTS.list({ prefix: 'm:' + month, limit: 1000 });
+    for (const k of list.keys) { const [, d, e] = k.name.split(':'); (days[d] = days[d] || {})[e] = (k.metadata && k.metadata.n) || 0; }
+  }
+  return json({ days }, 200, cors);
 }
 
 // ---------- Reports ----------
