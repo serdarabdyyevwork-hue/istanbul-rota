@@ -190,10 +190,32 @@
       return new Promise(function (ok) { setTimeout(ok, len * 1000 + 100); });
     });
   }
+  // A soft kitten "mew", made here (no recording): a buzzy tone through two moving vowel filters, "m-i-ew",
+  // the pitch rising then falling, a gentle start and a slow fade. Quiet on purpose; a little different each time.
+  // ctx/out are given so a test can render it offline.
+  function mew(ctx, out, t0) {
+    var k = 0.92 + Math.random() * 0.16, d = 0.52, o = ctx.createOscillator(), v = ctx.createOscillator(), vg = ctx.createGain(), env = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(560 * k, t0); o.frequency.linearRampToValueAtTime(820 * k, t0 + 0.16); o.frequency.exponentialRampToValueAtTime(560 * k, t0 + d);
+    v.frequency.value = 6; vg.gain.value = 9 * k; v.connect(vg); vg.connect(o.frequency);      // a slight living wobble
+    [[650, 1150, 750, 5], [1700, 2500, 1800, 7]].forEach(function (f) {
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = f[3];
+      bp.frequency.setValueAtTime(f[0], t0); bp.frequency.linearRampToValueAtTime(f[1], t0 + 0.14); bp.frequency.linearRampToValueAtTime(f[2], t0 + d);
+      o.connect(bp); bp.connect(env);
+    });
+    env.gain.setValueAtTime(0.0001, t0); env.gain.exponentialRampToValueAtTime(0.9, t0 + 0.07); env.gain.setValueAtTime(0.9, t0 + 0.2); env.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    env.connect(out); o.start(t0); v.start(t0); o.stop(t0 + d + 0.05); v.stop(t0 + d + 0.05);
+    return d;
+  }
   // Plays one sound; resolves when it is over (at once when sound is off or it cannot play).
   function sfx(name) {
     if (!prefs.sound) return Promise.resolve();
     if (name === 'mrr') return mrr();
+    if (name === 'mew') {
+      try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { return Promise.resolve(); }
+      var d = mew(actx, soft(), actx.currentTime + 0.02);
+      return new Promise(function (ok) { setTimeout(ok, d * 1000 + 80); });
+    }
     return sound(name).then(function (buf) {
       if (!buf) return;
       var src = actx.createBufferSource(); src.buffer = buf; src.connect(soft()); src.start();
@@ -862,7 +884,7 @@
       clearTimeout(held); var d = down; down = null;
       if (d.stroke) { calmTimer = setTimeout(function () { purr(false); if (mood === 'purr') { set(''); if (once('pet', 20000)) tell('pet', true); } }, 900); return; }
       if (d.slept) { busyTill = Date.now() + 14000; sleepTimer = setTimeout(function () { if (mood === 'sleep') { set(''); tell('wake', true); } }, 9000); return; }
-      if (e.type === 'pointerup') { if (panel.hidden) open(); else if (panel.classList.contains('mini')) grow(); else micTap(); }
+      if (e.type === 'pointerup') { if (panel.hidden) { sfx('mew'); open(); } else if (panel.classList.contains('mini')) grow(); else micTap(); }
     };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     box.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -1086,6 +1108,6 @@
     way: function (id, onTrip) { if (!box) return false; askWay(id, onTrip); return true; },
     prefs: prefs, relabel: relabel, packRow: packRow, review: function (id) { return game.review(id); }, saveReview: function (id, r) { game.saveReview(id, r); }, basket: function () { game.basket(); },
     toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); rest(); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
-    _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, game: game, wants: wantsPlace, go: go, begin: begin, onTour: onTour, tour: function () { return tour; }, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
+    _: { hop: hop, mew: mew, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, game: game, wants: wantsPlace, go: go, begin: begin, onTour: onTour, tour: function () { return tour; }, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
   };
 })();
