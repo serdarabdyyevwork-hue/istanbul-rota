@@ -471,7 +471,11 @@
   "tipRail": "Wir sind auf Schienen, Zeit für eine kleine Pause! Trink einen Schluck Wasser; unsere Haltestelle steht in der Schrittliste. Soll ich dir solange vom nächsten Ort erzählen? Du wirst ihn lieben!",
   "tipBus": "Wir sind im Bus! Schnapp dir einen Fensterplatz, Istanbul sieht von dort ganz anders aus. Drück den Haltewunsch eine Station vor unserer, ja?",
   "tipTaxi": "Wir sind im Taxi. Schau kurz, ob das Taxameter läuft. Wenn wir im Stau stehen, zählen wir Straßenkatzen aus dem Fenster? Ich hab schon drei gesehen!",
-  "privacyLink": "Datenschutz: welche Daten wohin gehen"
+  "privacyLink": "Datenschutz: welche Daten wohin gehen",
+  "cgLookGo": "Wie wär’s mit einem Besuch hier? Ich glaube, es gefällt dir!",
+  "cgLookPhoto": "Machen wir hier ein schönes Foto? 📸",
+  "cgLookNear": "Schau, gleich in der Nähe ist auch {p} ({d}).",
+  "cgLookPlan": "Sollen wir es zum Plan hinzufügen? Ich bringe dich hin."
  },
  "content": [
   "Museum",
@@ -1095,6 +1099,29 @@
   "Speisekarten ohne Preise",
   "Bestell nicht von einer Karte ohne Preise; frag zuerst nach dem Preis. Prüf die Rechnung vor dem Zahlen Zeile für Zeile.",
   "Die fallen gelassene Schuhputzbürste",
-  "Ein Schuhputzer lässt eine Bürste fallen; gibst du sie zurück, putzt er dir „zum Dank“ die Schuhe und will Geld. Gib sie zurück und lehne höflich ab."
+  "Ein Schuhputzer lässt eine Bürste fallen; gibst du sie zurück, putzt er dir „zum Dank“ die Schuhe und will Geld. Gib sie zurück und lehne höflich ab.",
+  "Viral und berühmt",
+  "Der „schöne Maisverkäufer“ (Karaköy)",
+  "Der Stand mit geröstetem Mais und Maronen, der weltweit viral ging; meist am Fähranleger Karaköy. Ein Straßenverkäufer, daher nicht immer da. Vor dem Fotografieren fragen; es kann eine Schlange geben.",
+  "Vor der Bestellung nach dem Preis fragen",
+  "Türkische Eis-Show (İstiklal)",
+  "Der Verkäufer reicht dir die Waffel und zieht sie im letzten Moment zurück: die lustige Show, die online Millionen sehen. Entlang der İstiklal-Straße und in Ortaköy. Zähes Maraş-Eis mit Mastix.",
+  "Gewürzbasar",
+  "Ein Gewürzmarkt aus dem 17. Jahrhundert: Lokum, Gewürze, Nüsse und Tee. Mittags sehr voll; früh hingehen. Probieren vor dem Kauf ist üblich; zuerst nach dem Preis fragen.",
+  "Hafız Mustafa 1864 (Sirkeci)",
+  "Lokum und Baklava seit 1864; eine der online meistgeteilten Konditoreien. Dieser Laden liegt an der Hamidiye-Straße in Sirkeci. Es kann eine Schlange geben; Lokum in der Schachtel ist ein gutes Mitbringsel.",
+  "Preise stehen auf der Karte; in Touristengegenden teils teuer",
+  "Camondo-Treppe",
+  "Geschwungene Treppe, in den 1870er-Jahren von der Familie Camondo gebaut; einer der meistfotografierten Orte Istanbuls. Auf dem Weg von Karaköy hinauf zum Galataturm.",
+  "Statue der Katze Tombili",
+  "Statue (2016) von Tombili, der Straßenkatze, die mit ihrer lässigen Pose auf dem Gehweg weltberühmt wurde. In Ziverbey, Güleç Çıkmazı. Sich in derselben Pose daneben zu setzen, ist Tradition!",
+  "„Nasser Burger“ (Taksim)",
+  "Kleiner Burger, in Knoblauch-Tomatensoße gedämpft; berühmt als Nachtsnack von Kızılkayalar am Taksim-Platz. Günstig und schnell.",
+  "Tee, Simit und Möwen auf der Fähre",
+  "Die Fähre Eminönü–Kadıköy braucht etwa 20–25 Minuten: Tee an Deck, ein Simit dazu, und Möwen fliegen nebenher. Der meistgeteilte Istanbul-Moment in Videos. Bezahlt wird mit der İstanbulkart.",
+  "Fährpreis mit der İstanbulkart",
+  "Nusr-Et (Salt Bae), Etiler",
+  "Das Steakhaus von Nusret Gökçe, weltberühmt für seine Salzstreu-Geste. Sehr teuer: zuerst die Preise ansehen. Reservieren ist ratsam.",
+  "Sehr teuer; Preise auf der Karte"
  ]
 }

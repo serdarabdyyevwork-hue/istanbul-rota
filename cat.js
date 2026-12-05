@@ -480,6 +480,7 @@
     else if (ev === 'pos') { onTour(d); game.pos(d); }
     else if (ev === 'here') game.spot(d);
     else if (ev === 'route') game.route(d);
+    else if (ev === 'look') look(d);
     else if (ev === 'turn') { if (tour) tour.last = Math.max(tour.last, Date.now() - 20000); hush(); show(d, 9000); if (prefs.on && panel.hidden) speakFree(d); }
     else if (ev === 'tick') {
       if (d.ms > 1500000 && once('water', 1800000)) tell('water');
@@ -840,6 +841,27 @@
       if (tour !== tr || n >= bits.length || !panel.hidden) return;
       tr.told[id] = n + 1; tr.last = Date.now(); lastAuto = Date.now(); busyTill = Date.now() + 15000;
       var text = (id !== tr.id && !n ? t('cgPass', { p: tx(place(id).name) }) + ' ' : '') + bits[n];
+      show(text, 12000); speakFree(text);
+    });
+  }
+  // A place the traveller opened: one bit of its story, then a nudge: what to do there, a photo, a visit, or what is
+  // close by. Once per place in 10 minutes, and never over a conversation or a story of the trip.
+  var LOOK_PHOTO = { viral: 1, tarihi: 1, cami: 1, doga: 1, semt: 1, sakin: 1, plaj: 1, iskele: 1 };
+  function look(id) {
+    var p = place(id);
+    if (!p || p.extra || p.cat === 'otel' || p.cat === 'havalimani' || !prefs.on || !box || box.hidden || !panel.hidden) return;
+    if (mood === 'sleep' || mood === 'listen' || Date.now() < busyTill || !once('look:' + id, 600000)) return;
+    storyOf(id).then(function (bits) {
+      if (!bits.length || !panel.hidden || Date.now() < busyTill) return;
+      var near = DATA.places.filter(function (q) { return q.id !== id && !q.extra && q.cat !== 'otel'; })
+        .map(function (q) { return { q: q, km: haversineKm(p, q) }; }).filter(function (o) { return o.km < 0.7; })
+        .sort(function (x, y) { return x.km - y.km; })[0];
+      var nudges = [t(inPlan(id) ? 'cgLookGo' : 'cgLookPlan')];
+      if (bits.length > 3) nudges.push(bits[3]);   // the story's last bit is a thing to do there
+      if (LOOK_PHOTO[p.cat]) nudges.push(t('cgLookPhoto'));
+      if (near) nudges.push(t('cgLookNear', { p: tx(near.q.name), d: dist(near.km) }));
+      var text = bits[0] + ' ' + nudges[Math.floor(Math.random() * nudges.length)];
+      lastAuto = Date.now(); busyTill = Date.now() + 12000;
       show(text, 12000); speakFree(text);
     });
   }

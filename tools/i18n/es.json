@@ -471,7 +471,11 @@
   "tipRail": "¡Vamos sobre raíles, hora de descansar un poco! Bebe un sorbo de agua; nuestra parada está en la lista de pasos. ¿Te cuento mientras del próximo sitio? ¡Te va a encantar!",
   "tipBus": "¡Vamos en autobús! Si hay asiento junto a la ventana, cógelo: Estambul se ve distinta desde ahí. Pulsa el botón de parada una antes de la nuestra, ¿vale?",
   "tipTaxi": "Vamos en taxi. Comprueba que el taxímetro esté encendido. Si esperamos en el tráfico, ¿contamos gatos callejeros por la ventana? ¡Yo ya he visto tres!",
-  "privacyLink": "Privacidad: qué datos van a dónde"
+  "privacyLink": "Privacidad: qué datos van a dónde",
+  "cgLookGo": "¿Qué tal si vienes aquí? ¡Creo que te va a encantar!",
+  "cgLookPhoto": "¿Hacemos una foto bonita aquí? 📸",
+  "cgLookNear": "Mira, {p} también está muy cerca ({d}).",
+  "cgLookPlan": "¿Lo añadimos al plan? Yo te llevo."
  },
  "content": [
   "Museo",
@@ -1095,6 +1099,29 @@
   "Cartas sin precios",
   "No pidas de una carta sin precios; pregunta antes el precio. Revisa la cuenta línea por línea antes de pagar.",
   "El cepillo de limpiabotas caído",
-  "Un limpiabotas deja caer un cepillo; cuando se lo devuelves, te limpia los zapatos «como agradecimiento» y luego pide dinero. Devuélvelo y rechaza con amabilidad."
+  "Un limpiabotas deja caer un cepillo; cuando se lo devuelves, te limpia los zapatos «como agradecimiento» y luego pide dinero. Devuélvelo y rechaza con amabilidad.",
+  "Viral y famoso",
+  "El «vendedor de maíz guapo» (Karaköy)",
+  "El puesto de maíz asado y castañas que se hizo viral en todo el mundo; suele estar junto al muelle de ferris de Karaköy. Es un vendedor ambulante, así que no siempre está. Pide permiso antes de hacer fotos; puede haber cola.",
+  "Pregunta el precio antes de pedir",
+  "Espectáculo del helado turco (İstiklal)",
+  "El vendedor te da el cucurucho y lo retira justo cuando vas a cogerlo: el divertido espectáculo que millones han visto en internet. En la avenida İstiklal y en Ortaköy. Helado elástico de Maraş con almáciga.",
+  "Bazar de las Especias",
+  "Mercado de especias del siglo XVII: delicias turcas, especias, frutos secos y té. Muy lleno a mediodía; ve temprano. Puedes probar antes de comprar; pregunta primero el precio.",
+  "Hafız Mustafa 1864 (Sirkeci)",
+  "Delicias turcas y baklava desde 1864; una de las pastelerías más compartidas en internet. Esta tienda está en la calle Hamidiye, en Sirkeci. Puede haber cola; una caja de delicias turcas es un buen regalo.",
+  "Precios en la carta; puede ser caro en zonas turísticas",
+  "Escaleras Camondo",
+  "Escaleras curvas construidas por la familia Camondo en la década de 1870; uno de los rincones más fotografiados de Estambul. De camino de Karaköy a la torre de Gálata.",
+  "Estatua de la gata Tombili",
+  "Estatua (2016) de Tombili, la gata callejera famosa en todo el mundo por recostarse en la acera. En Ziverbey, en Güleç Çıkmazı. ¡Sentarse a su lado en la misma postura se ha vuelto tradición!",
+  "Hamburguesa mojada (Taksim)",
+  "Pequeña hamburguesa cocida al vapor en salsa de tomate con ajo; famosa como tentempié nocturno de Kızılkayalar en la plaza Taksim. Barata y rápida.",
+  "Té, simit y gaviotas en el ferry",
+  "El ferry Eminönü–Kadıköy tarda unos 20–25 minutos: toma un té en cubierta, cómprate un simit y las gaviotas vuelan a tu lado. El momento de Estambul más compartido en vídeos. Se paga con la İstanbulkart.",
+  "Billete de ferry con la İstanbulkart",
+  "Nusr-Et (Salt Bae), Etiler",
+  "El asador de Nusret Gökçe, famoso en todo el mundo por su gesto de echar sal. Muy caro: mira antes los precios. Conviene reservar.",
+  "Muy caro; precios en la carta"
  ]
 }

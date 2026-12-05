@@ -346,6 +346,10 @@ var UI = {
   cgFar: { tr: 'Şu an İstanbul haritamızın dışındasın. Planına ekledim, yaklaşınca yolu çizerim.', en: 'You are outside our Istanbul map now. It is in your plan; I will draw the way when you are closer.' },
   cgRetry: { tr: 'Tekrar dene', en: 'Try again' },
   cgPass: { tr: 'Bak, şu yakınımızdaki {p}.', en: 'Look, {p} is close by.' },
+  cgLookGo: { tr: 'Buraya uğramaya ne dersin? Bence çok hoşuna gider!', en: 'How about a visit here? I think you would love it!' },
+  cgLookPhoto: { tr: 'Burada güzel bir fotoğraf çekelim mi? 📸', en: 'Shall we take a nice photo here? 📸' },
+  cgLookNear: { tr: 'Bak, hemen yakınında {p} da var ({d}).', en: 'Look, {p} is right nearby too ({d}).' },
+  cgLookPlan: { tr: 'İstersen plana ekleyelim, seni oraya götüreyim.', en: 'Shall we add it to the plan? I can take you there.' },
   wt_left: { tr: 'Sola dön', en: 'Turn left' },
   wt_right: { tr: 'Sağa dön', en: 'Turn right' },
   wt_straight: { tr: 'Düz devam et', en: 'Go straight on' },
@@ -699,6 +703,7 @@ function renderRoutes() {
 function openPlace(id) {
   var p = place(id);
   if (!p) return;
+  if (window.RotaCat) RotaCat.on('look', id);   // not cat(): the local var cat below hides it
   var cat = DATA.categories[p.cat];
   var inRoutes = DATA.routes.filter(function (r) { return r.stops.some(function (s) { return s.place === id; }); });
   var html = '<button type="button" class="back" id="place-back">' + esc(t('back')) + '</button>' +
@@ -1043,7 +1048,7 @@ function storyOf(id) {
   var key = 'rota-story-2-' + lang + '-' + id, kept = null;
   try { kept = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
   if (kept) return Promise.resolve(kept);
-  var note = String(tx(place(id).note)), plain = [(note.match(/^[^]*?[.!?](?=\s|$)/) || [note])[0]];
+  var note = String(tx(place(id).note)), plain = [(note.match(/^[^]*?\D[.!?](?=\s|$)/) || [note])[0]];   // \D: "17. yüzyıl" is not a sentence end
   if (!ASSIST_URL || !navigator.onLine) return Promise.resolve(plain);
   return askServer('/story', { id: id, l: lang }).then(function (r) {
     if (!r.bits || !r.bits.length) return plain;

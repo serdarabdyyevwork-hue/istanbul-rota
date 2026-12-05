@@ -105,6 +105,11 @@
    "tr": "Otel",
    "en": "Hotel",
    "color": "#8E5BB5"
+  },
+  "viral": {
+   "tr": "Viral ve ünlü",
+   "en": "Viral and famous",
+   "color": "#DB2777"
   }
  },
  "places": [
@@ -3892,6 +3897,213 @@
    "fees": [],
    "visitMin": 0,
    "web": "https://www.isgairporthotel.com/"
+  },
+  {
+   "id": "yakisikli-misirci",
+   "cat": "viral",
+   "district": "Beyoğlu",
+   "lat": 41.0216,
+   "lng": 28.9764,
+   "name": {
+    "tr": "Yakışıklı Mısırcı (Karaköy)",
+    "en": "The \"Handsome Corn Seller\" (Karaköy)"
+   },
+   "note": {
+    "tr": "Sosyal medyada dünyaca ünlenen közde mısır ve kestane tezgâhı; genelde Karaköy İskelesi çevresinde. Gezici satıcı, her zaman orada olmayabilir. Fotoğraf çekmeden önce izin iste; kuyruk olabilir.",
+    "en": "The roasted corn and chestnut stall that went viral worldwide; usually around the Karaköy ferry pier. He is a street vendor, so he is not always there. Ask before taking photos; there can be a queue."
+   },
+   "fees": [
+    {
+     "tr": "Fiyatı sipariş vermeden sor",
+     "en": "Ask the price before ordering",
+     "verified": false
+    }
+   ],
+   "visitMin": 15
+  },
+  {
+   "id": "dondurma-sovu",
+   "cat": "viral",
+   "district": "Beyoğlu",
+   "lat": 41.0332,
+   "lng": 28.9779,
+   "name": {
+    "tr": "Maraş dondurması şovu (İstiklal)",
+    "en": "Turkish ice cream show (İstiklal)"
+   },
+   "note": {
+    "tr": "Satıcı külahı uzatır, tam alacakken geri çeker: videoları milyonlarca izlenen şakalı dondurma şovu. İstiklal Caddesi boyunca ve Ortaköy'de görülür. Sakızlı, uzayan Maraş dondurması.",
+    "en": "The vendor hands you the cone and pulls it back just as you reach for it: the playful show watched by millions online. Found along İstiklal Avenue and in Ortaköy. Stretchy Maraş ice cream with mastic."
+   },
+   "fees": [
+    {
+     "tr": "Fiyatı sipariş vermeden sor",
+     "en": "Ask the price before ordering",
+     "verified": false
+    }
+   ],
+   "visitMin": 15
+  },
+  {
+   "id": "misir-carsisi",
+   "cat": "carsi",
+   "district": "Fatih",
+   "lat": 41.0165,
+   "lng": 28.9705,
+   "name": {
+    "tr": "Mısır Çarşısı",
+    "en": "Spice Bazaar"
+   },
+   "note": {
+    "tr": "17. yüzyıldan kalma baharat çarşısı: lokum, baharat, kuruyemiş, çay. Öğlen çok kalabalık; sabah erken git. Almadan önce tadına bakabilir, fiyatı önce sorabilirsin.",
+    "en": "A 17th-century spice market: Turkish delight, spices, nuts and tea. Very crowded at midday; go early. You can taste before buying; ask the price first."
+   },
+   "fees": [
+    {
+     "tr": "Giriş ücretsiz",
+     "en": "Free entry",
+     "verified": true
+    }
+   ],
+   "visitMin": 45
+  },
+  {
+   "id": "hafiz-mustafa",
+   "cat": "viral",
+   "district": "Fatih",
+   "lat": 41.016,
+   "lng": 28.9734,
+   "name": {
+    "tr": "Hafız Mustafa 1864 (Sirkeci)",
+    "en": "Hafız Mustafa 1864 (Sirkeci)"
+   },
+   "note": {
+    "tr": "1864'ten beri lokum ve baklava; sosyal medyada en çok paylaşılan tatlıcılardan. Bu dükkân Sirkeci'de, Hamidiye Caddesi'nde. Kuyruk olabilir; kutulu lokum hediye için iyi.",
+    "en": "Turkish delight and baklava since 1864; one of the most shared dessert shops online. This shop is on Hamidiye Street in Sirkeci. There can be a queue; boxed Turkish delight makes a good gift."
+   },
+   "fees": [
+    {
+     "tr": "Fiyatlar menüde; turistik bölgede pahalı olabilir",
+     "en": "Prices are on the menu; can be pricey in tourist areas",
+     "verified": false
+    }
+   ],
+   "visitMin": 30
+  },
+  {
+   "id": "kamondo",
+   "cat": "viral",
+   "district": "Beyoğlu",
+   "lat": 41.02397,
+   "lng": 28.97378,
+   "name": {
+    "tr": "Kamondo Merdivenleri",
+    "en": "Camondo Stairs"
+   },
+   "note": {
+    "tr": "1870'lerde Kamondo ailesinin yaptırdığı kıvrımlı merdivenler; İstanbul'un en çok fotoğraflanan köşelerinden. Karaköy'den Galata Kulesi'ne yürürken yolun üstünde.",
+    "en": "Curving stairs built by the Camondo family in the 1870s; one of the most photographed corners of Istanbul. On the way from Karaköy up to Galata Tower."
+   },
+   "fees": [
+    {
+     "tr": "Ücretsiz",
+     "en": "Free",
+     "verified": true
+    }
+   ],
+   "visitMin": 10
+  },
+  {
+   "id": "tombili",
+   "cat": "viral",
+   "district": "Kadıköy",
+   "lat": 40.98898,
+   "lng": 29.04183,
+   "name": {
+    "tr": "Tombili heykeli",
+    "en": "Tombili the cat statue"
+   },
+   "note": {
+    "tr": "Kaldırıma yaslanıp oturan pozuyla dünyaca ünlenen sokak kedisi Tombili'nin heykeli (2016). Ziverbey'de, Güleç Çıkmazı'nda. Yanına oturup aynı pozu vermek gelenek oldu!",
+    "en": "Statue (2016) of Tombili, the street cat who became world famous for leaning back on the pavement. In Ziverbey, on Güleç Çıkmazı. Sitting next to it in the same pose has become a tradition!"
+   },
+   "fees": [
+    {
+     "tr": "Ücretsiz",
+     "en": "Free",
+     "verified": true
+    }
+   ],
+   "visitMin": 10
+  },
+  {
+   "id": "islak-hamburger",
+   "cat": "viral",
+   "district": "Beyoğlu",
+   "lat": 41.03618,
+   "lng": 28.98468,
+   "name": {
+    "tr": "Islak hamburger (Taksim)",
+    "en": "Wet burger (Taksim)"
+   },
+   "note": {
+    "tr": "Sarımsaklı domates sosunda buğulanan küçük hamburger; Taksim Meydanı'ndaki Kızılkayalar'ın gece atıştırmalığı olarak ünlü. Ucuz ve hızlı.",
+    "en": "A small burger steamed in garlicky tomato sauce; famous as the late-night snack of Kızılkayalar on Taksim Square. Cheap and quick."
+   },
+   "fees": [
+    {
+     "tr": "Fiyatı sipariş vermeden sor",
+     "en": "Ask the price before ordering",
+     "verified": false
+    }
+   ],
+   "visitMin": 15
+  },
+  {
+   "id": "vapur-marti",
+   "cat": "viral",
+   "district": "Fatih",
+   "lat": 41.0178,
+   "lng": 28.9752,
+   "name": {
+    "tr": "Vapurda çay, simit ve martılar",
+    "en": "Tea, simit and seagulls on the ferry"
+   },
+   "note": {
+    "tr": "Eminönü–Kadıköy vapuru yaklaşık 20–25 dakika: güvertede çay iç, simit al; martılar vapurun yanında uçar. Videolarda en çok paylaşılan İstanbul anı. İstanbulkart ile binilir.",
+    "en": "The Eminönü–Kadıköy ferry takes about 20–25 minutes: drink tea on deck, get a simit, and seagulls fly alongside. The most shared Istanbul moment in videos. Pay with an İstanbulkart."
+   },
+   "fees": [
+    {
+     "tr": "Vapur ücreti İstanbulkart ile",
+     "en": "Ferry fare with an İstanbulkart",
+     "verified": false
+    }
+   ],
+   "visitMin": 30
+  },
+  {
+   "id": "nusret",
+   "cat": "viral",
+   "district": "Beşiktaş",
+   "lat": 41.08053,
+   "lng": 29.03356,
+   "name": {
+    "tr": "Nusr-Et (Salt Bae), Etiler",
+    "en": "Nusr-Et (Salt Bae), Etiler"
+   },
+   "note": {
+    "tr": "Tuz serpme hareketiyle dünyaca ünlenen Nusret Gökçe'nin et restoranı. Çok pahalı: menü fiyatlarına önce bak. Rezervasyon iyi olur.",
+    "en": "The steakhouse of Nusret Gökçe, world famous for his salt-sprinkling move. Very expensive: check menu prices first. Booking is a good idea."
+   },
+   "fees": [
+    {
+     "tr": "Çok pahalı; fiyatlar menüde",
+     "en": "Very expensive; prices are on the menu",
+     "verified": false
+    }
+   ],
+   "visitMin": 90
   }
  ],
  "routes": [

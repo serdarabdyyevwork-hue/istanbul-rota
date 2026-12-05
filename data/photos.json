@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "source": "Wikimedia Commons (free licences). Built by tools/build-photos.mjs.",
  "places": {
   "ayasofya": {
@@ -4098,6 +4098,182 @@
      "author": "Cemredemircioglu",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "misir-carsisi": {
+   "qid": "Q668641",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spice_Bazaar_Istanbul_Feb_2020%2C_img_2.jpg/960px-Spice_Bazaar_Istanbul_Feb_2020%2C_img_2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spice_Bazaar_Istanbul_Feb_2020%2C_img_2.jpg/500px-Spice_Bazaar_Istanbul_Feb_2020%2C_img_2.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/97519723",
+     "author": "Robot8A",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/18_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg/960px-18_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/18_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg/500px-18_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/100262831",
+     "author": "Enric",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/19_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg/960px-19_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/19_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg/500px-19_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_parada_d%27esp%C3%A8cies.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/100262835",
+     "author": "Enric",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/20_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_bitxos%2C_nyores_i_esponges.jpg/960px-20_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_bitxos%2C_nyores_i_esponges.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/20_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_bitxos%2C_nyores_i_esponges.jpg/500px-20_Basar_Egipci_d%27Istanbul_%28M%C4%B1s%C4%B1r_%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C_bitxos%2C_nyores_i_esponges.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/100262832",
+     "author": "Enric",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "kamondo": {
+   "qid": "Q6027749",
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/%C4%B0stanbul_-_Kamondo_Merdivenleri_-_Mart_2013.JPG/960px-%C4%B0stanbul_-_Kamondo_Merdivenleri_-_Mart_2013.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/%C4%B0stanbul_-_Kamondo_Merdivenleri_-_Mart_2013.JPG/500px-%C4%B0stanbul_-_Kamondo_Merdivenleri_-_Mart_2013.JPG",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24984893",
+     "author": "VikiPicture",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Camondo_Stairs.jpg/960px-Camondo_Stairs.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Camondo_Stairs.jpg/500px-Camondo_Stairs.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/131098038",
+     "author": "Yair Haklai",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Kamondo_Merdivenleri_3.jpg/960px-Kamondo_Merdivenleri_3.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Kamondo_Merdivenleri_3.jpg/500px-Kamondo_Merdivenleri_3.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/193721860",
+     "author": "RramazanŞahin",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/KamondoMerdiveni1.jpg/960px-KamondoMerdiveni1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/KamondoMerdiveni1.jpg/500px-KamondoMerdiveni1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4395275",
+     "author": "User:Danbury",
+     "license": "Public domain",
+     "licenseUrl": ""
+    }
+   ]
+  },
+  "yakisikli-misirci": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Karak%C3%B6y_ferry_pier_%281%29.jpg/960px-Karak%C3%B6y_ferry_pier_%281%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Karak%C3%B6y_ferry_pier_%281%29.jpg/500px-Karak%C3%B6y_ferry_pier_%281%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/127794418",
+     "author": "Sadrettin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Karakoy_ferry_pier%2C_Istanbul_%28P1100291%29.jpg/960px-Karakoy_ferry_pier%2C_Istanbul_%28P1100291%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Karakoy_ferry_pier%2C_Istanbul_%28P1100291%29.jpg/500px-Karakoy_ferry_pier%2C_Istanbul_%28P1100291%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/87621420",
+     "author": "Matti Blume",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "dondurma-sovu": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Istanbul_Dondurma.jpg/960px-Istanbul_Dondurma.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Istanbul_Dondurma.jpg/500px-Istanbul_Dondurma.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/87580461",
+     "author": "Marinayvl",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Dondurma_%285065600007%29.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Dondurma_%285065600007%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15396627",
+     "author": "Klearchos Kapoutsis from Santorini, Greece",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+   ]
+  },
+  "hafiz-mustafa": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Haf%C4%B1z_Mustafa_1864%2C_Baklava_%2814099465040%29.jpg/960px-Haf%C4%B1z_Mustafa_1864%2C_Baklava_%2814099465040%29.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Haf%C4%B1z_Mustafa_1864%2C_Baklava_%2814099465040%29.jpg/500px-Haf%C4%B1z_Mustafa_1864%2C_Baklava_%2814099465040%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/157373796",
+     "author": "Ryan Snyder",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Turkish_delight_from_Hac%C4%B1_%C4%B0smail_Hakk%C4%B1zade_Haf%C4%B1z_Mustafa.jpg/960px-Turkish_delight_from_Hac%C4%B1_%C4%B0smail_Hakk%C4%B1zade_Haf%C4%B1z_Mustafa.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Turkish_delight_from_Hac%C4%B1_%C4%B0smail_Hakk%C4%B1zade_Haf%C4%B1z_Mustafa.jpg/500px-Turkish_delight_from_Hac%C4%B1_%C4%B0smail_Hakk%C4%B1zade_Haf%C4%B1z_Mustafa.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/96735662",
+     "author": "Maurice Flesier",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "tombili": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Statue_of_Tombili.jpg/960px-Statue_of_Tombili.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Statue_of_Tombili.jpg/500px-Statue_of_Tombili.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/153327649",
+     "author": "Painjet",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   ]
+  },
+  "islak-hamburger": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Islak_hamburger_istanbul_2023.jpg/960px-Islak_hamburger_istanbul_2023.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Islak_hamburger_istanbul_2023.jpg/500px-Islak_hamburger_istanbul_2023.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151765407",
+     "author": "Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   ]
+  },
+  "vapur-marti": {
+   "qid": null,
+   "photos": [
+    {
+     "u": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Istanbul_ferry_seagull.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Istanbul_ferry_seagull.jpg",
+     "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4647398",
+     "author": "elif ayse",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
    ]
   }

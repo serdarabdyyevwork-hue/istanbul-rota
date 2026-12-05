@@ -1,5 +1,5 @@
 {
- "_note": "Hand-picked fixes for tools/build-photos.mjs. \"id\": \"Q123\" = the right Wikidata item; {\"files\": [...]} = exact Commons files; null = no photo. Every hand-picked file was looked at (29.11.2026); Yörükali and Nakibey beaches have no free photo of the right spot.",
+ "_note": "Hand-picked fixes for tools/build-photos.mjs. \"id\": \"Q123\" = the right Wikidata item; {\"files\": [...]} = exact Commons files; null = no photo. Every hand-picked file was looked at (29.11.2026; viral places 6.12.2026); Yörükali and Nakibey beaches have no free photo of the right spot.",
  "suleymaniye": {
   "qid": "Q178643",
   "files": [
@@ -545,5 +545,39 @@
  "wabi-sabi-hostel": null,
  "yotel-istanbul-airport-landside": null,
  "yotelair-istanbul-airport-airside": null,
- "isg-airport-hotel": null
+ "isg-airport-hotel": null,
+ "yakisikli-misirci": {
+  "files": [
+   "Karaköy ferry pier (1).jpg",
+   "Karakoy ferry pier, Istanbul (P1100291).jpg"
+  ]
+ },
+ "dondurma-sovu": {
+  "files": [
+   "Istanbul Dondurma.jpg",
+   "Dondurma (5065600007).jpg"
+  ]
+ },
+ "hafiz-mustafa": {
+  "files": [
+   "Hafız Mustafa 1864, Baklava (14099465040).jpg",
+   "Turkish delight from Hacı İsmail Hakkızade Hafız Mustafa.jpg"
+  ]
+ },
+ "tombili": {
+  "files": [
+   "Statue of Tombili.jpg"
+  ]
+ },
+ "islak-hamburger": {
+  "files": [
+   "Islak hamburger istanbul 2023.jpg"
+  ]
+ },
+ "vapur-marti": {
+  "files": [
+   "Istanbul ferry seagull.jpg"
+  ]
+ },
+ "nusret": null
 }
