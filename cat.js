@@ -723,7 +723,7 @@
       if (mine !== goTurn) return;
       status('');
       if (panel.hidden) return;
-      var near = DATA.places.filter(function (x) { return x.id !== id && !inPlan(x.id) && !isVisited(x.id) && haversineKm(x, p) < 1.2 && onIsland(x) === onIsland(p); }).sort(function (x, y) { return haversineKm(x, p) - haversineKm(y, p); })[0];
+      var near = DATA.places.filter(function (x) { return x.id !== id && sight(x) && !inPlan(x.id) && !isVisited(x.id) && haversineKm(x, p) < 1.2 && onIsland(x) === onIsland(p); }).sort(function (x, y) { return haversineKm(x, p) - haversineKm(y, p); })[0];
       var ask0 = !picked && !mode && r.opts.length > 1, text;
       log().innerHTML = '';
       if (ask0) {
@@ -776,7 +776,7 @@
     if (!tour) return;
     if (!trip.on) { tour = null; return; }
     if (Date.now() - tour.last < 40000) return;
-    var by = DATA.places.filter(function (x) { return x.id !== tour.id && !tour.told[x.id] && haversineKm(p, x) < 0.2; }).sort(function (x, y) { return haversineKm(p, x) - haversineKm(p, y); })[0];
+    var by = DATA.places.filter(function (x) { return x.id !== tour.id && sight(x) && !tour.told[x.id] && haversineKm(p, x) < 0.2; }).sort(function (x, y) { return haversineKm(p, x) - haversineKm(p, y); })[0];
     if (by) tale(by.id);
     else if (Date.now() - tour.last > 150000 && (tour.told[tour.id] || 0) < 3) tale(tour.id);
   }
@@ -832,7 +832,7 @@
       treat: '<svg viewBox="0 0 32 32"><path d="M16 4l3.4 7 7.6 1-5.5 5.3 1.3 7.6L16 21.3 9.2 24.9l1.3-7.6L5 12l7.6-1z" fill="#F28DB2" stroke="#C2577E" stroke-width="1.2"/><circle cx="14" cy="14" r="1" fill="#C2577E"/><circle cx="18" cy="16" r="1" fill="#C2577E"/></svg>'
     };
     var FISH = ['salmon', 'anchovy', 'mackerel', 'bream', 'seabass'];
-    function near(p, km) { var b = null, bd = km; (DATA && DATA.places || []).forEach(function (x) { var d = haversineKm(p, x); if (d < bd) { bd = d; b = x; } }); return b; }
+    function near(p, km) { var b = null, bd = km; (DATA && DATA.places || []).forEach(function (x) { if (!sight(x)) return; var d = haversineKm(p, x); if (d < bd) { bd = d; b = x; } }); return b; }
     function here() { return hungryFor || dwell && dwell.p || (myPos && near(myPos, 0.3)); }
     // What the cat wants here: the local fish by the sea and at fish places, else wet food.
     function wants(p) {

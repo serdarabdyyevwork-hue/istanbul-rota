@@ -3243,7 +3243,8 @@
    },
    "fees": [],
    "visitMin": 0,
-   "web": "https://perapalace.com"
+   "web": "https://perapalace.com",
+   "heritage": true
   },
   {
    "id": "ciragan-palace-kempinski",
@@ -3262,7 +3263,8 @@
    "fees": [],
    "visitMin": 0,
    "stars": 5,
-   "web": "https://www.kempinski.com/en/istanbul/ciragan-palace/"
+   "web": "https://www.kempinski.com/en/istanbul/ciragan-palace/",
+   "heritage": true
   },
   {
    "id": "four-seasons-sultanahmet",
@@ -3280,7 +3282,8 @@
    },
    "fees": [],
    "visitMin": 0,
-   "web": "https://www.fourseasons.com/istanbul/"
+   "web": "https://www.fourseasons.com/istanbul/",
+   "heritage": true
   },
   {
    "id": "four-seasons-bosphorus",
@@ -3520,7 +3523,8 @@
    },
    "fees": [],
    "visitMin": 0,
-   "web": "https://londrahotel.net/"
+   "web": "https://londrahotel.net/",
+   "heritage": true
   },
   {
    "id": "crowne-plaza-old-city",
@@ -3539,7 +3543,8 @@
    "fees": [],
    "visitMin": 0,
    "stars": 5,
-   "web": ""
+   "web": "",
+   "heritage": true
   },
   {
    "id": "legacy-ottoman-hotel",
@@ -3558,7 +3563,8 @@
    "fees": [],
    "visitMin": 0,
    "stars": 5,
-   "web": ""
+   "web": "",
+   "heritage": true
   },
   {
    "id": "hagia-sofia-mansions",
@@ -3613,7 +3619,8 @@
    },
    "fees": [],
    "visitMin": 0,
-   "web": "https://www.splendidhotel.net/"
+   "web": "https://www.splendidhotel.net/",
+   "heritage": true
   },
   {
    "id": "sirkeci-mansion",

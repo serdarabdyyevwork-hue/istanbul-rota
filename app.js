@@ -570,6 +570,9 @@ function extraPlace(h) {
   EXTRA[id] = { id: id, extra: true, cat: 'semt', district: h.lat < 40.925 && h.lng > 28.95 && h.lng < 29.15 ? 'Adalar' : '', lng: h.lng, lat: h.lat, name: { tr: h.name, en: h.name }, note: { tr: '', en: '' }, fees: [] };
   return id;
 }
+// A place to visit: everything except ordinary hotels. Historic ones (Pera Palas, Çırağan…) carry heritage: true.
+// Ordinary hotels stay in the data for "where to stay" questions, but are not offered as sights.
+function sight(p) { return !!p && (p.cat !== 'otel' || !!p.heritage); }
 function place(id) { return DATA.places.filter(function (p) { return p.id === id; })[0] || EXTRA[id]; }
 function market(id) { return DATA.markets.filter(function (m) { return m.id === id; })[0]; }
 function haversineKm(a, b) {
@@ -1169,7 +1172,7 @@ function resetMap() {
 }
 
 function placesGeoJSON() {
-  var feats = DATA.places.map(function (p) {
+  var feats = DATA.places.filter(function (p) { return sight(p) || inPlan(p.id); }).map(function (p) {
     return { type: 'Feature', properties: { id: p.id, kind: 'place', color: DATA.categories[p.cat].color, visited: isVisited(p.id) }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
   });
   DATA.markets.forEach(function (m) {
@@ -2133,6 +2136,8 @@ function renderExplore() {
   // Search looks at the name in every language, the district, the category and the note.
   var q = fold(filt.q || '').trim(), today = istNow().getDay();
   var list = DATA.places.filter(function (p) {
+    // Hotels only when asked for: the hotel filter, or a search for one by name.
+    if (!sight(p) && filt.cats.indexOf('otel') < 0 && !q) return false;
     if (q) {
       var hay = fold([tx(p.name), p.name.tr, p.name.en, p.district, tx(DATA.categories[p.cat]), tx(p.note)].join(' '));
       if (q.split(/\s+/).some(function (w) { return hay.indexOf(w) < 0; })) return false;
@@ -2585,7 +2590,7 @@ function onTripPos(pos) {
 }
 function checkNearby(p) {
   if (!$('nearby').hidden) return;
-  var cands = plan.stops.map(place).filter(Boolean).concat(DATA.places);
+  var cands = plan.stops.map(place).filter(Boolean).concat(DATA.places.filter(sight));
   for (var i = 0; i < cands.length; i++) {
     var c = cands[i];
     if (isVisited(c.id) || trip.dismissed[c.id]) continue;
