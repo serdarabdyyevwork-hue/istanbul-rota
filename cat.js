@@ -26,8 +26,8 @@
     '<g class="k-pup"><ellipse cx="46" cy="47.5" rx="2" ry="4.8" fill="#1A1410"/><ellipse cx="74" cy="47.5" rx="2" ry="4.8" fill="#1A1410"/><circle cx="48.6" cy="43.6" r="1.7" fill="#fff"/><circle cx="76.6" cy="43.6" r="1.7" fill="#fff"/></g></g>' +
     '<g class="k-ec"><path d="M39 48 Q46 54 53 48 M67 48 Q74 54 81 48" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
     '<g class="k-eh"><path d="M39 50 Q46 41 53 50 M67 50 Q74 41 81 50" stroke="#22313F" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
-    '<circle cx="36" cy="58" r="4.5" fill="#F3B08B"/><circle cx="84" cy="58" r="4.5" fill="#F3B08B"/><path d="M55.5 56 H64.5 L60 61Z" fill="#D9534F"/>' +
-    '<path class="k-m0" d="M60 61 Q56 67 51 64 M60 61 Q64 67 69 64" stroke="#7A4A20" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse class="k-m1" cx="60" cy="67" rx="5.5" ry="4.5" fill="#8E2F2B"/>' +
+    '<circle class="k-chk" cx="36" cy="58" r="4.5" fill="#F3B08B"/><circle class="k-chk" cx="84" cy="58" r="4.5" fill="#F3B08B"/><path d="M55.5 56 H64.5 L60 61Z" fill="#D9534F"/>' +
+    '<path class="k-m0" d="M60 61 Q56 67 51 64 M60 61 Q64 67 69 64" stroke="#7A4A20" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse class="k-m1" cx="60" cy="67" rx="5.5" ry="4.5" fill="#8E2F2B"/><path class="k-m2" d="M52 66 q2 -3 4 0 t4 0 t4 0 t4 0" stroke="#7A4A20" stroke-width="2" fill="none" stroke-linecap="round"/>' +
     '<path d="M34 60 L16 57 M34 64 L16 67 M86 60 L104 57 M86 64 L104 67" stroke="#7A4A20" stroke-width="1.6" stroke-linecap="round"/></g>' +
     '<rect x="39" y="77" width="42" height="8" rx="4" fill="#1F48A8"/><circle cx="60" cy="86" r="5.5" fill="#F2C14E"/>' +
     '<g class="k-arm"><path d="M84 92 Q104 70 93 36" fill="none" stroke="#E39A4F" stroke-width="13" stroke-linecap="round"/><ellipse cx="92" cy="33" rx="9" ry="8" fill="#F0B06C"/></g></g>' +
@@ -38,7 +38,11 @@
   var CSS = '#cat{position:fixed;left:0;top:0;width:' + SIZE + 'px;height:' + SIZE + 'px;z-index:16;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     '#cat svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28))}#cat .k-all{pointer-events:auto;cursor:pointer;touch-action:none;outline-offset:2px}' +
     '#cat[hidden],#cat-panel[hidden]{display:none}#cat g,#cat path,#cat ellipse{transform-box:fill-box}' +
-    '#cat .k-ec,#cat .k-eh,#cat .k-m1,#cat .k-arm,#cat .k-zzz,#cat .k-love{opacity:0}#cat .k-arm,#cat .k-zzz,#cat .k-love,#cat .k-bowl{pointer-events:none}#cat .k-bowl{opacity:0;transition:opacity .3s}#cat.hungry .k-bowl,#cat.eat .k-bowl{opacity:1}#cat.hungry .k-m0{opacity:0}#cat.hungry .k-m1{opacity:1;transform-origin:50% 50%;animation:kMouth .7s ease-in-out infinite alternate}#cat.hungry .k-head{animation:kBeg 1.4s ease-in-out infinite}#cat.hungry .k-pup{transform:translate(0,-3px)}#cat.hungry .k-earl{transform:rotate(-14deg)}#cat.hungry .k-earr{transform:rotate(14deg)}#cat.hungry .k-pawl{animation:kRub .6s ease-in-out infinite alternate;transform-origin:50% 0}#cat.eat .k-head{animation:kChew .35s ease-in-out infinite alternate}#cat.eat .k-eo{opacity:0;animation:none}#cat.eat .k-eh{opacity:1}@keyframes kBeg{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(2px)}}@keyframes kRub{from{transform:translateY(0)}to{transform:translateY(-6px)}}@keyframes kChew{from{transform:translateY(5px)}to{transform:translateY(9px)}}@keyframes kMouth{from{transform:scaleY(.7)}to{transform:scaleY(1.2)}}' +
+    '#cat .k-ec,#cat .k-eh,#cat .k-m1,#cat .k-arm,#cat .k-zzz,#cat .k-love{opacity:0}#cat .k-arm,#cat .k-zzz,#cat .k-love,#cat .k-bowl{pointer-events:none}#cat .k-bowl{opacity:0;transition:opacity .3s}#cat.hungry .k-bowl,#cat.eat .k-bowl{opacity:1}#cat.hungry .k-head{animation:kBeg 1.4s ease-in-out infinite}#cat.hungry .k-earl{transform:rotate(-14deg)}#cat.hungry .k-earr{transform:rotate(14deg)}#cat.hungry .k-pawl{animation:kRub .6s ease-in-out infinite alternate;transform-origin:50% 0}#cat.eat .k-head{animation:kChew .35s ease-in-out infinite alternate}#cat.eat .k-eo{opacity:0;animation:none}#cat.eat .k-eh{opacity:1}@keyframes kBeg{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(2px)}}@keyframes kRub{from{transform:translateY(0)}to{transform:translateY(-6px)}}@keyframes kChew{from{transform:translateY(5px)}to{transform:translateY(9px)}}@keyframes kMouth{from{transform:scaleY(.7)}to{transform:scaleY(1.2)}}' +
+    // Feelings from what is said (f-love, f-excited, f-hungry; the hungry mood too): happy eyes and hearts; big round eyes and a hop; big begging eyes and a wobbly mouth.
+    '#cat .k-m2{opacity:0}#cat .k-eo>ellipse,#cat .k-pup ellipse,#cat .k-chk{transform-origin:50% 50%;transition:transform .3s}#cat.f-love .k-eo{opacity:0;animation:none}#cat.f-love .k-eh{opacity:1}#cat.f-love .k-love{opacity:1;animation:kFloat 1.4s ease-in-out infinite}#cat.f-love .k-chk{transform:scale(1.5)}' +
+    '#cat.f-excited .k-eo,#cat.f-hungry .k-eo,#cat.hungry .k-eo{animation:none}#cat.f-excited .k-eo>ellipse,#cat.f-hungry .k-eo>ellipse,#cat.hungry .k-eo>ellipse{transform:scale(1.25)}#cat.f-excited .k-pup ellipse,#cat.f-hungry .k-pup ellipse,#cat.hungry .k-pup ellipse{transform:scale(2.3,1.1)}#cat.f-excited .k-all{animation:kHop .45s ease-in-out 2}#cat.f-excited .k-earl,#cat.f-excited .k-earr{transform:translateY(-3px)}' +
+    '#cat.f-hungry:not(.talk) .k-m0,#cat.hungry .k-m0{opacity:0}#cat.f-hungry:not(.talk) .k-m2,#cat.hungry .k-m2{opacity:1}#cat.f-hungry .k-chk,#cat.hungry .k-chk{transform:scale(1.3)}@keyframes kHop{50%{transform:translateY(-9px)}}' +
     '#cat .k-tail{transform-origin:10% 95%;animation:kTail 2.6s ease-in-out infinite}#cat .k-body{transform-origin:50% 100%;animation:kBreath 3s ease-in-out infinite}' +
     '#cat .k-eo{transform-origin:50% 50%;animation:kBlink 4.6s infinite}#cat .k-head{transform-origin:50% 90%;transition:transform .35s}#cat .k-earl,#cat .k-earr{transform-origin:50% 100%}' +
     '#cat .k-all{transform-origin:50% 100%;transition:transform .35s}#cat .k-pup{transition:transform .25s}' +
@@ -111,6 +115,17 @@
   // ---------- Moods ----------
   var MOODS = ['sleep', 'purr', 'talk', 'listen', 'think', 'lick', 'look', 'ear', 'stretch', 'joy', 'hop', 'hungry', 'eat'];
   function set(m) { mood = m; MOODS.forEach(function (k) { box.classList.toggle(k, k === m); }); }
+  // The face follows what is said. First match wins: hunger, then love, then excitement.
+  // Latin words are matched whole ("eat" not inside "great", "tea" not inside "team"); Turkish stems may take endings.
+  var FEEL = [['hungry', /aç(ım|ıktım|lık)|yemek|simit|çay|kahve|balık|lokum|kebap|dondurma|\b(hungry|food|eat|snack|tea|coffee|hunger|hungrig|essen|faim|manger|hambre|comida|comer)\b|голод|еда|ча[йю]|جائع|طعام|شاي/i],
+    ['love', /kedi|sev(gi|iyor|dim|me|in)|tatlı|❤|🐾|\b(cats?|love|cute|aww|katzen?|lieb|chats?|aime|amour|gatos?|amor)\b|кот|люб|мил|قط|حب/i],
+    ['excited', /harika|muhteşem|vay|aaa|çok güzel|sevindim|heyecan|\b(wow|ooh|great|amazing|lovely|wonderful|glad|toll|schön|génial|ravie|genial|bonito)\b|здорово|рада|радост|رائع|سعيد/i]], feelTimer = null;
+  function feel(text) {
+    if (!box) return;
+    var f = FEEL.filter(function (x) { return x[1].test(text); })[0];
+    ['hungry', 'love', 'excited'].forEach(function (k) { box.classList.toggle('f-' + k, !!f && f[0] === k); });
+    clearTimeout(feelTimer); if (f) feelTimer = setTimeout(function () { feel(''); }, 9000);
+  }
   function brief(m, ms) { set(m); setTimeout(function () { if (mood === m) set(''); }, ms); }
   function idle() {
     clearTimeout(idleTimer);
@@ -357,6 +372,7 @@
   var chirpAt = 0;
   function speakFree(text, then) {
     text = text.replace(/[⁦-⁩]/g, '');
+    feel(text);
     if (!prefs.sound) { if (then) then(); return; }
     var say = function () { if (pack.state === 'ready') speakLocal(text, then); else speakServer(text, then); };
     if (Date.now() - chirpAt < 20000) { say(); return; }
@@ -410,7 +426,7 @@
   // ---------- What it says by itself ----------
   function line(id) { var l = LINES && LINES[id]; return l ? l[lang] || l.en : ''; }
   function show(text, ms) {
-    bubble.textContent = text; bubble.hidden = box.hidden || !panel.hidden; placeBubble();
+    bubble.textContent = text; bubble.hidden = box.hidden || !panel.hidden; placeBubble(); feel(text);
     clearTimeout(bubbleTimer); bubbleTimer = setTimeout(function () { bubble.hidden = true; }, ms || 6000);
   }
   function tell(id, force) {
