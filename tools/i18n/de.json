@@ -155,6 +155,7 @@
   "planExplore": "Orte entdecken",
   "sumStops": "Halte",
   "sumWalk": "zu Fuß",
+  "sumRoad": "Wegstrecke",
   "leave": "weiter um {t}",
   "stayMin": "~{m} Min.",
   "closedWarn": "Dieser Ort ist am {d} geschlossen. Verschieb ihn auf einen anderen Tag oder entferne ihn.",

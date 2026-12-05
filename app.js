@@ -252,6 +252,7 @@ var UI = {
   planExplore: { tr: 'Yerleri keşfet', en: 'Explore places' },
   sumStops: { tr: 'durak', en: 'stops' },
   sumWalk: { tr: 'yürüyüş', en: 'walking' },
+  sumRoad: { tr: 'gidilecek yol', en: 'to travel' },
   waysH: { tr: 'Nasıl gidebilirim?', en: 'How can I get there?' },
   wWalk: { tr: 'Yürüyerek', en: 'On foot' },
   wRail: { tr: 'Metro / tramvay', en: 'Metro / tram' },
@@ -2183,22 +2184,28 @@ function lateAt(h, arrive, leave) {
   return a < o || a > last || a + (leave - arrive) / 60000 > c;
 }
 function fmtDay(d) { return d.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }); }
+// Visited stops are passed: they get no time and no leg. The day starts where the visitor is (when known and in the
+// city), so the way to the first open stop counts in the times; otherwise it starts at the first open stop.
 function schedule() {
-  var start = planStartDate(), cur = new Date(start), items = [], walkKm = 0;
-  plan.stops.forEach(function (id, i) {
+  var start = planStartDate(), cur = new Date(start), items = [], walkKm = 0, roadKm = 0, left = 0;
+  var firstOpen = plan.stops.filter(function (id) { return !isVisited(id); }).map(place)[0];
+  var prev = myPos && firstOpen && haversineKm(myPos, firstOpen) < 80 ? myPos : null;
+  plan.stops.forEach(function (id) {
     var p = place(id), leg = null;
-    if (i > 0) {
-      var from = place(plan.stops[i - 1]);
-      leg = Object.assign({}, chosenWay(from, p)); leg.from = from; leg.when = new Date(cur);
+    if (isVisited(id)) { items.push({ p: p, done: true }); return; }
+    left++;
+    if (prev) {
+      leg = Object.assign({}, chosenWay(prev, p)); leg.from = prev; leg.fromMe = prev === myPos; leg.when = new Date(cur);
       cur = new Date(cur.getTime() + leg.min * 60000);
+      roadKm += leg.km;
       if (leg.mode === 'walk') walkKm += leg.km;
     }
     var arrive = new Date(cur), leave = new Date(cur.getTime() + visitMin(p) * 60000);
     var closed = (p.closedDays || []).indexOf(arrive.getDay()) >= 0;
     items.push({ p: p, leg: leg, arrive: arrive, leave: leave, closed: closed, late: !closed && lateAt(p.hours, arrive, leave) });
-    cur = leave;
+    cur = leave; prev = p;
   });
-  return { items: items, start: start, end: cur, walkKm: walkKm };
+  return { items: items, start: start, end: cur, walkKm: walkKm, roadKm: roadKm, left: left };
 }
 function renderPlan() {
   if (sortDrag) { sortDrag.late = true; return; }   // do not rebuild the list under the finger
@@ -2209,7 +2216,9 @@ function renderPlan() {
     b.setAttribute('aria-pressed', plan.start === k ? 'true' : 'false');
   });
   var custom = plan.start && plan.start !== 'now' && plan.start !== 'tomorrow';
-  $('plan-custom').value = custom ? plan.start : '';
+  // Never an empty box: it shows the start in use ("now" or tomorrow 09:00) until another time is picked.
+  var sd = planStartDate(), p2 = function (n) { return ('0' + n).slice(-2); };
+  $('plan-custom').value = custom ? plan.start : sd.getFullYear() + '-' + p2(sd.getMonth() + 1) + '-' + p2(sd.getDate()) + 'T' + hhmm(sd);
   plan.stops = plan.stops.filter(function (id) { return !!place(id); });
   if (!plan.stops.length) {
     $('plan-body').innerHTML = '<div class="panel"><p class="label">' + esc(t('planEmptyH')) + '</p><p class="where">' + esc(t('planEmpty')) + '</p>' +
@@ -2217,19 +2226,25 @@ function renderPlan() {
     return;
   }
   var s = schedule();
-  var html = '<div class="summary"><div><b>' + s.items.length + '</b><span>' + esc(t('sumStops')) + '</span></div>' +
+  var done = s.items.length - s.left;
+  var html = '<div class="summary"><div><b>' + s.left + '</b><span>' + esc(t('sumStops')) + (done ? ' · ✓ ' + done : '') + '</span></div>' +
     // "(+1)" when the plan runs into the next day, so 09:00–14:26 is not read as a five-hour day.
     '<div><b>' + hhmm(s.start) + '–' + hhmm(s.end) + (function () { var d = Math.round((new Date(s.end).setHours(0, 0, 0, 0) - new Date(s.start).setHours(0, 0, 0, 0)) / 864e5); return d > 0 ? ' (+' + d + ')' : ''; })() + '</b><span>' + esc(fmtDay(s.start)) + '</span></div>' +
-    '<div><b>' + num(s.walkKm, 1) + ' km</b><span>' + esc(t('sumWalk')) + '</span></div></div>';
+    '<div><b>' + num(s.roadKm, 1) + ' km</b><span>' + esc(t('sumRoad')) + (s.walkKm ? ' · ' + num(s.walkKm, 1) + ' km ' + esc(t('sumWalk')) : '') + '</span></div></div>';
   // Far-apart stops (e.g. Sarıyer, then Pendik, then Florya) make a day of driving: say so plainly.
-  var roadKm = s.items.reduce(function (a, it) { return a + (it.leg ? it.leg.km : 0); }, 0);
+  var roadKm = s.roadKm;
   if (roadKm > 60 || s.end - s.start > 12 * 3600000) html += '<p class="warn" style="margin:10px 0 0">' + esc(t('planFar', { km: Math.round(roadKm), t: (s.end.toDateString() === s.start.toDateString() ? '' : fmtDay(s.end) + ' ') + hhmm(s.end), opt: t('planOptimize') })) + '</p>';
   html += sorterHtml(s.items);
-  var first = s.items[0].p;
-  if (myPos) html += wayDetails(myPos, first, chosenWay(myPos, first), t('wFromMe'));
-  else html += '<button type="button" class="btn ghost small" data-act="mepos" style="margin:10px 0">' + esc(t('wFromMe')) + '</button>';
+  if (!myPos && s.left) html += '<button type="button" class="btn ghost small" data-act="mepos" style="margin:10px 0">' + esc(t('wFromMe')) + '</button>';
   s.items.forEach(function (it, i) {
-    if (it.leg) html += wayDetails(it.leg.from, it.p, it.leg);
+    // A passed stop folds into one dim row, so the way ahead is what stands out.
+    if (it.done) {
+      html += '<div class="pstop passed"><div class="time">✓</div><button type="button" class="open" data-open="' + esc(it.p.id) + '" style="border:0;background:transparent;text-align:start;padding:0;cursor:pointer;min-width:0;color:inherit"><h3>' + esc(tx(it.p.name)) + '</h3></button>' +
+        '<div class="tools"><button type="button" class="tool done" data-visit="' + esc(it.p.id) + '" aria-pressed="true" aria-label="' + esc(t('visitedBtn') + ': ' + tx(it.p.name)) + '">✓</button>' +
+        '<button type="button" class="tool" data-del="' + i + '" aria-label="' + esc(t('remove') + ': ' + tx(it.p.name)) + '">×</button></div></div>';
+      return;
+    }
+    if (it.leg) html += wayDetails(it.leg.from, it.p, it.leg, it.leg.fromMe ? t('wFromMe') : '');
     html += '<div class="pstop"><div class="time">' + hhmm(it.arrive) + '<small>' + esc(t('leave', { t: hhmm(it.leave) })) + '</small></div>' +
       '<button type="button" class="open" data-open="' + esc(it.p.id) + '" style="border:0;background:transparent;text-align:start;padding:0;cursor:pointer;min-width:0;color:inherit">' +
       '<h3>' + esc(tx(it.p.name)) + '</h3><span class="where">' + esc(tx(DATA.categories[it.p.cat])) + ' · ' + esc(it.p.district) + ' · ' + esc(t('stayMin', { m: visitMin(it.p) })) + '</span>' +
@@ -2309,11 +2324,17 @@ function onSortKey(e) {
   var i = +g.getAttribute('data-grip'), to = i + (e.key === 'ArrowUp' ? -1 : 1), top = $('sheet-body').scrollTop;
   if (moveStop(i, to)) { $('sheet-body').scrollTop = top; var n = document.querySelector('[data-grip="' + to + '"]'); if (n) n.focus({ preventScroll: true }); }
 }
+// Only the stops still ahead: passed (visited) ones are off the line.
+function planRoute() { return { stops: plan.stops.filter(function (id) { return !isVisited(id); }).map(function (id) { return { place: id }; }) }; }
 function drawPlan() {
   if (!plan.stops.length) { clearRoute(); return; }
-  drawRoute({ stops: plan.stops.map(function (id) { return { place: id }; }) });
-  // Where the visitor is, so the line starts at them; drawn again once known (silently skipped if refused).
-  if (!myPos && navigator.geolocation) navigator.geolocation.getCurrentPosition(function (g) { myPos = { lat: g.coords.latitude, lng: g.coords.longitude }; setMe(); if (plan.stops.length) drawRoute({ stops: plan.stops.map(function (id) { return { place: id }; }) }); }, function () {}, { enableHighAccuracy: true, timeout: 10000 });
+  drawRoute(planRoute());
+  // Where the visitor is now (a fix up to a minute old will do), so the line and the times start at them;
+  // drawn again once known. Silently skipped if refused or on a trip (the trip keeps myPos fresh itself).
+  if (!trip.on && navigator.geolocation) navigator.geolocation.getCurrentPosition(function (g) {
+    myPos = { lat: g.coords.latitude, lng: g.coords.longitude, acc: g.coords.accuracy || 999 }; setMe();
+    if (plan.stops.length && currentTab === 'plan') { drawRoute(planRoute()); renderPlan(); }
+  }, function () {}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 }
 function optimizePlan() {
   // Start at the visitor (or keep the first stop), then always go to the nearest remaining place.
@@ -2333,6 +2354,7 @@ function downloadIcs() {
   var s = schedule(), stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
   var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rota Istanbul//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
   s.items.forEach(function (it, i) {
+    if (it.done) return;
     lines.push('BEGIN:VEVENT', 'UID:' + stamp + '-' + i + '@istanbul-rota', 'DTSTAMP:' + stamp,
       'DTSTART:' + icsDate(it.arrive), 'DTEND:' + icsDate(it.leave),
       'SUMMARY:' + icsText(tx(it.p.name)), 'LOCATION:' + icsText(it.p.district + ', İstanbul'),
@@ -2470,6 +2492,7 @@ function toggleVisit(id) {
   // Show the newest news; when a route or badge was just earned, show it together with the one before it.
   if (msgs.length) toast(msgs.slice(-2).join(' · '));
   renderMemories(); renderPlan(); refreshMapPlaces();
+  if (inPlan(id) && currentTab === 'plan') drawRoute(planRoute());
 }
 function renderMemories() {
   var s = memStats(), li = levelFor(s.points), L = LEVELS[li], next = LEVELS[li + 1];
@@ -2549,6 +2572,8 @@ function onTripPos(pos) {
   setMe();
   if (map && trip.follow) map.easeTo({ center: [p.lng, p.lat], padding: mapPadding(), duration: 600 });
   if (p.acc <= 60) checkNearby(p);
+  // The plan's "from my location" leg and times follow the walker: redo them every 150 m.
+  if (plan.stops.length && currentTab === 'plan' && p.acc <= 60 && (!trip.planAt || haversineKm(trip.planAt, p) > 0.15)) { trip.planAt = p; renderPlan(); drawRoute(planRoute()); }
   guideMoved(p);
   cat('pos', p);
   renderTrip();
@@ -2945,7 +2970,7 @@ function asstContext() {
   var ctx = { lang: lang, today: new Date(Date.now() + 108e5).toISOString().slice(0, 10), weekday: istNow().getDay() };
   if (asst.share.plan && plan.stops.length) {
     var s = schedule();
-    ctx.plan = s.items.map(function (it) { return { id: it.p.id, arrive: hhmm(it.arrive), day: it.arrive.getDay() }; });
+    ctx.plan = s.items.filter(function (it) { return !it.done; }).map(function (it) { return { id: it.p.id, arrive: hhmm(it.arrive), day: it.arrive.getDay() }; });
   }
   if (asst.share.loc && myPos) {
     ctx.near = { lat: Math.round(myPos.lat * 1000) / 1000, lng: Math.round(myPos.lng * 1000) / 1000 };

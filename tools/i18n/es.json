@@ -155,6 +155,7 @@
   "planExplore": "Explorar lugares",
   "sumStops": "paradas",
   "sumWalk": "a pie",
+  "sumRoad": "por recorrer",
   "leave": "salida {t}",
   "stayMin": "~{m} min",
   "closedWarn": "Este lugar cierra los {d}. Pásalo a otro día o quítalo.",
