@@ -462,7 +462,11 @@
   "fRide": "Nimm die Fähre: {s} → {e} ({l})",
   "fTimes": "Erste Abfahrt {f}, letzte {l} (offene Daten der İBB; kann sich ändern)",
   "rateStars": "Sternebewertung",
-  "lateWarn": "Zu dieser Zeit eventuell geschlossen (geöffnet {o}–{c})"
+  "lateWarn": "Zu dieser Zeit eventuell geschlossen (geöffnet {o}–{c})",
+  "cgHowAll": "Wie wollen wir heute unterwegs sein? Ich passe den ganzen Plan an deine Wahl an und zeichne ihn auf die Karte.",
+  "byPt": "Öffentliche Verkehrsmittel",
+  "byAuto": "Gemischt, du wählst",
+  "cgByOk": "Oh, wie schön, ich freu mich so! Der Plan steht: {w}. Vergiss nicht, unterwegs die Katzen zu streicheln! 🐾"
  },
  "content": [
   "Museum",

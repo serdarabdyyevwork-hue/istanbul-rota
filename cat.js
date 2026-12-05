@@ -450,7 +450,7 @@
   function log() { return panel.querySelector('.cp-log'); }
   function add(cls, text) { var p = document.createElement('p'); p.className = cls; p.dir = 'auto'; p.textContent = text; log().appendChild(p); log().scrollTop = 1e6; placePanel(); return p; }
   function status(k) { var s = panel.querySelector('.cp-st'); if (s) s.textContent = k ? t(k) : ''; }
-  function open(place0) {
+  function open(place0, quiet) {
     if (!panel.contains(document.activeElement)) opener = document.activeElement;
     about = place0 || null; hush(); warm(); if (window.RotaNames) RotaNames.load(); panel.classList.remove('mini'); bubble.hidden = true; purr(false);
     panel.innerHTML = '<div class="cp-top"><b>' + esc(about ? tx(about.name) : t('catAsk')) + '</b><button type="button" class="cp-x cp-share" aria-label="' + esc(t('catShare')) + '" title="' + esc(t('catShare')) + '">📸</button><button type="button" class="cp-x" aria-label="' + esc(t('catClose')) + '">×</button></div>' +
@@ -464,6 +464,7 @@
     panel.querySelector('.cp-mic').addEventListener('click', micTap);
     panel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var i = panel.querySelector('input'), v = i.value.trim(); if (!v || waiting) return; stopMic(); i.value = ''; hush(); ask(v); });
     settle();
+    if (quiet) return;
     if (!navigator.onLine) { add('', line('offline')); playLine(line('offline')); return; }
     // The microphone opens by itself, inside the same tap.
     listen();
@@ -727,7 +728,7 @@
   }
   var goTurn = 0;
   // picked: the traveller chose the way; otherwise the best one is drawn and the cat asks how they would like to go.
-  function go(id, mode, pref, picked) {
+  function go(id, mode, pref, picked, lead) {
     var p = place(id); if (!p) return;
     panel.classList.add('mini'); stopMic(); setSheet('peek'); set('think'); status('catThinking'); chips();
     if (!picked) fill('go');
@@ -745,7 +746,7 @@
         add('', text); showSteps(r.steps); log().scrollTop = 0;
         chips([[t('cgOk', { w: t(WAY_NAMES[r.way.mode]) }), function () { go(id, r.way.mode, undefined, true); }]].concat(wayChips(id, r, r.way.mode)));
       } else {
-        text = t(p.extra ? 'cgGoX' : 'cgGo', { p: tx(p.name) }) + ' ' + wayText(r) + ' ' + t(near ? 'cgAsk2' : 'cgAsk', { p: near ? tx(near.name) : '' });
+        text = (lead ? lead + ' ' : '') + t(p.extra ? 'cgGoX' : 'cgGo', { p: tx(p.name) }) + ' ' + wayText(r) + ' ' + t(near ? 'cgAsk2' : 'cgAsk', { p: near ? tx(near.name) : '' });
         add('', text); showSteps(r.steps); log().scrollTop = 0;
         chips([[t('cgStart'), function () { begin(id); }], ['🥫 ' + t('gmBasket'), function () { game.basket(); }], [t('cgSteps'), function () { close(); openDirections(id, 'me'); }]]
           .concat(near ? [['+ ' + tx(near.name), function () { plan.stops.splice(p.extra ? 0 : 1, 0, near.id); planChanged(); note(t('cgAdded', { p: tx(near.name) })); chips([[t('cgStart'), function () { begin(id); }]]); }]] : [])
@@ -764,6 +765,20 @@
       if (!inPlan(id) && !p.extra) { plan.stops.push(id); planChanged(); }
       speakFree(msg);
     });
+  }
+  // "How will you get around?" for the whole plan: the answer is put on every leg and drawn on the map.
+  // onTrip (asked from "start trip"): the steps to the first stop follow, and Start begins the walk with stories.
+  function askWay(id, onTrip) {
+    open(null, true); set('listen');
+    var q = t('cgHowAll'); add('', q); speakFree(q);
+    chips([['🚶', 'wWalk', 'walk'], ['🚇', 'byPt', 'pt'], ['🚕', 'wTaxi', 'taxi'], ['🚗', 'wCar', 'car'], ['✨', 'byAuto', 'auto']].map(function (c) {
+      return [c[0] + ' ' + t(c[1]), function () {
+        var m = planBy(c[2]), glad = t('cgByOk', { w: t(c[1]) });
+        set('joy');
+        if (onTrip) { if (!trip.on) startTrip(); go(id, m, undefined, true, glad); return; }
+        close(); show(glad, 9000); speakFree(glad);
+      }];
+    }));
   }
   // ---------- On the way: cheerful little stories about the goal and what is passed ----------
   var tour = null;
@@ -1035,6 +1050,7 @@
   }
   window.RotaCat = {
     start: start, on: function (e, d) { try { on(e, d); } catch (err) { console.warn('cat', err); } }, ask: function (p) { if (!box) return false; open(p); return true; },
+    way: function (id, onTrip) { if (!box) return false; askWay(id, onTrip); return true; },
     prefs: prefs, relabel: relabel, packRow: packRow, review: function (id) { return game.review(id); }, saveReview: function (id, r) { game.saveReview(id, r); }, basket: function () { game.basket(); },
     toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); rest(); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
     _: { hop: hop, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, game: game, wants: wantsPlace, go: go, begin: begin, onTour: onTour, tour: function () { return tour; }, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }

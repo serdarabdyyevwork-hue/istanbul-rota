@@ -454,7 +454,11 @@
   "reportCopied": "Copied. You can send it by WhatsApp or email.",
   "reportEmpty": "Write what is missing first.",
   "about": "Info checked on {d}. Map data: © OpenStreetMap contributors, Protomaps.",
-  "loadError": "Could not load the city info. Check your connection and reload."
+  "loadError": "Could not load the city info. Check your connection and reload.",
+  "cgHowAll": "How shall we get around today? I'll shape the whole plan to your choice and draw it on the map.",
+  "byPt": "Public transport",
+  "byAuto": "Mix, you choose",
+  "cgByOk": "Ooh, lovely, I'm so glad! The plan is ready: {w}. Don't forget to pet the cats on the way! 🐾"
  },
  "content": [
   "Museum",

@@ -258,6 +258,10 @@ var UI = {
   sumStops: { tr: 'durak', en: 'stops' },
   sumWalk: { tr: 'yürüyüş', en: 'walking' },
   sumRoad: { tr: 'gidilecek yol', en: 'to travel' },
+  cgHowAll: { tr: 'Bugün nasıl gezelim? Seçimine göre bütün planı hazırlayıp haritaya çizeceğim.', en: "How shall we get around today? I'll shape the whole plan to your choice and draw it on the map." },
+  byPt: { tr: 'Toplu taşıma', en: 'Public transport' },
+  byAuto: { tr: 'Karışık, sen seç', en: 'Mix, you choose' },
+  cgByOk: { tr: 'Aaa, çok güzel, sevindim! Plan hazır: {w}. Yolda kedileri sevmeyi unutma! 🐾', en: "Ooh, lovely, I'm so glad! The plan is ready: {w}. Don't forget to pet the cats on the way! 🐾" },
   waysH: { tr: 'Nasıl gidebilirim?', en: 'How can I get there?' },
   wWalk: { tr: 'Yürüyerek', en: 'On foot' },
   wRail: { tr: 'Metro / tramvay', en: 'Metro / tram' },
@@ -1994,6 +1998,20 @@ function chosenWay(a, b) {
   if (rail && (!taxi || rail.min <= taxi.min * 1.8 + 10 || bus2)) return rail;
   return taxi || walk || opts[0];
 }
+// The traveller's one answer to "how will you get around?" put on every leg still ahead (from them, if they are in town).
+// kind: walk | pt (fastest public transport, a short walk stays a walk) | taxi | car | moto | auto (the app picks each leg).
+function planBy(kind) {
+  var ahead = plan.stops.filter(function (id) { return !isVisited(id); }).map(place).filter(Boolean);
+  var pts = (myPos && ahead[0] && haversineKm(myPos, ahead[0]) < 80 ? [myPos] : []).concat(ahead);
+  for (var i = 1; i < pts.length; i++) {
+    var opts = wayOptions(pts[i - 1], pts[i]), key = legKey(pts[i - 1], pts[i]), pick;
+    if (kind === 'pt') pick = opts[0].mode === 'walk' && opts[0].km <= 1 ? opts[0] : opts.filter(function (o) { return /^(rail|bus|mini|ferry|air)$/.test(o.mode); }).sort(function (x, y) { return x.min - y.min; })[0];
+    else pick = opts.filter(function (o) { return o.mode === kind; })[0];
+    if (pick) plan.modes[key] = pick.mode; else delete plan.modes[key];
+  }
+  planChanged();
+  return pts.length > 1 ? chosenWay(pts[0], pts[1]).mode : undefined;
+}
 var WAY_NAMES = { walk: 'wWalk', rail: 'wRail', bus: 'wBusM', mini: 'wMini', taxi: 'wTaxi', car: 'wCar', moto: 'wMoto', ferry: 'wFerry', air: 'wAir' };
 function waySum(o) { return t('wSum', { m: o.min, km: num(o.km, 1) }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : o.mode === 'air' && o.price ? ' · ' + money(o.price) : ''); }
 function wayNote(o, when) {
@@ -2411,7 +2429,7 @@ function onPlanClick(e) {
       function () { toast(t('locateFail')); }, { enableHighAccuracy: true, timeout: 10000 });
     return;
   }
-  if (act === 'map') { drawPlan(); setSheet('peek'); }
+  if (act === 'map') { drawPlan(); setSheet('peek'); askWay(false); }
   else if (act === 'opt') optimizePlan();
   else if (act === 'ics') downloadIcs();
   else if (act === 'clear') {
@@ -2496,6 +2514,11 @@ function startMic(btn) {
 
 // What happens in the app, for the guide cat (cat.js).
 function cat(ev, d) { if (window.RotaCat) window.RotaCat.on(ev, d); }
+// With a plan, the cat first asks how the traveller will get around. false: no cat or nothing to ask about.
+function askWay(trip0) {
+  var next = plan.stops.filter(function (id) { return !isVisited(id); })[0];
+  return !!(next && window.RotaCat && RotaCat.prefs.on && RotaCat.way(next, trip0));
+}
 var toastTimer = null;
 function toast(msg) {
   var el = $('toast');
@@ -2683,7 +2706,7 @@ function renderTrip() {
 function onTripClick(e) {
   var b = e.target.closest('[data-trip]'); if (!b) return;
   var a = b.getAttribute('data-trip');
-  if (a === 'start') startTrip();
+  if (a === 'start') { if (!askWay(true)) startTrip(); }
   else if (a === 'stop') stopTrip();
   else if (a === 'follow') { trip.follow = true; if (myPos && map) map.easeTo({ center: [myPos.lng, myPos.lat], padding: mapPadding() }); renderTrip(); }
   else if (a === 'metro') { trip.metroForm = true; $('trip-panel').innerHTML = ''; renderTrip(); }

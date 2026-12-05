@@ -462,7 +462,11 @@
   "fRide": "Toma el ferry: {s} → {e} ({l})",
   "fTimes": "Primera salida {f}, última {l} (datos abiertos de İBB; puede cambiar)",
   "rateStars": "Valoración con estrellas",
-  "lateWarn": "Puede estar cerrado a esta hora (abierto {o}–{c})"
+  "lateWarn": "Puede estar cerrado a esta hora (abierto {o}–{c})",
+  "cgHowAll": "¿Cómo nos movemos hoy? Adapto todo el plan a tu elección y lo dibujo en el mapa.",
+  "byPt": "Transporte público",
+  "byAuto": "Mixto, tú eliges",
+  "cgByOk": "¡Ay, qué bien, me alegro mucho! El plan está listo: {w}. ¡No olvides acariciar a los gatos por el camino! 🐾"
  },
  "content": [
   "Museo",
