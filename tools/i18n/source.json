@@ -458,7 +458,11 @@
   "cgHowAll": "How shall we get around today? I'll shape the whole plan to your choice and draw it on the map.",
   "byPt": "Public transport",
   "byAuto": "Mix, you choose",
-  "cgByOk": "Ooh, lovely, I'm so glad! The plan is ready: {w}. Don't forget to pet the cats on the way! 🐾"
+  "cgByOk": "Ooh, lovely, I'm so glad! The plan is ready: {w}. Don't forget to pet the cats on the way! 🐾",
+  "tipFerry": "We're on the ferry, how lovely! Go up to the top deck and feel the breeze. Get a tea; palaces and mosques will slide past on both sides. Wave to the seagulls!",
+  "tipRail": "We're on the rails, time for a little rest! Have a sip of water; our stop is in the step list. Shall I tell you about the next place meanwhile? You'll love it!",
+  "tipBus": "We're on the bus! Grab a window seat if you can; Istanbul looks different from there. Press the stop button one stop before ours, okay?",
+  "tipTaxi": "We're in a taxi. Just check the meter is on. If we wait in traffic, shall we count street cats from the window? I've already spotted three!"
  },
  "content": [
   "Museum",

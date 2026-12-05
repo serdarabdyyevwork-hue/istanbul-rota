@@ -800,13 +800,25 @@
       show(text, 12000); speakFree(text);
     });
   }
+  // A ride's own little advice, once per kind of ride and trip: the long rides should not feel long.
+  var RIDE_TIP = { ferry: 'tipFerry', rail: 'tipRail', bus: 'tipBus', mini: 'tipBus', air: 'tipBus', taxi: 'tipTaxi' };
   function onTour(p) {
     if (!tour) return;
     if (!trip.on) { tour = null; return; }
+    // Arrived: the stories go on about the next stop of the plan.
+    if (haversineKm(p, place(tour.id)) < 0.08) {
+      var next = plan.stops.filter(function (id) { return id !== tour.id && !isVisited(id); })[0];
+      if (next) { tour.mode = chosenWay(place(tour.id), place(next)).mode; tour.id = next; tour.last = Date.now(); }
+    }
     if (Date.now() - tour.last < 40000) return;
-    var by = DATA.places.filter(function (x) { return x.id !== tour.id && sight(x) && !tour.told[x.id] && haversineKm(p, x) < 0.2; }).sort(function (x, y) { return haversineKm(p, x) - haversineKm(p, y); })[0];
+    var mode = guide && guide.id === tour.id ? guide.way.mode : tour.mode, ride = mode && mode !== 'walk' ? mode : null, tip = ride && RIDE_TIP[ride];
+    if (tip && !tour.tips) tour.tips = {};
+    if (tip && !tour.tips[tip]) { tour.tips[tip] = 1; tour.last = Date.now(); lastAuto = Date.now(); var s = t(tip); show(s, 12000); speakFree(s); return; }
+    // From a bus or a boat more is seen in passing than on foot.
+    var reach = ride ? 0.5 : 0.2;
+    var by = DATA.places.filter(function (x) { return x.id !== tour.id && sight(x) && !tour.told[x.id] && haversineKm(p, x) < reach; }).sort(function (x, y) { return haversineKm(p, x) - haversineKm(p, y); })[0];
     if (by) tale(by.id);
-    else if (Date.now() - tour.last > 150000 && (tour.told[tour.id] || 0) < 3) tale(tour.id);
+    else if (Date.now() - tour.last > 150000 && (tour.told[tour.id] || 0) < 4) tale(tour.id);
   }
 
   // ---------- Touch: tap = talk, hold = sleep, stroke = purr ----------

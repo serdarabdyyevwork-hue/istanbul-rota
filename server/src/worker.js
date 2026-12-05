@@ -442,13 +442,13 @@ function chatStream(events) {
 }
 
 // ---------- Stories for the way ----------
-// POST /story { id, l } -> { bits: [three short spoken pieces] }. Made once per place and language, then kept in KV,
+// POST /story { id, l } -> { bits: [four short spoken pieces] }. Made once per place and language, then kept in KV,
 // so the number of paid requests ever made is at most places x languages.
-const STORY_RULES = `You are the guide cat of a tourist app in Istanbul: gentle, calm, warm, smiling, a little playful. Write three short pieces about ONE place, to be read aloud while walking there: 1) what makes it special, 2) what it is loved and popular for, 3) a small charming or funny detail. Each piece: one or two short sentences, at most 240 characters, easy to follow by ear, with a light smile in the words. Only well established facts; if you are not sure of a detail, leave it out. No prices, opening hours, phone numbers, street directions, visitor numbers, politics or religion debates, no names of restaurants. No markdown, no emoji, no numbering, no laughing sounds. Reply with exactly three lines, one piece per line, in the asked language.`;
+const STORY_RULES = `You are the guide cat of a tourist app in Istanbul: gentle, warm, smiling, a little playful, openly happy to share. Write four short pieces about ONE place, to be read aloud on the way there: 1) what makes it special, 2) what it is loved and popular for, 3) a small charming or funny detail, 4) one simple thing the visitor can do there (look for something, try a local snack or tea, a photo spot, a quiet corner), said as a friendly invitation. Each piece: one or two short sentences, at most 240 characters, easy to follow by ear, with real feeling in the words. Only well established facts; if you are not sure of a detail, leave it out. No prices, opening hours, phone numbers, street directions, visitor numbers, politics or religion debates, no names of restaurants. No markdown, no emoji, no numbering, no laughing sounds. Reply with exactly four lines, one piece per line, in the asked language.`;
 async function story(body, env, client, device) {
   const l = APP_LANGS.includes(body.l) ? body.l : null, id = typeof body.id === 'string' && /^[a-z0-9-]{1,40}$/.test(body.id) ? body.id : null;
   if (!l || !id) return { status: 400, body: { error: 'bad_story' } };
-  const key = 's:1:' + l + ':' + id;
+  const key = 's:2:' + l + ':' + id;
   const hit = env.REPORTS && await env.REPORTS.get(key);
   if (hit) return { body: JSON.parse(hit) };
   const data = await appData(env, l === 'tr' ? 'tr' : 'en');
@@ -461,7 +461,7 @@ async function story(body, env, client, device) {
     messages: [{ role: 'user', content: 'Language: ' + (LANG_NAMES[l] || 'Turkish') + '. Place: ' + JSON.stringify({ name: p.name, district: p.district, kind: p.cat, note: p.note }) }]
   });
   logUsage('/story', res);
-  const bits = textOf(res).split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 3);
+  const bits = textOf(res).split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 4);
   if (res.stop_reason === 'refusal' || bits.length < 2 || bits.some((b) => b.length > 420)) return { status: 502, body: { error: 'upstream' } };
   const out = { bits };
   if (env.REPORTS) await env.REPORTS.put(key, JSON.stringify(out));

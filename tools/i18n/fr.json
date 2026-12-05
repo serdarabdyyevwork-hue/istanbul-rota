@@ -466,7 +466,11 @@
   "cgHowAll": "Comment on se déplace aujourd'hui ? J'adapte tout le plan à ton choix et je le trace sur la carte.",
   "byPt": "Transports en commun",
   "byAuto": "Mixte, à toi de voir",
-  "cgByOk": "Oh, génial, je suis ravie ! Le plan est prêt : {w}. N'oublie pas de caresser les chats en chemin ! 🐾"
+  "cgByOk": "Oh, génial, je suis ravie ! Le plan est prêt : {w}. N'oublie pas de caresser les chats en chemin ! 🐾",
+  "tipFerry": "On est sur le bateau, quel bonheur ! Monte sur le pont supérieur et sens la brise. Prends un thé ; palais et mosquées défileront des deux côtés. Fais coucou aux mouettes !",
+  "tipRail": "On est sur les rails, petite pause ! Bois une gorgée d'eau ; notre arrêt est dans la liste des étapes. Je te parle du prochain lieu en attendant ? Tu vas adorer !",
+  "tipBus": "On est dans le bus ! Prends une place côté fenêtre si tu peux, Istanbul y est toute différente. Appuie sur le bouton d'arrêt un arrêt avant le nôtre, d'accord ?",
+  "tipTaxi": "On est en taxi. Vérifie juste que le compteur tourne. Si on attend dans les bouchons, on compte les chats des rues par la fenêtre ? J'en ai déjà vu trois !"
  },
  "content": [
   "Musée",

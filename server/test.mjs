@@ -374,8 +374,8 @@ await test('stories: made once, then kept; bad ids and unknown places are refuse
   const kv = new Map(), e6 = { ...env, REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
   const c = fakeClient('Bir.\nİki.\n\nÜç.\nDört.');
   const r = await handle(req('/story', { id: 'kumkapi', l: 'tr' }), e6, c);
-  assert.deepEqual(await r.json(), { bits: ['Bir.', 'İki.', 'Üç.'] });
-  assert.deepEqual(await (await handle(req('/story', { id: 'kumkapi', l: 'tr' }), e6, c)).json(), { bits: ['Bir.', 'İki.', 'Üç.'] });
+  assert.deepEqual(await r.json(), { bits: ['Bir.', 'İki.', 'Üç.', 'Dört.'] });
+  assert.deepEqual(await (await handle(req('/story', { id: 'kumkapi', l: 'tr' }), e6, c)).json(), { bits: ['Bir.', 'İki.', 'Üç.', 'Dört.'] });
   assert.equal(c.calls.length, 1);
   assert.equal((await handle(req('/story', { id: 'kumkapi', l: 'xx' }), e6, c)).status, 400);
   assert.equal((await handle(req('/story', { id: 'yok-boyle', l: 'tr' }), e6, c)).status, 404);

@@ -260,6 +260,10 @@ var UI = {
   sumRoad: { tr: 'gidilecek yol', en: 'to travel' },
   cgHowAll: { tr: 'Bugün nasıl gezelim? Seçimine göre bütün planı hazırlayıp haritaya çizeceğim.', en: "How shall we get around today? I'll shape the whole plan to your choice and draw it on the map." },
   byPt: { tr: 'Toplu taşıma', en: 'Public transport' },
+  tipFerry: { tr: 'Vapurdayız, ne güzel! Üst güverteye çık, rüzgârı yüzünde hisset. Bir çay al, iki yanda saraylar ve camiler akıp gidecek; martılara el sallamayı unutma!', en: "We're on the ferry, how lovely! Go up to the top deck and feel the breeze. Get a tea; palaces and mosques will slide past on both sides. Wave to the seagulls!" },
+  tipRail: { tr: 'Raydayız, biraz dinlenme zamanı! Bir yudum su iç, ineceğimiz durak adım listesinde yazıyor. Bu arada sıradaki yeri anlatayım mı? Çok seveceksin!', en: "We're on the rails, time for a little rest! Have a sip of water; our stop is in the step list. Shall I tell you about the next place meanwhile? You'll love it!" },
+  tipBus: { tr: 'Otobüsteyiz! Cam kenarı boşsa hemen kap, İstanbul pencereden bambaşka görünür. İneceğimiz duraktan bir önce düğmeye basmayı unutma, tamam mı?', en: "We're on the bus! Grab a window seat if you can; Istanbul looks different from there. Press the stop button one stop before ours, okay?" },
+  tipTaxi: { tr: 'Taksideyiz. Taksimetre açık mı, bir bakıver. Trafikte beklersek pencereden sokak kedilerini sayalım mı? Ben şimdiden üç tane gördüm!', en: "We're in a taxi. Just check the meter is on. If we wait in traffic, shall we count street cats from the window? I've already spotted three!" },
   byAuto: { tr: 'Karışık, sen seç', en: 'Mix, you choose' },
   cgByOk: { tr: 'Aaa, çok güzel, sevindim! Plan hazır: {w}. Yolda kedileri sevmeyi unutma! 🐾', en: "Ooh, lovely, I'm so glad! The plan is ready: {w}. Don't forget to pet the cats on the way! 🐾" },
   waysH: { tr: 'Nasıl gidebilirim?', en: 'How can I get there?' },
@@ -1032,10 +1036,10 @@ function guideMoved(p) {
   var g = guide;
   localWalk(p, d).then(function (w) { if (!w || guide !== g) return; drawGuide(p, true); return tripSteps(p, d, g.way).then(function (s) { g.steps = s; g.told = 0; }); });
 }
-// Three short spoken pieces about a place (server, made once per place and language), kept on the phone.
+// Four short spoken pieces about a place, the last one something to do there (server, made once per place and language), kept on the phone.
 function storyOf(id) {
   if (place(id).extra) return Promise.resolve([]);
-  var key = 'rota-story-1-' + lang + '-' + id, kept = null;
+  var key = 'rota-story-2-' + lang + '-' + id, kept = null;
   try { kept = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
   if (kept) return Promise.resolve(kept);
   var note = String(tx(place(id).note)), plain = [(note.match(/^[^]*?[.!?](?=\s|$)/) || [note])[0]];
