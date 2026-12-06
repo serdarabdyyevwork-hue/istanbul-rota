@@ -49,6 +49,22 @@ const T = {
   es: { title: (n) => n + ', Estambul: horarios, entradas', city: 'Estambul', shut: 'Cerrado:', closed: 'Días de cierre', fees: 'Entradas', check: 'por verificar', checked: 'verificado', visit: 'Tiempo de visita', min: 'min', open: 'Abrir en la app: mapa, cómo llegar, ruta sin conexión', near: 'Cerca', all: 'Todos los lugares', map: 'Ver en el mapa', src: 'fuente', lead: 'Guía de viaje gratuita de Estambul: mapa sin conexión, rutas, transporte.',
     idxTitle: 'Qué ver en Estambul: horarios y entradas', idxH1: 'Qué ver en Estambul', idxDesc: (n) => `${n} lugares en Estambul: horarios, precios de entradas, días de cierre y cómo llegar.`, hubs: 'Listas', byDay: 'Por día de cierre', byCat: 'Por categoría' }
 };
+// Hub page texts (closed on a weekday, category, free entry) for the other languages.
+Object.assign(T.ru, { dayTitle: (d) => `Выходной день — ${d}: что закрыто в Стамбуле`, dayDesc: (d, n) => `Выходной день — ${d}. Места в Стамбуле, закрытые в этот день (${n}): часы работы и билеты для планирования поездки.`,
+  catTitle: (c, n) => `${c} в Стамбуле (${n})`, catDesc: (c, n) => `Категория «${c}» в Стамбуле (${n}): часы работы, билеты, выходные дни и место на карте.`,
+  freeTitle: 'Бесплатные места в Стамбуле', freeDesc: (n) => `Места в Стамбуле с бесплатным входом (${n}): часы работы, выходные дни и место на карте.` });
+Object.assign(T.de, { dayTitle: (d) => `Am ${d} geschlossen: Orte in Istanbul`, dayDesc: (d, n) => `${n} Orte in Istanbul sind am ${d} geschlossen: Öffnungszeiten und Tickets für die Planung Ihrer Reise.`,
+  catTitle: (c, n) => `${c} in Istanbul: ${n} Orte`, catDesc: (c, n) => `${n} Orte in Istanbul, Kategorie ${c}: Öffnungszeiten, Tickets, Ruhetage und Lage auf der Karte.`,
+  freeTitle: 'Kostenlose Sehenswürdigkeiten in Istanbul', freeDesc: (n) => `${n} Orte in Istanbul mit freiem Eintritt: Öffnungszeiten, Ruhetage und Lage auf der Karte.` });
+Object.assign(T.ar, { dayTitle: (d) => `أماكن مغلقة يوم ${d} في إسطنبول`, dayDesc: (d, n) => `${n} من الأماكن في إسطنبول مغلقة يوم ${d}: ساعات العمل والتذاكر لتخطيط رحلتك.`,
+  catTitle: (c, n) => `${c} في إسطنبول: ${n} من الأماكن`, catDesc: (c, n) => `${n} من الأماكن في إسطنبول ضمن فئة ${c}: ساعات العمل، التذاكر، أيام الإغلاق والموقع على الخريطة.`,
+  freeTitle: 'أماكن مجانية للزيارة في إسطنبول', freeDesc: (n) => `${n} من الأماكن في إسطنبول بدخول مجاني: ساعات العمل، أيام الإغلاق والموقع على الخريطة.` });
+Object.assign(T.fr, { dayTitle: (d) => `Lieux fermés le ${d} à Istanbul`, dayDesc: (d, n) => `${n} lieux d'Istanbul fermés le ${d} : horaires et billets pour organiser vos journées.`,
+  catTitle: (c, n) => `${c} à Istanbul : ${n} lieux`, catDesc: (c, n) => `${n} lieux à Istanbul, catégorie ${c} : horaires, billets, jours de fermeture et position sur la carte.`,
+  freeTitle: 'Lieux gratuits à visiter à Istanbul', freeDesc: (n) => `${n} lieux à Istanbul en entrée libre : horaires, jours de fermeture et position sur la carte.` });
+Object.assign(T.es, { dayTitle: (d) => `Lugares cerrados el ${d} en Estambul`, dayDesc: (d, n) => `${n} lugares de Estambul cierran el ${d}: horarios y entradas para planificar tus días.`,
+  catTitle: (c, n) => `${c} en Estambul: ${n} lugares`, catDesc: (c, n) => `${n} lugares en Estambul, categoría ${c}: horarios, entradas, días de cierre y ubicación en el mapa.`,
+  freeTitle: 'Lugares gratis para visitar en Estambul', freeDesc: (n) => `${n} lugares en Estambul con entrada gratuita: horarios, días de cierre y ubicación en el mapa.` });
 const file = (id, l) => id + (l === 'tr' ? '' : '.' + l) + '.html';
 
 // Same mapping as tools/i18n.mjs build: content[i] translates tools/i18n/source.json content[i] (an English text).
@@ -158,23 +174,24 @@ ${p.visitMin ? `<p><b>${t.visit}:</b> ~${p.visitMin} ${t.min}</p>` : ''}
 `;
 }
 
-// Hub pages (tr and en): one per weekday with closed places, one per category, one for free places.
-const HUB_LANGS = ['tr', 'en'];
+// Hub pages (every language with place pages): one per weekday with closed places, one per category, one for free places.
+const HUB_LANGS = INDEX_LANGS;
+const hubFile = (tr, base) => (l) => (l === 'tr' ? tr : base + '.' + l + '.html');
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hubs = [];
 for (let d = 0; d < 7; d++) {
   const ps = places.filter((p) => (p.closedDays || []).includes(d));
-  if (ps.length) hubs.push({ ps, file: (l) => (l === 'tr' ? `kapali-${DAY_SLUG.tr[d]}.html` : `closed-${DAY_SLUG.en[d]}.en.html`), title: (l) => T[l].dayTitle(DAYS[l][d]), desc: (l) => T[l].dayDesc(DAYS[l][d], ps.length), group: 'byDay', label: (l) => DAYS[l][d] });
+  if (ps.length) hubs.push({ ps, file: hubFile(`kapali-${DAY_SLUG.tr[d]}.html`, `closed-${DAY_SLUG.en[d]}`), title: (l) => T[l].dayTitle(DAYS[l][d]), desc: (l) => T[l].dayDesc(DAYS[l][d], ps.length), group: 'byDay', label: (l) => DAYS[l][d] });
 }
 for (const [k, c] of Object.entries(data.categories)) {
   const ps = places.filter((p) => p.cat === k);
-  if (ps.length) hubs.push({ ps, file: (l) => (l === 'tr' ? `kategori-${slug(k)}.html` : `category-${slug(c.en)}.en.html`), title: (l) => T[l].catTitle(c[l], ps.length), desc: (l) => T[l].catDesc(c[l], ps.length), group: 'byCat', label: (l) => c[l] });
+  if (ps.length) hubs.push({ ps, file: hubFile(`kategori-${slug(k)}.html`, `category-${slug(c.en)}`), title: (l) => T[l].catTitle(tx(c, l), ps.length), desc: (l) => T[l].catDesc(tx(c, l), ps.length), group: 'byCat', label: (l) => tx(c, l) });
 }
 const freePs = places.filter(isFree);
-if (freePs.length) hubs.push({ ps: freePs, file: (l) => (l === 'tr' ? 'ucretsiz.html' : 'free.en.html'), title: (l) => T[l].freeTitle, desc: (l) => T[l].freeDesc(freePs.length), group: null, label: (l) => T[l].freeTitle });
+if (freePs.length) hubs.push({ ps: freePs, file: hubFile('ucretsiz.html', 'free'), title: (l) => T[l].freeTitle, desc: (l) => T[l].freeDesc(freePs.length), group: null, label: (l) => T[l].freeTitle });
 
 const list = (ps, l) => ps.slice().sort((a, b) => tx(a.name, l).localeCompare(tx(b.name, l), l))
-  .map((p) => `<li><a href="${file(p.id, l)}">${esc(tx(p.name, l))}</a> <small>${esc(tx(data.categories[p.cat], l))} · ${esc(p.district)}</small></li>`).join('');
+  .map((p) => `<li><a href="${file(p.id, LANGS_OF.get(p.id).includes(l) ? l : 'en')}">${esc(tx(p.name, l))}</a> <small>${esc(tx(data.categories[p.cat], l))} · ${esc(p.district)}</small></li>`).join('');
 function hubPage(h, l) {
   const alts = altsFor(HUB_LANGS, h.file), title = h.title(l);
   return head(l, withSuffix(title), clip(h.desc(l)), h.file(l), alts) + `
