@@ -3715,7 +3715,7 @@ function renderText() {
   $('t-offline-map').textContent = t('offlineMap');
   $('t-package').textContent = t('package'); $('t-package-name').textContent = t('packageName'); $('t-package-note').textContent = t('packageNote');
   $('t-install-h').textContent = t('installH'); $('install').textContent = t('install');
-  $('t-report-h').textContent = t('reportH'); $('privacy-link').textContent = t('privacyLink'); $('t-report-label').textContent = t('reportLabel');
+  $('t-report-h').textContent = t('reportH'); $('privacy-link').textContent = t('privacyLink'); $('privacy-link').href = 'gizlilik.html' + (lang === 'tr' ? '' : '#' + lang); $('t-report-label').textContent = t('reportLabel');
   $('t-report-send').textContent = t('reportSend'); $('report-copy').textContent = t('reportCopy');
   $('lang-sel').value = lang;
   $('lang-code').textContent = lang.toUpperCase();

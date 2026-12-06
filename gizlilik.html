@@ -15,10 +15,11 @@
   .small { color: #5f6b76; font-size: .9rem; }
   hr { border: 0; border-top: 1px solid #ddd; margin: 36px 0; }
   a { color: #0b6e57; }
+  [dir="rtl"] ul { padding: 0 20px 0 0; }
 </style>
 </head>
 <body>
-<p class="small"><a href="./">← Rota İstanbul</a> · <a href="#en">English</a></p>
+<p class="small"><a href="./">← Rota İstanbul</a> · <a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#ar" lang="ar">العربية</a> · <a href="#fr" lang="fr">Français</a> · <a href="#es" lang="es">Español</a></p>
 
 <h1>Gizlilik</h1>
 <p class="small">Son güncelleme: 6 Aralık 2026</p>
@@ -83,5 +84,179 @@
 
 <h2>Deleting</h2>
 <p>To delete everything on your phone, clear this site's data in your browser settings or remove the app from your home screen. To have a report or review you sent deleted, write in the app's "Report a mistake or send feedback" box.</p>
+<hr>
+
+<section id="ru" lang="ru">
+<h1>Конфиденциальность</h1>
+<p class="small">Последнее обновление: 6 декабря 2026</p>
+
+<h2>Коротко</h2>
+<ul>
+  <li>Нет аккаунта, нет cookie, нет рекламы, нет инструментов слежения.</li>
+  <li>Ваши настройки, посещённые места, план и значки хранятся только <b>на вашем телефоне</b>.</li>
+  <li>Ваше местоположение используется на телефоне. На сервер оно попадает только в случае, описанном ниже.</li>
+</ul>
+
+<h2>Что отправляется на сервер?</h2>
+<p>У приложения есть небольшой сервер (Cloudflare Workers). Он получает данные в этих случаях:</p>
+<ul>
+  <li><b>Когда вы спрашиваете кота:</b> то, что вы пишете, а также язык и дата. Если вы включили передачу плана или местоположения, отправляются также места из плана и ваше примерное местоположение (округлённое примерно до 100 метров). Для ответа это передаётся бесплатному сервису ИИ (Google Gemini или Cloudflare Workers AI). Бесплатные сервисы могут использовать отправленный текст для улучшения своих продуктов, поэтому не пишите личные данные, например имя или номер паспорта.</li>
+  <li><b>Перевод и чтение вслух:</b> текст отправляется в Google (Gemini или Google Cloud Text-to-Speech). Звук хранится на сервере не более 30 дней, чтобы тот же текст не запрашивался снова.</li>
+  <li><b>Пешеходный маршрут:</b> координаты двух мест отправляются в openrouteservice (HeiGIT), маршрут хранится 30 дней. Маршрут от вашего собственного местоположения во внешний сервис не отправляется.</li>
+  <li><b>Сообщения об ошибках и отзывы о приложении:</b> ваш текст, язык, место и дата хранятся не более 1 года. Прочитать их может только владелец приложения.</li>
+  <li><b>Отзывы о местах и фото:</b> имя, оценка, текст и фото, которые вы отправляете, хранятся не более 30 дней, пока ждут проверки. После одобрения их видят все в приложении, пока их не удалят. Чтобы ограничить число отзывов в день с одного адреса, необратимая сводка (хеш) вашего интернет-адреса хранится 2 дня.</li>
+  <li><b>Счётчик использования:</b> каждый день приложение хранит только общие числа (например, сколько телефонов открыли его сегодня и сколько добавили его на главный экран). Кто вы, ваш интернет-адрес и местоположение в этот счётчик не записываются.</li>
+</ul>
+<p>Каждый запрос содержит случайное число, созданное вашим телефоном. Оно нужно только для того, чтобы ограничить, как часто один телефон может задавать вопросы; оно не говорит, кто вы.</p>
+
+<h2>Функции вашего телефона</h2>
+<ul>
+  <li><b>Микрофон:</b> для голосовых вопросов используется распознавание речи браузера. Некоторые браузеры, например Chrome, могут отправлять звук на свои серверы для распознавания. Это зависит от правил самого браузера.</li>
+  <li><b>Карта и фото:</b> карта загружается на телефон и работает без интернета. Фото мест взяты с Wikimedia Commons.</li>
+</ul>
+
+<h2>Удаление</h2>
+<p>Чтобы удалить всё на телефоне, очистите данные этого сайта в настройках браузера или удалите приложение с главного экрана. Если вы хотите удалить отправленное сообщение или отзыв, напишите об этом в поле приложения «Сообщить об ошибке или оставить отзыв».</p>
+</section>
+
+<hr>
+
+<section id="de" lang="de">
+<h1>Datenschutz</h1>
+<p class="small">Zuletzt aktualisiert: 6. Dezember 2026</p>
+
+<h2>Kurz gesagt</h2>
+<ul>
+  <li>Kein Konto, keine Cookies, keine Werbung, keine Tracking-Werkzeuge.</li>
+  <li>Deine Einstellungen, besuchten Orte, dein Plan und deine Abzeichen werden nur <b>auf deinem eigenen Handy</b> gespeichert.</li>
+  <li>Dein Standort wird auf deinem Handy verwendet. Zum Server gelangt er nur in dem unten beschriebenen Fall.</li>
+</ul>
+
+<h2>Was geht an den Server?</h2>
+<p>Die App hat einen kleinen Server (Cloudflare Workers). Er erhält Daten in diesen Fällen:</p>
+<ul>
+  <li><b>Wenn du die Katze fragst:</b> was du schreibst, dazu Sprache und Datum. Wenn du das Teilen deines Plans oder Standorts eingeschaltet hast, werden auch die Orte in deinem Plan und dein ungefährer Standort (auf etwa 100 Meter gerundet) gesendet. Für die Antwort wird dies an einen kostenlosen KI-Dienst weitergegeben (Google Gemini oder Cloudflare Workers AI). Kostenlose Dienste können den gesendeten Text nutzen, um ihre Produkte zu verbessern. Schreib deshalb keine persönlichen Daten wie deinen Namen oder deine Passnummer.</li>
+  <li><b>Übersetzen und Vorlesen:</b> der Text wird an Google gesendet (Gemini oder Google Cloud Text-to-Speech). Der Ton wird höchstens 30 Tage auf dem Server gespeichert, damit derselbe Text nicht erneut angefragt wird.</li>
+  <li><b>Fußwege:</b> die Koordinaten zweier Orte werden an openrouteservice (HeiGIT) gesendet, und der Weg wird 30 Tage gespeichert. Ein Fußweg, der an deinem eigenen Standort beginnt, wird nicht an einen externen Dienst gesendet.</li>
+  <li><b>Fehlermeldungen und Feedback:</b> dein Text, Sprache, Ort und Datum werden höchstens 1 Jahr gespeichert. Nur der Inhaber der App kann sie lesen.</li>
+  <li><b>Bewertungen und Fotos:</b> Name, Sterne, Text und Foto, die du sendest, werden höchstens 30 Tage gespeichert, solange sie auf Freigabe warten. Nach der Freigabe sieht sie jeder in der App, bis sie gelöscht werden. Um Bewertungen pro Tag von einer Adresse zu begrenzen, wird eine nicht umkehrbare Zusammenfassung (Hash) deiner Internetadresse 2 Tage gespeichert.</li>
+  <li><b>Nutzungszähler:</b> die App speichert jeden Tag nur Gesamtzahlen (zum Beispiel wie viele Handys sie heute geöffnet und wie viele sie zum Startbildschirm hinzugefügt haben). Wer du bist, deine Internetadresse und dein Standort werden nicht in diesen Zähler geschrieben.</li>
+</ul>
+<p>Jede Anfrage enthält eine Zufallszahl, die dein Handy erzeugt. Sie dient nur dazu, zu begrenzen, wie oft ein Handy fragen kann; sie sagt nicht, wer du bist.</p>
+
+<h2>Funktionen deines Handys</h2>
+<ul>
+  <li><b>Mikrofon:</b> gesprochene Fragen nutzen die Spracherkennung deines Browsers. Manche Browser, etwa Chrome, senden den Ton dafür an ihre eigenen Server. Das folgt den Regeln des Browsers.</li>
+  <li><b>Karte und Fotos:</b> die Karte wird auf dein Handy geladen und funktioniert offline. Die Fotos der Orte stammen von Wikimedia Commons.</li>
+</ul>
+
+<h2>Löschen</h2>
+<p>Um alles auf deinem Handy zu löschen, lösche die Daten dieser Website in den Browsereinstellungen oder entferne die App vom Startbildschirm. Wenn eine Meldung oder Bewertung, die du gesendet hast, gelöscht werden soll, schreib das in das Feld „Fehler melden oder Feedback geben“ in der App.</p>
+</section>
+
+<hr>
+
+<section id="ar" lang="ar" dir="rtl">
+<h1>الخصوصية</h1>
+<p class="small">آخر تحديث: 6 ديسمبر 2026</p>
+
+<h2>باختصار</h2>
+<ul>
+  <li>لا حساب، ولا ملفات تعريف ارتباط (cookies)، ولا إعلانات، ولا أدوات تتبّع.</li>
+  <li>إعداداتك والأماكن التي زرتها وخطتك وشاراتك تُحفظ <b>على هاتفك فقط</b>.</li>
+  <li>يُستخدم موقعك على هاتفك. ولا يصل إلى الخادم إلا في الحالة الموضّحة أدناه.</li>
+</ul>
+
+<h2>ما الذي يُرسل إلى الخادم؟</h2>
+<p>للتطبيق خادم صغير (Cloudflare Workers). يتلقى بيانات في هذه الحالات:</p>
+<ul>
+  <li><b>عندما تسأل القطة:</b> ما تكتبه، ومعه اللغة والتاريخ. وإذا فعّلت مشاركة خطتك أو موقعك، تُرسل أيضًا أماكن خطتك وموقعك التقريبي (مقرّبًا إلى نحو 100 متر). وللإجابة يُمرَّر ذلك إلى خدمة ذكاء اصطناعي مجانية (Google Gemini أو Cloudflare Workers AI). قد تستخدم الخدمات المجانية النص المرسل لتحسين منتجاتها، لذلك لا تكتب بيانات شخصية مثل اسمك أو رقم جواز سفرك.</li>
+  <li><b>الترجمة والقراءة بصوت عالٍ:</b> يُرسل النص إلى Google (Gemini أو Google Cloud Text-to-Speech). ويُحفظ الصوت على الخادم 30 يومًا على الأكثر، حتى لا يُطلب النص نفسه مرة أخرى.</li>
+  <li><b>طريق المشي:</b> تُرسل إحداثيات مكانين إلى openrouteservice (HeiGIT)، ويُحفظ الطريق 30 يومًا. أما طريق المشي الذي يبدأ من موقعك أنت فلا يُرسل إلى أي خدمة خارجية.</li>
+  <li><b>الإبلاغ عن الأخطاء والآراء:</b> يُحفظ نصك واللغة والمكان والتاريخ لمدة سنة واحدة على الأكثر. ولا يستطيع قراءتها إلا صاحب التطبيق.</li>
+  <li><b>التقييمات والصور:</b> يُحفظ الاسم والنجوم والنص والصورة التي ترسلها 30 يومًا على الأكثر أثناء انتظار الموافقة. وبعد الموافقة يراها الجميع في التطبيق إلى أن تُحذف. وللحد من عدد التقييمات اليومية من عنوان واحد، يُحفظ ملخص غير قابل للعكس (hash) لعنوان الإنترنت الخاص بك لمدة يومين.</li>
+  <li><b>عدّاد الاستخدام:</b> يحفظ التطبيق كل يوم الأعداد الإجمالية فقط (مثلًا: كم هاتفًا فتحه اليوم، وكم شخصًا أضافه إلى الشاشة الرئيسية). ولا يُكتب في هذا العدّاد من أنت ولا عنوان الإنترنت الخاص بك ولا موقعك.</li>
+</ul>
+<p>يحمل كل طلب رقمًا عشوائيًا يصنعه هاتفك. يُستخدم فقط للحد من عدد المرات التي يستطيع فيها هاتف واحد أن يسأل؛ ولا يكشف من أنت.</p>
+
+<h2>ميزات هاتفك</h2>
+<ul>
+  <li><b>الميكروفون:</b> تستخدم الأسئلة الصوتية خاصية التعرّف على الكلام في متصفحك. بعض المتصفحات، مثل Chrome، قد ترسل الصوت إلى خوادمها للتعرّف عليه. ويخضع ذلك لقواعد المتصفح نفسه.</li>
+  <li><b>الخريطة والصور:</b> تُنزَّل الخريطة على هاتفك وتعمل بدون إنترنت. وصور الأماكن مأخوذة من Wikimedia Commons.</li>
+</ul>
+
+<h2>الحذف</h2>
+<p>لحذف كل شيء على هاتفك، امسح بيانات هذا الموقع من إعدادات المتصفح أو أزل التطبيق من الشاشة الرئيسية. وإذا أردت حذف بلاغ أو تقييم أرسلته، فاكتب ذلك في خانة «أبلغ عن خطأ أو شاركنا رأيك» في التطبيق.</p>
+</section>
+
+<hr>
+
+<section id="fr" lang="fr">
+<h1>Confidentialité</h1>
+<p class="small">Dernière mise à jour : 6 décembre 2026</p>
+
+<h2>En bref</h2>
+<ul>
+  <li>Pas de compte, pas de cookies, pas de publicité, aucun outil de suivi.</li>
+  <li>Tes réglages, les lieux visités, ton plan et tes badges sont enregistrés uniquement <b>sur ton téléphone</b>.</li>
+  <li>Ta position est utilisée sur ton téléphone. Elle n’est envoyée au serveur que dans le cas décrit ci-dessous.</li>
+</ul>
+
+<h2>Qu’est-ce qui est envoyé au serveur ?</h2>
+<p>L’application a un petit serveur (Cloudflare Workers). Il reçoit des données dans ces cas :</p>
+<ul>
+  <li><b>Quand tu poses une question au chat :</b> ce que tu écris, ainsi que la langue et la date. Si tu as activé le partage de ton plan ou de ta position, les lieux de ton plan et ta position approximative (arrondie à environ 100 mètres) sont aussi envoyés. Pour répondre, ces données sont transmises à un service d’IA gratuit (Google Gemini ou Cloudflare Workers AI). Les services gratuits peuvent utiliser le texte envoyé pour améliorer leurs produits : n’écris donc pas de données personnelles comme ton nom ou ton numéro de passeport.</li>
+  <li><b>Traduction et lecture à voix haute :</b> le texte est envoyé à Google (Gemini ou Google Cloud Text-to-Speech). Le son est conservé sur le serveur 30 jours au maximum, pour que le même texte ne soit pas redemandé.</li>
+  <li><b>Itinéraires à pied :</b> les coordonnées de deux lieux sont envoyées à openrouteservice (HeiGIT), et l’itinéraire est conservé 30 jours. Un itinéraire qui part de ta propre position n’est envoyé à aucun service extérieur.</li>
+  <li><b>Signalements d’erreur et avis sur l’application :</b> ton texte, la langue, le lieu et la date sont conservés 1 an au maximum. Seul le propriétaire de l’application peut les lire.</li>
+  <li><b>Avis sur les lieux et photos :</b> le nom, les étoiles, le texte et la photo que tu envoies sont conservés 30 jours au maximum en attendant leur validation. Une fois validés, tout le monde peut les voir dans l’application jusqu’à leur suppression. Pour limiter le nombre d’avis par jour depuis une même adresse, un résumé irréversible (hash) de ton adresse internet est conservé 2 jours.</li>
+  <li><b>Compteur d’utilisation :</b> chaque jour, l’application ne garde que des totaux (par exemple combien de téléphones l’ont ouverte aujourd’hui, combien l’ont ajoutée à l’écran d’accueil). Ni ton identité, ni ton adresse internet, ni ta position ne sont inscrites dans ce compteur.</li>
+</ul>
+<p>Chaque requête contient un nombre aléatoire créé par ton téléphone. Il sert uniquement à limiter la fréquence des questions d’un même téléphone ; il ne dit pas qui tu es.</p>
+
+<h2>Les fonctions de ton téléphone</h2>
+<ul>
+  <li><b>Micro :</b> les questions à voix haute utilisent la reconnaissance vocale de ton navigateur. Certains navigateurs, comme Chrome, peuvent envoyer le son à leurs propres serveurs pour le reconnaître. Cela dépend des règles du navigateur.</li>
+  <li><b>Carte et photos :</b> la carte est téléchargée sur ton téléphone et fonctionne hors ligne. Les photos des lieux viennent de Wikimedia Commons.</li>
+</ul>
+
+<h2>Supprimer</h2>
+<p>Pour tout supprimer sur ton téléphone, efface les données de ce site dans les réglages du navigateur ou retire l’application de l’écran d’accueil. Pour faire supprimer un signalement ou un avis que tu as envoyé, écris-le dans la case « Signaler une erreur ou donner ton avis » de l’application.</p>
+</section>
+
+<hr>
+
+<section id="es" lang="es">
+<h1>Privacidad</h1>
+<p class="small">Última actualización: 6 de diciembre de 2026</p>
+
+<h2>En resumen</h2>
+<ul>
+  <li>Sin cuenta, sin cookies, sin publicidad, sin herramientas de seguimiento.</li>
+  <li>Tus ajustes, los lugares visitados, tu plan y tus insignias se guardan solo <b>en tu propio teléfono</b>.</li>
+  <li>Tu ubicación se usa en tu teléfono. Solo llega al servidor en el caso que se describe abajo.</li>
+</ul>
+
+<h2>¿Qué se envía al servidor?</h2>
+<p>La app tiene un pequeño servidor (Cloudflare Workers). Recibe datos en estos casos:</p>
+<ul>
+  <li><b>Cuando le preguntas al gato:</b> lo que escribes, además del idioma y la fecha. Si activaste compartir tu plan o tu ubicación, también se envían los lugares de tu plan y tu ubicación aproximada (redondeada a unos 100 metros). Para responder, esto se pasa a un servicio de IA gratuito (Google Gemini o Cloudflare Workers AI). Los servicios gratuitos pueden usar el texto enviado para mejorar sus productos, así que no escribas datos personales como tu nombre o tu número de pasaporte.</li>
+  <li><b>Traducción y lectura en voz alta:</b> el texto se envía a Google (Gemini o Google Cloud Text-to-Speech). El audio se guarda en el servidor como máximo 30 días, para no volver a pedir el mismo texto.</li>
+  <li><b>Rutas a pie:</b> las coordenadas de dos lugares se envían a openrouteservice (HeiGIT), y la ruta se guarda 30 días. Una ruta a pie que empieza en tu propia ubicación no se envía a ningún servicio externo.</li>
+  <li><b>Avisos de errores y opiniones:</b> tu texto, el idioma, el lugar y la fecha se guardan como máximo 1 año. Solo el dueño de la app puede leerlos.</li>
+  <li><b>Reseñas y fotos:</b> el nombre, las estrellas, el texto y la foto que envías se guardan como máximo 30 días mientras esperan aprobación. Una vez aprobados, todos pueden verlos en la app hasta que se borren. Para limitar las reseñas diarias desde una misma dirección, se guarda durante 2 días un resumen irreversible (hash) de tu dirección de internet.</li>
+  <li><b>Contador de uso:</b> cada día la app guarda solo totales (por ejemplo, cuántos teléfonos la abrieron hoy y cuántos la añadieron a la pantalla de inicio). Quién eres, tu dirección de internet y tu ubicación no se escriben en este contador.</li>
+</ul>
+<p>Cada petición lleva un número aleatorio creado por tu teléfono. Solo sirve para limitar cuántas veces puede preguntar un mismo teléfono; no dice quién eres.</p>
+
+<h2>Funciones de tu teléfono</h2>
+<ul>
+  <li><b>Micrófono:</b> las preguntas habladas usan el reconocimiento de voz de tu navegador. Algunos navegadores, como Chrome, pueden enviar el audio a sus propios servidores para reconocerlo. Eso depende de las reglas del navegador.</li>
+  <li><b>Mapa y fotos:</b> el mapa se descarga en tu teléfono y funciona sin conexión. Las fotos de los lugares vienen de Wikimedia Commons.</li>
+</ul>
+
+<h2>Borrar</h2>
+<p>Para borrar todo en tu teléfono, elimina los datos de este sitio en los ajustes del navegador o quita la app de la pantalla de inicio. Si quieres que se borre un aviso o una reseña que enviaste, escríbelo en la casilla «Avisar de un error o dar tu opinión» de la app.</p>
+</section>
 </body>
 </html>
