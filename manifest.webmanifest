@@ -29,5 +29,28 @@
   "categories": [
     "travel",
     "navigation"
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/harita.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Harita, metro hatları ve gezilecek yerler"
+    },
+    {
+      "src": "screenshots/yer.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Yer kartı: Ayasofya, fotoğraflar ve bilgiler"
+    },
+    {
+      "src": "screenshots/ulasim.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Ulaşım: hangi hat, hangi yön"
+    }
   ]
 }
