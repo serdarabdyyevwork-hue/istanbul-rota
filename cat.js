@@ -861,7 +861,9 @@
       if (bits.length > 3) nudges.push(bits[3]);   // the story's last bit is a thing to do there
       if (LOOK_PHOTO[p.cat]) nudges.push(t('cgLookPhoto'));
       if (near) nudges.push(t('cgLookNear', { p: tx(near.q.name), d: dist(near.km) }));
-      var text = bits[0] + ' ' + nudges[Math.floor(Math.random() * nudges.length)];
+      // Same nudge every time for a place: the same text reuses the server's saved voice instead of spending TTS quota.
+      var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 9973;
+      var text = bits[0] + ' ' + nudges[h % nudges.length];
       lastAuto = Date.now(); busyTill = Date.now() + 12000;
       show(text, 12000); speakFree(text);
     });
