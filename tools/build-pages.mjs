@@ -1,10 +1,10 @@
 // Builds one plain web page per place and language so search engines can find the app:
 // someone who searches "Topkapı Sarayı salı açık mı" lands on yer/topkapi.html, which opens the app at that place.
-//   yer/<id>.html (tr), yer/<id>.en.html, yer/<id>.ru.html, yer/<id>.de.html, yer/index[.<lang>].html,
+//   yer/<id>.html (tr), yer/<id>.<lang>.html (en ru de ar fr es), yer/index[.<lang>].html (a landing page per language),
 //   hub pages (closed on a weekday, one per category, free entry), sitemap.xml (send it once in Google Search Console;
 //   robots.txt would not help: crawlers read it only at the root of github.io, which this site does not own)
-// Russian and German texts come from tools/i18n/<lang>.json (see tools/i18n.mjs); a place gets a ru/de page only
-// when its name and note have a real translation that passes the alignment check below.
+// Other languages come from tools/i18n/<lang>.json (see tools/i18n.mjs); a place gets a page in one only when
+// the language passes the alignment check below and the place's note is really translated.
 // Run after data/istanbul.json or the translations change:  node tools/build-pages.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
@@ -13,13 +13,16 @@ const BASE = 'https://serdarabdyyevwork-hue.github.io/istanbul-rota/';
 const root = new URL('..', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('data/istanbul.json', root), 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const LANGS = ['tr', 'en', 'ru', 'de'], EXTRA = ['ru', 'de'];
-const NATIVE = { tr: 'Türkçe', en: 'English', ru: 'Русский', de: 'Deutsch' };
+const LANGS = ['tr', 'en', 'ru', 'de', 'ar', 'fr', 'es'], EXTRA = ['ru', 'de', 'ar', 'fr', 'es'];
+const NATIVE = { tr: 'Türkçe', en: 'English', ru: 'Русский', de: 'Deutsch', ar: 'العربية', fr: 'Français', es: 'Español' };
 const DAYS = {
   tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
   en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   ru: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
-  de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
+  de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+  ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+  fr: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+  es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
 };
 const DAY_SLUG = { tr: ['pazar', 'pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi'], en: DAYS.en.map((d) => d.toLowerCase()) };
 const T = {
@@ -38,7 +41,13 @@ const T = {
   ru: { title: (n) => n + ', Стамбул: часы работы, билеты', city: 'Стамбул', shut: 'Выходной:', closed: 'Выходные дни', fees: 'Билеты', check: 'требует проверки', checked: 'проверено', visit: 'Время на осмотр', min: 'мин', open: 'Открыть в приложении: карта, маршрут, офлайн-навигация', near: 'Рядом', all: 'Все места', map: 'Показать на карте', src: 'источник', lead: 'Бесплатный путеводитель по Стамбулу: офлайн-карта, маршруты, транспорт.',
     idxTitle: 'Что посмотреть в Стамбуле: часы работы и билеты', idxH1: 'Что посмотреть в Стамбуле', idxDesc: (n) => `${n} мест в Стамбуле: часы работы, цены билетов, выходные дни и как добраться.`, hubs: 'Списки', byDay: 'По выходным дням', byCat: 'По категориям' },
   de: { title: (n) => n + ', Istanbul: Öffnungszeiten, Tickets', city: 'Istanbul', shut: 'Geschlossen:', closed: 'Ruhetage', fees: 'Eintritt', check: 'noch zu prüfen', checked: 'zuletzt geprüft', visit: 'Besuchsdauer', min: 'Min.', open: 'In der App öffnen: Karte, Wegbeschreibung, Offline-Route', near: 'In der Nähe', all: 'Alle Orte', map: 'Auf der Karte ansehen', src: 'Quelle', lead: 'Kostenloser Istanbul-Reiseführer: Offline-Karte, Routen, Verkehr.',
-    idxTitle: 'Sehenswürdigkeiten in Istanbul: Öffnungszeiten, Tickets', idxH1: 'Sehenswürdigkeiten in Istanbul', idxDesc: (n) => `${n} Orte in Istanbul: Öffnungszeiten, Eintrittspreise, Ruhetage und Anfahrt.`, hubs: 'Listen', byDay: 'Nach Ruhetag', byCat: 'Nach Kategorie' }
+    idxTitle: 'Sehenswürdigkeiten in Istanbul: Öffnungszeiten, Tickets', idxH1: 'Sehenswürdigkeiten in Istanbul', idxDesc: (n) => `${n} Orte in Istanbul: Öffnungszeiten, Eintrittspreise, Ruhetage und Anfahrt.`, hubs: 'Listen', byDay: 'Nach Ruhetag', byCat: 'Nach Kategorie' },
+  ar: { title: (n) => n + '، إسطنبول: ساعات العمل والتذاكر', city: 'إسطنبول', shut: 'مغلق:', closed: 'أيام الإغلاق', fees: 'التذاكر', check: 'يحتاج إلى تحقق', checked: 'آخر تحقق', visit: 'مدة الزيارة', min: 'دقيقة', open: 'افتح في التطبيق: خريطة، اتجاهات، مسار بدون إنترنت', near: 'أماكن قريبة', all: 'كل الأماكن', map: 'اعرض على الخريطة', src: 'المصدر', lead: 'دليل سفر مجاني لإسطنبول: خريطة بدون إنترنت، مسارات، مواصلات.',
+    idxTitle: 'أماكن للزيارة في إسطنبول: الساعات والتذاكر', idxH1: 'أماكن للزيارة في إسطنبول', idxDesc: (n) => `${n} مكانًا في إسطنبول: ساعات العمل، أسعار التذاكر، أيام الإغلاق وكيفية الوصول.`, hubs: 'قوائم', byDay: 'حسب يوم الإغلاق', byCat: 'حسب الفئة' },
+  fr: { title: (n) => n + ', Istanbul : horaires, billets', city: 'Istanbul', shut: 'Fermé :', closed: 'Jours de fermeture', fees: 'Billets', check: 'à vérifier', checked: 'vérifié le', visit: 'Durée de visite', min: 'min', open: "Ouvrir dans l'app : carte, itinéraire, trajet hors ligne", near: 'À proximité', all: 'Tous les lieux', map: 'Voir sur la carte', src: 'source', lead: "Guide de voyage gratuit d'Istanbul : carte hors ligne, itinéraires, transports.",
+    idxTitle: 'Que voir à Istanbul : horaires et billets', idxH1: 'Que voir à Istanbul', idxDesc: (n) => `${n} lieux à Istanbul : horaires, prix des billets, jours de fermeture et accès.`, hubs: 'Listes', byDay: 'Par jour de fermeture', byCat: 'Par catégorie' },
+  es: { title: (n) => n + ', Estambul: horarios, entradas', city: 'Estambul', shut: 'Cerrado:', closed: 'Días de cierre', fees: 'Entradas', check: 'por verificar', checked: 'verificado', visit: 'Tiempo de visita', min: 'min', open: 'Abrir en la app: mapa, cómo llegar, ruta sin conexión', near: 'Cerca', all: 'Todos los lugares', map: 'Ver en el mapa', src: 'fuente', lead: 'Guía de viaje gratuita de Estambul: mapa sin conexión, rutas, transporte.',
+    idxTitle: 'Qué ver en Estambul: horarios y entradas', idxH1: 'Qué ver en Estambul', idxDesc: (n) => `${n} lugares en Estambul: horarios, precios de entradas, días de cierre y cómo llegar.`, hubs: 'Listas', byDay: 'Por día de cierre', byCat: 'Por categoría' }
 };
 const file = (id, l) => id + (l === 'tr' ? '' : '.' + l) + '.html';
 
@@ -51,21 +60,21 @@ for (const l of EXTRA) {
   RAW[l] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).content || [] : [];
   RAW[l].forEach((v, i) => { if (source.content[i] !== undefined && v) TR[l][source.content[i]] = v; });
 }
-// A translation must keep the numbers (hours, prices) of its English text, or it belongs to another line of the list.
+// The list is matched by position, so one missing line shifts everything after it. A language is trusted only when
+// it has every line and nearly all lines with numbers keep them; the few that do not write "19th" or "2" as words.
 const digits = (s) => (String(s).match(/\d/g) || []).join('');
-const fits = (en, v) => !!v && digits(v) === digits(en) && v.length <= en.length * 3 + 20;
-// The list is matched by position, so one missing line shifts everything after it. Trust a place's texts only when
-// the lines around its name that carry numbers all keep them (at least one such line must exist).
-function aligned(en, l) {
-  const i = source.content.indexOf(en);
-  if (i < 0) return false;
-  const near = source.content.slice(Math.max(0, i - 4), i + 9).map((s, k) => [s, RAW[l][Math.max(0, i - 4) + k]]).filter(([s]) => digits(s));
-  return near.length > 0 && near.every(([s, v]) => v && digits(v) === digits(s));
+const ALIGNED = {};
+for (const l of EXTRA) {
+  const num = source.content.map((s, i) => [s, RAW[l][i]]).filter(([s]) => digits(s));
+  const ok = num.filter(([s, v]) => v && digits(v) === digits(s)).length;
+  ALIGNED[l] = RAW[l].length === source.content.length && source.content.every((s, i) => RAW[l][i]) && ok >= num.length * 0.9;
+  if (!ALIGNED[l]) console.warn(l + ': translations not aligned, no pages (' + ok + '/' + num.length + ' number lines match)');
 }
+const fits = (en, v) => !!v && v.length <= en.length * 3 + 20;
 const tx = (o, l) => {
   if (!o) return '';
   if (l === 'tr' || l === 'en') return o[l] || o.en || o.tr || '';
-  const v = TR[l][o.en];
+  const v = ALIGNED[l] && TR[l][o.en];
   return fits(o.en, v) ? v : (o.en || o.tr || '');
 };
 const realTr = (o, l) => { const v = TR[l][o.en]; return fits(o.en, v) && v !== o.en; };
@@ -73,7 +82,7 @@ const realTr = (o, l) => { const v = TR[l][o.en]; return fits(o.en, v) && v !== 
 const km = (a, b) => { const r = (x) => x * Math.PI / 180, h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 const ID = /^[a-z0-9-]+$/;
 const places = data.places.filter((p) => ID.test(p.id));
-const langsOf = (p) => LANGS.filter((l) => l === 'tr' || l === 'en' || (p.name && p.note && aligned(p.name.en, l) && realTr(p.name, l) && realTr(p.note, l)));
+const langsOf = (p) => LANGS.filter((l) => l === 'tr' || l === 'en' || (ALIGNED[l] && p.name && p.note && fits(p.name.en, TR[l][p.name.en]) && realTr(p.note, l)));
 const LANGS_OF = new Map(places.map((p) => [p.id, langsOf(p)]));
 const OG_IMG = BASE + (fs.existsSync(new URL('icons/icon-512.png', root)) ? 'icons/icon-512.png' : 'icons/icon-192.png');
 const SUFFIX = ' | Rota İstanbul';
@@ -97,7 +106,7 @@ const ldTag = (ld) => `<script type="application/ld+json">${JSON.stringify(ld).r
 function head(l, title, desc, f, alts, extra = '') {
   const url = BASE + 'yer/' + f, xd = (alts.find((a) => a[0] === 'en') || alts[0])[1];
   return `<!DOCTYPE html>
-<html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -141,7 +150,7 @@ function page(p, l) {
 ${p.closedDays && p.closedDays.length ? `<p><b>${t.closed}:</b> ${p.closedDays.map((d) => DAYS[l][d]).join(', ')}</p>` : ''}
 ${fees ? `<h2>${t.fees}</h2><ul>${fees}</ul>` : ''}
 ${p.visitMin ? `<p><b>${t.visit}:</b> ~${p.visitMin} ${t.min}</p>` : ''}
-<a class="btn" href="../?yer=${p.id}">${t.open}</a>
+<a class="btn" href="../?yer=${p.id}${l === 'tr' ? '' : '&amp;lang=' + l}">${t.open}</a>
 <p><a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}" rel="noopener">${t.map}</a></p>
 <h2>${t.near}</h2><ul>${near}</ul>
 <p><small>${t.lead}</small></p>

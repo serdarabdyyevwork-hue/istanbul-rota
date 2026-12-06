@@ -1,13 +1,13 @@
 {
   "name": "Rota İstanbul",
   "short_name": "Rota İstanbul",
-  "description": "İstanbul için hazır gezi rotaları, ulaşım ücreti hesaplayıcı ve semt pazarları.",
+  "description": "İstanbul gezi uygulaması: internetsiz harita, hazır rotalar, ulaşım, gezi kedisi. 7 dil.",
   "lang": "tr",
   "start_url": "./#rotalar",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F3F6F9",
-  "theme_color": "#1F48A8",
+  "background_color": "#F5F7F8",
+  "theme_color": "#006F80",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -25,5 +25,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "travel",
+    "navigation"
   ]
 }

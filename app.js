@@ -31,6 +31,9 @@ try {
   if (savedPrefs.theme) prefs.theme = savedPrefs.theme;
   var savedLang = localStorage.getItem('rota-lang');
   if (APP_LANGS.indexOf(savedLang) >= 0) lang = savedLang;
+  // Opened from a web page in another language (yer/<id>.<lang>.html): start in that language and keep it.
+  var urlLang = new URLSearchParams(location.search).get('lang');
+  if (APP_LANGS.indexOf(urlLang) >= 0) { lang = urlLang; localStorage.setItem('rota-lang', urlLang); }
 } catch (e) {}
 
 // ---------- Palettes (light and dark variant of each) ----------
