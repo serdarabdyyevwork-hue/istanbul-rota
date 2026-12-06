@@ -846,13 +846,14 @@
   }
   // A place the traveller opened: one bit of its story, then a nudge: what to do there, a photo, a visit, or what is
   // close by. Once per place in 10 minutes, and never over a conversation or a story of the trip.
-  var LOOK_PHOTO = { viral: 1, tarihi: 1, cami: 1, doga: 1, semt: 1, sakin: 1, plaj: 1, iskele: 1 };
+  var LOOK_PHOTO = { viral: 1, tarihi: 1, cami: 1, doga: 1, semt: 1, sakin: 1, plaj: 1, iskele: 1 }, lookId = null;
   function look(id) {
-    var p = place(id);
+    lookId = id;   // the story arrives later: only the place still open may be told
+    var p = place(id), key = 'look:' + id;
     if (!p || p.extra || p.cat === 'otel' || p.cat === 'havalimani' || !prefs.on || !box || box.hidden || !panel.hidden) return;
-    if (mood === 'sleep' || mood === 'listen' || Date.now() < busyTill || !once('look:' + id, 600000)) return;
+    if (mood === 'sleep' || mood === 'listen' || Date.now() < busyTill || Date.now() - (seen[key] || 0) < 600000) return;
     storyOf(id).then(function (bits) {
-      if (!bits.length || !panel.hidden || Date.now() < busyTill) return;
+      if (id !== lookId || !bits.length || !panel.hidden || Date.now() < busyTill || !once(key, 600000)) return;
       var near = DATA.places.filter(function (q) { return q.id !== id && !q.extra && q.cat !== 'otel'; })
         .map(function (q) { return { q: q, km: haversineKm(p, q) }; }).filter(function (o) { return o.km < 0.7; })
         .sort(function (x, y) { return x.km - y.km; })[0];
