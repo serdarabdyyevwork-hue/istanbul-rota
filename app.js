@@ -2650,7 +2650,7 @@ function pushTexts() {
   // The next push: today's if it is not yet 09:30 in Istanbul, else tomorrow's.
   var now = Date.now() + 108e5, day = Math.floor(now / 864e5) + (now % 864e5 >= 9.5 * 36e5 ? 1 : 0), items = [];
   var stops = plan.stops.map(place).filter(Boolean);
-  if (stops.length) items.push({ title: t('pushPlanT'), body: t('pushPlanB', { p: stops.slice(0, 3).map(function (p) { return tx(p.name); }).join(', ') }), url: './#plan' });
+  if (stops.length) items.push({ title: t('pushPlanT'), body: t('pushPlanB', { p: stops.slice(0, 3).map(function (p) { return tx(p.name); }).join(', ') }), url: './#plan', once: true });   // once: not repeated when the list wraps (the plan may be old by then)
   var pool = DATA.places.filter(function (p) { return sight(p) && !p.extra && p.cat !== 'otel' && p.note && !isVisited(p.id); }), used = {};
   for (var i = 0; items.length < 14 && i < pool.length; i++) {
     var p = pool[(day * 7 + i * 11) % pool.length];

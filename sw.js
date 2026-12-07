@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v70';
+const CACHE = 'rota-v71';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -172,7 +172,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(caches.open(PUSH_CACHE).then((c) => c.match('push.json')).then((r) => (r ? r.json() : null)).catch(() => null).then((d) => {
     const items = d && Array.isArray(d.items) && d.items.length ? d.items : [{ title: 'Rota İstanbul', body: '🐱', url: './' }];
     const n = Math.max(0, istDayNo() - (d && d.day || 0));
-    const it = items[n < items.length ? n : n % items.length];
+    const rest = items.filter((x) => !x.once);   // the app has not been opened for a while: go round the tips, not the old plan
+    const it = n < items.length ? items[n] : rest.length ? rest[n % rest.length] : items[0];
     return self.registration.showNotification(it.title, { body: it.body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'rota-daily', data: { url: it.url || './' } });
   }));
 });
