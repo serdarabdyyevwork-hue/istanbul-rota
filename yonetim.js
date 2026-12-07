@@ -91,6 +91,7 @@ $('st-load').addEventListener('click', function () {
     }).join('');
     $('st-list').innerHTML = days.length ? '<table><tr><th>Gün</th>' + names.map(function (n) { return '<th>' + n + '</th>'; }).join('') + '</tr>' +
       '<tr><th>Toplam</th>' + sum.map(function (n) { return '<th>' + n + '</th>'; }).join('') + '</tr>' + rows + '</table>' : '<p class="muted">Henüz sayı yok.</p>';
-    $('st-status').textContent = '';
+    // live false: the server could not read Analytics Engine (CF_ANALYTICS_TOKEN missing or refused); only old KV days show.
+    $('st-status').textContent = d.live === false ? 'Yeni sayılar okunamadı (CF_ANALYTICS_TOKEN eksik); sadece eski günler görünüyor.' : '';
   }).catch(function (e) { $('st-status').textContent = String(e.message) === '401' ? 'Şifre yanlış.' : 'Yüklenemedi.'; });
 });

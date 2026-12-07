@@ -214,7 +214,8 @@ const say = (l, t, opts) => req('/tts', { l, t }, opts);
 const way = (m, a, b) => req('/route', { m, a, b });
 async function withFetch(fn, run) {
   const calls = [], old = globalThis.fetch;
-  globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init, body: JSON.parse(init.body) }); return fn(calls.length, calls[calls.length - 1]); };
+  const parse = (b) => { try { return JSON.parse(b); } catch { return b; } };   // the SQL API takes plain text
+  globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init, body: parse(init.body) }); return fn(calls.length, calls[calls.length - 1]); };
   try { await run(calls); } finally { globalThis.fetch = old; }
 }
 const okTts = () => new Response(JSON.stringify({ audioContent: btoa('mp3-bytes') }));
@@ -453,23 +454,34 @@ await test('reviews: at most 10 a day from one address, and the address is not s
   assert.ok([...kv.keys()].every((k) => !k.includes('198.51')));
 });
 await test('usage counter: daily totals only, unknown events refused, totals need the password', async () => {
-  const kv = new Map(), meta = new Map();
-  const e10 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v, o) => { kv.set(k, v); meta.set(k, o.metadata); },
-    getWithMetadata: async (k) => ({ value: kv.get(k) ?? null, metadata: meta.get(k) ?? null }),
-    list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name, metadata: meta.get(name) })) }) } };
+  const kv = new Map(), meta = new Map(), points = [];
+  const e10 = { ...env, ADMIN_TOKEN: 'pw', CF_ACCOUNT_ID: 'acc', CF_ANALYTICS_TOKEN: 'tok', HITS: { writeDataPoint: (p) => points.push(p) },
+    REPORTS: { put: async () => { throw new Error('no KV writes for counting'); },
+      list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name, metadata: meta.get(name) })) }) } };
   const hit = (e, ip) => handle(new Request('https://w.test/hit', { method: 'POST', headers: { Origin: ORIGIN, 'CF-Connecting-IP': ip, 'X-Device': 'dev-z' }, body: JSON.stringify({ e }) }), e10, null);
   assert.equal((await hit(['open', 'new', 'open'], '198.51.100.7')).status, 200);
   assert.equal((await hit(['open', 'app'], '198.51.100.8')).status, 200);
   assert.equal((await hit(['evil'], '198.51.100.9')).status, 400);
   assert.equal((await hit('open', '198.51.100.9')).status, 400);
-  assert.deepEqual([...kv.keys()].map((k) => /^m:[0-9-]{10}$/.test(k)), [true]);   // one key, one write per visit
-  assert.ok([...kv.values()].every((v) => !v.includes('198.51') && !v.includes('dev-')));
-  const day = [...kv.keys()][0].slice(2);
-  kv.set('m:' + day + ':route', '3'); meta.set('m:' + day + ':route', { n: 3 });   // a count in the old one-key-per-event form
+  assert.equal((await handle(new Request('https://w.test/hit', { method: 'POST', headers: { Origin: ORIGIN }, body: '{"e":["open"]}' }), env, null)).status, 503);
+  const day = points[0].blobs[0];
+  assert.deepEqual(points.map((p) => p.blobs[1]), ['open', 'new', 'open', 'app']);
+  assert.ok(points.every((p) => /^\d{4}-\d\d-\d\d$/.test(p.blobs[0]) && !JSON.stringify(p).includes('198.51') && !JSON.stringify(p).includes('dev-')));
+  kv.set('m:' + day + ':route', ''); meta.set('m:' + day + ':route', { n: 3 });   // counted in KV before the move
+  kv.set('m:' + day, ''); meta.set('m:' + day, { open: 1 });
   const stats = (auth) => handle(new Request('https://w.test/stats', { headers: { Origin: ORIGIN, Authorization: auth } }), e10, null);
   assert.equal((await stats('Bearer nope')).status, 401);
-  const days = (await (await stats('Bearer pw')).json()).days, today = Object.values(days)[0];
-  assert.deepEqual(today, { open: 2, new: 1, app: 1, route: 3 });
+  const rows = [{ d: day, e: 'open', n: '2' }, { d: day, e: 'new', n: 1 }, { d: day, e: 'app', n: 1 }, { d: day, e: 'evil', n: 9 }];
+  await withFetch(() => new Response(JSON.stringify({ data: rows })), async (calls) => {
+    const out = await (await stats('Bearer pw')).json();
+    assert.deepEqual(out, { days: { [day]: { open: 3, new: 1, app: 1, route: 3 } }, live: true });
+    assert.equal(calls[0].url, 'https://api.cloudflare.com/client/v4/accounts/acc/analytics_engine/sql');
+    assert.equal(calls[0].init.headers.Authorization, 'Bearer tok');
+    assert.match(calls[0].body, /FROM rota_hits/);
+  });
+  const noToken = await (await handle(new Request('https://w.test/stats', { headers: { Origin: ORIGIN, Authorization: 'Bearer pw' } }), { ...e10, CF_ANALYTICS_TOKEN: undefined }, null)).json();
+  assert.equal(noToken.live, false);
+  assert.deepEqual(noToken.days[day], { route: 3, open: 1 });
 });
 
 await test('push: keeps only real push addresses, sends a signed empty push, drops dead ones', async () => {

@@ -155,15 +155,14 @@ export async function pushDaily(env) {
 
 // ---------- Usage counter ----------
 // Daily totals per event, nothing else: no device id, no IP, no place. The phone sends each event at most once a day.
-// shortcut: KV read-then-write can lose a count when two phones send the same event at the same moment, and the free
-// plan allows 1000 KV writes a day; fine below ~500 visitors a day, then move to Workers Analytics Engine.
-// It has no daily cap per address (that would cost a second write), so one script at 5 a minute could still use up
-// the day's writes in ~3 hours; Analytics Engine is also the fix for that.
+// Written to Workers Analytics Engine (binding HITS), so counting costs none of the 1000 KV writes a day the other
+// features share. Read back with its SQL API (CF_ACCOUNT_ID, secret CF_ANALYTICS_TOKEN). Days counted in KV before
+// 12.2026 ("m:" keys) are still added in until they leave the 92-day window.
 const HIT_EVENTS = ['open', 'new', 'app', 'route', 'ask'];
 const istDay = (ms) => new Date(ms + 108e5).toISOString().slice(0, 10);   // Istanbul date (UTC+3)
 async function usage(request, env, path, cors) {
-  if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
   if (path === '/hit') {
+    if (!env.HITS) return json({ error: 'no_store' }, 503, cors);
     if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
     if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/hit:' + clientOf(request) })).success) return json({ error: 'limit' }, 429, cors);
     const raw = await request.text();
@@ -172,30 +171,38 @@ async function usage(request, env, path, cors) {
     const events = Array.isArray(b && b.e) ? [...new Set(b.e)].filter((e) => HIT_EVENTS.includes(e)) : [];
     if (!events.length) return json({ error: 'bad_event' }, 400, cors);
     const day = istDay(Date.now());
-    // All of a day's events in one key: one KV write per visit instead of one per event.
-    try {
-      const key = 'm:' + day, got = await env.REPORTS.getWithMetadata(key);
-      const n = (got && got.metadata) || {};
-      for (const e of events) n[e] = (Number(n[e]) || 0) + 1;
-      await env.REPORTS.put(key, '', { expirationTtl: 400 * 24 * 3600, metadata: n });
-    } catch (e) { return json({ error: 'busy' }, 503, cors); }   // daily KV write limit reached
+    for (const e of events) env.HITS.writeDataPoint({ blobs: [day, e], indexes: [e] });   // no await: it is queued
     return json({ ok: true }, 200, cors);
   }
   if (request.method !== 'GET') return json({ error: 'method' }, 405, cors);
   const auth = request.headers.get('Authorization') || '';
   if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401, cors);
-  // The last three months, read from the key list (the count is kept in each key's metadata).
-  const days = {}, now = Date.now(), months = new Set();
-  for (let back = 92; back >= 0; back--) months.add(istDay(now - back * 864e5).slice(0, 7));
-  for (const month of months) {
-    const list = await env.REPORTS.list({ prefix: 'm:' + month, limit: 1000 });
-    for (const k of list.keys) {
-      const [, d, e] = k.name.split(':'), m = k.metadata || {}, day = (days[d] = days[d] || {});
-      if (e) day[e] = (day[e] || 0) + (m.n || 0);   // "m:<day>:<event>": kept before 12.2026
-      else for (const x of HIT_EVENTS) if (m[x]) day[x] = (day[x] || 0) + m[x];
+  const days = {}, add = (d, e, n) => { if (!HIT_EVENTS.includes(e) || !(n > 0)) return; const x = (days[d] = days[d] || {}); x[e] = (x[e] || 0) + n; };
+  let live = false;
+  if (env.CF_ACCOUNT_ID && env.CF_ANALYTICS_TOKEN) {
+    // _sample_interval: at high volume Analytics Engine keeps a sample, and each kept row stands for this many.
+    const sql = "SELECT blob1 AS d, blob2 AS e, SUM(_sample_interval) AS n FROM rota_hits WHERE timestamp > NOW() - INTERVAL '93' DAY GROUP BY d, e FORMAT JSON";
+    try {
+      const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + env.CF_ACCOUNT_ID + '/analytics_engine/sql', { method: 'POST', headers: { Authorization: 'Bearer ' + env.CF_ANALYTICS_TOKEN }, body: sql });
+      if (!r.ok) throw new Error(r.status);
+      for (const row of (await r.json()).data || []) add(String(row.d), String(row.e), Number(row.n));
+      live = true;
+    } catch (e) { console.log(JSON.stringify({ path: '/stats', error: String(e && e.message) })); }
+  }
+  // Older days, counted in KV before the move.
+  if (env.REPORTS) {
+    const now = Date.now(), months = new Set();
+    for (let back = 92; back >= 0; back--) months.add(istDay(now - back * 864e5).slice(0, 7));
+    for (const month of months) {
+      const list = await env.REPORTS.list({ prefix: 'm:' + month, limit: 1000 });
+      for (const k of list.keys) {
+        const [, d, e] = k.name.split(':'), m = k.metadata || {};
+        if (e) add(d, e, m.n || 0);   // "m:<day>:<event>" or "m:<day>" with all events in the metadata
+        else for (const x of HIT_EVENTS) add(d, x, m[x] || 0);
+      }
     }
   }
-  return json({ days }, 200, cors);
+  return json({ days, live }, 200, cors);   // live false: the Analytics Engine token is missing or refused
 }
 
 // ---------- Reports ----------
