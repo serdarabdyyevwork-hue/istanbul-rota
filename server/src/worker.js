@@ -227,7 +227,8 @@ async function reports(request, env, path, cors) {
       at: typeof b.at === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(b.at) ? b.at : new Date().toISOString()
     };
     const key = 'r:' + String(9999999999999 - Date.now()).padStart(13, '0') + ':' + Math.random().toString(36).slice(2, 8);
-    await env.REPORTS.put(key, JSON.stringify(item), { expirationTtl: REPORT_TTL });
+    try { await env.REPORTS.put(key, JSON.stringify(item), { expirationTtl: REPORT_TTL }); }
+    catch (e) { return json({ error: 'busy' }, 503, cors); }   // daily KV write limit reached
     return json({ ok: true }, 200, cors);
   }
   // Reading and deleting need the owner's password (wrangler secret put ADMIN_TOKEN; a newline or space typed or
@@ -345,7 +346,9 @@ async function cachedCall(cacheKey, keep, request, env, cors, make) {
   let out;
   try { out = await make(); } catch (e) { console.log(JSON.stringify({ path: cacheKey.split('/')[0], error: String(e && e.name) })); return json({ error: 'upstream' }, 502, cors); }
   if (!out.bytes) return json(out.body, out.status, cors);   // an error to pass on, not kept
-  if (store) { try { await store.put('c:' + cacheKey, out.bytes, { expirationTtl: CACHE_TTL, metadata: { type: out.type } }); } catch (e) { /* daily write limit reached: just answer */ } }
+  // At most 60 new kept answers a day per address: any trip inside Istanbul may ask to be kept, so without a cap
+  // one script could spend the day's KV writes. Past it the answer is still given, just not kept.
+  if (store && (await perDay(env, request, 'keep', 60).catch(() => false))) { try { await store.put('c:' + cacheKey, out.bytes, { expirationTtl: CACHE_TTL, metadata: { type: out.type } }); } catch (e) { /* daily write limit reached: just answer */ } }
   return new Response(out.bytes, { status: 200, headers: { 'Content-Type': out.type, ...cors } });
 }
 async function sha(text) {

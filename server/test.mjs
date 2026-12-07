@@ -317,6 +317,13 @@ await test('only fixed content is kept; typed text and positions are not stored'
     assert.ok(kept().length === 1 && kept().every((k) => k.startsWith('c:tts/tr/') && !k.includes('Merhaba')));
   });
 });
+await test('one address keeps at most 60 new answers a day; past that they are answered, not kept', async () => {
+  const e2 = speechEnv('3000000'), kept = () => [...e2.kv.keys()].filter((k) => k.startsWith('c:')).length;
+  await withFetch(okTts, async () => {
+    for (let i = 0; i < 61; i++) assert.equal((await handle(req('/tts', { l: 'tr', t: 'cumle ' + i, keep: true }), e2, null)).status, 200);
+  });
+  assert.equal(kept(), 60);
+});
 await test('too many new texts answer 429', async () => {
   const deny = { limit: async () => ({ success: false }) };
   assert.equal((await handle(say('tr', 'a'), { ...env, GOOGLE_TTS_KEY: 'k', GET_LIMITER: deny }, null)).status, 429);
