@@ -3498,7 +3498,7 @@ function addRailLayers() {
   if (!map || !RAIL || !railIdx || map.getSource('rail-lines')) return;
   map.addSource('rail-lines', { type: 'geojson', data: railLinesGeoJSON() });
   map.addLayer({ id: 'rail-lines', type: 'line', source: 'rail-lines', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.7, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 3, 17, 4.5] } }, 'route-line');
+    paint: { 'line-color': ['get', 'color'], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.7, 17, 0.45], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 2.5, 17, 3] } }, 'route-line');
   map.addSource('rail-route', { type: 'geojson', data: emptyFC(), attribution: ORS_CREDIT });
   map.addLayer({ id: 'rail-walk', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']], layout: { 'line-cap': 'round' },
     paint: { 'line-color': isDark() ? '#8AB4F8' : '#1A73E8', 'line-width': 7, 'line-dasharray': [0.1, 1.5] } }, 'route-line');

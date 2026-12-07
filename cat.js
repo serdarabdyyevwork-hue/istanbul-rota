@@ -58,7 +58,7 @@
     '@keyframes kMouth{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}@keyframes kNod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(1px)}}@keyframes kEar{50%{transform:rotate(14deg)}}' +
     '@keyframes kLick{from{transform:translateY(0)}to{transform:translateY(-24px)}}@keyframes kLook{0%,100%{transform:none}25%{transform:translateX(-4px)}65%{transform:translateX(3px)}}@keyframes kStretch{40%{transform:scale(1.18,.84)}70%{transform:scale(.94,1.1)}}' +
     '@media (prefers-reduced-motion:reduce){#cat *{animation:none!important;transition:none!important}}' +
-    '#cat-bubble{position:fixed;z-index:17;max-width:min(250px,60vw);background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none}#cat-bubble[hidden]{display:none}' +
+    '#cat-bubble{position:fixed;z-index:17;max-width:min(240px,62vw);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow:clip;overflow-clip-margin:content-box;cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.35;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22)}#cat-bubble.full{-webkit-line-clamp:unset;max-height:45vh;overflow:hidden auto}#cat-bubble[hidden]{display:none}' +
     '#cat-panel{position:fixed;left:50%;transform:translateX(-50%);z-index:30;width:min(440px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:20px;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:10px}' +
     '#cat-panel .cp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-left:' + (SIZE + 4) + 'px}#cat-panel .cp-log{max-height:34vh;overflow:auto;display:grid;gap:8px;font-size:15px}#cat-panel .cp-log p{margin:0;padding:8px 11px;border-radius:13px;background:var(--bg);white-space:pre-wrap}#cat-panel .cp-log p.me{justify-self:end;background:var(--primary);color:var(--on-primary)}' +
     '#cat-panel form{display:flex;flex-wrap:wrap;gap:8px}#cat-panel input{flex:1 1 100%;min-width:0}#cat-panel form .btn{flex:1}#cat-panel .cp-chips{display:flex;flex-wrap:wrap;gap:6px}#cat-panel .cp-chips:empty{display:none}#cat-panel .cp-chips button{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}#cat-panel .cp-chips button.hot{background:var(--primary);color:var(--on-primary)}#cat-panel.mini .cp-log{max-height:24vh;font-size:14px}#cat-panel .cp-log ol{margin:0;padding:0;padding-inline-start:4px;list-style:none;font-size:14px}#cat-panel .cp-log li{padding:7px 8px;border-inline-start:4px solid var(--primary);margin:0 0 5px;background:var(--bg);border-radius:10px;border-start-start-radius:0;border-end-start-radius:0;cursor:pointer}#cat-panel.mini .cp-pack,#cat-panel.mini form,#cat-panel.mini .cp-log .me,#cat-panel.mini .cp-top b{display:none}#cat-panel.mini .cp-x{margin-inline-start:auto}#cat-panel .cp-share{margin-inline-start:auto}#cat-panel .cp-share+.cp-x{margin-inline-start:0}#cat-panel.mini{gap:7px;padding:6px 10px 10px}#cat-panel.mini .cp-chips button{padding:6px 11px;font-size:13.5px}#cat-panel .cp-food{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}#cat-panel .cp-food button{border:1.5px solid var(--primary);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 4px;font:inherit;font-size:13px;cursor:pointer;display:grid;gap:2px;justify-items:center}#cat-panel .cp-food button b{display:block;width:34px;height:34px}#cat-panel .cp-food button b svg{width:100%;height:100%}#cat-panel .cp-coins{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13.5px}#cat-panel .cp-stars button{border:0;background:transparent;font-size:30px;color:#C9CED6;cursor:pointer;padding:0 2px;min-width:44px;min-height:44px}#cat-panel .cp-stars button.on{color:#E0A100}#cat-panel .cp-pack{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:8px 11px;border-radius:13px;background:var(--bg)}#cat-panel .cp-pack[hidden]{display:none}#cat-panel .cp-pack span{flex:1}#cat-panel .cp-x{border:0;background:transparent;color:inherit;font-size:22px;width:40px;height:40px;cursor:pointer}#cat-panel .cp-mic.on{background:#E5484D;color:#fff;border-color:#E5484D}#cat-panel small{color:var(--muted)}';
@@ -85,9 +85,11 @@
   function placeBubble() {
     if (bubble.hidden) return;
     var left = x > innerWidth / 2;
-    bubble.style.top = Math.max(70, y - 6) + 'px';
-    bubble.style.left = left ? 'auto' : (x + SIZE + 4) + 'px';
-    bubble.style.right = left ? (innerWidth - x + 4) + 'px' : 'auto';
+    // Above the cat, on its side, so it covers a corner and not the middle of the map.
+    bubble.style.top = 'auto';
+    bubble.style.bottom = (innerHeight - y + 4) + 'px';
+    bubble.style.left = left ? 'auto' : Math.max(8, x) + 'px';
+    bubble.style.right = left ? Math.max(8, innerWidth - x - SIZE) + 'px' : 'auto';
   }
   function placePanel() {
     var top = sheetTop(), h = panel.offsetHeight, py = Math.max(74 + SIZE * .55, panel.classList.contains('mini') ? innerHeight - h - 10 : Math.min(top - h - 10, innerHeight - h - 12));
@@ -453,8 +455,9 @@
   // ---------- What it says by itself ----------
   function line(id) { var l = LINES && LINES[id]; return l ? l[lang] || l.en : ''; }
   function show(text, ms) {
-    bubble.textContent = text; bubble.hidden = box.hidden || !panel.hidden; placeBubble(); feel(text);
-    clearTimeout(bubbleTimer); bubbleTimer = setTimeout(function () { bubble.hidden = true; }, ms || 6000);
+    bubble.textContent = text; bubble.classList.remove('full'); bubble.hidden = box.hidden || !panel.hidden; placeBubble(); feel(text);
+    // Short look only: the voice goes on, the words fold away so the map stays clear. Tap it to read it all.
+    clearTimeout(bubbleTimer); bubbleTimer = setTimeout(function () { bubble.hidden = true; }, Math.min(ms || 6000, 8000));
   }
   function tell(id, force) {
     var text = line(id);
@@ -1114,6 +1117,8 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     box = el('div', 'cat', SVG.replace(' aria-hidden="true"', '')); bubble = el('div', 'cat-bubble'); panel = el('div', 'cat-panel');
     bubble.hidden = true; panel.hidden = true; panel.setAttribute('role', 'dialog');
+    // First tap opens the whole text and keeps it; next tap closes it.
+    bubble.addEventListener('click', function () { clearTimeout(bubbleTimer); if (bubble.classList.contains('full')) bubble.hidden = true; else bubble.classList.add('full'); });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
     bindTouch(); relabel(); settle(); packCheck();
     window.addEventListener('resize', settle);
