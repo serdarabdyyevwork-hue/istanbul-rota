@@ -475,7 +475,21 @@
   "cgLookGo": "Wie wär’s mit einem Besuch hier? Ich glaube, es gefällt dir!",
   "cgLookPhoto": "Machen wir hier ein schönes Foto? 📸",
   "cgLookNear": "Schau, gleich in der Nähe ist auch {p} ({d}).",
-  "cgLookPlan": "Sollen wir es zum Plan hinzufügen? Ich bringe dich hin."
+  "cgLookPlan": "Sollen wir es zum Plan hinzufügen? Ich bringe dich hin.",
+  "pushH": "Morgentipp",
+  "pushNote": "Eine Benachrichtigung jeden Morgen um 09:30: eine Erinnerung an deinen Plan oder ein sehenswerter Ort. Nur wenn du es erlaubst; jederzeit abschaltbar.",
+  "pushTurnOn": "Benachrichtigungen einschalten",
+  "pushTurnOff": "Benachrichtigungen ausschalten",
+  "pushIsOn": "An: jeden Morgen um 09:30.",
+  "pushDenied": "Benachrichtigungen sind blockiert. Du kannst sie für diese Seite in den Einstellungen deines Handys erlauben.",
+  "pushNo": "Dieser Browser kann keine Benachrichtigungen zeigen. Auf dem iPhone füge die App zuerst zum Home-Bildschirm hinzu.",
+  "pushFail": "Benachrichtigungen konnten nicht eingeschaltet werden. Prüfe deine Verbindung und versuche es erneut.",
+  "pushPlanT": "Dein Plan für heute ist fertig",
+  "pushPlanB": "{p} warten auf dich. Die Katze zeigt dir den Weg 🐱",
+  "pushTipB": "Tippe, und die Katze erzählt dir davon 🐱",
+  "pushTipT": "Tipp des Tages: {p}",
+  "tripResumeQ": "Sollen wir mit deiner Tour weitermachen?",
+  "tripGoOn": "Weiter"
  },
  "content": [
   "Museum",

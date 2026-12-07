@@ -1,0 +1,22 @@
+# Checks that every app text has a translation in ru, de, ar, fr, es and that the built files in data/i18n
+# are up to date (node tools/i18n.mjs source, then build). Needs no packages.
+name: Çeviriler
+on:
+  push:
+    paths: ['app.js', 'data/istanbul.json', 'tools/i18n.mjs', 'tools/i18n/**', 'data/i18n/**', '.github/workflows/i18n.yml']
+  pull_request:
+    paths: ['app.js', 'data/istanbul.json', 'tools/i18n.mjs', 'tools/i18n/**', 'data/i18n/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/i18n.mjs source
+      - run: node tools/i18n.mjs build
+      - run: git diff --exit-code tools/i18n/source.json data/i18n

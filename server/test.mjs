@@ -521,7 +521,9 @@ await test('push: keeps only real push addresses, sends a signed empty push, dro
   assert.equal(kv.size, 0);
   assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/b')).status, 200);
   assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/c')).status, 200);
-  assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/d')).status, 429);   // 5 a day from one address
+  assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/d')).status, 200);
+  assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/e')).status, 429);   // 5 a day from one address
+  assert.equal((await sub('/push/unsub', 'https://fcm.googleapis.com/fcm/send/b')).status, 200);   // turning off is never limited
 });
 
 await test('daily caps: IPv6 counts per /64; 100 AI answers a day per address; 20 wrong admin passwords lock the address', async () => {

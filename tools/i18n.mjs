@@ -72,6 +72,7 @@ if (cmd === 'source') {
     fs.mkdirSync(path.join(root, 'data', 'i18n'), { recursive: true });
     fs.writeFileSync(path.join(root, 'data', 'i18n', lang + '.json'), JSON.stringify({ ui, content }));
     console.log(lang + ': ' + Object.keys(ui).length + ' UI, ' + Object.keys(content).length + ' content' + (problems.length ? ', ' + problems.length + ' problems:\n  ' + problems.slice(0, 15).join('\n  ') : ', OK'));
+    if (problems.length) process.exitCode = 1;   // CI fails when a text is missing
   }
 } else {
   console.log('usage: node tools/i18n.mjs source | build [lang]');

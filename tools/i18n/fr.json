@@ -475,7 +475,21 @@
   "cgLookGo": "Et si on passait par ici ? Je pense que tu vas adorer !",
   "cgLookPhoto": "On prend une belle photo ici ? 📸",
   "cgLookNear": "Regarde, {p} est tout près aussi ({d}).",
-  "cgLookPlan": "On l’ajoute au plan ? Je t’y emmène."
+  "cgLookPlan": "On l’ajoute au plan ? Je t’y emmène.",
+  "pushH": "Conseil du matin",
+  "pushNote": "Une notification chaque matin à 09:30 : un rappel de votre programme ou un lieu à voir. Seulement si vous l’autorisez ; désactivable à tout moment.",
+  "pushTurnOn": "Activer les notifications",
+  "pushTurnOff": "Désactiver les notifications",
+  "pushIsOn": "Activé : chaque matin à 09:30.",
+  "pushDenied": "Les notifications sont bloquées. Vous pouvez les autoriser pour ce site dans les réglages de votre téléphone.",
+  "pushNo": "Ce navigateur ne peut pas afficher de notifications. Sur iPhone, ajoutez d’abord l’app à l’écran d’accueil.",
+  "pushFail": "Impossible d’activer les notifications. Vérifiez votre connexion et réessayez.",
+  "pushPlanT": "Votre programme du jour est prêt",
+  "pushPlanB": "{p} vous attendent. Le chat vous montre le chemin 🐱",
+  "pushTipB": "Touchez et le chat vous en parle 🐱",
+  "pushTipT": "Conseil du jour : {p}",
+  "tripResumeQ": "On continue votre visite ?",
+  "tripGoOn": "Continuer"
  },
  "content": [
   "Musée",

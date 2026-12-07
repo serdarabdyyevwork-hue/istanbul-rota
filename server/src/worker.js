@@ -122,8 +122,9 @@ async function pushSub(request, env, path, cors) {
   if (!pushHost(endpoint)) return json({ error: 'bad_endpoint' }, 400, cors);
   const key = 'p:' + (await sha(endpoint)).slice(0, 40);
   try {
-    if (!(await perDay(env, request, 'push', 5))) return json({ error: 'limit' }, 429, cors);   // junk addresses would crowd out real ones (see pushDaily)
+    // Turning off is never limited: a visitor who wants no more pushes must always be able to stop them.
     if (path === '/push/unsub') await env.REPORTS.delete(key);
+    else if (!(await perDay(env, request, 'push', 5))) return json({ error: 'limit' }, 429, cors);   // junk addresses would crowd out real ones (see pushDaily)
     else await env.REPORTS.put(key, '', { metadata: { e: endpoint } });   // the address rides in the metadata: one list reads them all
   } catch (e) { return json({ error: 'busy' }, 503, cors); }
   return json({ ok: true }, 200, cors);
