@@ -610,19 +610,18 @@ function setSheet(size) { $('sheet').dataset.size = size; }
 function sheetPx() { return $('sheet').getBoundingClientRect().height; }
 // bottom leaves room for the cat, which sits just above the sheet: it must not cover a place or a route end.
 function mapPadding() { return { top: 80, bottom: Math.round(sheetPx()) + 96, left: 30, right: 30 }; }
-// Drag the handle up or down with a finger; on release the panel snaps to small, half or full.
+// Drag the panel up or down with a finger, from the handle or from anywhere on it (like a maps app); on release it snaps to small, half or full.
 var sheetDragged = false;
 function bindSheetDrag() {
-  var h = $('handle'), sheet = $('sheet'), startY = 0, startH = 0, dragging = false;
-  h.addEventListener('pointerdown', function (e) { dragging = true; sheetDragged = false; startY = e.clientY; startH = sheet.getBoundingClientRect().height; try { h.setPointerCapture(e.pointerId); } catch (x) {} });
-  h.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
-    var dy = startY - e.clientY;
+  var h = $('handle'), sheet = $('sheet'), body = $('sheet-body'), startY = 0, startH = 0, dragging = false;
+  function begin(y) { dragging = true; sheetDragged = false; startY = y; startH = sheet.getBoundingClientRect().height; }
+  function move(y) {
+    var dy = startY - y;
     if (Math.abs(dy) > 6) sheetDragged = true;
     if (!sheetDragged) return;
     sheet.style.transition = 'none';
     sheet.style.height = Math.max(120, Math.min(window.innerHeight - 70, startH + dy)) + 'px';
-  });
+  }
   function end() {
     if (!dragging) return;
     dragging = false;
@@ -632,7 +631,30 @@ function bindSheetDrag() {
     setSheet(f < 0.32 ? 'peek' : f < 0.72 ? 'half' : 'full');
     setTimeout(function () { sheetDragged = false; }, 50);
   }
+  h.addEventListener('pointerdown', function (e) { begin(e.clientY); try { h.setPointerCapture(e.pointerId); } catch (x) {} });
+  h.addEventListener('pointermove', function (e) { if (dragging) move(e.clientY); });
   h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  // Rest of the panel, touch only: the list keeps scrolling, but a pull down at its top or a push up while the panel is not full moves the panel.
+  var tx = 0, ty = 0, own = null;
+  sheet.addEventListener('touchstart', function (e) {
+    own = null;
+    if (e.touches.length !== 1 || h.contains(e.target) || e.target.closest('input[type=range], [data-grip], #sorter')) { own = 'no'; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  sheet.addEventListener('touchmove', function (e) {
+    if (own === 'no' || e.touches.length !== 1) return;
+    var t = e.touches[0], dy = ty - t.clientY;
+    if (own === null) {
+      if (Math.abs(dy) < 8) return;
+      var inBody = body.contains(e.target), up = dy > 0;
+      own = Math.abs(t.clientX - tx) > Math.abs(dy) ? 'no'
+        : !inBody || (up ? sheet.dataset.size !== 'full' : body.scrollTop <= 0) ? 'sheet' : 'no';
+      if (own === 'sheet') { begin(ty); sheetDragged = true; }
+    }
+    if (own === 'sheet') { e.preventDefault(); move(t.clientY); }
+  }, { passive: false });
+  function tend() { if (own === 'sheet') end(); own = null; }
+  sheet.addEventListener('touchend', tend); sheet.addEventListener('touchcancel', tend);
 }
 function cycleSheet() {
   var s = $('sheet').dataset.size;
