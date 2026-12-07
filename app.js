@@ -1597,7 +1597,7 @@ function renderAir() {
       AIR.lines.filter(function (l) { return l.air === k; }).map(function (l) {
         var next = function (toAir) { return airNext({ line: l, toAir: toAir }, istNow()).join(', '); };
         return '<details class="wayd"><summary><b>' + esc(l.op + ' ' + l.code) + '</b> · ' + esc(l.name) + '<br>' + esc((l.price ? money(l.price) : t('aiCity')) + ' · ' + t('aiMin', { m: l.min })) + '<span>' + esc(t('aiTimes')) + '</span></summary>' +
-          '<p>' + esc(t('aiStops', { s: l.stops.map(function (s) { return s[0]; }).join(' → ') + ' → ' + ap.name })) + '</p>' +
+          '<p>' + esc(t('aiStops', { s: l.stops.map(function (s) { return s[0]; }).concat(ap.name).join(lang === 'ar' ? ' ← ' : ' → ') })) + '</p>' +
           '<p><b>' + esc(t('aiTo')) + '</b> ' + esc(t('aiNext', { t: next(true) })) + '</p>' + (l.out ? '<p class="where">' + esc(l.out.join(' · ')) + '</p>' : '') +
           '<p><b>' + esc(t('aiFrom')) + '</b> ' + (l.peron ? esc(t('aiPlat', { n: l.peron })) + ' · ' : '') + esc(t('aiNext', { t: next(false) })) + '</p>' + (l.back ? '<p class="where">' + esc(l.back.join(' · ')) + '</p>' : '') + '</details>';
       }).join('') + '</details>';
@@ -1763,7 +1763,7 @@ function decodeLine(str) {
 // The lines on the map: Metrobüs always, minibuses and shared taxis from closer in; their stops when zoomed in.
 var STPH = null;     // station photos: data/station-photos.json (Wikimedia Commons)
 function loadStationPhotos() {
-  if (!STPH) STPH = fetch('data/station-photos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return { metrobus: [], rail: {} }; });
+  if (!STPH) STPH = fetch('data/station-photos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { STPH = null; return { metrobus: [], rail: {} }; });   // offline now: ask again next time
   return STPH;
 }
 // A card in the bottom sheet for things on the map that are not our own places: stations, stops, the map's sights.
@@ -2744,6 +2744,10 @@ function resumeTrip() {
   if (s.tour && place(s.tour) && window.RotaCat && RotaCat._) RotaCat._.begin(s.tour);
   if (s.goal && place(s.goal)) guideTo(s.goal).catch(function () {});
 }
+// The browser drops the screen lock whenever the page is hidden (screen off, other app): take it again on return.
+function keepAwake() {
+  if (trip.on && navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { trip.wake = w; }).catch(function () {});
+}
 function startTrip(resume) {
   if (!navigator.geolocation) { toast(t('noGeo')); return; }
   var r = resume && resume.start ? resume : null;
@@ -2752,7 +2756,7 @@ function startTrip(resume) {
     DeviceMotionEvent.requestPermission().then(function (s) { if (s === 'granted') window.addEventListener('devicemotion', onMotion); }).catch(function () {});
   } else if (window.DeviceMotionEvent) window.addEventListener('devicemotion', onMotion);
   trip.watchId = navigator.geolocation.watchPosition(onTripPos, function () { toast(t('noGeo')); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
-  if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { trip.wake = w; }).catch(function () {});
+  keepAwake();
   trip.timer = setInterval(function () { renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters }); }, 1000);
   if (!r) cat('start');
   saveTrip();
@@ -2771,11 +2775,12 @@ function stopTrip() {
   cat('stop');
 }
 function onTripPos(pos) {
-  var p = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 999 };
+  var p = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 999, at: pos.timestamp || Date.now() };
   myPos = p; trip.fix = true;
   if (trip.metro && p.acc < 50) { trip.metro = null; toast(t('metroExit')); }
-  // Count distance only from good fixes and real moves (ignore GPS jitter and jumps).
-  if (trip.last && p.acc <= 30) { var dm = haversineKm(trip.last, p) * 1000; if (dm >= 5 && dm < 200) trip.meters += dm; }
+  // Count distance only from good fixes and real moves (ignore GPS jitter and jumps). After a gap (screen off, a tunnel)
+  // a longer move still counts if it fits walking speed (under 3 m/s); a ride on a tram, ferry or car does not.
+  if (trip.last && p.acc <= 30) { var dm = haversineKm(trip.last, p) * 1000, secs = (p.at - (trip.last.at || p.at)) / 1000; if (dm >= 5 && (dm < 200 || dm <= secs * 3)) trip.meters += dm; }
   if (p.acc <= 30 || !trip.last) trip.last = p;
   setMe();
   if (map && trip.follow) map.easeTo({ center: [p.lng, p.lat], padding: mapPadding(), duration: 600 });
@@ -3024,7 +3029,8 @@ function phraseByKey(k) {
   var parts = k.split(':'), g = DATA.help.phraseGroups.filter(function (x) { return x.id === parts[0]; })[0];
   return g ? g.phrases[+parts[1]] : null;
 }
-function fold(s) { return String(s).toLocaleLowerCase('tr-TR').replace(/[.,!?¿¡()/'’"-]/g, ' '); }
+// Accents and the dotless ı are dropped too, so "kapali carsi" finds Kapalıçarşı (both sides go through fold).
+function fold(s) { return String(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/[.,!?¿¡()/'’"-]/g, ' '); }
 // Score phrases by how many of the typed words they contain (both Turkish and English sides).
 function phraseMatches(text, max) {
   var words = fold(text).split(/\s+/).filter(function (w) { return w.length >= 2; });
@@ -3949,7 +3955,7 @@ function bind() {
   $('trip-panel').addEventListener('change', onTripChange);
   $('nearby').addEventListener('click', onNearbyClick);
   // Last moment before the phone may close the app: keep where the trip stands.
-  document.addEventListener('visibilitychange', function () { if (document.hidden) saveTrip(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) saveTrip(); else keepAwake(); });
   window.addEventListener('pagehide', saveTrip);
   Array.prototype.forEach.call(document.querySelectorAll('[data-start]'), function (b) {
     b.addEventListener('click', function () { plan.start = b.getAttribute('data-start'); planChanged(); });

@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v74';
+const CACHE = 'rota-v75';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -134,7 +134,8 @@ self.addEventListener('fetch', (event) => {
     event.waitUntil(network.then((res) => {
       if (res && res.ok) {
         const copy = res.clone();
-        return caches.open(CACHE).then((c) => c.put(req, copy));
+        // Kept without the query (?yer=...): one copy per file, not one per shared link. Reads ignore the query anyway.
+        return caches.open(CACHE).then((c) => c.put(url.origin + url.pathname, copy));
       }
     }).catch(() => {}));
     const saved = () => caches.match(req, { ignoreSearch: true })
@@ -148,12 +149,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Safari's <audio> asks for pieces (Range) and will not play a whole file given instead: cut the saved copy,
+  // or let the network answer when there is none.
+  if (req.headers.has('range')) {
+    event.respondWith(caches.match(req, { ignoreSearch: true }).then((cached) => (cached ? piece(cached, req.headers.get('range')) : fetch(req))));
+    return;
+  }
+
   // Libraries, fonts, icons: saved copy first, refreshed in the background.
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const network = fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.status === 200) {   // a 206 piece cannot be saved
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy));
           }
@@ -164,6 +172,17 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+// "bytes=a-b", "bytes=a-" or "bytes=-n" of a saved file, as a 206 answer.
+function piece(res, range) {
+  return res.arrayBuffer().then((buf) => {
+    const m = /bytes=(\d*)-(\d*)/.exec(range || ''), size = buf.byteLength;
+    let a = m && m[1] ? +m[1] : 0, b = m && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+    if (m && !m[1] && m[2]) { a = Math.max(0, size - +m[2]); b = size - 1; }
+    if (!m || a > b || a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+    return new Response(buf.slice(a, b + 1), { status: 206, headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': 'bytes ' + a + '-' + b + '/' + size, 'Content-Length': String(b - a + 1), 'Accept-Ranges': 'bytes' } });
+  });
+}
 
 // ---------- Morning tip ----------
 // The push from the server carries no words: today's tip is picked from the list the app saved.
