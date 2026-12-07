@@ -608,7 +608,8 @@ function factsHtml(p) {
 // ---------- Bottom sheet ----------
 function setSheet(size) { $('sheet').dataset.size = size; }
 function sheetPx() { return $('sheet').getBoundingClientRect().height; }
-function mapPadding() { return { top: 80, bottom: Math.round(sheetPx()) + 16, left: 30, right: 30 }; }
+// bottom leaves room for the cat, which sits just above the sheet: it must not cover a place or a route end.
+function mapPadding() { return { top: 80, bottom: Math.round(sheetPx()) + 96, left: 30, right: 30 }; }
 // Drag the handle up or down with a finger; on release the panel snaps to small, half or full.
 var sheetDragged = false;
 function bindSheetDrag() {
@@ -652,6 +653,7 @@ function show() {
   if (TABS.indexOf(v) < 0 && !full) v = 'rotalar';
   currentTab = v;
   showView(v);
+  syncTransit();
   if (full) { setSheet('full'); return; }
   if ($('sheet').dataset.size === 'peek') setSheet('half');
   // The map shows what the open tab is about: your plan, or the chosen ready route.
@@ -1022,7 +1024,7 @@ function fitGuide(a, p, line) {
   // Keep the route above the cat's panel and the sheet.
   var low = sheetPx(), cp = $('cat-panel');
   if (cp && !cp.hidden) low = Math.max(low, innerHeight - cp.getBoundingClientRect().top);
-  fitMap(b, { padding: { top: 96, bottom: Math.max(16, Math.min(Math.round(low) + 20, innerHeight - 240)), left: 40, right: 60 }, maxZoom: 16 });
+  fitMap(b, { padding: { top: 96, bottom: Math.max(16, Math.min(Math.round(low) + 100, innerHeight - 240)), left: 40, right: 60 }, maxZoom: 16 });
 }
 // While walking: leave the drawn line behind by more than 50 m and the rest is worked out again.
 function guideMoved(p) {
@@ -1179,7 +1181,10 @@ function ensureMap() {
     // A finger moves a little while tapping; the default (3 px) turned many taps into tiny drags that opened nothing.
     clickTolerance: 10
   });
-  map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-left');
+  var attrib = new maplibregl.AttributionControl({ compact: true });
+  map.addControl(attrib, 'top-left');
+  // MapLibre opens the credits box on load and it covers the top of the map; start it folded to the (i) button, one tap opens it.
+  map.once('idle', function () { var c = attrib._container; if (c) { c.removeAttribute('open'); c.classList.remove('maplibregl-compact-show'); } });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   map.on('error', function (e) { console.warn('map error:', e && e.error ? (e.error.message || e.error) : e); });
   map.on('dragstart', function () { if (trip.on && trip.follow) { trip.follow = false; renderTrip(); } });
@@ -1217,8 +1222,11 @@ function placesGeoJSON() {
 function addOverlays() {
   var tk = tokens();
   map.addSource('route', { type: 'geojson', data: emptyFC(), attribution: ORS_CREDIT });
-  map.addLayer({ id: 'route-ride', type: 'line', source: 'route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]],
-    layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 5, 'line-opacity': 0.9 } });
+  var rideF = ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]];
+  map.addLayer({ id: 'route-ride-case', type: 'line', source: 'route', filter: rideF,
+    layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': isDark() ? '#0E1215' : '#FFFFFF', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 9] } });
+  map.addLayer({ id: 'route-ride', type: 'line', source: 'route', filter: rideF,
+    layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3.5, 15, 5.5] } });
   map.addLayer({ id: 'route-line', type: 'line', source: 'route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']],
     layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': tk.primary, 'line-width': 4, 'line-dasharray': [0.6, 1.8] } });
   map.addSource('places', { type: 'geojson', data: placesGeoJSON() });
@@ -1891,15 +1899,16 @@ function addTransitLayers() {
     map.addLayer({ id: 'tr-mini', type: 'line', source: 'tr-lines', minzoom: 11.5, filter: ['!=', ['get', 'k'], 'mb'], layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['match', ['get', 'k'], 'm', '#1B7F5C', '#B7791F'], 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 1, 15, 3], 'line-opacity': 0.55 } }, below);
     map.addLayer({ id: 'tr-mb-case', type: 'line', source: 'tr-lines', filter: ['==', ['get', 'k'], 'mb'], layout: { 'line-join': 'round' },
-      paint: { 'line-color': '#FFFFFF', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 9] } }, below);
+      paint: { 'line-color': '#FFFFFF', 'line-opacity': 0.6, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 14, 5] } }, below);
     map.addLayer({ id: 'tr-mb', type: 'line', source: 'tr-lines', filter: ['==', ['get', 'k'], 'mb'], layout: { 'line-join': 'round' },
-      paint: { 'line-color': '#D7191C', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 14, 6], 'line-dasharray': [2, 1.2] } }, below);
+      paint: { 'line-color': '#D7191C', 'line-opacity': 0.5, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.2, 14, 3], 'line-dasharray': [2, 1.2] } }, below);
     var top = map.getLayer('places') ? 'places' : undefined;
     map.addLayer({ id: 'tr-stop', type: 'circle', source: 'tr-stops', filter: ['any', ['all', ['==', ['get', 'k'], 'mb'], ['>=', ['zoom'], 11.5]], ['>=', ['zoom'], 14.5]],
       paint: { 'circle-radius': ['match', ['get', 'k'], 'mb', 5, 3.5], 'circle-color': '#FFFFFF', 'circle-stroke-width': 2, 'circle-stroke-color': ['match', ['get', 'k'], 'mb', '#D7191C', 'm', '#1B7F5C', '#B7791F'] } }, top);
     map.addLayer({ id: 'tr-stop-label', type: 'symbol', source: 'tr-stops', minzoom: 13, filter: ['==', ['get', 'k'], 'mb'],
       layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
       paint: { 'text-color': '#B21016', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } }, top);
+    syncTransit();
   });
 }
 function showTransitStop(f) {
@@ -3467,12 +3476,15 @@ function addRailLayers() {
   if (!map || !RAIL || !railIdx || map.getSource('rail-lines')) return;
   map.addSource('rail-lines', { type: 'geojson', data: railLinesGeoJSON() });
   map.addLayer({ id: 'rail-lines', type: 'line', source: 'rail-lines', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 4, 17, 6] } }, 'route-line');
+    paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.5, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 14, 2.5, 17, 4] } }, 'route-line');
   map.addSource('rail-route', { type: 'geojson', data: emptyFC(), attribution: ORS_CREDIT });
   map.addLayer({ id: 'rail-walk', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']], layout: { 'line-cap': 'round' },
     paint: { 'line-color': isDark() ? '#8AB4F8' : '#1A73E8', 'line-width': 7, 'line-dasharray': [0.1, 1.5] } }, 'route-line');
-  map.addLayer({ id: 'rail-route', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]], layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 10], 'line-opacity': 0.95 } }, 'route-line');
+  var RIDE = { filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'walk']]], layout: { 'line-cap': 'round', 'line-join': 'round' } };
+  map.addLayer(Object.assign({ id: 'rail-route-case', type: 'line', source: 'rail-route',
+    paint: { 'line-color': isDark() ? '#0E1215' : '#FFFFFF', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 7, 15, 11] } }, RIDE), 'route-line');
+  map.addLayer(Object.assign({ id: 'rail-route', type: 'line', source: 'rail-route',
+    paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 4, 15, 7] } }, RIDE), 'route-line');
   map.addSource('rail-stations', { type: 'geojson', data: railStationsGeoJSON() });
   map.addLayer({ id: 'rail-st', type: 'circle', source: 'rail-stations', minzoom: 12,
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 16, 6], 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 2 } }, 'route-line');
@@ -3488,6 +3500,7 @@ function addRailLayers() {
     paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } }, 'places');
   if (railResult && railResult.steps) drawRailRoute(railResult);
   addTransitLayers();
+  syncTransit();
 }
 // Tap a station: which lines stop there.
 function showStationPopup(n) {
@@ -3497,10 +3510,18 @@ function showStationPopup(n) {
     photos: loadStationPhotos().then(function (d) { return commonsPhotos(d.rail && d.rail[n]); }) });
 }
 var railTurn = 0;
-function clearRailFeatures() { if (map && map.getSource('rail-route')) map.getSource('rail-route').setData(emptyFC()); }
+function clearRailFeatures() { if (map && map.getSource('rail-route')) map.getSource('rail-route').setData(emptyFC()); railDrawn = false; syncTransit(); }
+// Like a maps app: the metro/tram network appears only on the Ulaşım tab and only until a trip is drawn, so the map stays clean.
+var NET_LAYERS = ['rail-lines', 'rail-st', 'rail-st-label', 'air-st', 'tr-mini', 'tr-mb-case', 'tr-mb', 'tr-stop', 'tr-stop-label'], railDrawn = false;
+function syncTransit() {
+  if (!map) return;
+  var vis = currentTab === 'ulasim' && !railDrawn ? 'visible' : 'none';
+  NET_LAYERS.forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis); });
+}
 function clearRailRoute() { railTurn++; clearRailFeatures(); }
 function drawRailRoute(r) {
   if (!map || !overlaysReady || !map.getSource('rail-route')) return;
+  railDrawn = true; syncTransit();
   var turn = ++railTurn, feats = [], pts = [];
   (r.steps || []).forEach(function (s) {
     if (!s.ride) return;

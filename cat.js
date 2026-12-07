@@ -135,7 +135,7 @@
       idle();
       if (document.hidden || !box || box.hidden || mood || !panel.hidden || Date.now() < busyTill) return;
       var r = Math.random();
-      if (r < .3) { var all = ['bl', 'br', 'tl', 'tr'].filter(function (s) { return s !== slot && Math.abs(spot(s).y - spot(slot).y) + Math.abs(spot(s).x - spot(slot).x) > 60; }); if (all.length) hop(all[Math.floor(Math.random() * all.length)]); }
+      if (r < .3) { var all = ['bl', 'br'].filter(function (s) { return s !== slot && Math.abs(spot(s).y - spot(slot).y) + Math.abs(spot(s).x - spot(slot).x) > 60; }); if (all.length) hop(all[Math.floor(Math.random() * all.length)]); }
       else if (r < .5) brief('lick', 2600);
       else if (r < .68) brief('look', 1900);
       else if (r < .84) brief('ear', 1200);
