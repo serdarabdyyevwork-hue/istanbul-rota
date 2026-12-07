@@ -186,7 +186,7 @@ await test('reports: anyone sends, only the owner reads and deletes; nothing per
   const e = { ...env, REPORTS: KV, ADMIN_TOKEN: 'gizli-123' };
   const r1 = await handle(req('/report', { text: 'Bu pazar perşembe kuruluyor', lang: 'tr', place: 'kirazli', device: 'x', ip: 'y' }), e, null);
   assert.equal(r1.status, 200);
-  const saved = JSON.parse([...store.values()][0]);
+  const saved = JSON.parse([...store].find(([k]) => k.startsWith('r:'))[1]);
   assert.deepEqual(Object.keys(saved).sort(), ['at', 'lang', 'place', 'text']);
   assert.equal((await handle(req('/report', { text: 'x'.repeat(1001) }), e, null)).status, 400);
   const get = (auth) => handle(new Request('https://w.test/reports', { headers: { Origin: ORIGIN, ...(auth ? { Authorization: auth } : {}) } }), e, null);
@@ -197,8 +197,10 @@ await test('reports: anyone sends, only the owner reads and deletes; nothing per
   assert.equal(ok.reports[0].text, 'Bu pazar perşembe kuruluyor');
   const del = await handle(new Request('https://w.test/reports/delete', { method: 'POST', headers: { Origin: ORIGIN, Authorization: 'Bearer gizli-123' }, body: JSON.stringify({ keys: [ok.reports[0].key] }) }), e, null);
   assert.deepEqual(await del.json(), { deleted: 1 });
-  assert.equal(store.size, 0);
+  assert.equal([...store.keys()].filter((k) => k.startsWith('r:')).length, 0);
   assert.equal((await handle(req('/report', { text: 'a' }), { ...env }, null)).status, 503);   // no storage bound yet
+  for (let i = 0; i < 9; i++) assert.equal((await handle(req('/report', { text: 'a' }), e, null)).status, 200);
+  assert.equal((await handle(req('/report', { text: 'a' }), e, null)).status, 429);   // 10 a day from one address
 });
 await test('missing API key gives a clear 503, not a crash', async () => {
   const r = await handle(req('/chat', chatBody), env, null);
@@ -453,23 +455,27 @@ await test('reviews: at most 10 a day from one address, and the address is not s
 await test('usage counter: daily totals only, unknown events refused, totals need the password', async () => {
   const kv = new Map(), meta = new Map();
   const e10 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v, o) => { kv.set(k, v); meta.set(k, o.metadata); },
+    getWithMetadata: async (k) => ({ value: kv.get(k) ?? null, metadata: meta.get(k) ?? null }),
     list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name, metadata: meta.get(name) })) }) } };
   const hit = (e, ip) => handle(new Request('https://w.test/hit', { method: 'POST', headers: { Origin: ORIGIN, 'CF-Connecting-IP': ip, 'X-Device': 'dev-z' }, body: JSON.stringify({ e }) }), e10, null);
   assert.equal((await hit(['open', 'new', 'open'], '198.51.100.7')).status, 200);
   assert.equal((await hit(['open', 'app'], '198.51.100.8')).status, 200);
   assert.equal((await hit(['evil'], '198.51.100.9')).status, 400);
   assert.equal((await hit('open', '198.51.100.9')).status, 400);
-  assert.ok([...kv.keys()].every((k) => /^m:[0-9-]{10}:(open|new|app)$/.test(k)));
+  assert.deepEqual([...kv.keys()].map((k) => /^m:[0-9-]{10}$/.test(k)), [true]);   // one key, one write per visit
   assert.ok([...kv.values()].every((v) => !v.includes('198.51') && !v.includes('dev-')));
+  const day = [...kv.keys()][0].slice(2);
+  kv.set('m:' + day + ':route', '3'); meta.set('m:' + day + ':route', { n: 3 });   // a count in the old one-key-per-event form
   const stats = (auth) => handle(new Request('https://w.test/stats', { headers: { Origin: ORIGIN, Authorization: auth } }), e10, null);
   assert.equal((await stats('Bearer nope')).status, 401);
   const days = (await (await stats('Bearer pw')).json()).days, today = Object.values(days)[0];
-  assert.deepEqual(today, { open: 2, new: 1, app: 1 });
+  assert.deepEqual(today, { open: 2, new: 1, app: 1, route: 3 });
 });
 
 await test('push: keeps only real push addresses, sends a signed empty push, drops dead ones', async () => {
-  const kv = new Map(), e11 = { ...env, REPORTS: { put: async (k, v, o) => { kv.set(k, o.metadata); }, delete: async (k) => { kv.delete(k); },
-    list: async ({ prefix }) => ({ keys: [...kv].filter(([k]) => k.startsWith(prefix)).map(([name, metadata]) => ({ name, metadata })) }) } };
+  const all = new Map(), kv = { get size() { return [...all.keys()].filter((k) => k.startsWith('p:')).length; } };   // kv.size: push addresses only
+  const e11 = { ...env, REPORTS: { get: async (k) => all.get(k) ?? null, put: async (k, v, o) => { all.set(k, o.metadata || v); }, delete: async (k) => { all.delete(k); },
+    list: async ({ prefix }) => ({ keys: [...all].filter(([k]) => k.startsWith(prefix)).map(([name, metadata]) => ({ name, metadata })) }) } };
   const sub = (path, endpoint) => handle(new Request('https://w.test' + path, { method: 'POST', headers: { Origin: ORIGIN }, body: JSON.stringify({ endpoint }) }), e11, null);
   assert.equal((await sub('/push/sub', 'https://evil.test/x')).status, 400);
   assert.equal((await sub('/push/sub', 'http://fcm.googleapis.com/fcm/send/a')).status, 400);
@@ -493,6 +499,9 @@ await test('push: keeps only real push addresses, sends a signed empty push, dro
   assert.ok(ok, 'signature verifies');
   assert.equal((await sub('/push/unsub', 'https://fcm.googleapis.com/fcm/send/alive')).status, 200);
   assert.equal(kv.size, 0);
+  assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/b')).status, 200);
+  assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/c')).status, 200);
+  assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/d')).status, 429);   // 5 a day from one address
 });
 
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;

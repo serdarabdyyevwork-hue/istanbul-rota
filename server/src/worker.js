@@ -120,6 +120,7 @@ async function pushSub(request, env, path, cors) {
   if (!pushHost(endpoint)) return json({ error: 'bad_endpoint' }, 400, cors);
   const key = 'p:' + (await sha(endpoint)).slice(0, 40);
   try {
+    if (!(await perDay(env, request, 'push', 5))) return json({ error: 'limit' }, 429, cors);   // junk addresses would crowd out real ones (see pushDaily)
     if (path === '/push/unsub') await env.REPORTS.delete(key);
     else await env.REPORTS.put(key, '', { metadata: { e: endpoint } });   // the address rides in the metadata: one list reads them all
   } catch (e) { return json({ error: 'busy' }, 503, cors); }
@@ -155,7 +156,9 @@ export async function pushDaily(env) {
 // ---------- Usage counter ----------
 // Daily totals per event, nothing else: no device id, no IP, no place. The phone sends each event at most once a day.
 // shortcut: KV read-then-write can lose a count when two phones send the same event at the same moment, and the free
-// plan allows 1000 KV writes a day; fine below ~300 visitors a day, then move to Workers Analytics Engine.
+// plan allows 1000 KV writes a day; fine below ~500 visitors a day, then move to Workers Analytics Engine.
+// It has no daily cap per address (that would cost a second write), so one script at 5 a minute could still use up
+// the day's writes in ~3 hours; Analytics Engine is also the fix for that.
 const HIT_EVENTS = ['open', 'new', 'app', 'route', 'ask'];
 const istDay = (ms) => new Date(ms + 108e5).toISOString().slice(0, 10);   // Istanbul date (UTC+3)
 async function usage(request, env, path, cors) {
@@ -169,11 +172,12 @@ async function usage(request, env, path, cors) {
     const events = Array.isArray(b && b.e) ? [...new Set(b.e)].filter((e) => HIT_EVENTS.includes(e)) : [];
     if (!events.length) return json({ error: 'bad_event' }, 400, cors);
     const day = istDay(Date.now());
+    // All of a day's events in one key: one KV write per visit instead of one per event.
     try {
-      for (const e of events) {
-        const key = 'm:' + day + ':' + e, n = (Number(await env.REPORTS.get(key)) || 0) + 1;
-        await env.REPORTS.put(key, String(n), { expirationTtl: 400 * 24 * 3600, metadata: { n } });
-      }
+      const key = 'm:' + day, got = await env.REPORTS.getWithMetadata(key);
+      const n = (got && got.metadata) || {};
+      for (const e of events) n[e] = (Number(n[e]) || 0) + 1;
+      await env.REPORTS.put(key, '', { expirationTtl: 400 * 24 * 3600, metadata: n });
     } catch (e) { return json({ error: 'busy' }, 503, cors); }   // daily KV write limit reached
     return json({ ok: true }, 200, cors);
   }
@@ -185,7 +189,11 @@ async function usage(request, env, path, cors) {
   for (let back = 92; back >= 0; back--) months.add(istDay(now - back * 864e5).slice(0, 7));
   for (const month of months) {
     const list = await env.REPORTS.list({ prefix: 'm:' + month, limit: 1000 });
-    for (const k of list.keys) { const [, d, e] = k.name.split(':'); (days[d] = days[d] || {})[e] = (k.metadata && k.metadata.n) || 0; }
+    for (const k of list.keys) {
+      const [, d, e] = k.name.split(':'), m = k.metadata || {}, day = (days[d] = days[d] || {});
+      if (e) day[e] = (day[e] || 0) + (m.n || 0);   // "m:<day>:<event>": kept before 12.2026
+      else for (const x of HIT_EVENTS) if (m[x]) day[x] = (day[x] || 0) + m[x];
+    }
   }
   return json({ days }, 200, cors);
 }
@@ -204,6 +212,7 @@ async function reports(request, env, path, cors) {
     let b; try { b = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
     const text = b && typeof b.text === 'string' ? b.text.trim() : '';
     if (!text || text.length > REPORT_MAX) return json({ error: 'bad_text' }, 400, cors);
+    if (!(await perDay(env, request, 'rep', 10))) return json({ error: 'limit' }, 429, cors);
     const item = {
       text,
       lang: APP_LANGS.includes(b.lang) ? b.lang : 'tr',
@@ -260,11 +269,7 @@ async function visitorReviews(request, env, path, cors) {
     if (!id || !stars || text.length > REV_TEXT) return json({ error: 'bad_review' }, 400, cors);
     if (photo && photo.length > REV_PHOTO) return json({ error: 'too_big' }, 413, cors);
     if (photo && !JPEG.test(photo)) return json({ error: 'bad_photo' }, 400, cors);
-    // shortcut: KV counts a little late when many requests come at once, so a burst can pass the cap by a few; fine for spam.
-    const dayKey = 'n:rev:' + new Date().toISOString().slice(0, 10) + ':' + (await sha(clientOf(request)));
-    const sent = Number(await env.REPORTS.get(dayKey)) || 0;
-    if (sent >= REV_DAY) return json({ error: 'limit' }, 429, cors);
-    await env.REPORTS.put(dayKey, String(sent + 1), { expirationTtl: 2 * 24 * 3600 });
+    if (!(await perDay(env, request, 'rev', REV_DAY))) return json({ error: 'limit' }, 429, cors);
     const item = { id, name: typeof b.name === 'string' ? b.name.trim().slice(0, 80) : '', stars, text, photo, lang: APP_LANGS.includes(b.lang) ? b.lang : 'tr', here: b.here === true, at: new Date().toISOString() };   // here: the phone says it was within 300 m
     await env.REPORTS.put('v:p:' + String(9999999999999 - Date.now()).padStart(13, '0') + ':' + Math.random().toString(36).slice(2, 8), JSON.stringify(item), { expirationTtl: REV_WAIT });
     return json({ ok: true }, 200, cors);
@@ -310,6 +315,16 @@ async function visitorReviews(request, env, path, cors) {
 function clientOf(request) {
   const ip = request.headers.get('CF-Connecting-IP');
   return ip ? 'ip-' + ip : 'd-' + (String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) || 'unknown');
+}
+// A daily count per hashed address ("n:<kind>:", gone after 2 days): the per-minute limits alone would let one
+// address spend the free plan's 1000 KV writes a day that every feature shares.
+// shortcut: KV counts a little late when many requests come at once, so a burst can pass the cap by a few; fine for spam.
+async function perDay(env, request, kind, max) {
+  const key = 'n:' + kind + ':' + new Date().toISOString().slice(0, 10) + ':' + (await sha(clientOf(request)));
+  const sent = Number(await env.REPORTS.get(key)) || 0;
+  if (sent >= max) return false;
+  await env.REPORTS.put(key, String(sent + 1), { expirationTtl: 2 * 24 * 3600 });
+  return true;
 }
 const CACHE_TTL = 30 * 24 * 3600;
 async function cachedCall(cacheKey, keep, request, env, cors, make) {
