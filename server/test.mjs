@@ -2,7 +2,7 @@
 // Run: npm test   (needs only "npm install"; reads the city data from ../data/istanbul.json)
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { handle, pick, aiClient, pushDaily } from './src/worker.js';
+import { handle, pick, aiClient, pushDaily, v6net } from './src/worker.js';
 import { LLMError, geminiClient, sseEvents, withFallback } from './src/llm.js';
 
 const DATA = fs.readFileSync(new URL('../data/istanbul.json', import.meta.url), 'utf8');
@@ -340,7 +340,7 @@ await test('the cat: Gemini reads its answers; nothing is stored; the key is in 
     assert.match(calls[0].url, /\/v1beta\/interactions$/);
     assert.equal(calls[0].init.headers['x-goog-api-key'], 'g');
     assert.equal(calls[0].body.input[0].content[0].text, 'Merhaba  laugh  gezgin');
-    assert.equal(e4.kv.size, 0);
+    assert.deepEqual([...e4.kv.keys()].filter((k) => !k.startsWith('n:')), []);   // only the daily counter
     assert.doesNotMatch(calls[0].body.input[0].content[0].annotations[0].style, /right now/);
     await handle(req('/tts', { l: 'tr', t: 'Kediler', cat: true, f: 'love' }), e4, null);
     assert.match(calls[1].body.input[0].content[0].annotations[0].style, /tender/);
@@ -403,7 +403,7 @@ await test('stories: made once, then kept; bad ids and unknown places are refuse
   assert.equal((await handle(req('/story', { id: 'kumkapi', l: 'xx' }), e6, c)).status, 400);
   assert.equal((await handle(req('/story', { id: 'yok-boyle', l: 'tr' }), e6, c)).status, 404);
   assert.equal((await handle(req('/story', { id: 'ayasofya', l: 'tr' }), e6, fakeClient('tek satır'))).status, 502);
-  assert.equal(c.calls.length, 1); assert.equal(kv.size, 1);
+  assert.equal(c.calls.length, 1); assert.equal([...kv.keys()].filter((k) => !k.startsWith('n:')).length, 1);
 });
 
 await test('Gemini 5xx is retried once, then the backup answers; 429 goes straight to the backup', async () => {
@@ -522,6 +522,20 @@ await test('push: keeps only real push addresses, sends a signed empty push, dro
   assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/b')).status, 200);
   assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/c')).status, 200);
   assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/d')).status, 429);   // 5 a day from one address
+});
+
+await test('daily caps: IPv6 counts per /64; 100 AI answers a day per address; 20 wrong admin passwords lock the address', async () => {
+  assert.equal(v6net('2001:db8:1:2:3:4:5:6'), '2001:db8:1:2::/64');
+  assert.equal(v6net('2001:DB8::1'), '2001:db8:0:0::/64');
+  assert.equal(v6net('2001:db8:1:2::9'), v6net('2001:db8:1:2:ffff::1'));
+  const kv = new Map(), e11 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
+  const c = fakeClient('Tamam.');
+  for (let i = 0; i < 100; i++) assert.equal((await handle(req('/chat', chatBody), e11, c)).status, 200);
+  assert.equal((await handle(req('/chat', chatBody), e11, c)).status, 429);
+  assert.equal(c.calls.length, 100);   // the 101st never reached Gemini
+  const stats = (auth) => handle(new Request('https://w.test/stats', { headers: { Origin: ORIGIN, Authorization: auth } }), e11, null);
+  for (let i = 0; i < 20; i++) assert.equal((await stats('Bearer nope' + i)).status, 401);
+  assert.equal((await stats('Bearer pw')).status, 429);   // locked for the day, even with the right password
 });
 
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;

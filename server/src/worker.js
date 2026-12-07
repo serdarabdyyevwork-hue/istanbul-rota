@@ -83,11 +83,13 @@ export async function handle(request, env, client) {
   // Cloudflare counts these per location and approximately. The AI is free: at its daily limit it answers 429.
   const device = clientOf(request);
   if (path === '/story') {
-    try { const out = await story(body || {}, env, client, device); return json(out.body, out.status || 200, cors); }
+    try { const out = await story(body || {}, env, client, device, request); return json(out.body, out.status || 200, cors); }
     catch (err) { console.log(JSON.stringify({ path, error: errKind(err) })); return json({ error: err instanceof LLMError && err.status === 429 ? 'busy' : 'upstream' }, err instanceof LLMError && err.status === 429 ? 429 : 502, cors); }
   }
   if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: path + ':' + device })).success) return json({ error: 'limit' }, 429, cors);
   if (env.GLOBAL_LIMITER && !(await env.GLOBAL_LIMITER.limit({ key: 'all' })).success) return json({ error: 'busy' }, 429, cors);
+  // Gemini's free tier is ~1000 answers a day for the whole app: one address may use at most 100 of them.
+  if (!(await paidToday(env, request, 'ai', 100))) return json({ error: 'limit' }, 429, cors);
 
   try {
     const out = path === '/chat' ? await chat(body, env, client) : await translate(body, env, client);
@@ -175,8 +177,7 @@ async function usage(request, env, path, cors) {
     return json({ ok: true }, 200, cors);
   }
   if (request.method !== 'GET') return json({ error: 'method' }, 405, cors);
-  const auth = request.headers.get('Authorization') || '';
-  if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + String(env.ADMIN_TOKEN).trim())) return json({ error: 'auth' }, 401, cors);
+  { const no = await notAdmin(request, env, cors); if (no) return no; }
   const days = {}, add = (d, e, n) => { if (!HIT_EVENTS.includes(e) || !(n > 0)) return; const x = (days[d] = days[d] || {}); x[e] = (x[e] || 0) + n; };
   let live = false;
   if (env.CF_ACCOUNT_ID && env.CF_ANALYTICS_TOKEN) {
@@ -233,8 +234,7 @@ async function reports(request, env, path, cors) {
   }
   // Reading and deleting need the owner's password (wrangler secret put ADMIN_TOKEN; a newline or space typed or
   // piped in with it is ignored, as the admin page trims what is typed).
-  const auth = request.headers.get('Authorization') || '';
-  if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + String(env.ADMIN_TOKEN).trim())) return json({ error: 'auth' }, 401, cors);
+  { const no = await notAdmin(request, env, cors); if (no) return no; }
   if (path === '/reports' && request.method === 'GET') {
     const list = await env.REPORTS.list({ prefix: 'r:', limit: 200 });
     const items = await Promise.all(list.keys.map(async (k) => ({ key: k.name, ...JSON.parse((await env.REPORTS.get(k.name)) || '{}') })));
@@ -260,8 +260,7 @@ async function visitorReviews(request, env, path, cors) {
   if (!admin && path !== '/review' && path !== '/reviews') return json({ error: 'not_found' }, 404, cors);
   if (request.method !== 'POST' && !(path === '/reviews/pending' && request.method === 'GET')) return json({ error: 'method' }, 405, cors);
   if (admin) {
-    const auth = request.headers.get('Authorization') || '';
-    if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + String(env.ADMIN_TOKEN).trim())) return json({ error: 'auth' }, 401, cors);
+    { const no = await notAdmin(request, env, cors); if (no) return no; }
   }
   if (path === '/reviews/pending') {   // without the photos (fetched one by one at /reviews/photo), so the list stays small
     const list = await env.REPORTS.list({ prefix: 'v:p:', limit: 50 });
@@ -323,7 +322,33 @@ async function visitorReviews(request, env, path, cors) {
 // The device id is only used where there is no address (local tests).
 function clientOf(request) {
   const ip = request.headers.get('CF-Connecting-IP');
-  return ip ? 'ip-' + ip : 'd-' + (String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) || 'unknown');
+  return ip ? 'ip-' + (ip.includes(':') ? v6net(ip) : ip) : 'd-' + (String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) || 'unknown');
+}
+// One home or phone line gets a whole IPv6 /64 and can send each request from a new address in it, so IPv6 is
+// counted per /64 (the first four groups, written out in full).
+export function v6net(ip) {
+  const [head, tail = ''] = ip.split('::'), a = head ? head.split(':') : [], b = tail ? tail.split(':') : [];
+  const all = ip.includes('::') ? [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b] : a;
+  return all.slice(0, 4).map((g) => (parseInt(g, 16) || 0).toString(16)).join(':') + '::/64';
+}
+// A daily allowance per address for calls that spend a shared free quota (Gemini, openrouteservice). Counted only
+// when the call is really made (a kept answer costs nothing). If KV cannot count (its own daily limit is used up),
+// the call goes ahead: the per-minute limits still hold, and a counter must not switch a feature off for everyone.
+async function paidToday(env, request, kind, max) {
+  if (!env.REPORTS) return true;
+  return perDay(env, request, kind, max).catch(() => true);
+}
+// Owner only (ADMIN_TOKEN). Wrong guesses are counted per address and day; after 20 the address is refused before
+// any compare. Both sides are hashed first, so the compare takes the same time whatever the length of the guess.
+async function notAdmin(request, env, cors) {
+  const auth = request.headers.get('Authorization') || '';
+  const fails = env.REPORTS ? 'n:auth:' + new Date().toISOString().slice(0, 10) + ':' + (await sha(clientOf(request))) : null;
+  let tried = 0;
+  if (fails) { try { tried = Number(await env.REPORTS.get(fails)) || 0; } catch (e) { /* KV down: still check the password */ } }
+  if (tried >= 20) return json({ error: 'limit' }, 429, cors);
+  if (env.ADMIN_TOKEN && sameText(await sha(auth), await sha('Bearer ' + String(env.ADMIN_TOKEN).trim()))) return null;
+  if (fails) await perDay(env, request, 'auth', 1e9).catch(() => {});
+  return json({ error: 'auth' }, 401, cors);
 }
 // A daily count per hashed address ("n:<kind>:", gone after 2 days): the per-minute limits alone would let one
 // address spend the free plan's 1000 KV writes a day that every feature shares.
@@ -424,6 +449,7 @@ async function catVoice(l, text, request, env, cors, feel) {
   if (!env.GEMINI_API_KEY) return json({ error: 'no_key' }, 503, cors);
   if (env.GEMINI_PAID !== '1' && NO_FREE.has((request.cf && request.cf.country) || '')) return json({ error: 'region' }, 451, cors);
   return cachedCall('cat/' + l, false, request, env, cors, async () => {
+    if (!(await paidToday(env, request, 'cat', 80))) return { status: 429, body: { error: 'limit' } };
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
@@ -465,6 +491,7 @@ async function route(body, request, env, cors) {
   if (!profile || !a || !b) return json({ error: 'bad_route' }, 400, cors);
   if (!env.ORS_KEY) return json({ error: 'no_key' }, 503, cors);
   return cachedCall('route2/' + m + '/' + a.join(',') + '/' + b.join(','), body.keep === true, request, env, cors, async () => {
+    if (!(await paidToday(env, request, 'route', 150))) return { status: 429, body: { error: 'limit' } };   // openrouteservice: ~2000 a day for everyone
     const r = await fetch('https://api.heigit.org/openrouteservice/v2/directions/' + profile + '/geojson', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: env.ORS_KEY },
@@ -574,7 +601,7 @@ function chatStream(events) {
 // POST /story { id, l } -> { bits: [four short spoken pieces] }. Made once per place and language, then kept in KV,
 // so the number of paid requests ever made is at most places x languages.
 const STORY_RULES = `You are the guide cat of a tourist app in Istanbul: gentle, warm, smiling, a little playful, openly happy to share. Write four short pieces about ONE place, to be read aloud on the way there: 1) what makes it special, 2) what it is loved and popular for, 3) a small charming or funny detail, 4) one simple thing the visitor can do there (look for something, try a local snack or tea, a photo spot, a quiet corner), said as a friendly invitation. Each piece: one or two short sentences, at most 240 characters, easy to follow by ear, with real feeling in the words. Only well established facts; if you are not sure of a detail, leave it out. No prices, opening hours, phone numbers, street directions, visitor numbers, politics or religion debates, no names of restaurants. No markdown, no emoji, no numbering, no laughing sounds. Reply with exactly four lines, one piece per line, in the asked language.`;
-async function story(body, env, client, device) {
+async function story(body, env, client, device, request) {
   const l = APP_LANGS.includes(body.l) ? body.l : null, id = typeof body.id === 'string' && /^[a-z0-9-]{1,40}$/.test(body.id) ? body.id : null;
   if (!l || !id) return { status: 400, body: { error: 'bad_story' } };
   const key = 's:2:' + l + ':' + id;
@@ -585,6 +612,7 @@ async function story(body, env, client, device) {
   if (!p) return { status: 404, body: { error: 'no_place' } };
   if (env.GET_LIMITER && !(await env.GET_LIMITER.limit({ key: 'story:' + device })).success) return { status: 429, body: { error: 'limit' } };
   if (env.GLOBAL_LIMITER && !(await env.GLOBAL_LIMITER.limit({ key: 'all' })).success) return { status: 429, body: { error: 'busy' } };
+  if (request && !(await paidToday(env, request, 'story', 30))) return { status: 429, body: { error: 'limit' } };
   const res = await callClaude(client, env.MODEL, {
     max_tokens: 700, output_config: { effort: 'low' }, system: STORY_RULES,
     messages: [{ role: 'user', content: 'Language: ' + (LANG_NAMES[l] || 'Turkish') + '. Place: ' + JSON.stringify({ name: p.name, district: p.district, kind: p.cat, note: p.note }) }]
@@ -593,7 +621,8 @@ async function story(body, env, client, device) {
   const bits = textOf(res).split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 4);
   if (res.stop_reason === 'refusal' || bits.length < 2 || bits.some((b) => b.length > 420)) return { status: 502, body: { error: 'upstream' } };
   const out = { bits };
-  if (env.REPORTS) await env.REPORTS.put(key, JSON.stringify(out));
+  // The story is paid for already: give it even when KV cannot keep it (its daily write limit is used up).
+  if (env.REPORTS) { try { await env.REPORTS.put(key, JSON.stringify(out)); } catch (e) { /* kept next time */ } }
   return { body: out };
 }
 
