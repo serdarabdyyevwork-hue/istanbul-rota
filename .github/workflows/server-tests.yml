@@ -1,0 +1,21 @@
+# Runs the Worker tests (server/test.mjs) on every push that touches the Worker or the city data it reads.
+# The tests need no packages: wrangler is only for deploying.
+name: Sunucu testleri
+on:
+  push:
+    paths: ['server/**', 'data/istanbul.json', '.github/workflows/server-tests.yml']
+  pull_request:
+    paths: ['server/**', 'data/istanbul.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test.mjs
+        working-directory: server
