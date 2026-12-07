@@ -84,6 +84,8 @@ var UI = {
   tripIntro: { tr: 'Konumunu canlı takip eder, sıradaki durağa yolu gösterir, yürüdüğün mesafeyi ve adımlarını tahmin eder. Bir yere yaklaşınca ziyaretini işaretlemeni önerir. Konum sadece bu telefonda kullanılır; uygulama açıkken çalışır.', en: 'Follows your location live, shows the way to your next stop, and estimates distance and steps. When you reach a place it offers to mark it visited. Your location stays on this phone; it works while the app is open.' },
   tripStart: { tr: 'Gezi modunu başlat', en: 'Start trip mode' },
   tripStop: { tr: 'Geziyi bitir', en: 'End trip' },
+  tripResumeQ: { tr: 'Yarım kalan gezine devam edelim mi?', en: 'Shall we go on with your trip?', ru: 'Продолжим вашу прогулку?', de: 'Sollen wir deine Tour fortsetzen?', ar: 'هل نكمل جولتك؟', fr: 'On reprend ta balade ?', es: '¿Seguimos con tu paseo?' },
+  tripGoOn: { tr: 'Devam et', en: 'Go on', ru: 'Продолжить', de: 'Weiter', ar: 'متابعة', fr: 'Continuer', es: 'Seguir' },
   tripLive: { tr: 'Gezi sürüyor', en: 'Trip in progress' },
   tripWaiting: { tr: 'Konum bekleniyor…', en: 'Waiting for location…' },
   tripTime: { tr: 'süre', en: 'time' },
@@ -2632,16 +2634,44 @@ function onMotion(e) {
   if (!mot.above && m > mot.avg + 1.2 && now - mot.lastPeak > 300) { mot.above = true; mot.lastPeak = now; trip.motionSteps++; trip.motionOK = true; }
   else if (mot.above && m < mot.avg) mot.above = false;
 }
-function startTrip() {
+// The trip is kept on the phone, so a phone that closed the app in the background does not forget it.
+var TRIP_KEY = 'rota-trip', TRIP_KEEP = 8 * 3600000;
+function saveTrip() {
+  try {
+    if (!trip.on) return;   // a trip not yet resumed stays saved until the traveller answers
+    var tour = window.RotaCat && RotaCat._ && RotaCat._.tour();
+    localStorage.setItem(TRIP_KEY, JSON.stringify({ start: trip.start, meters: Math.round(trip.meters), dismissed: trip.dismissed, goal: guide && guide.id, tour: tour && tour.id, at: Date.now() }));
+  } catch (e) {}
+}
+function savedTrip() {
+  try { var s = JSON.parse(localStorage.getItem(TRIP_KEY)); return s && s.start && Date.now() - s.at < TRIP_KEEP ? s : null; } catch (e) { return null; }
+}
+function offerResume() {
+  var s = savedTrip(); if (!s || trip.on) { if (!s) try { localStorage.removeItem(TRIP_KEY); } catch (e) {} return; }
+  var el = $('nearby');
+  el.innerHTML = '<b>' + esc(t('tripResumeQ')) + '</b><div class="row"><button type="button" class="btn" data-resume="go">' + esc(t('tripGoOn')) + '</button>' +
+    '<button type="button" class="btn ghost" data-resume="end">' + esc(t('tripStop')) + '</button></div>';
+  el.setAttribute('aria-label', t('tripResumeQ'));
+  el.hidden = false;
+}
+function resumeTrip() {
+  var s = savedTrip(); if (!s) return;
+  startTrip(s);
+  if (s.tour && place(s.tour) && window.RotaCat && RotaCat._) RotaCat._.begin(s.tour);
+  if (s.goal && place(s.goal)) guideTo(s.goal).catch(function () {});
+}
+function startTrip(resume) {
   if (!navigator.geolocation) { toast(t('noGeo')); return; }
-  trip.on = true; trip.start = Date.now(); trip.meters = 0; trip.motionSteps = 0; trip.motionOK = false; trip.last = null; trip.dismissed = {}; trip.fix = false; trip.follow = true;
+  var r = resume && resume.start ? resume : null;
+  trip.on = true; trip.start = r ? r.start : Date.now(); trip.meters = r ? r.meters || 0 : 0; trip.motionSteps = 0; trip.motionOK = false; trip.last = null; trip.dismissed = r && r.dismissed || {}; trip.fix = false; trip.follow = true;
   if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') {
     DeviceMotionEvent.requestPermission().then(function (s) { if (s === 'granted') window.addEventListener('devicemotion', onMotion); }).catch(function () {});
   } else if (window.DeviceMotionEvent) window.addEventListener('devicemotion', onMotion);
   trip.watchId = navigator.geolocation.watchPosition(onTripPos, function () { toast(t('noGeo')); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function (w) { trip.wake = w; }).catch(function () {});
   trip.timer = setInterval(function () { renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters }); }, 1000);
-  cat('start');
+  if (!r) cat('start');
+  saveTrip();
   renderTrip();
 }
 function stopTrip() {
@@ -2652,6 +2682,7 @@ function stopTrip() {
   if (trip.wake) { trip.wake.release().catch(function () {}); trip.wake = null; }
   clearInterval(trip.timer);
   hideNearby();
+  try { localStorage.removeItem(TRIP_KEY); } catch (e) {}
   renderTrip();
   cat('stop');
 }
@@ -2669,6 +2700,7 @@ function onTripPos(pos) {
   if (plan.stops.length && currentTab === 'plan' && p.acc <= 60 && (!trip.planAt || haversineKm(trip.planAt, p) > 0.15)) { trip.planAt = p; renderPlan(); drawRoute(planRoute()); }
   guideMoved(p);
   cat('pos', p);
+  saveTrip();
   renderTrip();
 }
 function checkNearby(p) {
@@ -2690,7 +2722,8 @@ function showNearby(c) {
 }
 function onNearbyClick(e) {
   var b = e.target.closest('button'); if (!b) return;
-  if (b.hasAttribute('data-nvisit')) toggleVisit(b.getAttribute('data-nvisit'));
+  if (b.hasAttribute('data-resume')) { if (b.getAttribute('data-resume') === 'go') resumeTrip(); else try { localStorage.removeItem(TRIP_KEY); } catch (x) {} }
+  else if (b.hasAttribute('data-nvisit')) toggleVisit(b.getAttribute('data-nvisit'));
   else trip.dismissed[b.getAttribute('data-nlater')] = true;
   hideNearby();
 }
@@ -3830,6 +3863,9 @@ function bind() {
   $('trip-panel').addEventListener('click', onTripClick);
   $('trip-panel').addEventListener('change', onTripChange);
   $('nearby').addEventListener('click', onNearbyClick);
+  // Last moment before the phone may close the app: keep where the trip stands.
+  document.addEventListener('visibilitychange', function () { if (document.hidden) saveTrip(); });
+  window.addEventListener('pagehide', saveTrip);
   Array.prototype.forEach.call(document.querySelectorAll('[data-start]'), function (b) {
     b.addEventListener('click', function () { plan.start = b.getAttribute('data-start'); planChanged(); });
   });
@@ -3893,6 +3929,7 @@ function start() {
   // Opened from a place's web page (yer/<id>.html): show that place, then drop ?yer= so a reload starts normally.
   var deep = new URLSearchParams(location.search).get('yer');
   if (deep && place(deep)) { history.replaceState(null, '', location.pathname + location.hash); openPlace(deep); }
+  offerResume();
 }
 
 fetch('data/istanbul.json')

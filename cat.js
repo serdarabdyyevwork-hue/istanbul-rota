@@ -1124,7 +1124,8 @@
     window.addEventListener('resize', settle);
     new MutationObserver(function () { settle(); setTimeout(settle, 420); }).observe($('sheet'), { attributes: true });
     if (window.ResizeObserver) new ResizeObserver(settle).observe($('sheet'));
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { stopMic(); hush(); purr(false); } });
+    // Leaving the app: the mic stops, but a sentence already spoken goes on to its end (the phone plays it like music).
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { stopMic(); purr(false); } });
     fetch('data/cat.json').then(function (r) { return r.json(); }).then(function (d) {
       LINES = d; idle();
       var first = true; try { first = !localStorage.getItem('rota-cat-met'); localStorage.setItem('rota-cat-met', '1'); } catch (e) {}
