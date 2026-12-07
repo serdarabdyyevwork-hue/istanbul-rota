@@ -2665,17 +2665,35 @@ function pushPost(path, sub) {
   return fetch(ASSIST_URL + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) })
     .then(function (r) { if (!r.ok) throw new Error(r.status); });
 }
+// The address last given to the Worker, and when.
+function pushSent(s) { try { if (s) localStorage.setItem('rota-push-ep', JSON.stringify({ e: s.endpoint, at: Date.now() })); else localStorage.removeItem('rota-push-ep'); } catch (e) {} }
+// Safari never tells the service worker when it replaces or drops a subscription (no pushsubscriptionchange), so
+// each app start checks: no subscription any more: make a new one; a new address: tell the Worker; the same one:
+// tell it again once a week, in case the Worker dropped it after a failed send.
+function checkPush() {
+  if (!pushOK() || !pushOn()) return;
+  var last = null; try { last = JSON.parse(localStorage.getItem('rota-push-ep') || 'null'); } catch (e) {}
+  navigator.serviceWorker.ready.then(function (r) {
+    return r.pushManager.getSubscription().then(function (s) { return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(PUSH_KEY) }); });
+  }).then(function (s) {
+    var moved = last && last.e && last.e !== s.endpoint;
+    if (!moved && last && Date.now() - last.at < 7 * 864e5) return;
+    if (moved) pushPost('/push/unsub', { endpoint: last.e }).catch(function () {});
+    return pushPost('/push/sub', s).then(function () { pushSent(s); });
+  }).catch(function () {});
+}
 function setPush(on) {
   var reg = navigator.serviceWorker.ready;
   if (!on) {
     try { localStorage.removeItem('rota-push'); } catch (e) {}
+    pushSent(null);
     reg.then(function (r) { return r.pushManager.getSubscription(); }).then(function (s) { if (s) { pushPost('/push/unsub', s).catch(function () {}); return s.unsubscribe(); } }).catch(function () {}).then(renderPush);
     return;
   }
   Notification.requestPermission().then(function (perm) {
     if (perm !== 'granted') { renderPush(); return; }
     return reg.then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(PUSH_KEY) }); })
-      .then(function (s) { return pushPost('/push/sub', s); })
+      .then(function (s) { return pushPost('/push/sub', s).then(function () { pushSent(s); }); })
       .then(function () { localStorage.setItem('rota-push', '1'); pushTexts(); renderPush(); toast(t('pushIsOn')); });
   }).catch(function () { toast(t('pushFail')); renderPush(); });
 }
@@ -3998,6 +4016,7 @@ function start() {
   var deep = new URLSearchParams(location.search).get('yer');
   if (deep && place(deep)) { history.replaceState(null, '', location.pathname + location.hash); openPlace(deep); }
   offerResume();
+  checkPush();
 }
 
 fetch('data/istanbul.json')
