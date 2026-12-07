@@ -5,6 +5,7 @@
 //
 // POST /chat       { messages: [{ role, content }], context: { lang, today, weekday, plan?, near? } } -> { reply }
 // POST /translate  { text, from, to }                                                                   -> { text }
+// POST /push/sub  { endpoint } -> { ok }   POST /push/unsub { endpoint } -> { ok }   (daily tip, see pushDaily)
 // Errors: 403 wrong site, 400 bad input, 413 too big, 429 too many requests, 502/503 upstream problem.
 
 import { LLMError, geminiClient, workersAiClient, withFallback } from './llm.js';
@@ -23,6 +24,10 @@ const LANG_NAMES = {
 export default {
   async fetch(request, env) {
     return handle(request, env, aiClient(request, env));
+  },
+  // Cron (wrangler.toml [triggers]): the morning tip.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(pushDaily(env));
   }
 };
 
@@ -52,6 +57,7 @@ export async function handle(request, env, client) {
   if (path === '/report' || path === '/reports' || path === '/reports/delete') return reports(request, env, path, cors);
   if (path === '/review' || path.startsWith('/reviews')) return visitorReviews(request, env, path, cors);
   if (path === '/hit' || path === '/stats') return usage(request, env, path, cors);
+  if (path === '/push/sub' || path === '/push/unsub') return pushSub(request, env, path, cors);
   // Spoken text and street routes.
   // The text and the positions travel in the request body, never in the address (addresses end up in logs).
   if (path === '/tts' || path === '/route') {
@@ -93,6 +99,57 @@ export async function handle(request, env, client) {
     console.log(JSON.stringify({ path, error: errKind(err) }));
     return json({ error: 'upstream' }, 502, cors);
   }
+}
+
+// ---------- Daily tip notifications (Web Push) ----------
+// Only the push address the phone's browser gives is kept: no device id, no IP, no language, no place.
+// The push carries no message, so nothing needs encrypting: the phone's service worker picks the words itself
+// (its language, its plan, the tip of the day). Signed with VAPID (secret VAPID_PRIVATE as JWK, var VAPID_PUBLIC).
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)$/;
+function pushHost(endpoint) {
+  try { const u = new URL(endpoint); return u.protocol === 'https:' && endpoint.length <= 600 && PUSH_HOSTS.test(u.hostname) ? u : null; } catch { return null; }
+}
+async function pushSub(request, env, path, cors) {
+  if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
+  if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
+  if (env.DEVICE_LIMITER && !(await env.DEVICE_LIMITER.limit({ key: '/push:' + clientOf(request) })).success) return json({ error: 'limit' }, 429, cors);
+  const raw = await request.text();
+  if (raw.length > 1000) return json({ error: 'too_big' }, 413, cors);
+  let b; try { b = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, cors); }
+  const endpoint = b && typeof b.endpoint === 'string' ? b.endpoint : '';
+  if (!pushHost(endpoint)) return json({ error: 'bad_endpoint' }, 400, cors);
+  const key = 'p:' + (await sha(endpoint)).slice(0, 40);
+  try {
+    if (path === '/push/unsub') await env.REPORTS.delete(key);
+    else await env.REPORTS.put(key, '', { metadata: { e: endpoint } });   // the address rides in the metadata: one list reads them all
+  } catch (e) { return json({ error: 'busy' }, 503, cors); }
+  return json({ ok: true }, 200, cors);
+}
+const b64u = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function vapidAuth(env, aud, key) {
+  const enc = (o) => b64u(new TextEncoder().encode(JSON.stringify(o)));
+  const head = enc({ typ: 'JWT', alg: 'ES256' }) + '.' + enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://serdarabdyyevwork-hue.github.io/istanbul-rota/' });
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(head));
+  return 'vapid t=' + head + '.' + b64u(sig) + ', k=' + env.VAPID_PUBLIC;
+}
+// shortcut: one cron run may make 50 outside requests on the free plan, so at most ~45 phones get the tip;
+// past that, move to Workers Paid (1000) or a Queue.
+export async function pushDaily(env) {
+  if (!env.REPORTS || !env.VAPID_PRIVATE || !env.VAPID_PUBLIC) return { sent: 0, gone: 0 };
+  const key = await crypto.subtle.importKey('jwk', JSON.parse(env.VAPID_PRIVATE), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const list = await env.REPORTS.list({ prefix: 'p:', limit: 45 }), auths = {};
+  let sent = 0, gone = 0;
+  for (const k of list.keys) {
+    const u = k.metadata && pushHost(k.metadata.e);
+    if (!u) { await env.REPORTS.delete(k.name); gone++; continue; }
+    auths[u.origin] = auths[u.origin] || (await vapidAuth(env, u.origin, key));
+    try {
+      const r = await fetch(k.metadata.e, { method: 'POST', headers: { TTL: '43200', Urgency: 'normal', Authorization: auths[u.origin], 'Content-Length': '0' } });
+      if (r.status === 404 || r.status === 410) { await env.REPORTS.delete(k.name); gone++; } else if (r.ok) sent++;
+    } catch (e) { /* the push service is down: try again tomorrow */ }
+  }
+  console.log(JSON.stringify({ push: sent, gone }));
+  return { sent, gone };
 }
 
 // ---------- Usage counter ----------

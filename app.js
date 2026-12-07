@@ -84,6 +84,18 @@ var UI = {
   tripIntro: { tr: 'Konumunu canlı takip eder, sıradaki durağa yolu gösterir, yürüdüğün mesafeyi ve adımlarını tahmin eder. Bir yere yaklaşınca ziyaretini işaretlemeni önerir. Konum sadece bu telefonda kullanılır; uygulama açıkken çalışır.', en: 'Follows your location live, shows the way to your next stop, and estimates distance and steps. When you reach a place it offers to mark it visited. Your location stays on this phone; it works while the app is open.' },
   tripStart: { tr: 'Gezi modunu başlat', en: 'Start trip mode' },
   tripStop: { tr: 'Geziyi bitir', en: 'End trip' },
+  pushH: { tr: "Sabah önerisi", en: "Morning tip", ru: "Утренний совет", de: "Morgentipp", ar: "نصيحة الصباح", fr: "Conseil du matin", es: "Consejo de la mañana" },
+  pushNote: { tr: "Her sabah 09:30'da bir bildirim: planın varsa hatırlatma, yoksa görülecek bir yer. Sadece izin verirsen; istediğin an kapatırsın.", en: "One notification every morning at 09:30: a reminder of your plan, or a place worth seeing. Only if you allow it; turn it off any time.", ru: "Одно уведомление каждое утро в 09:30: напоминание о плане или место, которое стоит увидеть. Только с вашего разрешения; можно выключить в любой момент.", de: "Jeden Morgen um 09:30 eine Mitteilung: eine Erinnerung an deinen Plan oder ein sehenswerter Ort. Nur wenn du es erlaubst; jederzeit abschaltbar.", ar: "إشعار واحد كل صباح الساعة 09:30: تذكير بخطتك أو مكان يستحق الزيارة. فقط إذا سمحت بذلك، ويمكنك إيقافه في أي وقت.", fr: "Une notification chaque matin à 09h30 : un rappel de ton plan ou un lieu à voir. Seulement si tu l'autorises ; désactivable à tout moment.", es: "Una notificación cada mañana a las 09:30: un recordatorio de tu plan o un lugar que vale la pena. Solo si lo permites; puedes apagarla cuando quieras." },
+  pushTurnOn: { tr: "Bildirimleri aç", en: "Turn on notifications", ru: "Включить уведомления", de: "Mitteilungen einschalten", ar: "تشغيل الإشعارات", fr: "Activer les notifications", es: "Activar notificaciones" },
+  pushTurnOff: { tr: "Bildirimleri kapat", en: "Turn off notifications", ru: "Выключить уведомления", de: "Mitteilungen ausschalten", ar: "إيقاف الإشعارات", fr: "Désactiver les notifications", es: "Desactivar notificaciones" },
+  pushIsOn: { tr: "Açık: her sabah 09:30.", en: "On: every morning at 09:30.", ru: "Включено: каждое утро в 09:30.", de: "An: jeden Morgen um 09:30.", ar: "مفعّل: كل صباح الساعة 09:30.", fr: "Activé : chaque matin à 09h30.", es: "Activado: cada mañana a las 09:30." },
+  pushDenied: { tr: "Bildirim izni kapalı. Telefonun ayarlarından bu site için açabilirsin.", en: "Notifications are blocked. You can allow them for this site in your phone settings.", ru: "Уведомления запрещены. Их можно разрешить для этого сайта в настройках телефона.", de: "Mitteilungen sind blockiert. Du kannst sie in den Telefoneinstellungen für diese Seite erlauben.", ar: "الإشعارات محظورة. يمكنك السماح بها لهذا الموقع من إعدادات الهاتف.", fr: "Les notifications sont bloquées. Tu peux les autoriser pour ce site dans les réglages du téléphone.", es: "Las notificaciones están bloqueadas. Puedes permitirlas para este sitio en los ajustes del teléfono." },
+  pushNo: { tr: "Bu tarayıcı bildirim göndermiyor. iPhone'da önce uygulamayı ana ekrana ekle.", en: "This browser cannot show notifications. On iPhone, add the app to your home screen first.", ru: "Этот браузер не показывает уведомления. На iPhone сначала добавьте приложение на экран «Домой».", de: "Dieser Browser kann keine Mitteilungen zeigen. Auf dem iPhone die App zuerst zum Home-Bildschirm hinzufügen.", ar: "هذا المتصفح لا يعرض الإشعارات. على iPhone أضف التطبيق إلى الشاشة الرئيسية أولاً.", fr: "Ce navigateur ne peut pas afficher de notifications. Sur iPhone, ajoute d'abord l'app à l'écran d'accueil.", es: "Este navegador no puede mostrar notificaciones. En iPhone, añade primero la app a la pantalla de inicio." },
+  pushFail: { tr: "Bildirimler açılamadı. İnternet bağlantını kontrol edip tekrar dene.", en: "Could not turn on notifications. Check your connection and try again.", ru: "Не удалось включить уведомления. Проверьте подключение и попробуйте снова.", de: "Mitteilungen konnten nicht eingeschaltet werden. Prüfe die Verbindung und versuche es erneut.", ar: "تعذّر تشغيل الإشعارات. تحقق من الاتصال وحاول مرة أخرى.", fr: "Impossible d'activer les notifications. Vérifie ta connexion et réessaie.", es: "No se pudieron activar las notificaciones. Revisa tu conexión e inténtalo de nuevo." },
+  pushPlanT: { tr: "Bugünkü planın hazır", en: "Your plan for today is ready", ru: "Ваш план на сегодня готов", de: "Dein Plan für heute steht", ar: "خطتك لليوم جاهزة", fr: "Ton plan du jour est prêt", es: "Tu plan de hoy está listo" },
+  pushPlanB: { tr: "{p} seni bekliyor. Kedi yolu gösterir 🐱", en: "{p} are waiting for you. The cat shows the way 🐱", ru: "{p} ждут вас. Кот покажет дорогу 🐱", de: "{p} warten auf dich. Die Katze zeigt den Weg 🐱", ar: "{p} بانتظارك. القطة ترشدك إلى الطريق 🐱", fr: "{p} t'attendent. Le chat montre le chemin 🐱", es: "{p} te esperan. El gato te muestra el camino 🐱" },
+  pushTipB: { tr: 'Dokun, kedi anlatsın 🐱', en: 'Tap and the cat tells you about it 🐱', ru: 'Нажмите, и кот расскажет 🐱', de: 'Tippe, und die Katze erzählt 🐱', ar: 'اضغط وستحكي لك القطة 🐱', fr: 'Touche, et le chat te raconte 🐱', es: 'Toca y el gato te lo cuenta 🐱' },
+  pushTipT: { tr: "Günün önerisi: {p}", en: "Today's tip: {p}", ru: "Совет дня: {p}", de: "Tipp des Tages: {p}", ar: "اقتراح اليوم: {p}", fr: "Idée du jour : {p}", es: "Sugerencia del día: {p}" },
   tripResumeQ: { tr: 'Yarım kalan gezine devam edelim mi?', en: 'Shall we go on with your trip?', ru: 'Продолжим вашу прогулку?', de: 'Sollen wir deine Tour fortsetzen?', ar: 'هل نكمل جولتك؟', fr: 'On reprend ta balade ?', es: '¿Seguimos con tu paseo?' },
   tripGoOn: { tr: 'Devam et', en: 'Go on', ru: 'Продолжить', de: 'Weiter', ar: 'متابعة', fr: 'Continuer', es: 'Seguir' },
   tripLive: { tr: 'Gezi sürüyor', en: 'Trip in progress' },
@@ -2243,7 +2255,7 @@ try {
 } catch (e) {}
 function savePlan() { try { localStorage.setItem('rota-plan', JSON.stringify(plan)); } catch (e) {} }
 function inPlan(id) { return plan.stops.indexOf(id) >= 0; }
-function planChanged() { savePlan(); renderPlan(); renderExplore(); if (currentTab === 'plan' && $('view-plan').hidden === false) drawPlan(); }
+function planChanged() { savePlan(); pushTexts(); renderPlan(); renderExplore(); if (currentTab === 'plan' && $('view-plan').hidden === false) drawPlan(); }
 function togglePlan(id) {
   var i = plan.stops.indexOf(id);
   if (i >= 0) plan.stops.splice(i, 1); else plan.stops.push(id);
@@ -2619,6 +2631,59 @@ function onMemClick(e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.hasAttribute('data-open')) openPlace(b.getAttribute('data-open'));
   else if (b.hasAttribute('data-unvisit')) toggleVisit(b.getAttribute('data-unvisit'));
+}
+// ---------- Morning tip notifications (Web Push) ----------
+// The Worker keeps only this phone's push address and sends an empty push at 09:30; the words come from the list
+// below, written in the visitor's language and saved for the service worker (sw.js, 'rota-push').
+var PUSH_KEY = 'BBxyLjEVHCrk4My7kJ6v923HMhHNiYT7GCBtR4FFncaJUAm8AL1XZp3a60A6h6I7qh5DQZrgBwTYh99M9eiZx0A';
+function pushOK() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !!ASSIST_URL; }
+function pushOn() { try { return localStorage.getItem('rota-push') === '1' && Notification.permission === 'granted'; } catch (e) { return false; } }
+function keyBytes(s) { var b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, function (c) { return c.charCodeAt(0); }); }
+// A sentence that tells what the place is: notes may open with hours or a CLOSED warning, which make a poor invitation.
+function inviteLine(s) {
+  var parts = String(s || '').split(/(?<=[.!?])\s+/);
+  for (var i = 0; i < parts.length; i++) { var x = parts[i].trim(); if (x.length >= 20 && x.length <= 160 && !/\d/.test(x) && x !== x.toUpperCase()) return x; }
+  return t('pushTipB');
+}
+function pushTexts() {
+  if (!pushOn() || !DATA || !('caches' in window)) return;
+  // The next push: today's if it is not yet 09:30 in Istanbul, else tomorrow's.
+  var now = Date.now() + 108e5, day = Math.floor(now / 864e5) + (now % 864e5 >= 9.5 * 36e5 ? 1 : 0), items = [];
+  var stops = plan.stops.map(place).filter(Boolean);
+  if (stops.length) items.push({ title: t('pushPlanT'), body: t('pushPlanB', { p: stops.slice(0, 3).map(function (p) { return tx(p.name); }).join(', ') }), url: './#plan' });
+  var pool = DATA.places.filter(function (p) { return sight(p) && !p.extra && p.cat !== 'otel' && p.note && !isVisited(p.id); }), used = {};
+  for (var i = 0; items.length < 14 && i < pool.length; i++) {
+    var p = pool[(day * 7 + i * 11) % pool.length];
+    if (used[p.id]) continue;
+    used[p.id] = 1;
+    items.push({ title: t('pushTipT', { p: tx(p.name) }), body: inviteLine(tx(p.note)), url: './?yer=' + encodeURIComponent(p.id) });
+  }
+  caches.open('rota-push').then(function (c) { return c.put('push.json', new Response(JSON.stringify({ day: day, items: items }), { headers: { 'Content-Type': 'application/json' } })); }).catch(function () {});
+}
+function pushPost(path, sub) {
+  return fetch(ASSIST_URL + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); });
+}
+function setPush(on) {
+  var reg = navigator.serviceWorker.ready;
+  if (!on) {
+    try { localStorage.removeItem('rota-push'); } catch (e) {}
+    reg.then(function (r) { return r.pushManager.getSubscription(); }).then(function (s) { if (s) { pushPost('/push/unsub', s).catch(function () {}); return s.unsubscribe(); } }).catch(function () {}).then(renderPush);
+    return;
+  }
+  Notification.requestPermission().then(function (perm) {
+    if (perm !== 'granted') { renderPush(); return; }
+    return reg.then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(PUSH_KEY) }); })
+      .then(function (s) { return pushPost('/push/sub', s); })
+      .then(function () { localStorage.setItem('rota-push', '1'); pushTexts(); renderPush(); toast(t('pushIsOn')); });
+  }).catch(function () { toast(t('pushFail')); renderPush(); });
+}
+function renderPush() {
+  var ok = pushOK(), on = ok && pushOn(), denied = ok && Notification.permission === 'denied';
+  $('push-btn').hidden = !ok || denied;
+  $('push-btn').textContent = t(on ? 'pushTurnOff' : 'pushTurnOn');
+  $('push-btn').className = on ? 'btn ghost' : 'btn';
+  $('push-status').textContent = !ok ? t('pushNo') : denied ? t('pushDenied') : on ? t('pushIsOn') : t('pushNote');
 }
 function refreshMapPlaces() { if (map && overlaysReady) map.getSource('places').setData(placesGeoJSON()); }
 
@@ -3789,6 +3854,7 @@ function renderText() {
   $('t-district').textContent = t('district');
   $('t-look').textContent = t('look'); $('t-palette').textContent = t('palette'); $('t-theme').textContent = t('theme');
   $('t-offline-map').textContent = t('offlineMap');
+  $('t-push-h').textContent = t('pushH'); renderPush(); pushTexts();
   $('t-package').textContent = t('package'); $('t-package-name').textContent = t('packageName'); $('t-package-note').textContent = t('packageNote');
   $('t-install-h').textContent = t('installH'); $('install').textContent = t('install');
   $('t-report-h').textContent = t('reportH'); $('privacy-link').textContent = t('privacyLink'); $('privacy-link').href = 'gizlilik.html' + (lang === 'tr' ? '' : '#' + lang); $('t-report-label').textContent = t('reportLabel');
@@ -3875,6 +3941,7 @@ function bind() {
   ['km', 'wait', 'fuel'].forEach(function (id) { $(id).addEventListener('input', calc); });
   $('district').addEventListener('change', renderMarkets);
   $('map-download').addEventListener('click', downloadMap);
+  $('push-btn').addEventListener('click', function () { setPush(!pushOn()); });
   $('map-remove').addEventListener('click', removeMap);
   Array.prototype.forEach.call($('theme-seg').querySelectorAll('button'), function (el) {
     el.addEventListener('click', function () { prefs.theme = el.getAttribute('data-theme'); savePrefs(); onThemeChange(); });

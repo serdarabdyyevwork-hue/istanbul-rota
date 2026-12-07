@@ -2,7 +2,7 @@
 // Run: npm test   (needs only "npm install"; reads the city data from ../data/istanbul.json)
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { handle, pick, aiClient } from './src/worker.js';
+import { handle, pick, aiClient, pushDaily } from './src/worker.js';
 import { LLMError, geminiClient, sseEvents, withFallback } from './src/llm.js';
 
 const DATA = fs.readFileSync(new URL('../data/istanbul.json', import.meta.url), 'utf8');
@@ -458,6 +458,34 @@ await test('usage counter: daily totals only, unknown events refused, totals nee
   assert.equal((await stats('Bearer nope')).status, 401);
   const days = (await (await stats('Bearer pw')).json()).days, today = Object.values(days)[0];
   assert.deepEqual(today, { open: 2, new: 1, app: 1 });
+});
+
+await test('push: keeps only real push addresses, sends a signed empty push, drops dead ones', async () => {
+  const kv = new Map(), e11 = { ...env, REPORTS: { put: async (k, v, o) => { kv.set(k, o.metadata); }, delete: async (k) => { kv.delete(k); },
+    list: async ({ prefix }) => ({ keys: [...kv].filter(([k]) => k.startsWith(prefix)).map(([name, metadata]) => ({ name, metadata })) }) } };
+  const sub = (path, endpoint) => handle(new Request('https://w.test' + path, { method: 'POST', headers: { Origin: ORIGIN }, body: JSON.stringify({ endpoint }) }), e11, null);
+  assert.equal((await sub('/push/sub', 'https://evil.test/x')).status, 400);
+  assert.equal((await sub('/push/sub', 'http://fcm.googleapis.com/fcm/send/a')).status, 400);
+  assert.equal((await sub('/push/sub', 'https://fcm.googleapis.com/fcm/send/alive')).status, 200);
+  assert.equal((await sub('/push/sub', 'https://updates.push.services.mozilla.com/wpush/v2/dead')).status, 200);
+  assert.equal(kv.size, 2);
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  e11.VAPID_PRIVATE = JSON.stringify(await crypto.subtle.exportKey('jwk', pair.privateKey));
+  e11.VAPID_PUBLIC = Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url');
+  const sent = [];
+  const oldFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push([url, init]); return new Response(null, { status: url.includes('dead') ? 410 : 201 }); };
+  try { assert.deepEqual(await pushDaily(e11), { sent: 1, gone: 1 }); } finally { globalThis.fetch = oldFetch; }
+  assert.equal(kv.size, 1);
+  const [url, init] = sent.find(([u]) => u.includes('alive'));
+  assert.equal(init.headers['Content-Length'], '0');
+  const m = /^vapid t=([^.]+).([^.]+).([^,]+), k=(.+)$/.exec(init.headers.Authorization);
+  assert.ok(m, 'vapid header');
+  assert.equal(JSON.parse(Buffer.from(m[2], 'base64url')).aud, 'https://fcm.googleapis.com');
+  const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pair.publicKey, Buffer.from(m[3], 'base64url'), new TextEncoder().encode(m[1] + '.' + m[2]));
+  assert.ok(ok, 'signature verifies');
+  assert.equal((await sub('/push/unsub', 'https://fcm.googleapis.com/fcm/send/alive')).status, 200);
+  assert.equal(kv.size, 0);
 });
 
 const size = JSON.stringify(pick(JSON.parse(DATA), 'tr')).length;

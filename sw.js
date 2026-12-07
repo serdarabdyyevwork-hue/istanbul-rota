@@ -1,11 +1,13 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v68';
+const CACHE = 'rota-v69';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
 // The cat's voice pack (voice/ and its library) is saved by cat.js in its own cache, also only on request.
 const VOICE_CACHE = 'rota-voice-v1';
+// The morning tips the app wrote, in the visitor's language (see pushTexts in app.js). Kept across updates.
+const PUSH_CACHE = 'rota-push';
 const FONTS = ['Noto Sans Regular', 'Noto Sans Medium', 'Noto Sans Italic'];
 const RANGES = ['0-255', '256-511', '768-1023', '8192-8447'];
 // Spoken phrasebook sentences (audio/tr/<name>.mp3). The list is written by tools/build-audio.mjs.
@@ -98,7 +100,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => keys.filter((k) => k !== CACHE && k !== MAP_CACHE && k !== VOICE_CACHE))
+      .then((keys) => keys.filter((k) => k !== CACHE && k !== MAP_CACHE && k !== VOICE_CACHE && k !== PUSH_CACHE))
       .then((old) => carryHeavy(old).catch(() => {}).then(() => Promise.all(old.map((k) => caches.delete(k)))))
       .then(() => self.clients.claim())
       // Not awaited: the big files must not hold up the app. Fetch events below keep the worker alive for them.
@@ -161,4 +163,24 @@ self.addEventListener('fetch', (event) => {
       return cached || network;
     })
   );
+});
+
+// ---------- Morning tip ----------
+// The push from the server carries no words: today's tip is picked from the list the app saved.
+const istDayNo = () => Math.floor((Date.now() + 108e5) / 864e5);   // Istanbul day number (UTC+3)
+self.addEventListener('push', (event) => {
+  event.waitUntil(caches.open(PUSH_CACHE).then((c) => c.match('push.json')).then((r) => (r ? r.json() : null)).catch(() => null).then((d) => {
+    const items = d && Array.isArray(d.items) && d.items.length ? d.items : [{ title: 'Rota İstanbul', body: '🐱', url: './' }];
+    const n = Math.max(0, istDayNo() - (d && d.day || 0));
+    const it = items[n < items.length ? n : n % items.length];
+    return self.registration.showNotification(it.title, { body: it.body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'rota-daily', data: { url: it.url || './' } });
+  }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || './', self.registration.scope).href;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    const open = list.find((w) => w.url.startsWith(self.registration.scope));
+    return open ? open.navigate(url).then((w) => (w || open).focus()) : self.clients.openWindow(url);
+  }));
 });

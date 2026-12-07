@@ -21,6 +21,8 @@ DATA_URL = "https://serdarabdyyevwork-hue.github.io/istanbul-rota/data/istanbul.
 # Speech: at most this many new characters a month. Google's free amount for WaveNet voices was 4 million a month
 # on 28.11.2026 (then 4 USD per million, charged automatically). Half of it, to stay on the safe side.
 TTS_MONTHLY_CHARS = "2000000"
+# Public half of the push signing key; the private half is the secret VAPID_PRIVATE.
+VAPID_PUBLIC = "BBxyLjEVHCrk4My7kJ6v923HMhHNiYT7GCBtR4FFncaJUAm8AL1XZp3a60A6h6I7qh5DQZrgBwTYh99M9eiZx0A"
 
 # Cloudflare Workers AI: a free amount every day; on the free plan it simply stops when used up, never charges.
 [ai]
@@ -55,3 +57,7 @@ namespace_id = "7103"
   [ratelimits.simple]
   limit = 40
   period = 60
+
+# Morning tip push: 06:30 UTC = 09:30 Istanbul.
+[triggers]
+crons = ["30 6 * * *"]
