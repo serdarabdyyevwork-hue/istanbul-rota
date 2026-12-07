@@ -249,12 +249,19 @@ await test('speech: only named WaveNet voices are used; a refusal from Google is
 });
 await test('speech: the monthly character cap stops new texts and fails closed', async () => {
   await withFetch(okTts, async (calls) => {
-    const e3 = speechEnv('10');
+    const e3 = speechEnv('300');                                     // a day may use 300 / 30 = 10
     assert.equal((await handle(say('tr', '12345678'), e3, null)).status, 200);
     assert.equal((await handle(say('tr', '123'), e3, null)).status, 503);
     assert.equal((await handle(say('tr', 'a'), { ...env, GOOGLE_TTS_KEY: 'k', TTS_MONTHLY_CHARS: '10' }, null)).status, 503);
     assert.equal((await handle(say('tr', 'a'), { ...speechEnv(), TTS_MONTHLY_CHARS: undefined }, null)).status, 503);
     assert.equal(calls.length, 1);
+    // a new day gets a new share, the month still adds up; an old plain-number count is read too
+    const key = 'n:tts:' + new Date().toISOString().slice(0, 7);
+    e3.kv.set(key, { v: JSON.stringify({ m: 8, d: 'xx', n: 8 }) });
+    assert.equal((await handle(say('tr', '123'), e3, null)).status, 200);
+    assert.equal(JSON.parse(e3.kv.get(key).v).m, 11);
+    e3.kv.set(key, { v: '298' });
+    assert.equal((await handle(say('tr', '1234'), e3, null)).status, 503);   // month full
   });
 });
 await test('speech: bad input, no key, upstream error and wrong site are refused', async () => {

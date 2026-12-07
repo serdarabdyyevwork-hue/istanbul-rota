@@ -345,14 +345,19 @@ export const TTS_VOICES = {
 // Money guard: Google has no daily limit of its own and charges automatically above the free monthly characters.
 // Characters are counted BEFORE each call, in KV; without the counter nothing is sent. KV counts a little late when
 // many requests come at once, so the cap (TTS_MONTHLY_CHARS) is set well below Google's free amount.
+// One day may use at most a 30th of the month, so a script cannot spend the whole month in a few hours.
+// Both counts live in one key, so a call still costs one KV write.
 async function underCap(env, chars) {
   const cap = Number(env.TTS_MONTHLY_CHARS);
   if (!env.REPORTS || !(cap > 0)) return false;
-  const key = 'n:tts:' + new Date().toISOString().slice(0, 7);
+  const now = new Date().toISOString(), day = now.slice(8, 10);
+  const key = 'n:tts:' + now.slice(0, 7);
   try {
-    const used = Number(await env.REPORTS.get(key)) || 0;
-    if (used + chars > cap) return false;
-    await env.REPORTS.put(key, String(used + chars), { expirationTtl: 62 * 24 * 3600 });
+    const v = JSON.parse((await env.REPORTS.get(key)) || '0');
+    const used = typeof v === 'number' ? v : Number(v.m) || 0;   // a plain number: written before the daily share
+    const today = v && v.d === day ? Number(v.n) || 0 : 0;
+    if (used + chars > cap || today + chars > Math.ceil(cap / 30)) return false;
+    await env.REPORTS.put(key, JSON.stringify({ m: used + chars, d: day, n: today + chars }), { expirationTtl: 62 * 24 * 3600 });
     return true;
   } catch (e) { return false; }
 }

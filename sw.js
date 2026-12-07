@@ -1,6 +1,6 @@
 // Rota İstanbul service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v69';
+const CACHE = 'rota-v70';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -181,6 +181,16 @@ self.addEventListener('notificationclick', (event) => {
   const url = new URL((event.notification.data && event.notification.data.url) || './', self.registration.scope).href;
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
     const open = list.find((w) => w.url.startsWith(self.registration.scope));
-    return open ? open.navigate(url).then((w) => (w || open).focus()) : self.clients.openWindow(url);
+    // navigate() rejects for a window this worker does not control: open a new one then.
+    return open ? open.navigate(url).then((w) => (w || open).focus()).catch(() => self.clients.openWindow(url)) : self.clients.openWindow(url);
   }));
+});
+// The browser may replace the subscription; tell the Worker the new address, or the tips stop without a sign.
+const ASSIST = 'https://istanbul-rota-asistan.istanbul-rota.workers.dev';
+const tellWorker = (path, sub) => fetch(ASSIST + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) });
+self.addEventListener('pushsubscriptionchange', (event) => {
+  const old = event.oldSubscription;
+  event.waitUntil((event.newSubscription ? Promise.resolve(event.newSubscription) : self.registration.pushManager.subscribe(old ? old.options : { userVisibleOnly: true }))
+    .then((sub) => Promise.all([tellWorker('/push/sub', sub), old && old.endpoint !== sub.endpoint ? tellWorker('/push/unsub', old).catch(() => null) : null]))
+    .catch(() => null));
 });
