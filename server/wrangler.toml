@@ -30,8 +30,8 @@ VAPID_PUBLIC = "BBxyLjEVHCrk4My7kJ6v923HMhHNiYT7GCBtR4FFncaJUAm8AL1XZp3a60A6h6I7
 CF_ACCOUNT_ID = "5b8b4a6ec0fb1d394070881375e29406"
 
 [[analytics_engine_datasets]]
-binding = "HITS"
-dataset = "rota_hits"
+binding = "ROTA_ISTANBUL"
+dataset = "Istanbul_rota"
 
 # Cloudflare Workers AI: a free amount every day; on the free plan it simply stops when used up, never charges.
 [ai]

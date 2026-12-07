@@ -455,7 +455,7 @@ await test('reviews: at most 10 a day from one address, and the address is not s
 });
 await test('usage counter: daily totals only, unknown events refused, totals need the password', async () => {
   const kv = new Map(), meta = new Map(), points = [];
-  const e10 = { ...env, ADMIN_TOKEN: 'pw', CF_ACCOUNT_ID: 'acc', CF_ANALYTICS_TOKEN: 'tok', HITS: { writeDataPoint: (p) => points.push(p) },
+  const e10 = { ...env, ADMIN_TOKEN: 'pw', CF_ACCOUNT_ID: 'acc', CF_ANALYTICS_TOKEN: 'tok', ROTA_ISTANBUL: { writeDataPoint: (p) => points.push(p) },
     REPORTS: { put: async () => { throw new Error('no KV writes for counting'); },
       list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name, metadata: meta.get(name) })) }) } };
   const hit = (e, ip) => handle(new Request('https://w.test/hit', { method: 'POST', headers: { Origin: ORIGIN, 'CF-Connecting-IP': ip, 'X-Device': 'dev-z' }, body: JSON.stringify({ e }) }), e10, null);
@@ -477,7 +477,7 @@ await test('usage counter: daily totals only, unknown events refused, totals nee
     assert.deepEqual(out, { days: { [day]: { open: 3, new: 1, app: 1, route: 3 } }, live: true });
     assert.equal(calls[0].url, 'https://api.cloudflare.com/client/v4/accounts/acc/analytics_engine/sql');
     assert.equal(calls[0].init.headers.Authorization, 'Bearer tok');
-    assert.match(calls[0].body, /FROM rota_hits/);
+    assert.match(calls[0].body, /FROM Istanbul_rota/);
   });
   const noToken = await (await handle(new Request('https://w.test/stats', { headers: { Origin: ORIGIN, Authorization: 'Bearer pw' } }), { ...e10, CF_ANALYTICS_TOKEN: undefined }, null)).json();
   assert.equal(noToken.live, false);
