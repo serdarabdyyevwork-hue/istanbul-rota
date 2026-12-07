@@ -531,10 +531,16 @@ await test('daily caps: IPv6 counts per /64; 100 AI answers a day per address; 2
   assert.equal(v6net('2001:DB8::1'), '2001:db8:0:0::/64');
   assert.equal(v6net('2001:db8:1:2::9'), v6net('2001:db8:1:2:ffff::1'));
   const kv = new Map(), e11 = { ...env, ADMIN_TOKEN: 'pw', REPORTS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
-  const c = fakeClient('Tamam.');
-  for (let i = 0; i < 100; i++) assert.equal((await handle(req('/chat', chatBody), e11, c)).status, 200);
-  assert.equal((await handle(req('/chat', chatBody), e11, c)).status, 429);
-  assert.equal(c.calls.length, 100);   // the 101st never reached Gemini
+  const c = fakeClient('Tamam.'), rnd = Math.random;
+  Math.random = () => 0.5;   // not one of the 1 in 10 that write: nothing is counted
+  for (let i = 0; i < 20; i++) await handle(req('/chat', chatBody), e11, c);
+  assert.deepEqual([...kv.keys()], []);
+  Math.random = () => 0;     // every call writes +10: the cap of 100 is reached after 10
+  try {
+    for (let i = 0; i < 10; i++) assert.equal((await handle(req('/chat', chatBody), e11, c)).status, 200);
+    assert.equal((await handle(req('/chat', chatBody), e11, c)).status, 429);
+  } finally { Math.random = rnd; }
+  assert.equal(c.calls.length, 30);   // the refused one never reached Gemini
   const stats = (auth) => handle(new Request('https://w.test/stats', { headers: { Origin: ORIGIN, Authorization: auth } }), e11, null);
   for (let i = 0; i < 20; i++) assert.equal((await stats('Bearer nope' + i)).status, 401);
   assert.equal((await stats('Bearer pw')).status, 429);   // locked for the day, even with the right password

@@ -335,15 +335,23 @@ export function v6net(ip) {
 // A daily allowance per address for calls that spend a shared free quota (Gemini, openrouteservice). Counted only
 // when the call is really made (a kept answer costs nothing). If KV cannot count (its own daily limit is used up),
 // the call goes ahead: the per-minute limits still hold, and a counter must not switch a feature off for everyone.
+// The count is written for 1 call in 10, adding 10: the free plan has 1000 KV writes a day for everything, and
+// one write per Gemini answer would use them all up on a busy day. The cap is reached after about max calls.
 async function paidToday(env, request, kind, max) {
   if (!env.REPORTS) return true;
-  return perDay(env, request, kind, max).catch(() => true);
+  try {
+    const key = await dayKey(request, kind), sent = Number(await env.REPORTS.get(key)) || 0;
+    if (sent >= max) return false;
+    if (Math.random() < 0.1) await env.REPORTS.put(key, String(sent + 10), { expirationTtl: 2 * 24 * 3600 });
+  } catch (e) { /* KV cannot count now */ }
+  return true;
 }
+const dayKey = async (request, kind) => 'n:' + kind + ':' + new Date().toISOString().slice(0, 10) + ':' + (await sha(clientOf(request)));
 // Owner only (ADMIN_TOKEN). Wrong guesses are counted per address and day; after 20 the address is refused before
 // any compare. Both sides are hashed first, so the compare takes the same time whatever the length of the guess.
 async function notAdmin(request, env, cors) {
   const auth = request.headers.get('Authorization') || '';
-  const fails = env.REPORTS ? 'n:auth:' + new Date().toISOString().slice(0, 10) + ':' + (await sha(clientOf(request))) : null;
+  const fails = env.REPORTS ? await dayKey(request, 'auth') : null;
   let tried = 0;
   if (fails) { try { tried = Number(await env.REPORTS.get(fails)) || 0; } catch (e) { /* KV down: still check the password */ } }
   if (tried >= 20) return json({ error: 'limit' }, 429, cors);
@@ -355,7 +363,7 @@ async function notAdmin(request, env, cors) {
 // address spend the free plan's 1000 KV writes a day that every feature shares.
 // shortcut: KV counts a little late when many requests come at once, so a burst can pass the cap by a few; fine for spam.
 async function perDay(env, request, kind, max) {
-  const key = 'n:' + kind + ':' + new Date().toISOString().slice(0, 10) + ':' + (await sha(clientOf(request)));
+  const key = await dayKey(request, kind);
   const sent = Number(await env.REPORTS.get(key)) || 0;
   if (sent >= max) return false;
   await env.REPORTS.put(key, String(sent + 1), { expirationTtl: 2 * 24 * 3600 });
