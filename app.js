@@ -3498,7 +3498,7 @@ function addRailLayers() {
   if (!map || !RAIL || !railIdx || map.getSource('rail-lines')) return;
   map.addSource('rail-lines', { type: 'geojson', data: railLinesGeoJSON() });
   map.addLayer({ id: 'rail-lines', type: 'line', source: 'rail-lines', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.5, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 14, 2.5, 17, 4] } }, 'route-line');
+    paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.7, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 3, 17, 4.5] } }, 'route-line');
   map.addSource('rail-route', { type: 'geojson', data: emptyFC(), attribution: ORS_CREDIT });
   map.addLayer({ id: 'rail-walk', type: 'line', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'walk']], layout: { 'line-cap': 'round' },
     paint: { 'line-color': isDark() ? '#8AB4F8' : '#1A73E8', 'line-width': 7, 'line-dasharray': [0.1, 1.5] } }, 'route-line');
@@ -3533,11 +3533,11 @@ function showStationPopup(n) {
 }
 var railTurn = 0;
 function clearRailFeatures() { if (map && map.getSource('rail-route')) map.getSource('rail-route').setData(emptyFC()); railDrawn = false; syncTransit(); }
-// Like a maps app: the metro/tram network appears only on the Ulaşım tab and only until a trip is drawn, so the map stays clean.
+// Like a maps app: thin metro/tram/Metrobüs lines and stations show on every tab; while a trip is drawn they step aside so only that trip shows.
 var NET_LAYERS = ['rail-lines', 'rail-st', 'rail-st-label', 'air-st', 'tr-mini', 'tr-mb-case', 'tr-mb', 'tr-stop', 'tr-stop-label'], railDrawn = false;
 function syncTransit() {
   if (!map) return;
-  var vis = currentTab === 'ulasim' && !railDrawn ? 'visible' : 'none';
+  var vis = railDrawn ? 'none' : 'visible';
   NET_LAYERS.forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis); });
 }
 function clearRailRoute() { railTurn++; clearRailFeatures(); }
