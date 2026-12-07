@@ -176,7 +176,7 @@ async function usage(request, env, path, cors) {
   }
   if (request.method !== 'GET') return json({ error: 'method' }, 405, cors);
   const auth = request.headers.get('Authorization') || '';
-  if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401, cors);
+  if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + String(env.ADMIN_TOKEN).trim())) return json({ error: 'auth' }, 401, cors);
   const days = {}, add = (d, e, n) => { if (!HIT_EVENTS.includes(e) || !(n > 0)) return; const x = (days[d] = days[d] || {}); x[e] = (x[e] || 0) + n; };
   let live = false;
   if (env.CF_ACCOUNT_ID && env.CF_ANALYTICS_TOKEN) {
@@ -230,9 +230,10 @@ async function reports(request, env, path, cors) {
     await env.REPORTS.put(key, JSON.stringify(item), { expirationTtl: REPORT_TTL });
     return json({ ok: true }, 200, cors);
   }
-  // Reading and deleting need the owner's password (wrangler secret put ADMIN_TOKEN).
+  // Reading and deleting need the owner's password (wrangler secret put ADMIN_TOKEN; a newline or space typed or
+  // piped in with it is ignored, as the admin page trims what is typed).
   const auth = request.headers.get('Authorization') || '';
-  if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401, cors);
+  if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + String(env.ADMIN_TOKEN).trim())) return json({ error: 'auth' }, 401, cors);
   if (path === '/reports' && request.method === 'GET') {
     const list = await env.REPORTS.list({ prefix: 'r:', limit: 200 });
     const items = await Promise.all(list.keys.map(async (k) => ({ key: k.name, ...JSON.parse((await env.REPORTS.get(k.name)) || '{}') })));
@@ -259,7 +260,7 @@ async function visitorReviews(request, env, path, cors) {
   if (request.method !== 'POST' && !(path === '/reviews/pending' && request.method === 'GET')) return json({ error: 'method' }, 405, cors);
   if (admin) {
     const auth = request.headers.get('Authorization') || '';
-    if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + env.ADMIN_TOKEN)) return json({ error: 'auth' }, 401, cors);
+    if (!env.ADMIN_TOKEN || !sameText(auth, 'Bearer ' + String(env.ADMIN_TOKEN).trim())) return json({ error: 'auth' }, 401, cors);
   }
   if (path === '/reviews/pending') {   // without the photos (fetched one by one at /reviews/photo), so the list stays small
     const list = await env.REPORTS.list({ prefix: 'v:p:', limit: 50 });

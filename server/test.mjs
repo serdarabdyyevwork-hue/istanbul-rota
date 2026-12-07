@@ -192,6 +192,7 @@ await test('reports: anyone sends, only the owner reads and deletes; nothing per
   const get = (auth) => handle(new Request('https://w.test/reports', { headers: { Origin: ORIGIN, ...(auth ? { Authorization: auth } : {}) } }), e, null);
   assert.equal((await get()).status, 401);
   assert.equal((await get('Bearer yanlis')).status, 401);
+  assert.equal((await handle(new Request('https://w.test/reports', { headers: { Origin: ORIGIN, Authorization: 'Bearer gizli-123' } }), { ...e, ADMIN_TOKEN: 'gizli-123\r\n' }, null)).status, 200);   // piped in with a newline
   const ok = await (await get('Bearer gizli-123')).json();
   assert.equal(ok.reports.length, 1);
   assert.equal(ok.reports[0].text, 'Bu pazar perşembe kuruluyor');
