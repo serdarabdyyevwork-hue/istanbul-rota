@@ -2639,10 +2639,11 @@ var PUSH_KEY = 'BBxyLjEVHCrk4My7kJ6v923HMhHNiYT7GCBtR4FFncaJUAm8AL1XZp3a60A6h6I7
 function pushOK() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !!ASSIST_URL; }
 function pushOn() { try { return localStorage.getItem('rota-push') === '1' && Notification.permission === 'granted'; } catch (e) { return false; } }
 function keyBytes(s) { var b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, function (c) { return c.charCodeAt(0); }); }
-// A sentence that tells what the place is: notes may open with hours or a CLOSED warning, which make a poor invitation.
+// A sentence that tells what the place is: notes may open with hours, a CLOSED warning or "not verified", which make a poor invitation.
+var UNCHECKED = /doğrula|verif|vérifi|провер|prüf|تحقق/i;   // "verify" in the app's 7 languages
 function inviteLine(s) {
   var parts = String(s || '').split(/(?<=[.!?])\s+/);
-  for (var i = 0; i < parts.length; i++) { var x = parts[i].trim(); if (x.length >= 20 && x.length <= 160 && !/\d/.test(x) && x !== x.toUpperCase()) return x; }
+  for (var i = 0; i < parts.length; i++) { var x = parts[i].trim(); if (x.length >= 20 && x.length <= 160 && !/\d/.test(x) && (x !== x.toUpperCase() || x === x.toLowerCase()) && !UNCHECKED.test(x)) return x; }   // Arabic has no capitals
   return t('pushTipB');
 }
 function pushTexts() {
