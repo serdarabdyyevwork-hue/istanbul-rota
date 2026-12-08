@@ -1,4 +1,4 @@
-// Rota İstanbul assistant server (Cloudflare Worker).
+// Aigato assistant server (Cloudflare Worker).
 // The phone never sees the AI key: it only talks to this Worker, which keeps the key as a secret
 // and forwards a checked, size-limited request to a free AI: Gemini (secret GEMINI_API_KEY, free tier), or
 // Cloudflare Workers AI (binding AI) for visitors the Gemini free tier may not serve. See src/llm.js.
@@ -532,7 +532,7 @@ function json(obj, status, headers) {
 }
 
 // ---------- Chat ----------
-const CHAT_RULES = `You are the travel assistant inside "Rota İstanbul", a phone app for tourists in Istanbul.
+const CHAT_RULES = `You are the travel assistant inside "Aigato", a phone app for tourists in Istanbul.
 Scope. You ONLY help with a visit to Istanbul:
 - places to see: museums, mosques, palaces, historic sites, neighbourhoods, parks, viewpoints, markets and bazaars;
 - leisure in and around Istanbul: beaches and swimming water quality, boat tours and boat or car rental, outdoor and adventure activities, food areas, quiet spots;

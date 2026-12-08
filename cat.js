@@ -532,13 +532,13 @@
     var img = new Image();
     img.onload = function () {
       var s = Math.min(520, H - (top + bh + 90) - 230), cw = s * 120 / 130; g.drawImage(img, (W - cw) / 2, top + bh + 80, cw, s);
-      g.fillStyle = '#fff'; g.font = '700 64px system-ui, sans-serif'; g.fillText('Rota İstanbul', W / 2, H - 130);
+      g.fillStyle = '#fff'; g.font = '700 64px system-ui, sans-serif'; g.fillText('Aigato', W / 2, H - 130);
       g.font = '400 36px system-ui, sans-serif'; g.fillStyle = '#C9D6F5'; g.fillText(url, W / 2, H - 70);
       c.toBlob(function (blob) {
         if (!blob) return;
-        var file = typeof File === 'function' ? new File([blob], 'rota-istanbul-kedi.png', { type: 'image/png' }) : null;
+        var file = typeof File === 'function' ? new File([blob], 'aigato-kedi.png', { type: 'image/png' }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: 'https://' + url + '/' }).catch(function () {}); return; }
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rota-istanbul-kedi.png'; document.body.appendChild(a); a.click(); a.remove();
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aigato-kedi.png'; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
       }, 'image/png');
     };

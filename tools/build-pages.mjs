@@ -101,7 +101,7 @@ const places = data.places.filter((p) => ID.test(p.id));
 const langsOf = (p) => LANGS.filter((l) => l === 'tr' || l === 'en' || (ALIGNED[l] && p.name && p.note && fits(p.name.en, TR[l][p.name.en]) && realTr(p.note, l)));
 const LANGS_OF = new Map(places.map((p) => [p.id, langsOf(p)]));
 const OG_IMG = BASE + (fs.existsSync(new URL('icons/icon-512.png', root)) ? 'icons/icon-512.png' : 'icons/icon-192.png');
-const SUFFIX = ' | Rota İstanbul';
+const SUFFIX = ' | Aigato';
 const withSuffix = (t) => (t.length + SUFFIX.length <= 60 ? t + SUFFIX : t);
 // Cut at a word boundary to <= max chars, with "…" only when cut; the assert keeps it from ending mid-word.
 function clip(s, max = 155) {
@@ -156,10 +156,10 @@ function page(p, l) {
     geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
     ...(isFree(p) ? { isAccessibleForFree: true } : isPaid(p) ? { isAccessibleForFree: false } : {}),
     ...(p.image ? { image: p.image } : {}), ...(p.web ? { url: p.web } : {}) };
-  const crumbs = { '@type': 'BreadcrumbList', itemListElement: [['Rota İstanbul', BASE], [t.all, BASE + 'yer/' + indexFile(INDEX_LANGS.includes(l) ? l : 'en')], [name, url]]
+  const crumbs = { '@type': 'BreadcrumbList', itemListElement: [['Aigato', BASE], [t.all, BASE + 'yer/' + indexFile(INDEX_LANGS.includes(l) ? l : 'en')], [name, url]]
     .map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) };
   return head(l, title, desc, file(p.id, l), alts, ldTag({ '@context': 'https://schema.org', '@graph': [place, crumbs] }) + '\n') + `
-<p><a href="../">Rota İstanbul</a> · <a href="${indexFile(INDEX_LANGS.includes(l) ? l : 'en')}">${t.all}</a> · ${switcher(l, alts)}</p>
+<p><a href="../">Aigato</a> · <a href="${indexFile(INDEX_LANGS.includes(l) ? l : 'en')}">${t.all}</a> · ${switcher(l, alts)}</p>
 <span class="cat" style="background:${esc(cat.color || '#555')}">${esc(tx(cat, l))} · ${esc(p.district)}</span>
 <h1>${esc(name)}</h1>
 <p>${esc(tx(p.note, l))}</p>
@@ -195,7 +195,7 @@ const list = (ps, l) => ps.slice().sort((a, b) => tx(a.name, l).localeCompare(tx
 function hubPage(h, l) {
   const alts = altsFor(HUB_LANGS, h.file), title = h.title(l);
   return head(l, withSuffix(title), clip(h.desc(l)), h.file(l), alts) + `
-<p><a href="../">Rota İstanbul</a> · <a href="${indexFile(l)}">${T[l].all}</a> · ${switcher(l, alts)}</p>
+<p><a href="../">Aigato</a> · <a href="${indexFile(l)}">${T[l].all}</a> · ${switcher(l, alts)}</p>
 <h1>${esc(title)}</h1><ul>${list(h.ps, l)}</ul>
 <p><small>${T[l].lead}</small></p>
 </body></html>
@@ -206,7 +206,7 @@ function indexPage(l) {
   const hubLinks = (g) => hubs.filter((h) => h.group === g).map((h) => `<a href="${h.file(hl)}">${esc(h.label(hl))}</a>`).join(' · ');
   const free = hubs.find((h) => h.group === null);
   return head(l, withSuffix(t.idxTitle), clip(t.idxDesc(ps.length)), indexFile(l), INDEX_ALTS) + `
-<p><a href="../">Rota İstanbul</a> · ${switcher(l, INDEX_ALTS)}</p>
+<p><a href="../">Aigato</a> · ${switcher(l, INDEX_ALTS)}</p>
 <h1>${esc(t.idxH1)}</h1>
 <h2>${t.hubs}</h2>
 <p><b>${t.byDay}:</b> ${hubLinks('byDay')}</p>

@@ -5,15 +5,15 @@
 <!-- Security policy: scripts only from this site, no inline scripts, so injected text cannot run code. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org https://*.wikipedia.org; connect-src 'self' data: blob: https://istanbul-rota-asistan.istanbul-rota.workers.dev https://*.wikipedia.org https://*.wikimedia.org; worker-src 'self' blob:; media-src 'self' data: blob:; font-src 'self' data:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rota İstanbul: ücretsiz İstanbul gezi rehberi, internetsiz harita ve rotalar</title>
+<title>Aigato: ücretsiz İstanbul gezi rehberi, internetsiz harita ve rotalar</title>
 <meta name="description" content="Ücretsiz İstanbul gezi rehberi: hazır rotalar, internetsiz harita, metro, vapur ve otobüs yol tarifi, müze saatleri ve giriş ücretleri, semt pazarları. 7 dil.">
 <link rel="canonical" href="https://serdarabdyyevwork-hue.github.io/istanbul-rota/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://serdarabdyyevwork-hue.github.io/istanbul-rota/">
-<meta property="og:title" content="Rota İstanbul: ücretsiz İstanbul gezi rehberi">
+<meta property="og:title" content="Aigato: ücretsiz İstanbul gezi rehberi">
 <meta property="og:description" content="Hazır rotalar, internetsiz harita, ulaşım tarifi, müze saatleri ve ücretleri. Free Istanbul travel guide with offline map.">
 <meta property="og:image" content="https://serdarabdyyevwork-hue.github.io/istanbul-rota/icons/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rota İstanbul","url":"https://serdarabdyyevwork-hue.github.io/istanbul-rota/","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["tr","en","ru","de","ar","fr","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Aigato","url":"https://serdarabdyyevwork-hue.github.io/istanbul-rota/","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["tr","en","ru","de","ar","fr","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
 <meta name="theme-color" content="#006F80">
 <!-- The app has its own light and dark themes; this stops browsers (e.g. Samsung Internet) from darkening it by force. -->
 <meta name="color-scheme" content="light dark">
@@ -21,7 +21,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rota İstanbul">
+<meta name="apple-mobile-web-app-title" content="Aigato">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
 /* Layout: the map fills the screen; a bottom sheet (peek / half / full) holds routes, transport,
@@ -371,14 +371,14 @@ details.hsec[open] > summary::after { content: "–"; }
 <body>
 <!-- For search engines and screen readers: what this page is, and links to the plain place pages (hidden on screen). -->
 <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
-<h1>Rota İstanbul: ücretsiz İstanbul gezi rehberi</h1>
+<h1>Aigato: ücretsiz İstanbul gezi rehberi</h1>
 <p>Hazır gezi rotaları, internetsiz harita, metro, tramvay, vapur ve otobüs yol tarifi, müze açılış saatleri ve giriş ücretleri.</p>
 <nav aria-label="Yerler"><a href="yer/index.html" tabindex="-1">İstanbul'da gezilecek yerler</a> <a href="yer/index.en.html" hreflang="en" lang="en" tabindex="-1">Places to visit in Istanbul</a> <a href="yer/index.ru.html" hreflang="ru" lang="ru" tabindex="-1">Что посмотреть в Стамбуле</a> <a href="yer/index.de.html" hreflang="de" lang="de" tabindex="-1">Sehenswürdigkeiten in Istanbul</a> <a href="yer/index.ar.html" hreflang="ar" lang="ar" tabindex="-1">أماكن للزيارة في إسطنبول</a> <a href="yer/index.fr.html" hreflang="fr" lang="fr" tabindex="-1">Que voir à Istanbul</a> <a href="yer/index.es.html" hreflang="es" lang="es" tabindex="-1">Qué ver en Estambul</a> <a href="yer/ayasofya.html" tabindex="-1">Ayasofya</a> <a href="yer/topkapi.html" tabindex="-1">Topkapı Sarayı</a> <a href="yer/yerebatan.html" tabindex="-1">Yerebatan Sarnıcı</a> <a href="yer/sultanahmet.html" tabindex="-1">Sultanahmet Camii</a> <a href="yer/suleymaniye.html" tabindex="-1">Süleymaniye Camii</a> <a href="yer/kapalicarsi.html" tabindex="-1">Kapalıçarşı</a> <a href="yer/galata.html" tabindex="-1">Galata Kulesi</a> <a href="yer/dolmabahce.html" tabindex="-1">Dolmabahçe Sarayı</a> <a href="yer/kizkulesi.html" tabindex="-1">Kız Kulesi</a></nav>
 </div>
 <div id="map" role="region" aria-label="Harita"></div>
 
 <header class="topbar">
-  <div class="brand"><img src="icons/icon-192.png" alt=""><span>Rota İstanbul</span></div>
+  <div class="brand"><img src="icons/icon-192.png" alt=""><span>Aigato</span></div>
   <div class="top-actions">
     <span class="chip-off" id="offline" hidden></span>
     <label class="lang" title="Dil / Language / Язык / Sprache / اللغة / Langue / Idioma">

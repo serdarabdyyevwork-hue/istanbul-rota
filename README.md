@@ -1,4 +1,4 @@
-# Rota İstanbul (deneme sürümü)
+# Aigato (deneme sürümü)
 
 Telefona yüklenebilen bir web uygulaması (PWA). App Store veya Google Play gerekmez, komisyon yok.
 

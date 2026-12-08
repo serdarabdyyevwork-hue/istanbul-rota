@@ -1,4 +1,4 @@
-# Cloudflare Worker for the Rota İstanbul assistant and translator.
+# Cloudflare Worker for the Aigato assistant and translator.
 # Keys are NOT in this file. The assistant uses the free Gemini key (also used for the cat's voice):
 #   npx wrangler secret put GEMINI_API_KEY
 name = "istanbul-rota-asistan"
