@@ -1,7 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- Aigato logo: a route line that draws a cat (ears, face), its two stops as the cheeks' ends. Source of icon-192/512.png. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- Aigato logo: a route line that draws a cat (ears, face), its two stops as the cheeks' ends. Source of icon-192/512.png.
+  The cat fills most of the tile and the lines are thick, so it still reads at app-icon size next to other apps. -->
 <rect width="120" height="120" rx="26" fill="#378ADD"/>
-<path d="M26 84 L30 40 L46 54 Q60 48 74 54 L90 40 L94 84 Q60 104 26 84 Z" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="48" cy="70" r="5" fill="#FAC775"/><circle cx="72" cy="70" r="5" fill="#FAC775"/>
-<path d="M54 82 Q60 87 66 82" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
-<circle cx="26" cy="84" r="8" fill="#FAC775"/><circle cx="94" cy="84" r="8" fill="#FAC775"/>
+<g transform="translate(60 61) scale(1.16) translate(-60 -67)">
+<path d="M26 84 L30 40 L46 54 Q60 48 74 54 L90 40 L94 84 Q60 104 26 84 Z" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="48" cy="70" r="6.5" fill="#FAC775"/><circle cx="72" cy="70" r="6.5" fill="#FAC775"/>
+<path d="M53 82 Q60 88 67 82" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="26" cy="84" r="9" fill="#FAC775"/><circle cx="94" cy="84" r="9" fill="#FAC775"/>
+</g>
 </svg>
