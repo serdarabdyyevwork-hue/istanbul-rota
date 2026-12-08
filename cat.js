@@ -48,7 +48,7 @@
     '#cat .k-all{transform-origin:50% 100%;transition:transform .35s}#cat .k-pup{transition:transform .25s}' +
     '#cat.sleep .k-eo,#cat.purr .k-eo{opacity:0;animation:none}#cat.sleep .k-ec,#cat.purr .k-eh,#cat.joy .k-eh{opacity:1}#cat.joy .k-eo{opacity:0;animation:none}' +
     '#cat.sleep .k-all{transform:scale(1.08,.82)}#cat.sleep .k-head{transform:translateY(10px) rotate(-8deg)}#cat.sleep .k-zzz{opacity:1;animation:kFloat 2.2s ease-in-out infinite}' +
-    '#cat.purr .k-all{animation:kPurr .12s linear infinite}#cat.purr .k-love{opacity:1;animation:kFloat 1.2s ease-in-out infinite}' +
+    '#cat.purr svg{animation:kPurr .12s linear infinite}#cat.purr .k-love{opacity:1;animation:kFloat 1.2s ease-in-out infinite}' +
     '#cat.talk .k-m0{opacity:0}#cat.talk .k-m1{opacity:1;transform-origin:50% 50%;animation:kMouth .26s ease-in-out infinite alternate}#cat.talk .k-head{animation:kNod 1.1s ease-in-out infinite}' +
     '#cat.listen .k-all{transform:rotate(-9deg) scale(1.1)}#cat.listen .k-head{transform:rotate(-7deg)}#cat.listen .k-arm{opacity:1}#cat.listen .k-pawr{opacity:0}#cat.listen .k-earr{animation:kEar .7s ease-in-out infinite}#cat.listen .k-tail{animation-duration:1.1s}' +
     '#cat.think .k-head{transform:rotate(10deg)}#cat.think .k-pup{transform:translate(2px,-3px)}' +
@@ -898,19 +898,22 @@
     box.addEventListener('pointerdown', function (e) {
       if (!e.target.closest('.k-all')) return;
       e.preventDefault(); clearTimeout(sleepTimer); clearTimeout(calmTimer);
-      down = { x: e.clientX, y: e.clientY, way: 0, last: e.clientX, stroke: false };
+      down = { x: e.clientX, y: e.clientY, way: 0, lx: e.clientX, ly: e.clientY, stroke: false };
       try { box.setPointerCapture(e.pointerId); } catch (x1) {}
       held = setTimeout(function () { if (down && !down.stroke && panel.hidden) { down.slept = true; hush(); bubble.hidden = true; set('sleep'); } }, 650);
     });
     box.addEventListener('pointermove', function (e) {
-      if (!down || !panel.hidden) return;
-      down.way += Math.abs(e.clientX - down.last); down.last = e.clientX;
-      if (!down.stroke && (down.way > 46 || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 34)) { clearTimeout(held); down.stroke = true; hush(); set('purr'); purr(true); }
+      // Up-and-down strokes count too (people pet the head and back that way), and the cat purrs while its chat is open.
+      if (!down) return;
+      down.way += Math.abs(e.clientX - down.lx) + Math.abs(e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY;
+      if (!down.stroke && (down.way > 46 || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 34)) { clearTimeout(held); down.stroke = true; if (panel.hidden) hush(); set('purr'); purr(true); }
     });
     var up = function (e) {
       if (!down) return;
       clearTimeout(held); var d = down; down = null;
-      if (d.stroke) { calmTimer = setTimeout(function () { purr(false); if (mood === 'purr') { set(''); if (once('pet', 20000)) tell('pet', true); } }, 900); return; }
+      // A touch only counts as a user gesture when the finger lifts: sound that was not allowed yet starts now.
+      if (actx && actx.state !== 'running') actx.resume().catch(function () {});
+      if (d.stroke) { calmTimer = setTimeout(function () { purr(false); if (mood === 'purr') { set(''); if (panel.hidden && once('pet', 20000)) tell('pet', true); } }, 900); return; }
       if (d.slept) { busyTill = Date.now() + 14000; sleepTimer = setTimeout(function () { if (mood === 'sleep') { set(''); tell('wake', true); } }, 9000); return; }
       if (e.type === 'pointerup') { if (panel.hidden) { sfx('mew'); open(); } else if (panel.classList.contains('mini')) grow(); else micTap(); }
     };
