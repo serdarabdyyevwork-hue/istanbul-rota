@@ -204,15 +204,17 @@ var UI = {
   railNoPos: { tr: 'Konumun alınamadı. Konum iznini aç ya da bir istasyon yaz.', en: 'Could not get your location. Allow location or type a station.' },
   railLocating: { tr: 'Konumun bulunuyor…', en: 'Finding your location…' },
   railSummary: { tr: 'Yaklaşık {m} dk · {n} aktarma', en: 'About {m} min · {n} change(s)' },
-  railWalkTo: { tr: '🚶 {from} → {to} istasyonuna yürü (yaklaşık {m} m, {min} dk)', en: '🚶 Walk from {from} to {to} station (about {m} m, {min} min)' },
-  railWalkFrom: { tr: '🚶 {from} istasyonundan çık, {to} yerine yürü (yaklaşık {m} m, {min} dk)', en: '🚶 Leave {from} station and walk to {to} (about {m} m, {min} min)' },
   railFar: { tr: 'Uzak: taksi veya otobüs daha iyi olabilir.', en: 'Far: a taxi or bus may be better.' },
   railChange: { tr: '↔ Aktarma: {a} istasyonunda in, {line} hattına geç ({b}, yaklaşık {m} m yürüme). Tabelalarda {line} işaretini takip et.', en: '↔ Change: get off at {a} and walk to the {line} line ({b}, about {m} m). Follow the {line} signs.' },
   railSignLabel: { tr: 'Peronda bu yazıyı ara', en: 'Look for this sign on the platform' },
   railOr: { tr: 'veya', en: 'or' },
   railLoop: { tr: 'Bu hat tek yönde tur atar; her araç doğru yöne gider.', en: 'This line runs one way in a loop; every tram goes the right way.' },
-  railRide: { tr: '{from} istasyonundan bin → {n} durak → {to} istasyonunda in.', en: 'Board at {from} → {n} stops → get off at {to}.' },
-  railStops: { tr: 'Aradaki {n} durak', en: '{n} stops in between' },
+  railStopsN: { tr: '{n} durak ({min} dk)', en: '{n} stops ({min} min)' },
+  railBoard: { tr: 'bin', en: 'board' },
+  railOff: { tr: 'in', en: 'get off' },
+  railArrive: { tr: 'Varış {t}', en: 'Arrive {t}' },
+  railWalkSeg: { tr: 'Yürü · {min} dk ({m} m)', en: 'Walk · {min} min ({m} m)' },
+  railChangeSeg: { tr: 'Aktarma: {line} hattına geç · {min} dk ({m} m)', en: 'Change to {line} · {min} min ({m} m)' },
   railHours: { tr: 'İlk sefer {f} · son sefer {l} (Metro İstanbul)', en: 'First train {f} · last train {l} (Metro İstanbul)' },
   railNotNow: { tr: 'Şu an bu hatta sefer olmayabilir (çalışma saatleri dışında).', en: 'There may be no service now (outside operating hours).' },
   railComputed: { tr: 'Bu hattın durak sırası istasyon konumlarından hesaplandı; resmî haritayla da kontrol et.', en: 'This line\'s stop order was worked out from station positions; check the official map too.' },
@@ -1035,11 +1037,14 @@ function tripStepsHtml(steps) {
 function bindSteps(node, steps) {
   node.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-ts')) { e.preventDefault(); e.target.click(); } });
   node.addEventListener('click', function (e) {
-    var li = e.target.closest('[data-ts]'); if (!li || !map) return;
-    var s = steps[+li.getAttribute('data-ts')]; if (!s || !s.at) return;
-    var cp = $('cat-panel'), low = cp && !cp.hidden ? innerHeight - cp.getBoundingClientRect().top : sheetPx();
-    map.easeTo({ center: s.at, zoom: 17, padding: { top: 80, bottom: Math.max(16, Math.min(Math.round(low) + 16, innerHeight - 220)), left: 20, right: 20 } });
+    var li = e.target.closest('[data-ts]'); if (!li) return;
+    var s = steps[+li.getAttribute('data-ts')]; if (s && s.at) mapTo(s.at);
   });
+}
+function mapTo(at) {
+  if (!map) return;
+  var cp = $('cat-panel'), low = cp && !cp.hidden ? innerHeight - cp.getBoundingClientRect().top : sheetPx();
+  map.easeTo({ center: at, zoom: 17, padding: { top: 80, bottom: Math.max(16, Math.min(Math.round(low) + 16, innerHeight - 220)), left: 20, right: 20 } });
 }
 function drawGuide(a, quiet) {
   if (!guide || !map || !overlaysReady || !map.getSource('rail-route')) return Promise.resolve();
@@ -3459,10 +3464,10 @@ function railRoute(fromStop, toStop) {
     if (a[0] === b[0]) {
       var j = i + 1;
       while (j < path.length - 1 && path[j + 1].split(':')[0] === a[0]) j++;
-      steps.push({ ride: true, line: a[0], from: +a[1], to: +path[j].split(':')[1] });
+      steps.push({ ride: true, line: a[0], from: +a[1], to: +path[j].split(':')[1], min: dist[path[j]] - dist[path[i]] });
       i = j;
     } else {
-      steps.push({ walk: true, from: path[i], to: path[i + 1], m: prev[path[i + 1]].e.m || 0 });
+      steps.push({ walk: true, from: path[i], to: path[i + 1], m: prev[path[i + 1]].e.m || 0, min: dist[path[i + 1]] - dist[path[i]] });
       i++;
     }
   }
@@ -3560,34 +3565,54 @@ function renderRailResult() {
   if (r.err) { box.innerHTML = '<p class="msg note" style="margin-top:12px">' + esc(t(r.err)) + '</p>'; return; }
   box.innerHTML = railStepsHtml(r);
 }
-// Step cards of a rail trip (used by the Transport finder and by a place's in-app directions).
+// A rail trip as a timeline, like the big map apps: stations with clock times, walks as dots, rides as a bar in the
+// line's colour with the platform sign and the stops in between. Used by the Transport finder and a place's directions.
+// Tap a station: the map goes there.
+function clockIn(min) {
+  var d = istNow(), m = d.getHours() * 60 + d.getMinutes() + Math.round(min);
+  return ('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + ('0' + m % 60).slice(-2);
+}
 function railStepsHtml(r) {
-  var rides = r.steps.filter(function (s) { return s.ride; }).length;
-  var html = '<div class="rail-sum">' + esc(t('railSummary', { m: r.total, n: Math.max(0, rides - 1) })) + '</div><ol class="rail-steps">';
-  if (r.startWalk) html += '<li class="rstep walk">' + esc(t('railWalkTo', { from: r.startWalk.from, to: r.startWalk.to, m: r.startWalk.m, min: r.startWalk.min })) + (r.startWalk.far ? ' <b>' + esc(t('railFar')) + '</b>' : '') + '</li>';
+  var rides = r.steps.filter(function (s) { return s.ride; }), at = 0;
+  var walkIcon = '<span class="rwalk" aria-hidden="true">🚶</span>';
+  var chips = (r.startWalk ? [walkIcon] : []).concat(rides.map(function (s) { return lineBadge(railLine(s.line)); }), r.endWalk ? [walkIcon] : []);
+  var node = function (name, c, color, tag) {
+    return '<li class="tl-node"' + (c ? ' data-ll="' + c[0] + ',' + c[1] + '" tabindex="0" role="button"' : '') + ' style="--c:' + esc(color || 'var(--muted)') + '">' +
+      '<span class="tl-dot"></span><span><b>' + esc(name) + '</b>' + (tag ? ' <small>' + esc(tag) + '</small>' : '') + '</span><time>' + clockIn(at) + '</time></li>';
+  };
+  var seg = function (cls, color, inner) { return '<li class="tl-seg ' + cls + '" style="--c:' + esc(color || 'var(--muted)') + '"><span class="tl-bar"></span><div>' + inner + '</div></li>'; };
+  var walkSeg = function (w) { return seg('walk', '', '<span>' + walkIcon + ' ' + esc(t('railWalkSeg', { min: w.min, m: w.m })) + '</span>' + (w.far ? '<p class="warn-line">' + esc(t('railFar')) + '</p>' : '')); };
+  var html = '<div class="rail-sum"><div class="rchips">' + chips.join('<span class="rsep" aria-hidden="true">›</span>') + '</div>' +
+    '<div class="rtime"><b>' + esc(t('railSummary', { m: r.total, n: Math.max(0, rides.length - 1) })) + '</b><small>' + esc(t('railArrive', { t: clockIn(r.total) })) + '</small></div></div><ol class="tl">';
+  var a = r.ends && r.ends.a.pt, b = r.ends && r.ends.b.pt;
+  if (r.startWalk) { html += node(r.startWalk.from, a ? [a.lng, a.lat] : null) + walkSeg(r.startWalk); at += r.startWalk.min; }
   r.steps.forEach(function (s) {
     if (s.walk) {
-      var a = nodeStation(s.from), b = nodeStation(s.to), lb = railLine(s.to.split(':')[0]);
-      html += '<li class="rstep walk">' + esc(t('railChange', { a: a.n, b: b.n, line: lineLabel(lb), m: Math.max(10, Math.round(s.m / 10) * 10) })) + '</li>';
+      var lb = railLine(s.to.split(':')[0]);
+      html += seg('walk', '', '<span>↔ ' + esc(t('railChangeSeg', { line: lineLabel(lb), min: Math.max(1, Math.round(s.min || 0)), m: Math.max(10, Math.round(s.m / 10) * 10) })) + '</span>');
+      at += s.min || 0;
       return;
     }
     var l = railLine(s.line), dir = rideDirection(l, s.from, s.to);
     var n = l.loop ? (s.to - s.from + l.stations.length) % l.stations.length : Math.abs(s.to - s.from);
-    var alts = rideAlternatives(s), run = lineRunningNow(l);
-    var between = [];
-    if (!l.loop) { var st = s.from < s.to ? 1 : -1; for (var i = s.from + st; i !== s.to; i += st) between.push(l.stations[i].n); }
-    html += '<li class="rstep ride" style="border-inline-start-color:' + esc(l.color) + '">' +
-      '<div class="rhead">' + lineBadge(l) + alts.map(function (a) { return ' ' + lineBadge(a.line); }).join('') + ' <span>' + esc(tx(l.name)) + '</span></div>' +
+    var alts = rideAlternatives(s), run = lineRunningNow(l), between = [];
+    if (!l.loop) { var st = s.from < s.to ? 1 : -1; for (var k = s.from + st; k !== s.to; k += st) between.push(l.stations[k].n); }
+    var from = l.stations[s.from], to = l.stations[s.to];
+    html += node(from.n, from.c, l.color, t('railBoard'));
+    var stops = t('railStopsN', { n: n, min: Math.max(1, Math.round(s.min || 0)) });
+    html += seg('ride', l.color,
+      '<div class="rhead">' + lineBadge(l) + alts.map(function (x) { return ' ' + lineBadge(x.line); }).join('') + ' <span>' + esc(tx(l.name)) + '</span></div>' +
       (dir ? '<div class="sign" aria-label="' + esc(t('railSignLabel')) + '"><small>' + esc(t('railSignLabel')) + '</small><b><span class="flip">→</span> ' + esc(dir) + '</b>' +
-        alts.filter(function (a) { return a.dir && a.dir !== dir; }).map(function (a) { return '<b class="alt">' + esc(t('railOr')) + ' <span class="flip">→</span> ' + esc(a.dir) + '</b>'; }).join('') + '</div>'
+        alts.filter(function (x) { return x.dir && x.dir !== dir; }).map(function (x) { return '<b class="alt">' + esc(t('railOr')) + ' <span class="flip">→</span> ' + esc(x.dir) + '</b>'; }).join('') + '</div>'
         : '<div class="sign"><b>' + esc(t('railLoop')) + '</b></div>') +
-      '<p>' + esc(t('railRide', { from: l.stations[s.from].n, n: n, to: l.stations[s.to].n })) + '</p>' +
-      (between.length ? '<details><summary>' + esc(t('railStops', { n: between.length })) + '</summary><p class="where">' + esc(between.join(' · ')) + '</p></details>' : '') +
+      (between.length ? '<details><summary>' + esc(stops) + '</summary><p class="where">' + esc(between.join(' · ')) + '</p></details>' : '<p class="where">' + esc(stops) + '</p>') +
       (l.id === 'M11' ? '<p class="where">' + esc(t('aiM11')) + '</p>' : l.hours ? '<p class="where">' + esc(t('railHours', { f: l.hours.first, l: l.hours.last })) + '</p>' : '') +
       (run === false ? '<p class="warn-line">' + esc(t('railNotNow')) + '</p>' : '') +
-      (l.orderComputed ? '<p class="where">' + esc(t('railComputed')) + '</p>' : '') + '</li>';
+      (l.orderComputed ? '<p class="where">' + esc(t('railComputed')) + '</p>' : ''));
+    at += s.min || 0;
+    html += node(to.n, to.c, l.color, t('railOff'));
   });
-  if (r.endWalk) html += '<li class="rstep walk">' + esc(t('railWalkFrom', { from: r.endWalk.from, to: r.endWalk.to, m: r.endWalk.m, min: r.endWalk.min })) + (r.endWalk.far ? ' <b>' + esc(t('railFar')) + '</b>' : '') + '</li>';
+  if (r.endWalk) { html += walkSeg(r.endWalk); at = r.total; html += node(r.endWalk.to, b ? [b.lng, b.lat] : null); }
   html += '</ol><p class="where">' + esc(t('railTip')) + '</p>';
   return html;
 }
@@ -3653,6 +3678,9 @@ function addRailLayers() {
   map.addLayer({ id: 'air-st', type: 'symbol', source: 'air-st', layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-allow-overlap': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': '#FFFFFF', 'text-halo-width': 2.5 } });
   map.addLayer({ id: 'rail-route-st', type: 'circle', source: 'rail-route', filter: ['==', ['geometry-type'], 'Point'],
     paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } }, 'places');
+  map.addLayer({ id: 'rail-route-st-label', type: 'symbol', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'Point'], ['has', 'n']],
+    layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-optional': true },
+    paint: { 'text-color': '#1A1A1A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } }, 'places');
   if (railResult && railResult.steps) drawRailRoute(railResult);
   addTransitLayers();
   syncTransit();
@@ -3682,7 +3710,7 @@ function drawRailRoute(r) {
     if (!s.ride) return;
     var l = railLine(s.line), coords = rideCoords(s);
     feats.push(lineFeature(coords, { color: l.color }));
-    [l.stations[s.from], l.stations[s.to]].forEach(function (x) { feats.push({ type: 'Feature', properties: { color: l.color }, geometry: { type: 'Point', coordinates: x.c } }); });
+    [l.stations[s.from], l.stations[s.to]].forEach(function (x) { feats.push({ type: 'Feature', properties: { color: l.color, n: x.n }, geometry: { type: 'Point', coordinates: x.c } }); });
     pts = pts.concat(coords);
   });
   var a = r.ends && r.ends.a.pt, b = r.ends && r.ends.b.pt;
@@ -3918,6 +3946,8 @@ function bind() {
   bindSheetDrag();
   window.addEventListener('hashchange', show);
   window.addEventListener('online', updateOnline);
+  document.addEventListener('click', function (e) { var n = e.target.closest && e.target.closest('.tl-node[data-ll]'); if (n) mapTo(n.getAttribute('data-ll').split(',').map(Number)); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.tl-node[data-ll]')) { e.preventDefault(); e.target.click(); } });
   window.addEventListener('offline', updateOnline);
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (prefs.theme === 'auto') onThemeChange(); });
   $('locate').addEventListener('click', locate);

@@ -329,7 +329,26 @@ details.hsec[open] > summary::after { content: "–"; }
 .sign small { font-size: 12px; opacity: .8; }
 .sign b { font-size: 22px; line-height: 1.2; }
 .sign b.alt { font-size: 17px; opacity: .9; }
-.rstep details summary { cursor: pointer; color: var(--primary); font-weight: 600; font-size: 14px; }
+.rstep details summary, .tl details summary { cursor: pointer; color: var(--primary); font-weight: 600; font-size: 14px; }
+/* Trip timeline like the big map apps: stations as dots with times, rides as a bar in the line's colour, walks dotted. */
+.rail-sum .rchips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 18px; }
+.rsep { color: var(--muted); font-weight: 400; }
+[dir="rtl"] .rsep { display: inline-block; transform: scaleX(-1); }
+.rail-sum .rtime { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-top: 6px; }
+.rail-sum .rtime small { color: var(--muted); font-weight: 600; font-size: 14px; }
+.tl { list-style: none; padding: 0; margin: 12px 0 0; }
+.tl li { display: grid; grid-template-columns: 28px 1fr auto; column-gap: 10px; align-items: center; }
+.tl-node { min-height: 40px; font-size: 15px; border-radius: 10px; }
+.tl-node[data-ll] { cursor: pointer; }
+.tl-node[data-ll]:hover b, .tl-node[data-ll]:focus-visible b { text-decoration: underline; }
+.tl-node small { color: var(--muted); font-weight: 600; }
+.tl-node time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; }
+.tl-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 4px solid var(--c); justify-self: center; box-sizing: border-box; }
+.tl li.tl-seg { align-items: stretch; }
+.tl-seg > div { grid-column: 2 / 4; display: grid; gap: 8px; padding: 8px 0 12px; font-size: 14.5px; }
+.tl-bar { width: 8px; justify-self: center; border-radius: 4px; background: var(--c); min-height: 36px; }
+.tl-seg.walk .tl-bar { width: 0; background: none; border-inline-start: 5px dotted var(--muted); border-radius: 0; }
+.tl-seg.walk > div { color: var(--muted); }
 .warn-line { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
 .maplibregl-popup-content .lbadge { font-size: 13px; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
