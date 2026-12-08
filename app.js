@@ -1222,7 +1222,7 @@ function ensureMap() {
   // MapLibre opens the credits box on load and it covers the top of the map; start it folded to the (i) button, one tap opens it.
   map.once('idle', function () { var c = attrib._container; if (c) { c.removeAttribute('open'); c.classList.remove('maplibregl-compact-show'); } });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-  map.on('error', function (e) { console.warn('map error:', e && e.error ? (e.error.message || e.error) : e); });
+  map.on('error', function (e) { console.warn('map error:', e && e.error ? (e.error.message || e.error) : e); if (e && e.sourceId === 'protomaps') mapFailed(); });
   map.on('dragstart', function () { if (trip.on && trip.follow) { trip.follow = false; renderTrip(); } });
   map.on('load', function () {
     addOverlays();
@@ -1231,6 +1231,16 @@ function ensureMap() {
   });
 }
 var firstFitDone = false;
+// MapLibre never asks again for a map tile that failed once: one dropped connection left the whole map an empty
+// beige sheet. Build the map again a little later (a few times), or as soon as the phone is back online.
+// If the saved copy on the phone is what fails, use the online map instead.
+var mapFails = 0, mapRetry = null;
+function mapFailed() {
+  if (mapRetry || mapFails >= 4) return;
+  mapFails++;
+  if (mapFile && mapFails >= 2) mapFile = null;
+  mapRetry = setTimeout(function () { mapRetry = null; if (navigator.onLine || mapFile) resetMap(); }, 2000 * mapFails);
+}
 
 function resetMap() {
   if (map) {
@@ -3899,7 +3909,7 @@ function setLang(l) {
     if (map) resetMap();   // map labels follow the chosen language
   }, function () { $('lang-sel').value = lang; toast(UI.loadError[lang] || UI.loadError.en); });
 }
-function updateOnline() { $('offline').hidden = navigator.onLine; renderMapStatus(); renderAssistant(); sendReports(); sendUse(); }
+function updateOnline() { $('offline').hidden = navigator.onLine; if (navigator.onLine && mapFails) { mapFails = 0; resetMap(); } renderMapStatus(); renderAssistant(); sendReports(); sendUse(); }
 
 function bind() {
   $('lang-sel').innerHTML = APP_LANGS.map(function (c) { return '<option value="' + c + '">' + c.toUpperCase() + ' · ' + LANG_LABEL[c] + '</option>'; }).join('');
