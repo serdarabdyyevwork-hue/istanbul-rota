@@ -1911,7 +1911,7 @@ function wikiOf(props) {
           return { text: pg.extract, url: pg.fullurl, img: pg.thumbnail && pg.thumbnail.source, big: pg.original && pg.original.source };
         }).catch(function () { return null; });
     });
-  }, Promise.resolve(null));
+  }, Promise.resolve(null)).then(function (r) { if (!r) delete WIKI[key]; return r; });
   return WIKI[key];
 }
 function showPoi(f) {
@@ -2657,7 +2657,7 @@ function keyBytes(s) { var b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); re
 // A sentence that tells what the place is: notes may open with hours, a CLOSED warning or "not verified", which make a poor invitation.
 var UNCHECKED = /doğrula|verif|vérifi|провер|prüf|تحقق/i;   // "verify" in the app's 7 languages
 function inviteLine(s) {
-  var parts = String(s || '').split(/(?<=[.!?])\s+/);
+  var parts = String(s || '').match(/[\s\S]+?(?:[.!?]\s+|$)/g) || [];
   for (var i = 0; i < parts.length; i++) { var x = parts[i].trim(); if (x.length >= 20 && x.length <= 160 && !/\d/.test(x) && (x !== x.toUpperCase() || x === x.toLowerCase()) && !UNCHECKED.test(x)) return x; }   // Arabic has no capitals
   return t('pushTipB');
 }
@@ -2772,7 +2772,7 @@ function startTrip(resume) {
   } else if (window.DeviceMotionEvent) window.addEventListener('devicemotion', onMotion);
   trip.watchId = navigator.geolocation.watchPosition(onTripPos, function () { toast(t('noGeo')); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   keepAwake();
-  trip.timer = setInterval(function () { renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters }); }, 1000);
+  trip.timer = setInterval(function () { if (document.hidden) return; renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters }); }, 1000);
   if (!r) cat('start');
   saveTrip();
   renderTrip();
@@ -2804,8 +2804,7 @@ function onTripPos(pos) {
   if (plan.stops.length && currentTab === 'plan' && p.acc <= 60 && (!trip.planAt || haversineKm(trip.planAt, p) > 0.15)) { trip.planAt = p; renderPlan(); drawRoute(planRoute()); }
   guideMoved(p);
   cat('pos', p);
-  saveTrip();
-  renderTrip();
+  if (!trip.savedAt || p.at - trip.savedAt > 5000) { trip.savedAt = p.at; saveTrip(); }
 }
 function checkNearby(p) {
   if (!$('nearby').hidden) return;
@@ -3287,14 +3286,14 @@ function asstTranslate(text) {
   if (!text) { asst.tr = { text: '', err: 'trEmpty' }; renderAssistant(); return; }
   var from = asst.dir === 'to' ? asst.from : 'tr', to = asst.dir === 'to' ? 'tr' : asst.to;
   // The phrasebook match runs on the phone, so there is always something useful offline.
-  asst.tr = { text: text, from: from, to: to, matches: phraseMatches(text, 3), result: null, err: null };
+  var tr = asst.tr = { text: text, from: from, to: to, matches: phraseMatches(text, 3), result: null, err: null };
   var st = asstState();
   if (st !== 'ready') { asst.tr.err = st === 'offline' ? 'asstOffline' : 'asstNoBackend'; renderAssistant(); return; }
   if (!cooledDown()) { asst.tr.err = 'asstWait'; renderAssistant(); return; }
   asst.busy = true; renderAssistant();
   askServer('/translate', { text: text, from: from, to: to }).then(function (r) {
-    asst.tr.result = String(r.text || '');
-  }, function (err) { asst.tr.err = asstErrKey(err); }).then(function () {
+    tr.result = String(r.text || '');
+  }, function (err) { tr.err = asstErrKey(err); }).then(function () {
     asst.busy = false; renderAssistant();
   });
 }
@@ -3972,7 +3971,7 @@ function bind() {
       function () { toast(t('locateFail')); }, { enableHighAccuracy: true, timeout: 10000 });
   });
   // Typing in the search box switches to "Explore places" and filters as you type.
-  $('explore-q').addEventListener('input', function () { filt.q = $('explore-q').value; if (filt.q && exploreMode !== 'kesfet') exploreMode = 'kesfet'; renderExplore(); });
+  var exploreT; $('explore-q').addEventListener('input', function () { clearTimeout(exploreT); exploreT = setTimeout(function () { filt.q = $('explore-q').value; if (filt.q && exploreMode !== 'kesfet') exploreMode = 'kesfet'; renderExplore(); }, 150); });
   $('explore-district').addEventListener('change', function () { filt.district = $('explore-district').value; renderExplore(); });
   $('explore-list').addEventListener('click', function (e) {
     var add = e.target.closest('[data-add]'); if (add) { togglePlan(add.getAttribute('data-add')); return; }

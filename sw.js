@@ -1,6 +1,6 @@
 // Aigato service worker: keeps the app and city data working offline.
 // Bump CACHE when you change index.html, app.js or the icons.
-const CACHE = 'rota-v80';
+const CACHE = 'rota-v81';
 // The big map file (maps/istanbul.pmtiles) is NOT in this list. The app saves it in its own
 // cache, 'rota-map-v1', only when the user taps "Download map".
 const MAP_CACHE = 'rota-map-v1';
@@ -123,6 +123,8 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname.endsWith('.wikimedia.org')) return;
   // Wikipedia answers (photo and text of the map's sights) differ only by their query: never from the saved copies.
   if (url.hostname.endsWith('.wikipedia.org')) return;
+  // The assistant server's answers (admin lists, stats) are live data: never from a saved copy.
+  if (url.origin === ASSIST) return;
 
   // The page, the app code and the city data: always from the network when online, so the
   // page and app.js can never come from two different versions. The saved copy is the offline fallback.
