@@ -39,8 +39,10 @@ if (!process.argv.includes('--no-links')) {
   for (let i = 0; i < list.length; i += 8) {
     await Promise.all(list.slice(i, i + 8).map(async (u) => {
       const s = await status(u);
-      // 403/429 are bot blocks, not proof the page is gone: not reported.
-      if (s === 404 || s === 410 || s === 'no answer' || s >= 500) broken.push(`- ${s}: ${u} (${[...new Set(links.get(u))].join(', ')})`);
+      // 403/429 are bot blocks, not proof the page is gone: not reported. Turkish state sites (İBB, *.gov.tr) drop
+      // connections from abroad, where this check runs, so silence from them is not reported either.
+      const abroadBlocked = /(^|\.)(ibb\.istanbul|gov\.tr)$/.test(new URL(u).hostname);
+      if (s === 404 || s === 410 || (s === 'no answer' && !abroadBlocked) || s >= 500) broken.push(`- ${s}: ${u} (${[...new Set(links.get(u))].join(', ')})`);
     }));
   }
 }
