@@ -1,0 +1,50 @@
+# Every night: asks İBB Açık Veri whether bus, minibus, dolmuş or ferry data changed. If it did, rebuilds
+# data/transit.json, data/transit-geo.json or data/ferry.json, checks them (tools/auto-data.mjs) and publishes
+# them with no one approving. If a check fails, the old data stays and an issue is opened instead.
+name: İBB veri güncelleme
+on:
+  schedule:
+    - cron: '17 2 * * *'   # 05:17 İstanbul
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Değişiklik olmasa da yeniden üret'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency: data-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/auto-data.test.mjs tools/auto-data.mjs
+      - id: run
+        run: |
+          set -o pipefail
+          node tools/auto-data.mjs ${{ inputs.force && '--force' || '' }} | tee out.txt
+      - name: Publish
+        if: success()
+        run: |
+          git add data/transit.json data/transit-geo.json data/ferry.json tools/data-state.json sw.js
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "İBB verisi otomatik güncellendi"
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Open an issue
+        if: failure() && steps.run.outcome == 'failure'
+        run: |
+          t="Otomatik İBB veri güncellemesi durdu"
+          gh issue list --state open --search "$t in:title" --json number -q '.[0].number' | grep -q . && exit 0
+          gh issue create --title "$t" --body-file out.txt
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -17,7 +17,7 @@ if (!src) { console.log('usage: node tools/build-transit.mjs <folder>'); process
 const S = (f) => path.join(src, f);
 const places = JSON.parse(fs.readFileSync(path.join(root, 'data/istanbul.json'), 'utf8')).places;
 const BOX = { w: 28.55, e: 29.35, s: 40.85, n: 41.25 };
-const NEAR_M = 900, MIN_PLACES = 1, MIN_TRIPS = 8, BUS_DATE = '2026-03-17', MINI_DATE = '2026-11-04';
+const NEAR_M = 900, MIN_PLACES = 1, MIN_TRIPS = 8, BUS_DATE = process.env.BUS_DATE || '2026-03-17', MINI_DATE = process.env.MINI_DATE || '2026-11-04';
 
 const KX = 111320 * Math.cos(41.03 * Math.PI / 180), KY = 110574;
 const dist = (a, b) => Math.hypot((a[0] - b[0]) * KX, (a[1] - b[1]) * KY);
