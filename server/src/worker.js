@@ -257,15 +257,22 @@ async function reports(request, env, path, cors) {
   return json({ error: 'method' }, 405, cors);
 }
 // ---------- Offline map licences ----------
-// A code (12 letters/digits, no look-alikes) unlocks the offline map until its end date. Kept as "l:<code>" →
-// {exp, note, made}; KV drops it 30 days after the end. Until a payment service is chosen the owner makes codes at
+// A code (12 letters/digits, no look-alikes) unlocks the paid features until its end date. Kept as "l:<code>" →
+// {days, note, made, exp, dev}. The plan starts on first use (exp is set then), and the code works on ONE phone:
+// dev is the hashed X-Device of the phone that has it. Typing the code on another phone (take) moves it there, so a
+// tourist who reinstalls the app gets back in with the same code, and a shared code keeps throwing the other phone
+// out. A daily background check from the old phone does not take it back. KV drops an unused code after 180 days,
+// a used one 30 days after its end. Until a payment service is chosen the owner makes codes at
 // /yonetim.html (ADMIN_TOKEN) and hands them out. A wrong guess costs a daily count per address (30 a day).
 const LIC_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', LIC_CODE = /^[A-HJ-NP-Z2-9]{12}$/, DAY_MS = 864e5;
 const LIC_PLANS = [3, 7, 14];   // the only plans sold (days)
 async function licValid(env, request) {
   const code = licCode(request.headers.get('X-License'));
   if (!env.REPORTS || !LIC_CODE.test(code)) return false;
-  try { const l = JSON.parse((await env.REPORTS.get('l:' + code)) || 'null'); return !!l && l.exp > Date.now(); } catch (e) { return false; }
+  try {
+    const l = JSON.parse((await env.REPORTS.get('l:' + code)) || 'null');
+    return !!l && l.exp > Date.now() && (!l.dev || l.dev === await sha(String(request.headers.get('X-Device') || '')));   // only on the phone that has it
+  } catch (e) { return false; }
 }
 const licCode = (s) => String(s || '').toUpperCase().replace(/[\s-]/g, '');
 async function licenses(request, env, path, cors) {
@@ -273,7 +280,7 @@ async function licenses(request, env, path, cors) {
   if (path === '/license') {
     if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
     let b; try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad_json' }, 400, cors); }
-    const code = licCode(b && b.code);
+    const code = licCode(b && b.code), take = !!(b && b.take === true);
     if (!LIC_CODE.test(code)) return json({ error: 'bad_code' }, 400, cors);
     // Only wrong guesses are counted (30 a day per address): every phone checks its code daily, and a write per
     // check would spend the free plan's 1000 KV writes a day that every feature shares.
@@ -285,7 +292,15 @@ async function licenses(request, env, path, cors) {
       try { await env.REPORTS.put(failKey, String(tried + 1), { expirationTtl: 2 * 24 * 3600 }); } catch (e) { /* write limit reached */ }
       return json({ exp: 0, ok: false }, 200, cors);   // 200: a 404 would look like an older server without this route
     }
-    return json({ exp: l.exp, ok: l.exp > Date.now() }, 200, cors);
+    if (l.exp && l.exp <= Date.now()) return json({ exp: l.exp, ok: false }, 200, cors);
+    const dev = await sha(String(request.headers.get('X-Device') || ''));
+    if (l.dev && l.dev !== dev && !take) return json({ exp: l.exp, ok: false, moved: true }, 200, cors);   // in use on another phone
+    if (l.dev !== dev || !l.exp) {   // first use, or moved here by typing it: one write
+      l.dev = dev; if (!l.exp) l.exp = Date.now() + (Number(l.days) || 0) * DAY_MS;
+      try { await env.REPORTS.put('l:' + code, JSON.stringify(l), { expirationTtl: Math.ceil((l.exp - Date.now()) / 1000) + 30 * 24 * 3600 }); }
+      catch (e) { return json({ error: 'busy' }, 503, cors); }   // daily KV write limit reached
+    }
+    return json({ exp: l.exp, ok: true }, 200, cors);
   }
   { const no = await notAdmin(request, env, cors); if (no) return no; }
   if (path === '/license/new' && request.method === 'POST') {
@@ -294,8 +309,8 @@ async function licenses(request, env, path, cors) {
     if (!LIC_PLANS.includes(days)) return json({ error: 'bad_days' }, 400, cors);
     const r = crypto.getRandomValues(new Uint8Array(12));   // 256 is a multiple of 32: every letter equally likely
     const code = Array.from(r, (x) => LIC_ABC[x % 32]).join('');
-    const item = { exp: Date.now() + days * DAY_MS, note: typeof b.note === 'string' ? b.note.trim().slice(0, 60) : '', made: new Date().toISOString() };
-    try { await env.REPORTS.put('l:' + code, JSON.stringify(item), { expirationTtl: (days + 30) * 24 * 3600 }); }
+    const item = { days, note: typeof b.note === 'string' ? b.note.trim().slice(0, 60) : '', made: new Date().toISOString() };
+    try { await env.REPORTS.put('l:' + code, JSON.stringify(item), { expirationTtl: 180 * 24 * 3600 }); }
     catch (e) { return json({ error: 'busy' }, 503, cors); }   // daily KV write limit reached: try again tomorrow
     return json({ code, ...item }, 200, cors);
   }

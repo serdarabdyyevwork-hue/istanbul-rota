@@ -102,8 +102,8 @@ function lcList() {
   $('lc-status').textContent = 'Yükleniyor…';
   fetch(SERVER + '/license/list', { headers: headers() }).then(lcFail).then(function (d) {
     var now = Date.now();
-    $('lc-list').innerHTML = (d.licenses || []).sort(function (a, b) { return b.exp - a.exp; }).map(function (l) {
-      return '<div class="item" style="grid-template-columns:1fr auto"><span><b>' + esc(l.code) + '</b> · ' + (l.exp > now ? 'bitiş ' : 'BİTTİ ') + esc(new Date(l.exp).toLocaleDateString('tr-TR')) +
+    $('lc-list').innerHTML = (d.licenses || []).sort(function (a, b) { return (b.exp || 9e15) - (a.exp || 9e15); }).map(function (l) {
+      return '<div class="item" style="grid-template-columns:1fr auto"><span><b>' + esc(l.code) + '</b> · ' + (!l.exp ? 'henüz kullanılmadı · ' + esc(String(l.days || '?')) + ' gün' : (l.exp > now ? 'bitiş ' : 'BİTTİ ') + esc(new Date(l.exp).toLocaleDateString('tr-TR'))) +   // the plan starts on first use
         (l.note ? ' · ' + esc(l.note) : '') + '</span><button class="ghost" data-lc="' + esc(l.code) + '">Sil</button></div>';
     }).join('') || '<p class="muted">Kod yok.</p>';
     $('lc-status').textContent = '';
@@ -113,7 +113,7 @@ $('lc-load').addEventListener('click', lcList);
 $('lc-new').addEventListener('click', function () {
   try { sessionStorage.setItem('rota-admin', $('pw').value.trim()); } catch (e) {}
   fetch(SERVER + '/license/new', { method: 'POST', headers: headers(), body: JSON.stringify({ days: Number($('lc-days').value), note: $('lc-note').value }) }).then(lcFail).then(function (d) {
-    $('lc-status').textContent = 'Yeni kod: ' + d.code + ' (' + new Date(d.exp).toLocaleDateString('tr-TR') + ' tarihine kadar)';
+    $('lc-status').textContent = 'Yeni kod: ' + d.code + ' (' + d.days + ' gün; süre ilk kullanımda başlar)';
     $('lc-note').value = ''; lcList();
   }).catch(function (e) { $('lc-status').textContent = e.message; });
 });

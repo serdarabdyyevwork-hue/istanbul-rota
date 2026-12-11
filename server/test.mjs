@@ -212,6 +212,7 @@ await test('licence codes: owner makes, app checks, wrong ones refused', async (
   assert.equal((await post('/license/new', { days: 7 })).status, 401);   // not without the owner's password
   for (const d of [0, 5, 30]) assert.equal((await post('/license/new', { days: d }, 'gizli-123')).status, 400);   // only the 3, 7, 14-day plans
   const made = await (await post('/license/new', { days: 14, note: 'Ali' }, 'gizli-123')).json();
+  assert.equal(made.exp, undefined);   // the plan starts on first use, not when the code is made
   assert.match(made.code, /^[A-HJ-NP-Z2-9]{12}$/);
   const spaced = made.code.slice(0, 4).toLowerCase() + '-' + made.code.slice(4, 8) + ' ' + made.code.slice(8);   // typed by a person
   const ok = await (await post('/license', { code: spaced })).json();
@@ -230,6 +231,13 @@ await test('licence codes: owner makes, app checks, wrong ones refused', async (
   assert.equal((await ai('/chat', 'AAAAAAAAAAAA')).status, 402);
   assert.notEqual((await ai('/chat', spaced)).status, 402);
   assert.notEqual((await ai('/tts')).status, 402);
+  // one phone at a time: another phone's background check is refused; typing the code there moves it
+  const on = (dev, take) => handle(new Request('https://w.test/license', { method: 'POST', headers: { Origin: ORIGIN, 'X-Device': dev }, body: JSON.stringify({ code: made.code, take }) }), e, null);
+  assert.deepEqual(await (await on('telefon-2')).json(), { exp: ok.exp, ok: false, moved: true });
+  assert.equal((await ai('/chat', made.code)).status === 402, false);   // still the first phone's
+  assert.equal((await (await on('telefon-2', true)).json()).ok, true);
+  assert.equal((await ai('/chat', made.code)).status, 402);              // the first phone lost it
+  assert.deepEqual(await (await on('telefon-2')).json(), { exp: ok.exp, ok: true });   // same end date: moving adds no days
   assert.deepEqual(await (await post('/license', { code: 'AAAAAAAAAAAA' })).json(), { exp: 0, ok: false });
   assert.equal((await post('/license', { code: 'O0O0' })).status, 400);
   store.set('l:' + made.code, JSON.stringify({ exp: Date.now() - 1 }));

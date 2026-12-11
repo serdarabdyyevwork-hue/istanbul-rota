@@ -518,6 +518,7 @@
   "licUse": "Code verwenden",
   "licUntil": "Dein Abo gilt bis {d}.",
   "licBad": "Dieser Code ist ungültig oder abgelaufen.",
+  "licMoved": "Dieser Code wurde auf einem anderen Telefon geöffnet. Um ihn hier zu nutzen, gib ihn erneut ein.",
   "licEnded": "Dein Abo ist abgelaufen, die Offline-Karte wurde entfernt. Online funktioniert die Karte weiter.",
   "licNoNet": "Der Code konnte gerade nicht geprüft werden. Prüfe dein Internet und versuche es erneut.",
   "pwTitle": "Aigato-Abo",

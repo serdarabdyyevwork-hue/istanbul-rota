@@ -425,6 +425,7 @@ var UI = {
   licUse: { tr: 'Kodu kullan', en: 'Use code' },
   licUntil: { tr: 'Aboneliğin {d} tarihine kadar geçerli.', en: 'Your subscription is valid until {d}.' },
   licBad: { tr: 'Bu kod geçerli değil ya da süresi bitmiş.', en: 'This code is not valid or has ended.' },
+  licMoved: { tr: 'Bu kod başka bir telefonda açıldı. Burada kullanmak için kodu yeniden gir.', en: 'This code was opened on another phone. To use it here, enter it again.' },
   licEnded: { tr: 'Aboneliğin bitti; internetsiz harita telefondan silindi. İnternet varken harita çalışmaya devam eder.', en: 'Your subscription has ended, so the offline map was removed. The map still works while you are online.' },
   licNoNet: { tr: 'Kod şu an kontrol edilemedi. İnternetini kontrol edip tekrar dene.', en: 'The code could not be checked now. Check your internet and try again.' },
   pwTitle: { tr: 'Aigato aboneliği', en: 'Aigato subscription' },
@@ -2274,9 +2275,10 @@ function licSet(l) { try { if (l) localStorage.setItem('rota-lic', JSON.stringif
 function licLost() { licSet(null); renderMapStatus(); if (mapFile) licEnforce(); }
 function licOk() { var l = licGet(); return !!l && l.exp > Date.now(); }
 // Asks the server; resolves true/false, rejects when it cannot be reached (then nothing changes).
-function licAsk(code) {
-  return serverPost('/license', { code: code }).then(function (r) { return r.json(); }).then(function (d) {
+function licAsk(code, take) {
+  return serverPost('/license', { code: code, take: !!take }).then(function (r) { return r.json(); }).then(function (d) {
     if (d.ok) licSet({ code: code, exp: d.exp, at: Date.now() }); else if (licGet() && licGet().code === code) licSet(null);
+    if (d.moved) toast(t('licMoved'));
     return !!d.ok;
   }, function (e) { if (e.status === 400) { licSet(null); return false; } throw e; });   // other errors: no answer, keep what we have
 }
@@ -2308,7 +2310,7 @@ function useLicence(field, btn) {
   var code = String($(field).value || '').toUpperCase().replace(/[\s-]/g, '');
   if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) { toast(t('licBad')); return; }
   $(btn).disabled = true;
-  licAsk(code).then(function (ok) { if (!ok) toast(t('licBad')); renderMapStatus(); }, function () { toast(t('licNoNet')); })
+  licAsk(code, true).then(function (ok) { if (!ok) toast(t('licBad')); renderMapStatus(); }, function () { toast(t('licNoNet')); })
     .then(function () { var b = $(btn); if (b) b.disabled = false; });   // gone once a valid code is in
 }
 function renderLicence() {
