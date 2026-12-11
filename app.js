@@ -1041,7 +1041,7 @@ function tripSteps(a, p, way) {
     var s0 = railLine(first.line).stations[first.from], s1 = railLine(last.line).stations[last.to];
     // The airport metro stations are joined to the terminal: no street walk there.
     var inside = function (q) { return [{ kind: 'note', txt: t('aiInside'), at: [q.lng, q.lat] }]; };
-    return Promise.all([airportOf(a) ? inside(a) : walkSteps(a, ptOf(s0.c)), airportOf(p) ? inside(p) : walkSteps(ptOf(s1.c), p)]).then(function (w) {
+    return Promise.all([airportOf(a) ? inside(a) : walkSteps(a, stationExit(s0.c, a)), airportOf(p) ? inside(p) : walkSteps(stationExit(s1.c, p), p)]).then(function (w) {
       var mid = [];
       r.steps.forEach(function (x) {
         if (x.walk) { var u = nodeStation(x.from), v = nodeStation(x.to); mid.push({ kind: 'change', txt: t('railChange', { a: u.n, b: v.n, line: lineLabel(railLine(x.to.split(':')[0])), m: Math.max(10, Math.round(x.m / 10) * 10) }), at: u.c }); return; }
@@ -1657,14 +1657,26 @@ function footFeature(a, b) {
 }
 // The walks around and between the rides of a rail trip.
 function walkFeature(w) { return w[2] ? Promise.resolve([lineFeature([[w[0].lng, w[0].lat], [w[1].lng, w[1].lat]], { walk: true })]) : footFeature(w[0], w[1]); }
+// The station's street entrance nearest q (data/rail-exits.json, from OpenStreetMap); the station itself when none is known.
+var EXITS = null;
+function stationExit(c, q) {
+  var best = null, bd = Infinity, st = ptOf(c);
+  (EXITS || []).forEach(function (e) {
+    if (Math.abs(e[1] - c[1]) > 0.003 || Math.abs(e[0] - c[0]) > 0.004) return;   // about 300 m
+    var p = { lng: e[0], lat: e[1] };
+    if (haversineKm(p, st) > 0.3) return;
+    var d = haversineKm(p, q); if (d < bd) { bd = d; best = p; }
+  });
+  return best || st;
+}
 function railWalks(r, a, b) {
   var rides = r.steps.filter(function (x) { return x.ride; }), out = [];
   if (!rides.length) return [];
-  var first = rides[0], last = rides[rides.length - 1];
-  if (a) out.push([a, ptOf(railLine(first.line).stations[first.from].c)]);
+  var first = rides[0], last = rides[rides.length - 1], s0 = ptOf(railLine(first.line).stations[first.from].c), s1 = ptOf(railLine(last.line).stations[last.to].c);
+  if (a) { var e0 = stationExit([s0.lng, s0.lat], a); out.push([a, e0], [e0, s0, true]); }
   r.steps.forEach(function (x) { if (x.walk) out.push([ptOf(nodeStation(x.from).c), ptOf(nodeStation(x.to).c), true]); });
-  if (b) out.push([ptOf(railLine(last.line).stations[last.to].c), b]);
-  return out;
+  if (b) { var e1 = stationExit([s1.lng, s1.lat], b); out.push([s1, e1, true], [e1, b]); }
+  return out.filter(function (w) { return haversineKm(w[0], w[1]) >= 0.01; });
 }
 var WAY_COLORS = { ferry: '#0E7C86', air: '#0091D5', taxi: '#E0A100', car: '#7A5AF8', moto: '#D9480F' };
 function wayFeatures(a, b, way) {
@@ -1894,9 +1906,11 @@ function waySeq(way, a, b) {
   else if (way.rail) {
     var rides = way.rail.steps.filter(function (x) { return x.ride; }), first = rides[0], last = rides[rides.length - 1];
     if (way.pre) busPart(way.pre);
-    walkTo(ptOf(railLine(first.line).stations[first.from].c));
-    out.push({ rail: way.rail });
-    at = ptOf(railLine(last.line).stations[last.to].c);
+    var c0 = railLine(first.line).stations[first.from].c, c1 = railLine(last.line).stations[last.to].c;
+    var ein = stationExit(c0, at), eout = stationExit(c1, way.post ? stopPt(way.post.l.st[way.post.k1]) : b);
+    walkTo(ein);
+    out.push({ rail: way.rail, ein: ein, eout: eout });   // ein/eout: the street doors used; the walk inside is drawn straight
+    at = eout;
     if (way.post) busPart(way.post);
   }
   walkTo(b);
@@ -2246,7 +2260,11 @@ function busDots(g) {
 }
 function transitFeatures(a, b, way) {
   var seq = waySeq(way, a, b), walks = [];
-  seq.forEach(function (x) { if (x.walk) walks.push(footFeature(x.walk[0], x.walk[1])); if (x.rail) railWalks(x.rail).forEach(function (w) { walks.push(walkFeature(w)); }); });
+  seq.forEach(function (x) { if (x.walk) walks.push(footFeature(x.walk[0], x.walk[1])); if (x.rail) {
+    var rs = x.rail.steps.filter(function (y) { return y.ride; }), f0 = rs[0], f1 = rs[rs.length - 1];
+    railWalks(x.rail).concat([[x.ein, ptOf(railLine(f0.line).stations[f0.from].c), true], [ptOf(railLine(f1.line).stations[f1.to].c), x.eout, true]])
+      .forEach(function (w) { if (w[0] && w[1] && haversineKm(w[0], w[1]) >= 0.01) walks.push(walkFeature(w)); });
+  } });
   return Promise.all([loadTransitGeo()].concat(walks)).then(function (r) {
     var out = [];
     seq.forEach(function (x) {
@@ -3922,7 +3940,7 @@ function onAsstKey(e) {
 var RAIL = null, railIdx = null, railSel = { from: '', to: '' }, railResult = null;
 function loadRail() {
   return fetch('data/rail.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { RAIL = d; buildRailIndex(); renderRail(); renderAir(); if (overlaysReady) addRailLayers(); renderPlan(); if (currentTab === 'plan') drawPlan(); })
+    .then(function (d) { fetch('data/rail-exits.json').then(function (r) { return r.json(); }).then(function (x) { EXITS = x.e; }).catch(function () {}); RAIL = d; buildRailIndex(); renderRail(); renderAir(); if (overlaysReady) addRailLayers(); renderPlan(); if (currentTab === 'plan') drawPlan(); })
     .catch(function () { RAIL = null; renderRail(); });
 }
 function railLine(id) { return railIdx.lines[id]; }
