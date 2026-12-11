@@ -1,4 +1,4 @@
-// Keeps the İBB transit data up to date without a person in the loop (run daily by .github/workflows/data-update.yml).
+// Keeps the İBB transit data up to date without a person in the loop (run nightly by tools/nightly-data.ps1).
 //
 //   node tools/auto-data.mjs           -> checks İBB Açık Veri; rebuilds only what changed; exit 0 = fine, 1 = stopped
 //   node tools/auto-data.mjs --force   -> rebuilds everything once (to test the whole chain)

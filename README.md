@@ -73,6 +73,8 @@ Bu komut `data/rail.json` dosyasını ve `data/istanbul.json` içindeki `metro` 
 
 ## Otobüs, minibüs ve dolmuş verisini güncellemek (birkaç ayda bir)
 
+**Otomatik:** Bu bilgisayarda Windows Görev Zamanlayıcı her gece `tools/nightly-data.ps1` dosyasını çalıştırır. İBB'de yeni veri varsa otobüs, minibüs, dolmuş ve vapur verisini yeniden üretir, kontrol eder (`tools/auto-data.mjs`) ve kendisi yayınlar. Kontrol geçmezse eski veri kalır ve GitHub'da bir uyarı (issue) açılır. GitHub'ın kendi sunucuları bunu yapamaz: İBB yurtdışından gelen bağlantılara cevap vermiyor. Aşağıdaki elle yapılan yol hâlâ çalışır.
+
 İBB Açık Veri'den (data.ibb.gov.tr) alınır; lisans kaynak göstermeyi ister, uygulamada yazar. Bir klasöre indir ve şu adlarla kaydet: `routes.csv`, `trips.csv`, `stops.csv`, `stop_times.txt` (zip içinden; "IETT GTFS Data"), `iett_lines.geojson` ("İETT Hat Güzergahları Verisi"), `minibus_lines.geojson`, `minibus_stops.geojson`, `dolmus_lines.geojson`, `dolmus_stops.geojson`. Sonra `tools/build-transit.mjs` içindeki `BUS_DATE` ve `MINI_DATE` tarihlerini değiştir ve çalıştır:
 
 ```powershell
