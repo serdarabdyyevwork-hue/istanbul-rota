@@ -430,7 +430,7 @@ var UI = {
   licNoNet: { tr: 'Kod şu an kontrol edilemedi. İnternetini kontrol edip tekrar dene.', en: 'The code could not be checked now. Check your internet and try again.' },
   pwTitle: { tr: 'Aigato aboneliği', en: 'Aigato subscription' },
   pwText: { tr: 'Rehber kedi, yapay zekâ asistanı ve çevirmen, hazır rotalar ve turlar, önemli yerler ve internetsiz harita abonelikle açılır. Acil durum yardımı her zaman ücretsiz; kediyi de okşayabilirsin.', en: 'The guide cat, AI assistant and translator, ready routes and tours, key places and the offline map open with a subscription. Emergency help is always free, and you can pet the cat.' },
-  pwPlans: { tr: 'Planlar: 3 gün · 7 gün · 14 gün', en: 'Plans: 3 days · 7 days · 14 days' },
+  pwPlans: { tr: 'Planlar: 3 gün 9,99 € · 7 gün 18,99 € · 14 gün 24,99 €', en: 'Plans: 3 days €9.99 · 7 days €18.99 · 14 days €24.99' },
   pwBuy: { tr: 'Uygulama içinden satın alma çok yakında. Kodun varsa buraya gir:', en: 'Buying in the app is coming soon. If you have a code, enter it here:' },
   pwSos: { tr: 'Acil durum ve yardım', en: 'Emergency and help' },
   catLocked: { tr: 'Sana yardım etmeyi çok isterim, ama bunun için abonelik gerekiyor. Acil bir durumdaysan söyle; ya da beni okşayabilirsin, o hep bedava!', en: 'I would love to help, but that needs a subscription. If it is an emergency, tell me; or you can pet me, that is always free!' },
@@ -2273,7 +2273,9 @@ function licGet() { try { var l = JSON.parse(localStorage.getItem('rota-lic') ||
 function licSet(l) { try { if (l) localStorage.setItem('rota-lic', JSON.stringify(l)); else localStorage.removeItem('rota-lic'); } catch (e) {} }
 // The server refused the code (402): it ended or was taken back. Back to the lock screen at once.
 function licLost() { licSet(null); renderMapStatus(); if (mapFile) licEnforce(); }
-function licOk() { var l = licGet(); return !!l && l.exp > Date.now(); }
+// Subscriptions have not started yet: everything is open. Set true together with PAYWALL = "on" in server/wrangler.toml.
+var PAYWALL = false;
+function licOk() { if (!PAYWALL) return true; var l = licGet(); return !!l && l.exp > Date.now(); }
 // Asks the server; resolves true/false, rejects when it cannot be reached (then nothing changes).
 function licAsk(code, take) {
   return serverPost('/license', { code: code, take: !!take }).then(function (r) { return r.json(); }).then(function (d) {
@@ -2314,6 +2316,7 @@ function useLicence(field, btn) {
     .then(function () { var b = $(btn); if (b) b.disabled = false; });   // gone once a valid code is in
 }
 function renderLicence() {
+  if (!PAYWALL) { $('lic-box').innerHTML = ''; return; }   // nothing to enter while everything is open
   var l = licGet(), ok = licOk();
   $('lic-box').innerHTML = ok ? '<p class="where">' + esc(t('licUntil', { d: new Date(l.exp).toLocaleDateString(locale()) })) + '</p>' :
     '<p class="where">' + esc(t('licNeed')) + '</p><div class="row"><input id="lic-code" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="' + esc(t('licPh')) + '" placeholder="' + esc(t('licPh')) + '"><button type="button" class="btn small" id="lic-use">' + esc(t('licUse')) + '</button></div>';
