@@ -411,7 +411,7 @@
   }
   function speakServer(text, then) {
     filler = false;
-    if (!ASSIST_URL || !navigator.onLine || Date.now() < serverOff) { speakPhone(text, then); return; }
+    if (!ASSIST_URL || !navigator.onLine || Date.now() < serverOff || !licOk()) { speakPhone(text, then); return; }   // cat voice is paid
     var turn = ++talkTurn, plain = text.replace(/[*_#`]/g, '').slice(0, 690);
     set('think'); status('catThinking');
     serverPost('/tts', { l: lang, t: plain, cat: true, f: feeling }, 25000).then(function (r) { return r.blob(); }).then(function (b) {

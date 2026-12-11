@@ -320,9 +320,10 @@ async function licenses(request, env, path, cors) {
     return json({ code, ...item }, 200, cors);
   }
   if (path === '/license/list' && request.method === 'GET') {
-    const list = await env.REPORTS.list({ prefix: 'l:', limit: 500 });
+    const cursor = new URL(request.url).searchParams.get('cursor');   // the next 500, after a page that said more
+    const list = await env.REPORTS.list({ prefix: 'l:', limit: 500, ...(cursor ? { cursor } : {}) });
     const items = await Promise.all(list.keys.map(async (k) => ({ code: k.name.slice(2), ...JSON.parse((await env.REPORTS.get(k.name)) || '{}') })));
-    return json({ licenses: items, more: !list.list_complete }, 200, cors);
+    return json({ licenses: items, more: !list.list_complete, cursor: list.list_complete ? null : list.cursor }, 200, cors);
   }
   if (path === '/license/delete' && request.method === 'POST') {
     let b; try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad_json' }, 400, cors); }
@@ -512,10 +513,16 @@ async function underCap(env, chars) {
 async function tts(body, request, env, cors) {
   const l = typeof body.l === 'string' ? body.l : '', text = typeof body.t === 'string' ? body.t.trim() : '';
   if (!Object.hasOwn(TTS_VOICES, l)) return json({ error: 'no_voice' }, 404, cors);
+  // Paywall: without a valid code only voice already kept (the emergency phrases) is served, so a script cannot
+  // spend the shared speech quotas; the app then uses the phone's own voice.
+  const paid = env.PAYWALL !== 'on' || (await licValid(env, request));
+  if (paid && env.PAYWALL === 'on') paidBy.set(request, licCode(request.headers.get('X-License')));
+  if (body.cat === true && !paid) return json({ error: 'license' }, 402, cors);
   if (body.cat === true) return catVoice(l, text, request, env, cors, (Object.hasOwn(CAT_FEEL, body.f) ? CAT_FEEL[body.f] : ''));
   if (!text || text.length > TTS_MAX) return json({ error: 'bad_text' }, 400, cors);
   if (!env.GOOGLE_TTS_KEY) return json({ error: 'no_key' }, 503, cors);
   return cachedCall('tts/' + l + '/' + (await sha(text)), body.keep === true, request, env, cors, async () => {
+    if (!paid) return { status: 402, body: { error: 'license' } };   // not kept yet: needs a code
     const [code, name] = TTS_VOICES[l];
     if (!(await underCap(env, text.length))) return { status: 503, body: { error: 'cap' } };
     const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {

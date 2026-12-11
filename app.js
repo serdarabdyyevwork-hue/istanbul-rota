@@ -3292,7 +3292,7 @@ function say(text, code, keep) {
   };
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (speechAudio) speechAudio.pause();
-  var recorded = keep && code === 'tr', online = ASSIST_URL && navigator.onLine && text.length <= 400;
+  var recorded = keep && code === 'tr', online = ASSIST_URL && navigator.onLine && text.length <= 400 && (keep || licOk());   // without a code: kept phrases only
   // The server voice is asked only for texts the recordings do not cover.
   if (!recorded && !online) { fallback(); return; }
   // Phones allow sound only during the tap itself: start a silent clip now, then swap in the real one.

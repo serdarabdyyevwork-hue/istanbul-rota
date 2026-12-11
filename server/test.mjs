@@ -231,6 +231,14 @@ await test('licence codes: owner makes, app checks, wrong ones refused', async (
   assert.equal((await ai('/chat', 'AAAAAAAAAAAA')).status, 402);
   assert.notEqual((await ai('/chat', spaced)).status, 402);
   assert.notEqual((await ai('/tts')).status, 402);
+  // voice without a code: only phrases already kept (emergency) are served
+  const kept = 'c:tts/tr/' + [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('Ambulans')))].slice(0, 16).map((x) => x.toString(16).padStart(2, '0')).join('');
+  const te = { ...pe, GEMINI_API_KEY: 'k', GOOGLE_TTS_KEY: 'k', REPORTS: { ...KV, getWithMetadata: async (k) => k === kept ? { value: new TextEncoder().encode('mp3').buffer, metadata: { type: 'audio/mpeg' } } : { value: null, metadata: null } } };
+  const tt = (b) => handle(new Request('https://w.test/tts', { method: 'POST', headers: { Origin: ORIGIN }, body: JSON.stringify(b) }), te, null);
+  assert.equal((await tt({ l: 'tr', t: 'miyav', cat: true })).status, 402);          // cat voice needs a code
+  assert.equal((await tt({ l: 'tr', t: 'herhangi bir metin' })).status, 402);         // so does a new text
+  assert.equal((await tt({ l: 'tr', t: 'Ambulansa', keep: true })).status, 402);     // a phrase not kept yet
+  assert.equal((await tt({ l: 'tr', t: 'Ambulans', keep: true })).status, 200);      // a kept emergency phrase stays free
   // one phone at a time: another phone's background check is refused; typing the code there moves it
   const on = (dev, take) => handle(new Request('https://w.test/license', { method: 'POST', headers: { Origin: ORIGIN, 'X-Device': dev }, body: JSON.stringify({ code: made.code, take }) }), e, null);
   assert.deepEqual(await (await on('telefon-2')).json(), { exp: ok.exp, ok: false, moved: true });

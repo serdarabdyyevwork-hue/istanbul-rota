@@ -100,7 +100,12 @@ $('st-load').addEventListener('click', function () {
 function lcFail(r) { if (r.status === 401) throw new Error('Şifre yanlış.'); if (!r.ok) throw new Error('Sunucu hatası (' + r.status + ').'); return r.json(); }
 function lcList() {
   $('lc-status').textContent = 'Yükleniyor…';
-  fetch(SERVER + '/license/list', { headers: headers() }).then(lcFail).then(function (d) {
+  // 500 codes a page: fetch the pages one after another until the server says there are no more
+  var all = [], page = function (cursor) {
+    return fetch(SERVER + '/license/list' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''), { headers: headers() }).then(lcFail)
+      .then(function (d) { all = all.concat(d.licenses || []); return d.more && d.cursor ? page(d.cursor) : { licenses: all }; });
+  };
+  page(null).then(function (d) {
     var now = Date.now();
     $('lc-list').innerHTML = (d.licenses || []).sort(function (a, b) { return (b.exp || 9e15) - (a.exp || 9e15); }).map(function (l) {
       return '<div class="item" style="grid-template-columns:1fr auto"><span><b>' + esc(l.code) + '</b> · ' + (!l.exp ? 'henüz kullanılmadı · ' + esc(String(l.days || '?')) + ' gün' : (l.exp > now ? 'bitiş ' : 'BİTTİ ') + esc(new Date(l.exp).toLocaleDateString('tr-TR'))) +   // the plan starts on first use
