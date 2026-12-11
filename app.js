@@ -404,6 +404,7 @@ var UI = {
   tsTaxi: { tr: 'Taksiciye şunu göster: {p}', en: 'Show the driver: {p}' },
   tsFrom: { tr: 'Çizgi, sana en yakın bilinen noktadan başlar (tam konumun gönderilmedi).', en: 'The line starts at the closest known point (your exact position was not sent).' },
   tsEnd: { tr: 'Vardın: {p}', en: 'You have arrived: {p}' },
+  tsGetOff: { tr: 'Hazırlan: {s} durağında ineceksin.', en: 'Get ready: you get off at {s}.' },
   wtSafe: { tr: '"Düz ve rahat" yol az yokuşlu, merdivensiz, adı olan canlı sokakları ve gece ana caddeleri öne alır. Sokak suç verisi yoktur; gece dikkatli ol. Metro derinliği yürüyen merdiven sayısından tahmin edilir.', en: 'The "flat and easy" way prefers gentle, named, lively streets without stairs, and main streets at night. There is no street crime data; take care at night. How deep a metro is, is estimated from its escalators.' },
   cgGoX: { tr: '{p} için yolu haritada çizdim.', en: 'I drew the way to {p} on the map.' },
   cgWhich: { tr: 'Hangisini demek istedin?', en: 'Which one do you mean?' },
@@ -1059,9 +1060,26 @@ function drawGuide(a, quiet) {
     if (turn !== railTurn || !map || !map.getSource('rail-route')) return;
     g.line = [];
     fs.forEach(function (f) { g.line = g.line.concat(f.geometry.coordinates); });
-    map.getSource('rail-route').setData({ type: 'FeatureCollection', features: fs.concat([{ type: 'Feature', properties: { color: '#D93025' }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } }]) });
+    g.offs = offPoints(g.way);
+    var offs = g.offs.map(function (o) { return { type: 'Feature', properties: { off: 1, color: '#1A73E8', n: o.n }, geometry: { type: 'Point', coordinates: o.c } }; });
+    railDrawn = true; syncTransit();   // only this trip on the map: the city's other lines made it hard to follow
+    map.getSource('rail-route').setData({ type: 'FeatureCollection', features: fs.concat(offs, [{ type: 'Feature', properties: { color: '#D93025' }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } }]) });
     if (!quiet) fitGuide(a, p, g.line);
   });
+}
+// Where each ride of a trip ends: the stops to get off at.
+function offPoints(way) {
+  if (!way) return [];
+  if (way.mode === 'rail' && way.rail) return way.rail.steps.filter(function (x) { return x.ride; }).map(function (x) { var st = railLine(x.line).stations[x.to]; return { c: st.c, n: st.n }; });
+  if (way.legs) return way.legs.map(function (g) { var c = TRANSIT.stops[g.l.st[g.k2]]; return { c: [c[0], c[1]], n: stopName(g.l.st[g.k2]) }; });
+  if (way.mode === 'ferry' && way.fer && FERRY) { var e = ferryParts(way).e; return [{ c: [e.lng, e.lat], n: e.name.tr }]; }
+  return [];
+}
+// During a trip the ride is one blue dashed line, so it stands out from everything else on the map.
+function tripLook() {
+  if (!map || !map.getLayer('rail-route')) return;
+  map.setPaintProperty('rail-route', 'line-color', trip.on ? (isDark() ? '#8AB4F8' : '#1A73E8') : ['get', 'color']);
+  map.setPaintProperty('rail-route', 'line-dasharray', trip.on ? [2, 1.2] : null);
 }
 function fitGuide(a, p, line) {
   if (!map) return;
@@ -1077,6 +1095,9 @@ function guideMoved(p) {
   if (!guide) return;
   var d = place(guide.id);
   if (!d || haversineKm(p, d) < 0.06) { if (d) cat('arrive', d); guide = null; return; }
+  // About a stop ahead (400 m) of where a ride ends: buzz and the cat says where to get off. Underground there is no GPS, so metro rides may stay silent.
+  var o = guide.offs && guide.offs[guide.offTold || 0];
+  if (o && p.acc <= 60 && haversineKm(p, { lng: o.c[0], lat: o.c[1] }) < 0.4) { guide.offTold = (guide.offTold || 0) + 1; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); cat('turn', t('tsGetOff', { s: o.n })); }
   if (p.acc <= 35) for (var q = guide.told; q < Math.min(guide.steps.length, guide.told + 4); q++) {
     var st = guide.steps[q];
     if (q && st.at && st.kind !== 'car' && haversineKm(p, { lng: st.at[0], lat: st.at[1] }) < 0.03) { guide.told = q + 1; cat('turn', st.txt); break; }
@@ -2777,7 +2798,11 @@ function startTrip(resume) {
   } else if (window.DeviceMotionEvent) window.addEventListener('devicemotion', onMotion);
   trip.watchId = navigator.geolocation.watchPosition(onTripPos, function () { toast(t('noGeo')); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   keepAwake();
-  trip.timer = setInterval(function () { if (document.hidden) return; renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters }); }, 1000);
+  trip.timer = setInterval(function () {
+    if (document.hidden) return; renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters });
+    if (map && map.getLayer('route-off')) map.setPaintProperty('route-off', 'circle-radius', (trip.pulse = !trip.pulse) ? 20 : 11);
+  }, 1000);
+  tripLook();
   if (!r) cat('start');
   saveTrip();
   renderTrip();
@@ -2789,6 +2814,7 @@ function stopTrip() {
   window.removeEventListener('devicemotion', onMotion);
   if (trip.wake) { trip.wake.release().catch(function () {}); trip.wake = null; }
   clearInterval(trip.timer);
+  tripLook();
   hideNearby();
   try { localStorage.removeItem(TRIP_KEY); } catch (e) {}
   renderTrip();
@@ -3684,10 +3710,13 @@ function addRailLayers() {
   map.addLayer({ id: 'air-st', type: 'symbol', source: 'air-st', layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-allow-overlap': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': '#FFFFFF', 'text-halo-width': 2.5 } });
   map.addLayer({ id: 'rail-route-st', type: 'circle', source: 'rail-route', filter: ['==', ['geometry-type'], 'Point'],
     paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } }, 'places');
+  map.addLayer({ id: 'route-off', type: 'circle', source: 'rail-route', filter: ['has', 'off'],
+    paint: { 'circle-radius': 12, 'circle-radius-transition': { duration: 900 }, 'circle-color': 'rgba(26,115,232,0.22)', 'circle-stroke-color': '#1A73E8', 'circle-stroke-width': 2 } }, 'rail-route-st');
   map.addLayer({ id: 'rail-route-st-label', type: 'symbol', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'Point'], ['has', 'n']],
     layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-optional': true },
     paint: { 'text-color': '#1A1A1A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } }, 'places');
   if (railResult && railResult.steps) drawRailRoute(railResult);
+  tripLook();
   addTransitLayers();
   syncTransit();
 }

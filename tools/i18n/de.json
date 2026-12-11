@@ -496,7 +496,8 @@
   "catSosCall": "Ja, 112 anrufen",
   "catSosNear": "Nächste Hilfe zeigen",
   "catSosNo": "Nein, kein Notfall",
-  "catSosOk": "Gut, dass es kein Notfall ist. Wie kann ich sonst helfen?"
+  "catSosOk": "Gut, dass es kein Notfall ist. Wie kann ich sonst helfen?",
+  "tsGetOff": "Mach dich bereit: Du steigst bei {s} aus."
  },
  "content": [
   "Museum",

@@ -326,6 +326,7 @@
   "tsTaxi": "Show the driver: {p}",
   "tsFrom": "The line starts at the closest known point (your exact position was not sent).",
   "tsEnd": "You have arrived: {p}",
+  "tsGetOff": "Get ready: you get off at {s}.",
   "wtSafe": "The \"flat and easy\" way prefers gentle, named, lively streets without stairs, and main streets at night. There is no street crime data; take care at night. How deep a metro is, is estimated from its escalators.",
   "cgGoX": "I drew the way to {p} on the map.",
   "cgWhich": "Which one do you mean?",

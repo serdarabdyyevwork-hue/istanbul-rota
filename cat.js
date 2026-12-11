@@ -467,7 +467,7 @@
     lastAuto = Date.now(); busyTill = Date.now() + 8000;
     show(text); playLine(text);
   }
-  var seen = {};
+  var seen = {}, turnAt = 0;
   function once(key, ms) { var n = Date.now(); if (seen[key] && n - seen[key] < ms) return false; seen[key] = n; return true; }
   var WAY = { walk: 'walk', rail: 'rail', bus: 'bus', mini: null, taxi: 'taxi', ferry: 'ferry', car: 'far', moto: 'helmet' };
   function on(ev, d) {
@@ -480,11 +480,12 @@
     else if (ev === 'way' && WAY[d]) tell(WAY[d]);
     else if (ev === 'closed') { if (once('closed', 300000)) tell('closed', true); }
     else if (ev === 'add') { if (once('add', 60000)) tell('plan'); }
-    else if (ev === 'pos') { onTour(d); game.pos(d); }
+    // A direction ('turn left', 'get off at …') stays on screen: other lines about where you are wait until it is read.
+    else if (ev === 'pos') { if (Date.now() - turnAt < 9000) return; onTour(d); game.pos(d); }
     else if (ev === 'here') game.spot(d);
     else if (ev === 'route') game.route(d);
     else if (ev === 'look') look(d);
-    else if (ev === 'turn') { if (tour) tour.last = Math.max(tour.last, Date.now() - 20000); hush(); show(d, 9000); if (prefs.on && panel.hidden) speakFree(d); }
+    else if (ev === 'turn') { turnAt = Date.now(); if (tour) tour.last = Math.max(tour.last, Date.now() - 20000); hush(); show(d, 9000); if (prefs.on && panel.hidden) speakFree(d); }
     else if (ev === 'tick') {
       if (d.ms > 1500000 && once('water', 1800000)) tell('water');
       else if (d.meters > 2000 && once('rest' + Math.floor(d.meters / 2000), 1e12)) tell('rest');

@@ -496,7 +496,8 @@
   "catSosCall": "Oui, appeler le 112",
   "catSosNear": "Montrer l'aide la plus proche",
   "catSosNo": "Non, pas une urgence",
-  "catSosOk": "Tant mieux si ce n'est pas urgent. Comment puis-je aider autrement ?"
+  "catSosOk": "Tant mieux si ce n'est pas urgent. Comment puis-je aider autrement ?",
+  "tsGetOff": "Préparez-vous : vous descendez à {s}."
  },
  "content": [
   "Musée",
