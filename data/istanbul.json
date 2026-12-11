@@ -5537,6 +5537,18 @@
      },
      {
       "title": {
+       "tr": "Yabancı eSIM'i yola çıkmadan kur",
+       "en": "Set up a foreign eSIM before you leave"
+      },
+      "text": {
+       "tr": "2025'ten beri bazı yabancı eSIM sitelerine Türkiye'den girilemiyor. eSIM alacaksan evde satın al ve kur; ya da yukarıdaki Türk operatör paketlerinden birini kullan.",
+       "en": "Since 2025 some foreign eSIM websites cannot be opened from Türkiye. If you want one, buy and install it at home, or use one of the Turkish operator packs above."
+      },
+      "kind": "unverified",
+      "source": "https://turkishminute.com/2025/07/11/turkey-bans-8-global-esim-providers-curbing-access-for-travelers/"
+     },
+     {
+      "title": {
        "tr": "Kendi telefonun",
        "en": "Your own phone"
       },
@@ -5566,6 +5578,51 @@
       "text": {
        "tr": "Para birimi Türk lirası (TL). ATM'de \"kur dönüşümü\" teklif edilirse reddet ve TL olarak çek; genelde daha ucuzdur. Döviz bürolarında kur çoğu zaman havalimanından iyidir.",
        "en": "The currency is the Turkish lira (TL). If an ATM offers \"currency conversion\", decline it and withdraw in TL; it is usually cheaper. Exchange offices in town usually beat airport rates."
+      },
+      "kind": "tip"
+     },
+     {
+      "title": {
+       "tr": "Havalimanından şehre",
+       "en": "From the airport to the city"
+      },
+      "text": {
+       "tr": "İstanbul Havalimanı: M11 metrosu ya da Havaist otobüsü. Sabiha Gökçen: M4 metrosu ya da Havabüs. Saatler ve ücretler Ulaşım sekmesinde.",
+       "en": "Istanbul Airport: the M11 metro or a Havaist bus. Sabiha Gökçen: the M4 metro or a Havabüs bus. Times and fares are in the Transport tab."
+      },
+      "kind": "tip",
+      "action": "#ulasim"
+     },
+     {
+      "title": {
+       "tr": "İstanbulkart'ı havalimanında al",
+       "en": "Get an İstanbulkart at the airport"
+      },
+      "text": {
+       "tr": "Metro girişlerindeki sarı Biletmatik makinelerinden alınır ve yüklenir (nakit ya da banka kartı). Bir kart birkaç kişi için okutulabilir.",
+       "en": "Buy and top it up at the yellow Biletmatik machines at metro entrances (cash or bank card). One card can be tapped for several people."
+      },
+      "kind": "tip"
+     },
+     {
+      "title": {
+       "tr": "Otelinin adresini Türkçe kaydet",
+       "en": "Save your hotel's address in Turkish"
+      },
+      "text": {
+       "tr": "Otelin adını ve adresini ekran görüntüsü olarak sakla. Taksiciye göstermek en kolay yol ve internet olmadan da çalışır.",
+       "en": "Keep a screenshot of the hotel's name and address. Showing it to the taxi driver is the easiest way, and it works without internet."
+      },
+      "kind": "tip"
+     },
+     {
+      "title": {
+       "tr": "Aigato'yu ana ekrana ekle",
+       "en": "Add Aigato to your home screen"
+      },
+      "text": {
+       "tr": "iPhone: Safari'de Paylaş → Ana Ekrana Ekle. Android: Chrome menüsü → Uygulamayı yükle. Sonra internetsiz de açılır.",
+       "en": "iPhone: in Safari, Share → Add to Home Screen. Android: Chrome menu → Install app. It then opens offline too."
       },
       "kind": "tip"
      }
