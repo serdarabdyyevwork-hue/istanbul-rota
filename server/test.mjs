@@ -538,10 +538,21 @@ await test('usage counter: daily totals only, unknown events refused, totals nee
   assert.deepEqual(noToken.days[day], { route: 3, open: 1 });
 });
 
+await test('push: 100 phones get the tip over several runs, 45 a run, none twice', async () => {
+  const all = new Map(); for (let i = 0; i < 100; i++) all.set('p:' + String(i).padStart(3, '0'), { e: 'https://fcm.googleapis.com/fcm/send/' + i });
+  const e12 = { ...env, REPORTS: { get: async (k) => all.get(k) ?? null, put: async (k, v) => { all.set(k, v); }, delete: async (k) => { all.delete(k); },
+    list: async ({ prefix, limit, cursor }) => { const ks = [...all].filter(([k]) => k.startsWith(prefix)).map(([name, metadata]) => ({ name, metadata })), from = Number(cursor || 0), keys = ks.slice(from, from + limit);
+      return { keys, list_complete: from + limit >= ks.length, cursor: String(from + limit) }; } } };
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  e12.VAPID_PRIVATE = JSON.stringify(await crypto.subtle.exportKey('jwk', pair.privateKey)); e12.VAPID_PUBLIC = 'x';
+  const got = [], oldFetch = globalThis.fetch; globalThis.fetch = async (url) => { got.push(url); return new Response(null, { status: 201 }); };
+  try { const runs = []; for (let i = 0; i < 4; i++) runs.push((await pushDaily(e12)).sent); assert.deepEqual(runs, [45, 45, 10, 0]); } finally { globalThis.fetch = oldFetch; }
+  assert.equal(new Set(got).size, 100);
+});
 await test('push: keeps only real push addresses, sends a signed empty push, drops dead ones', async () => {
   const all = new Map(), kv = { get size() { return [...all.keys()].filter((k) => k.startsWith('p:')).length; } };   // kv.size: push addresses only
   const e11 = { ...env, REPORTS: { get: async (k) => all.get(k) ?? null, put: async (k, v, o) => { all.set(k, o.metadata || v); }, delete: async (k) => { all.delete(k); },
-    list: async ({ prefix }) => ({ keys: [...all].filter(([k]) => k.startsWith(prefix)).map(([name, metadata]) => ({ name, metadata })) }) } };
+    list: async ({ prefix }) => ({ keys: [...all].filter(([k]) => k.startsWith(prefix)).map(([name, metadata]) => ({ name, metadata })), list_complete: true }) } };
   const sub = (path, endpoint) => handle(new Request('https://w.test' + path, { method: 'POST', headers: { Origin: ORIGIN }, body: JSON.stringify({ endpoint }) }), e11, null);
   assert.equal((await sub('/push/sub', 'https://evil.test/x')).status, 400);
   assert.equal((await sub('/push/sub', 'http://fcm.googleapis.com/fcm/send/a')).status, 400);
@@ -554,7 +565,10 @@ await test('push: keeps only real push addresses, sends a signed empty push, dro
   const sent = [];
   const oldFetch = globalThis.fetch;
   globalThis.fetch = async (url, init) => { sent.push([url, init]); return new Response(null, { status: url.includes('dead') ? 410 : 201 }); };
-  try { assert.deepEqual(await pushDaily(e11), { sent: 1, gone: 1 }); } finally { globalThis.fetch = oldFetch; }
+  try {
+    assert.deepEqual(await pushDaily(e11), { sent: 1, gone: 1 });
+    assert.deepEqual(await pushDaily(e11), { sent: 0, gone: 0 });   // done for today
+  } finally { globalThis.fetch = oldFetch; }
   assert.equal(kv.size, 1);
   const [url, init] = sent.find(([u]) => u.includes('alive'));
   assert.equal(init.headers['Content-Length'], '0');

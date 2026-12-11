@@ -143,12 +143,15 @@ async function vapidAuth(env, aud, key) {
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(head));
   return 'vapid t=' + head + '.' + b64u(sig) + ', k=' + env.VAPID_PUBLIC;
 }
-// shortcut: one cron run may make 50 outside requests on the free plan, so at most ~45 phones get the tip;
-// past that, move to Workers Paid (1000) or a Queue.
+// One cron run may make 50 outside requests on the free plan, so a run sends 45 tips. The cron runs every 5 minutes
+// for 2 hours (wrangler.toml); "pushrun" keeps today's place in the list, so each run takes the next 45 and none twice.
+// shortcut: 24 runs x 45 = about 1080 phones a day; past that, move to Workers Paid (1000 per run) or a Queue.
 export async function pushDaily(env) {
   if (!env.REPORTS || !env.VAPID_PRIVATE || !env.VAPID_PUBLIC) return { sent: 0, gone: 0 };
+  const day = istDay(Date.now()), run = JSON.parse((await env.REPORTS.get('pushrun')) || '{}');
+  if (run.d === day && run.done) return { sent: 0, gone: 0 };   // everyone has today's tip
   const key = await crypto.subtle.importKey('jwk', JSON.parse(env.VAPID_PRIVATE), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-  const list = await env.REPORTS.list({ prefix: 'p:', limit: 45 }), auths = {};
+  const list = await env.REPORTS.list({ prefix: 'p:', limit: 45, ...(run.d === day && run.c ? { cursor: run.c } : {}) }), auths = {};
   let sent = 0, gone = 0;
   for (const k of list.keys) {
     const u = k.metadata && pushHost(k.metadata.e);
@@ -159,6 +162,8 @@ export async function pushDaily(env) {
       if (r.status === 404 || r.status === 410) { await env.REPORTS.delete(k.name); gone++; } else if (r.ok) sent++;
     } catch (e) { /* the push service is down: try again tomorrow */ }
   }
+  try { await env.REPORTS.put('pushrun', JSON.stringify({ d: day, c: list.list_complete ? null : list.cursor, done: !!list.list_complete }), { expirationTtl: 2 * 24 * 3600 }); }
+  catch (e) { /* write limit reached: the next run starts again from the top; a phone may get the tip twice */ }
   console.log(JSON.stringify({ push: sent, gone }));
   return { sent, gone };
 }
