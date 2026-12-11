@@ -191,6 +191,18 @@ body.locked #asst-btn, body.locked #locate { display: none; }
 .wayb { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: start; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-decoration: none; font: inherit; font-size: 14px; }
 .wayb small { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; }
 .wayb[aria-pressed="true"] { border: 2px solid var(--primary); }
+/* Trip cards: length on the left, clock times and fare on top, the lines in order, when the first one leaves. */
+.wcard { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; text-align: start; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 14px; padding: 12px; cursor: pointer; font: inherit; }
+.wcard[aria-pressed="true"] { border: 2px solid var(--primary); }
+.wcard.open { cursor: default; margin-top: 10px; }
+.wc-dur { display: grid; line-height: 1.1; font-size: 20px; min-width: 52px; }
+.wc-main { display: grid; gap: 6px; min-width: 0; }
+.wc-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 14px; font-weight: 600; }
+.wc-top > span:first-child { white-space: nowrap; }
+.wc-fare { color: var(--muted); white-space: nowrap; }
+.wc-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 16px; }
+.wc-chips .wk sub { font-size: 11px; font-weight: 700; }
+.wcard small { color: var(--muted); font-size: 13px; }
 .catopt { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; }
 .catopt input { width: 20px; height: 20px; }
 .sf { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; display: grid; gap: 10px; background: var(--bg); }

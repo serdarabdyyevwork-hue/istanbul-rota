@@ -526,7 +526,16 @@
   "pwPlans": "Pläne: 3 Tage 9,99 € · 7 Tage 18,99 € · 14 Tage 24,99 €",
   "pwBuy": "Kauf in der App kommt bald. Wenn du einen Code hast, gib ihn hier ein:",
   "pwSos": "Notfall und Hilfe",
-  "catLocked": "Ich helfe dir gern, aber dafür brauchst du ein Abo. Wenn es ein Notfall ist, sag es mir – oder streichle mich, das ist immer kostenlos!"
+  "catLocked": "Ich helfe dir gern, aber dafür brauchst du ein Abo. Wenn es ein Notfall ist, sag es mir – oder streichle mich, das ist immer kostenlos!",
+  "wMix": "Bus + U-Bahn",
+  "dMin": "{m} Min.",
+  "dH": "{h} Std.",
+  "wXfer": "{n} Umstieg(e) (ermäßigt)",
+  "wcFrom": "{t} · {s}",
+  "wcNext": "nächste: {t}",
+  "wcBusSign": "Achte auf diese Anzeige vorne am Bus",
+  "wAll": "Alle Optionen",
+  "wSteps": "Schritt für Schritt"
  },
  "content": [
   "Museum",

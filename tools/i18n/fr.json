@@ -526,7 +526,16 @@
   "pwPlans": "Formules : 3 jours 9,99 € · 7 jours 18,99 € · 14 jours 24,99 €",
   "pwBuy": "L'achat dans l'app arrive bientôt. Si vous avez un code, saisissez-le ici :",
   "pwSos": "Urgence et aide",
-  "catLocked": "J'aimerais t'aider, mais il faut un abonnement. Si c'est une urgence, dis-le-moi ; ou caresse-moi, c'est toujours gratuit !"
+  "catLocked": "J'aimerais t'aider, mais il faut un abonnement. Si c'est une urgence, dis-le-moi ; ou caresse-moi, c'est toujours gratuit !",
+  "wMix": "Bus + métro",
+  "dMin": "{m} min",
+  "dH": "{h} h",
+  "wXfer": "{n} correspondance(s) (tarif réduit)",
+  "wcFrom": "{t} · {s}",
+  "wcNext": "suivants : {t}",
+  "wcBusSign": "Cherchez ceci à l’avant du bus",
+  "wAll": "Toutes les options",
+  "wSteps": "Étape par étape"
  },
  "content": [
   "Musée",

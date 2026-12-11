@@ -526,7 +526,16 @@
   "pwPlans": "Planes: 3 días 9,99 € · 7 días 18,99 € · 14 días 24,99 €",
   "pwBuy": "La compra en la app llega pronto. Si tienes un código, escríbelo aquí:",
   "pwSos": "Emergencia y ayuda",
-  "catLocked": "Me encantaría ayudarte, pero para eso hace falta una suscripción. Si es una emergencia, dímelo; o acaríciame, ¡eso siempre es gratis!"
+  "catLocked": "Me encantaría ayudarte, pero para eso hace falta una suscripción. Si es una emergencia, dímelo; o acaríciame, ¡eso siempre es gratis!",
+  "wMix": "Autobús + metro",
+  "dMin": "{m} min",
+  "dH": "{h} h",
+  "wXfer": "{n} transbordo(s) (tarifa reducida)",
+  "wcFrom": "{t} · {s}",
+  "wcNext": "siguientes: {t}",
+  "wcBusSign": "Busca esto en el frente del autobús",
+  "wAll": "Todas las opciones",
+  "wSteps": "Paso a paso"
  },
  "content": [
   "Museo",

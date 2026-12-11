@@ -297,6 +297,15 @@ var UI = {
   wFerry: { tr: 'Vapur', en: 'Ferry' },
   wBus: { tr: 'Google Haritalar’da bak', en: 'See in Google Maps' },
   wSum: { tr: '{m} dk · {km} km', en: '{m} min · {km} km' },
+  wMix: { tr: 'Otobüs + metro', en: 'Bus + metro' },
+  dMin: { tr: '{m} dk', en: '{m} min' },
+  dH: { tr: '{h} sa', en: '{h} h' },
+  wXfer: { tr: '{n} aktarma (indirimli)', en: '{n} change(s) (reduced fare)' },
+  wcFrom: { tr: '{t} · {s}', en: '{t} · {s}' },
+  wcNext: { tr: 'sonraki: {t}', en: 'next: {t}' },
+  wcBusSign: { tr: 'Otobüsün önünde bu yazıyı ara', en: 'Look for this on the front of the bus' },
+  wAll: { tr: 'Tüm seçenekler', en: 'All options' },
+  wSteps: { tr: 'Adım adım tarif', en: 'Turn by turn' },
   wFuel: { tr: 'yakıt ≈ {p}; kira, köprü ve otopark hariç', en: 'fuel ≈ {p}; rental, tolls and parking not included' },
   wMotoNote: { tr: 'uygun ehliyet ve kask gerekir', en: 'a suitable licence and a helmet are required' },
   wDirect: { tr: 'aktarmasız', en: 'no change' },
@@ -904,11 +913,11 @@ function fillPhotos(p) {
 }
 
 // ---------- In-app directions to a place: walk + metro/tram/Marmaray, drawn on our own map ----------
-var dirFrom = 'me';
+var dirFrom = 'me', dirOpen = false;   // dirOpen: one trip shown in full, not the list
 function openDirections(id, from) {
   if (!AIR) loadAir().then(function () { var q = place(id); if (AIR && q && $('dir-result')) computeDirections(q); });
   var p = place(id); if (!p) return;
-  dirFrom = from || dirFrom;
+  dirFrom = from || dirFrom; dirOpen = false;
   var opts = '<option value="me">' + esc(t('railMe')) + '</option>' + DATA.places.slice()
     .sort(function (a, b) { return tx(a.name).localeCompare(tx(b.name), lang); })
     .filter(function (x) { return x.id !== id; })
@@ -938,24 +947,23 @@ function computeDirections(p) {
     return;
   }
   if (!RAIL || !railIdx) { msg('railLoading'); return; }
-  var a = dirFrom === 'me' ? myPos : place(dirFrom), way = chosenWay(a, p);
-  var html = waysHtml(a, p, way.mode);
-  if (way.mode === 'rail') {
-    way.rail.startWalk.from = dirFrom === 'me' ? t('railMe') : tx(a.name);
-    way.rail.endWalk.to = tx(p.name);
-    html += railStepsHtml(way.rail);
-  }
-  box.innerHTML = '<p class="label">' + esc(t('waysH')) + '</p><div id="dir-steps"></div>' + html;
+  var a = dirFrom === 'me' ? myPos : place(dirFrom), way = chosenWay(a, p), ride = way.rail || way.legs;
+  if (!dirOpen) box.innerHTML = '<p class="label">' + esc(t('waysH')) + '</p>' + waysHtml(a, p, way.mode);
+  else box.innerHTML = '<button type="button" class="btn ghost small" data-dirback>← ' + esc(t('wAll')) + '</button>' +
+    (ride ? wayPlanHtml(way, a, p, minOf(istNow()), dirFrom === 'me' ? t('railMe') : tx(a.name), tx(p.name)) : '<p class="label">' + esc(t(WAY_NAMES[way.mode]) + ' · ' + waySum(way)) + '</p>') +
+    (ride ? '<details class="wayd"><summary>' + esc(t('wSteps')) + '</summary><div id="dir-steps"></div></details>' : '<div id="dir-steps"></div>');
   var mine = computeDirections.turn = (computeDirections.turn || 0) + 1;
-  tripSteps(a, p, way).then(function (steps) {
+  if (dirOpen) tripSteps(a, p, way).then(function (steps) {
     if (mine !== computeDirections.turn || !$('dir-steps')) return;
     $('dir-steps').innerHTML = '<div class="chips">' + ['easy', 'short'].map(function (k) { return '<button type="button" class="chip small" data-pref="' + k + '" aria-pressed="' + (walkPref() === k) + '">' + esc(t('wp_' + k)) + '</button>'; }).join('') + '</div>' + tripStepsHtml(steps) + '<p class="where">' + esc(t('wtNote')) + ' ' + esc(t('wtSafe')) + '</p>';
     bindSteps($('dir-steps').querySelector('.ts'), steps);
     Array.prototype.forEach.call($('dir-steps').querySelectorAll('[data-pref]'), function (b) { b.addEventListener('click', function () { prefs.walk = b.getAttribute('data-pref'); savePrefs(); computeDirections(p); }); });
   });
   box.onclick = function (e) {
-    var b = e.target.closest('[data-way]'); if (!b) return;
-    plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); savePlan(); renderPlan(); computeDirections(p);
+    if (e.target.closest('[data-dirback]')) { dirOpen = false; computeDirections(p); return; }
+    var b = e.target.closest('[data-way]'); if (!b || b.tagName === 'A') return;
+    plan.modes[b.getAttribute('data-leg')] = b.getAttribute('data-way'); savePlan(); renderPlan(); dirOpen = true; computeDirections(p);
+    box.scrollIntoView({ block: 'start' });
   };
   drawWay(a, p, way);
 }
@@ -1010,6 +1018,10 @@ function walkSteps(a, b) {
 }
 function dist2(km) { return km < 1 ? t('cgM', { n: num(Math.max(10, Math.round(km * 100) * 10)) }) : t('cgK', { n: num(km, 1) }); }
 function carTurn(x) { return [0, 2, 4, 12].indexOf(x) >= 0 ? 'left' : [1, 3, 5, 13].indexOf(x) >= 0 ? 'right' : x === 7 || x === 8 ? 'round' : 'straight'; }
+function busStep(g, way) {
+  var names = []; for (var k = g.k1 + 1; k < g.k2; k++) names.push(stopName(g.l.st[k]));
+  return { kind: 'ride', color: LEG_COLORS[g.l.kind], txt: t('tsRide0', { l: g.l.no || t(WAY_NAMES[way.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]), n: g.k2 - g.k1 }), more: names.join(' · '), at: TRANSIT.stops[g.l.st[g.k1]].slice(0, 2) };
+}
 function tripSteps(a, p, way) {
   var end = { kind: 'end', txt: t('tsEnd', { p: tx(p.name) }), at: [p.lng, p.lat] };
   if (way.mode === 'walk') return walkSteps(a, p).then(function (s) { return s.concat([end]); });
@@ -1031,14 +1043,24 @@ function tripSteps(a, p, way) {
       return w[0].concat([enter], mid, [{ kind: 'note', txt: t('tsExit', { s: s1.n }), at: s1.c }], w[1], [end]);
     });
   }
+  if (way.mode === 'mix') {
+    return Promise.all(waySeq(way, a, p).map(function (x) {
+      if (x.walk) return walkSteps(x.walk[0], x.walk[1]);
+      if (x.bus) return [busStep(x.bus, way)];
+      return x.rail.steps.map(function (s) {
+        if (s.walk) { var u = nodeStation(s.from), v = nodeStation(s.to); return { kind: 'change', txt: t('railChange', { a: u.n, b: v.n, line: lineLabel(railLine(s.to.split(':')[0])), m: Math.max(10, Math.round(s.m / 10) * 10) }), at: u.c }; }
+        var l = railLine(s.line), d = rideDirection(l, s.from, s.to);
+        return { kind: 'ride', color: l.color, txt: t(d ? 'tsRide' : 'tsRide0', { l: lineLabel(l), a: l.stations[s.from].n, b: l.stations[s.to].n, d: d, n: Math.abs(s.to - s.from) }), at: l.stations[s.from].c };
+      });
+    })).then(function (w) { return [].concat.apply([], w).concat([end]); });
+  }
   if (way.legs) {
     var jobs = [], at = a, parts = [];
     way.legs.forEach(function (g) { jobs.push(walkSteps(at, stopPt(g.l.st[g.k1]))); at = stopPt(g.l.st[g.k2]); });
     jobs.push(walkSteps(at, p));
     return Promise.all(jobs).then(function (w) {
       way.legs.forEach(function (g, i) {
-        var names = []; for (var k = g.k1 + 1; k < g.k2; k++) names.push(stopName(g.l.st[k]));
-        parts = parts.concat(w[i], [{ kind: 'ride', color: LEG_COLORS[g.l.kind], txt: t('tsRide0', { l: g.l.no || t(WAY_NAMES[way.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]), n: g.k2 - g.k1 }), more: names.join(' · '), at: TRANSIT.stops[g.l.st[g.k1]].slice(0, 2) }]);
+        parts = parts.concat(w[i], [busStep(g, way)]);
       });
       return parts.concat(w[w.length - 1], [end]);
     });
@@ -1103,7 +1125,11 @@ function drawGuide(a, quiet) {
 function offPoints(way) {
   if (!way) return [];
   if (way.mode === 'rail' && way.rail) return way.rail.steps.filter(function (x) { return x.ride; }).map(function (x) { var st = railLine(x.line).stations[x.to]; return { c: st.c, n: st.n }; });
-  if (way.legs) return way.legs.map(function (g) { var c = TRANSIT.stops[g.l.st[g.k2]]; return { c: [c[0], c[1]], n: stopName(g.l.st[g.k2]) }; });
+  if (way.legs || way.mode === 'mix') return waySeq(way, way, way).reduce(function (out, x) {
+    if (x.bus) { var c = TRANSIT.stops[x.bus.l.st[x.bus.k2]]; out.push({ c: [c[0], c[1]], n: stopName(x.bus.l.st[x.bus.k2]) }); }
+    if (x.rail) x.rail.steps.forEach(function (s) { if (s.ride) { var st = railLine(s.line).stations[s.to]; out.push({ c: st.c, n: st.n }); } });
+    return out;
+  }, []);
   if (way.mode === 'ferry' && way.fer && FERRY) { var e = ferryParts(way).e; return [{ c: [e.lng, e.lat], n: e.name.tr }]; }
   return [];
 }
@@ -1565,9 +1591,10 @@ function wayFeatures(a, b, way) {
       return r[0].concat(r[1] ? [lineFeature(r[1].line, { color: WAY_COLORS.air })] : []);
     });
   }
-  if (way.legs) return transitFeatures(a, b, way);
+  if (way.legs || way.mode === 'mix') return transitFeatures(a, b, way);
   if (way.mode === 'rail') {
-    var rides = way.rail.steps.filter(function (x) { return x.ride; }).map(function (x) { return lineFeature(rideCoords(x), { color: railLine(x.line).color }); });
+    var rides = [];
+    way.rail.steps.forEach(function (x) { if (x.ride) rides = rides.concat([lineFeature(rideCoords(x), { color: railLine(x.line).color })], railDots(x)); });
     return Promise.all(railWalks(way.rail, a, b).map(function (w) { return footFeature(w[0], w[1]); }))
       .then(function (ws) { return rides.concat.apply(rides, ws); });
   }
@@ -1726,6 +1753,69 @@ function railWay(a, b) {
   r.startWalk.up = Math.round(best.wx.up); r.acc = Math.round(best.acc); r.total = Math.round(best.total);
   return r;
 }
+// Bus to the train, train to the bus: one bus line on either side of a rail trip, for stations too far to walk to.
+var stopRailMemo = null;   // transit stop index -> rail stations within 350 m of it
+function stopRail(i) {
+  if (!stopRailMemo) {
+    stopRailMemo = {};
+    Object.keys(railIdx.stops).forEach(function (k) {
+      var st = railIdx.stops[k];
+      stopsNear(ptOf(st.c), 0.35, 40).forEach(function (x) { (stopRailMemo[x.i] = stopRailMemo[x.i] || []).push({ stop: st, km: x.km }); });
+    });
+  }
+  return stopRailMemo[i] || [];
+}
+// Stations near p (back: near the goal) with the minutes to get there: on foot (short walks only) or with one bus.
+// c ranks them (walking is more tiring than sitting), t is the real time.
+function feeders(p, back, day) {
+  var best = {}, put = function (e) { if (!best[e.stop.n] || e.c < best[e.stop.n].c) best[e.stop.n] = e; };
+  stopsAround(p, 6).forEach(function (x) { var w = stopWalk(p, x, back); if (w.min <= 10) put({ stop: x.stop, c: w.min * 1.5, t: w.min, bus: null }); });
+  stopsNear(p, 0.6, 25).forEach(function (s) {
+    TRANSIT.byStop[s.i].forEach(function (e) {
+      var l = e[0], k = e[1], wait = lineWait(l, day);
+      if (!lineRuns(l, day)) return;
+      for (var j = back ? k - 1 : k + 1; j >= 0 && j < l.st.length; j += back ? -1 : 1) {
+        var ride = Math.abs(l.pos[j] - l.pos[k]); if (ride < 0.8) continue; if (ride > 15) break;
+        stopRail(l.st[j]).forEach(function (r) {
+          var walk = footMin(s.km) + footMin(r.km), tm = walk + wait + rideMin(l, ride);
+          put({ stop: r.stop, c: tm + 0.5 * walk + 4, t: tm, bus: back ? { l: l, k1: j, k2: k, km: ride } : { l: l, k1: k, k2: j, km: ride } });
+        });
+      }
+    });
+  });
+  return Object.keys(best).map(function (k) { return best[k]; }).sort(function (x, y) { return x.c - y.c; }).slice(0, 12);
+}
+// The best rail trip that has a bus on at least one side (rail with walks only is railWay's).
+function mixWay(a, b) {
+  if (!RAIL || !railIdx || !TRANSIT || haversineKm(a, b) < 2) return null;
+  var day = serviceDay(), key = 'mix' + a.lng.toFixed(4) + ',' + a.lat.toFixed(4) + '>' + b.lng.toFixed(4) + ',' + b.lat.toFixed(4) + day;
+  if (key in transitMemo) return transitMemo[key];
+  var A = feeders(a, false, day), B = feeders(b, true, day), r = null;
+  if (A.some(function (x) { return x.bus; }) || B.some(function (x) { return x.bus; })) r = railRoute(A, B);
+  var rides = r ? r.steps.filter(function (x) { return x.ride; }) : [];
+  if (!rides.length || (!r.a.bus && !r.b.bus)) return memoPut(transitMemo, key, null);
+  var last = rides[rides.length - 1], total = Math.round(r.a.t + r.min + r.b.t + accessMin(rides[0].line, rides[0].from) + accessMin(last.line, last.to));
+  return memoPut(transitMemo, key, { mode: 'mix', min: total, km: haversineKm(a, b) * 1.2, pre: r.a.bus, post: r.b.bus, rail: { steps: r.steps, min: r.min, total: total } });
+}
+// The trip as a list of parts: {walk: [from, to]} | {bus: leg} | {rail: {steps}}, for rail, bus and mixed trips.
+function waySeq(way, a, b) {
+  var out = [], at = a, walkTo = function (q) { out.push({ walk: [at, q] }); };
+  var busPart = function (g) { walkTo(stopPt(g.l.st[g.k1])); out.push({ bus: g }); at = stopPt(g.l.st[g.k2]); };
+  if (way.legs) way.legs.forEach(busPart);
+  else if (way.rail) {
+    var rides = way.rail.steps.filter(function (x) { return x.ride; }), first = rides[0], last = rides[rides.length - 1];
+    if (way.pre) busPart(way.pre);
+    walkTo(ptOf(railLine(first.line).stations[first.from].c));
+    out.push({ rail: way.rail });
+    at = ptOf(railLine(last.line).stations[last.to].c);
+    if (way.post) busPart(way.post);
+  }
+  walkTo(b);
+  return out.filter(function (x) { return !x.walk || haversineKm(x.walk[0], x.walk[1]) >= 0.03; });
+}
+function rideCount(o) {
+  return (o.rail ? o.rail.steps.filter(function (x) { return x.ride; }).length : 0) + (o.legs ? o.legs.length : 0) + (o.pre ? 1 : 0) + (o.post ? 1 : 0);
+}
 // ---------- Buses, minibuses and shared taxis (data/transit.json, made by tools/build-transit.mjs from İBB open data) ----------
 // The data has lines, stops, paths and (buses only) first stop departures. Riding and waiting times are our estimates.
 var TRANSIT = null, transitGeo = null, transitMemo = {};
@@ -1740,7 +1830,7 @@ function loadTransit() {
     lines.forEach(function (l) { l.st.forEach(function (st, k) { byStop[st].push([l, k]); }); });
     d.stops.forEach(function (c, i) { var g = Math.floor(c[0] / 0.004) + ':' + Math.floor(c[1] / 0.004); (grid[g] = grid[g] || []).push(i); });
     TRANSIT = { stops: d.stops, lines: lines, byStop: byStop, grid: grid, busDate: d.busDate, miniDate: d.miniDate };
-    transitMemo = {};
+    transitMemo = {}; stopRailMemo = null;
     addTransitLayers();
     renderPlan(); if (currentTab === 'plan') drawPlan();
   }).catch(function () { TRANSIT = null; });
@@ -2049,14 +2139,31 @@ function legCoords(geo, g) {
   return out.length > 1 ? out : null;
 }
 var LEG_COLORS = { b: '#C8102E', m: '#1B7F5C', d: '#B7791F' };
+function stopDots(list, color) {
+  return list.map(function (c, i) {
+    var end = i === 0 || i === list.length - 1;
+    return { type: 'Feature', properties: end ? { color: color, n: c[2] } : { color: color, mid: 1 }, geometry: { type: 'Point', coordinates: [c[0], c[1]] } };
+  });
+}
+function railDots(r) {
+  var l = railLine(r.line), out = [], st = r.from < r.to ? 1 : -1;
+  if (l.loop) out = [l.stations[r.from], l.stations[r.to]];
+  else for (var k = r.from; ; k += st) { out.push(l.stations[k]); if (k === r.to) break; }
+  return stopDots(out.map(function (x) { return [x.c[0], x.c[1], x.n]; }), l.color);
+}
+function busDots(g) {
+  var out = []; for (var k = g.k1; k <= g.k2; k++) { var c = TRANSIT.stops[g.l.st[k]]; out.push([c[0], c[1], stopName(g.l.st[k])]); }
+  return stopDots(out, LEG_COLORS[g.l.kind]);
+}
 function transitFeatures(a, b, way) {
-  var pts = [a], walks = [];
-  way.legs.forEach(function (g) { pts.push(stopPt(g.l.st[g.k1]), stopPt(g.l.st[g.k2])); });
-  pts.push(b);
-  for (var i = 0; i < pts.length; i += 2) walks.push(footFeature(pts[i], pts[i + 1]));
+  var seq = waySeq(way, a, b), walks = [];
+  seq.forEach(function (x) { if (x.walk) walks.push(footFeature(x.walk[0], x.walk[1])); if (x.rail) railWalks(x.rail).forEach(function (w) { walks.push(footFeature(w[0], w[1])); }); });
   return Promise.all([loadTransitGeo()].concat(walks)).then(function (r) {
     var out = [];
-    way.legs.forEach(function (g) { var c = legCoords(r[0], g); if (c) out.push(lineFeature(c, { color: LEG_COLORS[g.l.kind] })); });
+    seq.forEach(function (x) {
+      if (x.bus) { var c = legCoords(r[0], x.bus); if (c) out.push(lineFeature(c, { color: LEG_COLORS[x.bus.l.kind] })); out = out.concat(busDots(x.bus)); }
+      if (x.rail) x.rail.steps.forEach(function (s) { if (s.ride) out = out.concat([lineFeature(rideCoords(s), { color: railLine(s.line).color })], railDots(s)); });
+    });
     return out.concat.apply(out, r.slice(1));
   });
 }
@@ -2102,6 +2209,8 @@ function wayOptions(a, b) {
   if (ia) { if (!out.length) out.push(fw || guess); return out; }   // no taxis or cars on the islands
   var r = railWay(a, b);
   if (r) out.push({ mode: 'rail', km: hav * 1.2, min: r.total, rail: r });
+  var mx = mixWay(a, b);
+  if (mx && (!r || mx.min <= r.total + 20)) out.push(mx);
   if (fw) out.push(fw);
   var tr = transitSearch(a, b);
   ['bus', 'mini'].forEach(function (m) { if (tr[m] && tr[m].min <= ckm / 18 * 60 * 3 + 45) out.push(tr[m]); });
@@ -2122,6 +2231,8 @@ function chosenWay(a, b) {
   if (isHotel(b)) return comfortWay(opts);
   var walk = by('walk'), rail = by('rail'), taxi = by('taxi'), bus = by('bus');
   if (walk && walk.km <= 2) return walk;
+  var mx = by('mix');
+  if (mx && (!rail || mx.min < rail.min + (walkPref() === 'easy' ? 10 : 0))) rail = mx;
   if (bus && (!rail || bus.min < rail.min)) rail = bus;
   var fe = by('ferry');
   if (fe && fe.fer && (!rail || fe.min < rail.min)) rail = fe;
@@ -2138,8 +2249,8 @@ function comfortWay(opts) {
   var by = function (m) { return opts.filter(function (o) { return o.mode === m; })[0]; };
   var hr = new Date(Date.now() + 108e5).getUTCHours(), night = hr >= 22 || hr < 6, walk = by('walk'), taxi = by('taxi');
   if (walk && walk.km <= (night ? 0.6 : 1.2)) return walk;
-  var pt = opts.filter(function (o) { return /^(rail|bus|mini|ferry|air)$/.test(o.mode); }).map(function (o) {
-    var changes = o.rail ? o.rail.steps.filter(function (x) { return x.ride; }).length - 1 : o.legs ? o.legs.length - 1 : 0;
+  var pt = opts.filter(function (o) { return /^(rail|mix|bus|mini|ferry|air)$/.test(o.mode); }).map(function (o) {
+    var changes = Math.max(0, rideCount(o) - 1);
     return { o: o, score: o.min + 10 * changes + (o.mode === 'bus' || o.mode === 'mini' ? 5 : 0) };   // a bus stands in traffic
   }).sort(function (x, y) { return x.score - y.score; })[0];
   if (pt && (!taxi || pt.score <= (night ? taxi.min * 1.2 + 5 : taxi.min * 2.5 + 10))) return pt.o;
@@ -2193,7 +2304,7 @@ function planBy(kind) {
   planChanged();
   return pts.length > 1 ? chosenWay(pts[0], pts[1]).mode : undefined;
 }
-var WAY_NAMES = { walk: 'wWalk', rail: 'wRail', bus: 'wBusM', mini: 'wMini', taxi: 'wTaxi', car: 'wCar', moto: 'wMoto', ferry: 'wFerry', air: 'wAir' };
+var WAY_NAMES = { walk: 'wWalk', rail: 'wRail', mix: 'wMix', bus: 'wBusM', mini: 'wMini', taxi: 'wTaxi', car: 'wCar', moto: 'wMoto', ferry: 'wFerry', air: 'wAir' };
 function waySum(o) { return t('wSum', { m: o.min, km: num(o.km, 1) }) + (o.mode === 'taxi' ? ' · ≈ ' + money(o.price) : o.mode === 'air' && o.price ? ' · ' + money(o.price) : ''); }
 function wayNote(o, when) {
   if (o.legs) return transitNote(o, when);
@@ -2208,13 +2319,126 @@ function wayNote(o, when) {
 }
 // The list of ways, as buttons. attr names the data attribute the caller listens to.
 function waysHtml(a, b, current, when) {
+  var start = minOf(when || istNow());
   var html = wayOptions(a, b).map(function (o) {
+    var card = wayCard(o, a, b, start, o.mode === current);
+    if (card) return card;
     var note = wayNote(o, when);
     return '<button type="button" class="wayb" data-way="' + o.mode + '" data-leg="' + esc(legKey(a, b)) + '" aria-pressed="' + (o.mode === current ? 'true' : 'false') + '"><b>' + esc(t(WAY_NAMES[o.mode])) + '</b><span>' + esc(waySum(o)) + '</span>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
   }).join('');
   if (!onIsland(a) || !onIsland(b)) html += '<a class="wayb" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + b.lat + ',' + b.lng + (isMine(a) ? '' : '&origin=' + a.lat + ',' + a.lng) + '"><b>' + esc(t('wBus')) + '</b><small>' + esc(t('wBusNote')) + '</small></a>';
   if (TRANSIT) html += '<p class="where">' + esc(t('wData', { b: fmtDate(TRANSIT.busDate), m: fmtDate(TRANSIT.miniDate) })) + ' <a target="_blank" rel="noopener" href="https://data.ibb.gov.tr/license">' + esc(t('wLicence')) + '</a></p>';
   return '<div class="ways">' + html + '</div>';
+}
+function minOf(d) { return d.getHours() * 60 + d.getMinutes(); }
+// Next departures at the boarding stop. The data has a day's count, first and last departure at the first stop:
+// even spacing between them is our guess. at: minutes since midnight (past 1440 after midnight).
+function busTimes(g, at, day) {
+  var x = lineTimes(g.l, day); if (!x || x[0] < 2) return null;
+  var h = (x[2] - x[1]) / (x[0] - 1), off = rideMin(g.l, g.l.pos[g.k1]), out = [];
+  for (var base = 0; base <= 1440 && out.length < 3; base += 1440)   // today, else tomorrow's first buses
+    for (var i = Math.max(0, Math.ceil((at - off - x[1] - base) / h)); i < x[0] && out.length < 3; i++) out.push(Math.round(x[1] + base + i * h + off));
+  return out;
+}
+// A rail, bus or mixed trip as timed parts: walks, and rides with departure and arrival (minutes since midnight).
+function wayPlan(way, a, b, start) {
+  if (!way.rail && !way.legs) return null;
+  var day = serviceDay(), at = start, segs = [], railFirst = true, lastRide = null;
+  waySeq(way, a, b).forEach(function (x) {
+    if (x.walk) {
+      var km = haversineKm(x.walk[0], x.walk[1]), m = Math.max(1, Math.round(footMin(km)));
+      segs.push({ walk: true, min: m, m: Math.max(10, Math.round(km * 130) * 10) });
+      at += m;
+      return;
+    }
+    if (x.bus) {
+      var g = x.bus, times = busTimes(g, at, day), dep = times ? times[0] : Math.round(at + lineWait(g.l, day)), ride = Math.max(1, Math.round(rideMin(g.l, g.km)));
+      segs.push({ ride: true, bus: g, dep: dep, arr: dep + ride, min: ride, next: times ? times.slice(1) : [], late: !times || dep > at + 90,
+        from: stopName(g.l.st[g.k1]), to: stopName(g.l.st[g.k2]), fc: TRANSIT.stops[g.l.st[g.k1]].slice(0, 2), tc: TRANSIT.stops[g.l.st[g.k2]].slice(0, 2) });
+      at = dep + ride;
+      return;
+    }
+    x.rail.steps.forEach(function (r) {
+      if (r.walk) { segs.push({ walk: true, change: railLine(r.to.split(':')[0]), min: Math.max(1, Math.round(r.min || 0)), m: Math.max(10, Math.round(r.m / 10) * 10) }); at += r.min || 0; return; }
+      var l = railLine(r.line), d0 = Math.round(at + (railFirst ? accessMin(r.line, r.from) : 0)), ride = Math.max(1, Math.round(r.min || 0));
+      railFirst = false; lastRide = r;
+      segs.push({ ride: true, rail: r, dep: d0, arr: d0 + ride, min: ride, late: lineRunsAt(l, d0) === false,
+        from: l.stations[r.from].n, to: l.stations[r.to].n, fc: l.stations[r.from].c, tc: l.stations[r.to].c });
+      at = d0 + ride;
+    });
+    if (lastRide) at += accessMin(lastRide.line, lastRide.to);
+  });
+  return { segs: segs, start: start, end: Math.round(at), rides: segs.filter(function (z) { return z.ride; }) };
+}
+function durHtml(m) {
+  m = Math.round(m);
+  return m < 60 ? '<b>' + esc(t('dMin', { m: m })) + '</b>' : '<b>' + esc(t('dH', { h: Math.floor(m / 60) })) + '</b><b>' + esc(t('dMin', { m: m % 60 })) + '</b>';
+}
+function segBadge(z) {
+  if (z.rail) return lineBadge(railLine(z.rail.line));
+  return '<span class="lbadge" style="background:' + LEG_COLORS[z.bus.l.kind] + ';color:#fff">' + esc(z.bus.l.no || '?') + '</span>';
+}
+// İstanbulkart: the full fare for the first ride; changes are cheaper, their exact price depends on the lines.
+function fareTxt(pl) {
+  var n = pl.rides.length, f = DATA.fares.transit;
+  return money(f.fullFare) + (n > 1 ? ' + ' + t('wXfer', { n: n - 1 }) : '');
+}
+function wayChips(pl) {
+  return pl.segs.map(function (z) {
+    if (z.ride) return segBadge(z);
+    return z.change ? '' : '<span class="wk" title="' + esc(t('railWalkSeg', { min: z.min, m: z.m })) + '">🚶<sub>' + z.min + '</sub></span>';
+  }).filter(Boolean).join('<span class="rsep" aria-hidden="true">›</span>');
+}
+// One trip as a card: length, clock times, fare, the lines in order and when the first one leaves.
+function wayCard(o, a, b, start, pressed) {
+  var pl = wayPlan(o, a, b, start); if (!pl || !pl.rides.length) return '';
+  var f = pl.rides[0], late = pl.rides.some(function (z) { return z.late; });
+  var sub = t('wcFrom', { t: clock(f.dep), s: f.from }) + (f.next && f.next.length ? ' · ' + t('wcNext', { t: f.next.map(clock).join(', ') }) : '');
+  return '<button type="button" class="wcard" data-way="' + o.mode + '" data-leg="' + esc(legKey(a, b)) + '" aria-pressed="' + pressed + '">' +
+    '<span class="wc-dur">' + durHtml(pl.end - start) + '</span><span class="wc-main"><span class="wc-top"><span>' + clock(start) + ' – ' + clock(pl.end) + '</span><span class="wc-fare">' + esc(fareTxt(pl)) + '</span></span>' +
+    '<span class="wc-chips">' + wayChips(pl) + '</span><small>' + esc(sub) + '</small>' + (late ? '<small class="warn-line">' + esc(t('wLate')) + '</small>' : '') + '</span></button>';
+}
+// The chosen trip, stop by stop: stations as dots with times, rides as a bar in the line's colour, walks dotted.
+function wayPlanHtml(o, a, b, start, fromName, toName) {
+  var pl = wayPlan(o, a, b, start); if (!pl) return '';
+  var walkIcon = '<span class="rwalk" aria-hidden="true">🚶</span>';
+  var node = function (name, c, color, tag, tm) {
+    return '<li class="tl-node"' + (c ? ' data-ll="' + c[0] + ',' + c[1] + '" tabindex="0" role="button"' : '') + ' style="--c:' + esc(color || 'var(--muted)') + '">' +
+      '<span class="tl-dot"></span><span><b>' + esc(name) + '</b>' + (tag ? ' <small>' + esc(tag) + '</small>' : '') + '</span><time>' + clock(tm) + '</time></li>';
+  };
+  var seg = function (cls, color, inner) { return '<li class="tl-seg ' + cls + '" style="--c:' + esc(color || 'var(--muted)') + '"><span class="tl-bar"></span><div>' + inner + '</div></li>'; };
+  var html = '<div class="wcard open"><span class="wc-dur">' + durHtml(pl.end - start) + '</span><span class="wc-main"><span class="wc-top"><span>' + clock(start) + ' – ' + clock(pl.end) + '</span><span class="wc-fare">' + esc(fareTxt(pl)) + '</span></span>' +
+    '<span class="wc-chips">' + wayChips(pl) + '</span></span></div><ol class="tl">' + node(fromName, [a.lng, a.lat], '', '', start);
+  var at = start;
+  pl.segs.forEach(function (z) {
+    if (z.walk) {
+      html += seg('walk', '', '<span>' + (z.change ? '↔ ' + esc(t('railChangeSeg', { line: lineLabel(z.change), min: z.min, m: z.m })) : walkIcon + ' ' + esc(t('railWalkSeg', { min: z.min, m: z.m }))) + '</span>');
+      at += z.min;
+      return;
+    }
+    var color, head, sign, between = [], hours = '';
+    if (z.rail) {
+      var r = z.rail, l = railLine(r.line), dir = rideDirection(l, r.from, r.to), alts = rideAlternatives(r);
+      color = l.color;
+      head = lineBadge(l) + alts.map(function (x) { return ' ' + lineBadge(x.line); }).join('') + ' <span>' + esc(tx(l.name)) + '</span>';
+      sign = dir ? '<div class="sign"><small>' + esc(t('railSignLabel')) + '</small><b><span class="flip">→</span> ' + esc(dir) + '</b>' +
+        alts.filter(function (x) { return x.dir && x.dir !== dir; }).map(function (x) { return '<b class="alt">' + esc(t('railOr')) + ' <span class="flip">→</span> ' + esc(x.dir) + '</b>'; }).join('') + '</div>' : '<div class="sign"><b>' + esc(t('railLoop')) + '</b></div>';
+      if (!l.loop) for (var k = r.from + (r.from < r.to ? 1 : -1); k !== r.to; k += r.from < r.to ? 1 : -1) between.push(l.stations[k].n);
+      hours = l.id === 'M11' ? t('aiM11') : l.hours ? t('railHours', { f: l.hours.first, l: l.hours.last }) : '';
+    } else {
+      var g = z.bus;
+      color = LEG_COLORS[g.l.kind];
+      head = segBadge(z) + ' <span>' + esc(g.l.name || '') + '</span>';
+      sign = '<div class="sign"><small>' + esc(t('wcBusSign')) + '</small><b><span class="flip">→</span> ' + esc(stopName(g.l.st[g.l.st.length - 1])) + '</b></div>';
+      for (var j = g.k1 + 1; j < g.k2; j++) between.push(stopName(g.l.st[j]));
+      hours = z.next.length ? t('wcNext', { t: z.next.map(clock).join(', ') }) : lineTimes(g.l, serviceDay()) ? '' : t('wNoTimes');
+    }
+    var stops = t('railStopsN', { n: between.length + 1, min: z.min });
+    html += node(z.from, z.fc, color, t('railBoard'), z.dep) + seg('ride', color, '<div class="rhead">' + head + '</div>' + sign +
+      (between.length ? '<details><summary>' + esc(stops) + '</summary><p class="where">' + esc(between.join(' · ')) + '</p></details>' : '<p class="where">' + esc(stops) + '</p>') +
+      (hours ? '<p class="where">' + esc(hours) + '</p>' : '') + (z.late ? '<p class="warn-line">' + esc(t('wLate')) + '</p>' : '')) + node(z.to, z.tc, color, t('railOff'), z.arr);
+  });
+  return html + node(toName, [b.lng, b.lat], '', '', pl.end) + '</ol><p class="where">' + esc(t('railTip')) + '</p>';
 }
 var drawnStops = [];   // place ids of the numbered stops now on the map
 function drawRoute(r) {
@@ -3619,21 +3843,26 @@ function nearestStop(pt) {
   return { stop: best, km: bd };
 }
 // Shortest trip (estimated minutes) from any platform of one stop to any platform of another.
+// from / to: one station, or a list [{stop, c}] of stations with the minutes it takes to get there (the cheapest whole trip wins).
 function railRoute(fromStop, toStop) {
-  var dist = {}, prev = {}, done = {}, targets = {};
-  toStop.nodes.forEach(function (k) { targets[k] = true; });
-  fromStop.nodes.forEach(function (k) { dist[k] = 0; });
+  var list = function (x) { return x.nodes ? [{ stop: x, c: 0 }] : x; };
+  // Stations are grouped by name, and a few names are used twice far apart (Yenimahalle on M3 and on Marmaray): only the platforms here count.
+  var here = function (e) { return e.stop.nodes.filter(function (k) { return haversineKm(ptOf(nodeStation(k).c), ptOf(e.stop.c)) < 1; }); };
+  var dist = {}, prev = {}, done = {}, targets = {}, start = {}, u = null, best = Infinity;
+  list(toStop).forEach(function (e) { here(e).forEach(function (k) { if (!targets[k] || e.c < targets[k].c) targets[k] = e; }); });
+  list(fromStop).forEach(function (e) { here(e).forEach(function (k) { if (!(k in dist) || e.c < dist[k]) { dist[k] = e.c; start[k] = e; } }); });
   for (;;) {
-    var u = null;
-    Object.keys(dist).forEach(function (k) { if (!done[k] && (u === null || dist[k] < dist[u])) u = k; });
-    if (u === null) return null;
-    if (targets[u]) break;
-    done[u] = true;
-    railIdx.adj[u].forEach(function (e) {
-      var nd = dist[u] + e.w;
-      if (dist[e.to] === undefined || nd < dist[e.to]) { dist[e.to] = nd; prev[e.to] = { from: u, e: e }; }
+    var v = null;
+    Object.keys(dist).forEach(function (k) { if (!done[k] && (v === null || dist[k] < dist[v])) v = k; });
+    if (v === null || dist[v] >= best) break;
+    if (targets[v] && dist[v] + targets[v].c < best) { best = dist[v] + targets[v].c; u = v; }
+    done[v] = true;
+    railIdx.adj[v].forEach(function (e) {
+      var nd = dist[v] + e.w;
+      if (dist[e.to] === undefined || nd < dist[e.to]) { dist[e.to] = nd; prev[e.to] = { from: v, e: e }; }
     });
   }
+  if (u === null) return null;
   var path = [u];
   while (prev[path[0]]) path.unshift(prev[path[0]].from);
   // Turn the node path into ride and walk steps.
@@ -3652,7 +3881,7 @@ function railRoute(fromStop, toStop) {
   }
   // Changing between platforms of the very same station (e.g. M1A/M1B at Otogar) is not a real step.
   steps = steps.filter(function (s) { return !(s.walk && s.m === 0 && nodeStation(s.from).n === nodeStation(s.to).n); });
-  return { steps: steps, min: Math.round(dist[u]) };
+  return { steps: steps, min: Math.round(dist[u] - dist[path[0]]), a: start[path[0]], b: targets[u] };
 }
 // The station the train is heading to: that is what the platform sign says.
 function rideDirection(l, from, to) {
@@ -3678,9 +3907,11 @@ function lineBadge(l) {
   return '<span class="lbadge" style="background:' + esc(l.color) + ';color:' + textOn(l.color) + '">' + esc(lineLabel(l)) + '</span>';
 }
 function minutesOfDay(hhmm) { var p = String(hhmm || '').split(':'); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : null; }
-function lineRunningNow(l) {
+function lineRunningNow(l) { var d = istNow(); return lineRunsAt(l, d.getHours() * 60 + d.getMinutes()); }
+function lineRunsAt(l, now) {
   if (!l.hours) return null;
-  var f = minutesOfDay(l.hours.first), last = minutesOfDay(l.hours.last), d = istNow(), now = d.getHours() * 60 + d.getMinutes();
+  var f = minutesOfDay(l.hours.first), last = minutesOfDay(l.hours.last);
+  now = now % 1440;
   if (f === null || last === null) return null;
   if (last < f) last += 24 * 60;                  // last train after midnight
   if (now < f && now + 24 * 60 <= last) return true;
@@ -3856,7 +4087,7 @@ function addRailLayers() {
   map.addSource('air-st', { type: 'geojson', data: { type: 'FeatureCollection', features: airSt } });
   map.addLayer({ id: 'air-st', type: 'symbol', source: 'air-st', layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-allow-overlap': true }, paint: { 'text-color': ['get', 'color'], 'text-halo-color': '#FFFFFF', 'text-halo-width': 2.5 } });
   map.addLayer({ id: 'rail-route-st', type: 'circle', source: 'rail-route', filter: ['==', ['geometry-type'], 'Point'],
-    paint: { 'circle-radius': 8, 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 4 } }, 'places');
+    paint: { 'circle-radius': ['case', ['has', 'mid'], 4, 8], 'circle-color': '#FFFFFF', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': ['case', ['has', 'mid'], 2, 4] } }, 'places');
   map.addLayer({ id: 'route-off', type: 'circle', source: 'rail-route', filter: ['has', 'off'],
     paint: { 'circle-radius': 12, 'circle-radius-transition': { duration: 900 }, 'circle-color': 'rgba(26,115,232,0.22)', 'circle-stroke-color': '#1A73E8', 'circle-stroke-width': 2 } }, 'rail-route-st');
   map.addLayer({ id: 'rail-route-st-label', type: 'symbol', source: 'rail-route', filter: ['all', ['==', ['geometry-type'], 'Point'], ['has', 'n']],

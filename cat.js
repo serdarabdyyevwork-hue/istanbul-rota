@@ -760,6 +760,9 @@
         out.push(t(d ? 'cgRide' : 'cgRide0', { l: lineLabel(l), a: l.stations[x.from].n, b: l.stations[x.to].n, d: d }));
       });
       out.push(t('cgTotal', { m: w.min }));
+    } else if (w.mode === 'mix') {
+      r.steps.filter(function (x) { return x.kind === 'ride'; }).forEach(function (x) { out.push(x.txt); });
+      out.push(t('cgTotal', { m: w.min }));
     } else if (w.legs) {
       w.legs.forEach(function (g) { out.push(t('cgRide0', { l: g.l.no || t(WAY_NAMES[w.mode]), a: stopName(g.l.st[g.k1]), b: stopName(g.l.st[g.k2]) })); });
       out.push(t('cgTotal', { m: w.min }));
