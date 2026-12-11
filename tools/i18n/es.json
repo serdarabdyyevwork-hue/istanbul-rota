@@ -509,7 +509,10 @@
   "hotelSaved": "Tu hotel está guardado.",
   "hotelAsk": "Aún no sé cuál es tu hotel. ¿Lo guardas en Ajustes? En el hotel basta con pulsar «Estoy aquí».",
   "hotelSet": "Guardar mi hotel",
-  "hotelNote": "La vuelta al hotel elige pocos transbordos y poco caminar; después de las 22:00 se sugiere un taxi en vez de una caminata larga. Se guarda solo en este teléfono."
+  "hotelNote": "La vuelta al hotel elige pocos transbordos y poco caminar; después de las 22:00 se sugiere un taxi en vez de una caminata larga. Se guarda solo en este teléfono.",
+  "hotelAir": "Del aeropuerto a mi hotel",
+  "hotelAirQ": "¿En qué aeropuerto aterrizas? Todas las formas de llegar al hotel, con precio y tiempo:",
+  "hotelBest": "Te sugerimos: {w}. Elegido por tiempo, transbordos y caminata; las otras formas están abajo."
  },
  "content": [
   "Museo",

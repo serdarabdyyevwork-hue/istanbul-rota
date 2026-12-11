@@ -509,7 +509,10 @@
   "hotelSaved": "Dein Hotel ist gespeichert.",
   "hotelAsk": "Ich kenne dein Hotel noch nicht. Speicherst du es in den Einstellungen? Im Hotel reicht ein Tipp auf „Ich bin hier“.",
   "hotelSet": "Mein Hotel speichern",
-  "hotelNote": "Der Weg zurück zum Hotel hat wenige Umstiege und kurze Fußwege; nach 22 Uhr wird statt eines langen Fußwegs ein Taxi vorgeschlagen. Nur auf diesem Telefon gespeichert."
+  "hotelNote": "Der Weg zurück zum Hotel hat wenige Umstiege und kurze Fußwege; nach 22 Uhr wird statt eines langen Fußwegs ein Taxi vorgeschlagen. Nur auf diesem Telefon gespeichert.",
+  "hotelAir": "Vom Flughafen zu meinem Hotel",
+  "hotelAirQ": "An welchem Flughafen landest du? Alle Wege zum Hotel, mit Preis und Dauer:",
+  "hotelBest": "Unser Vorschlag: {w}. Nach Dauer, Umstiegen und Fußweg gewählt; die anderen Wege stehen unten."
  },
  "content": [
   "Museum",

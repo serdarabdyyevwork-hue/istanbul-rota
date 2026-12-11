@@ -509,7 +509,10 @@
   "hotelSaved": "Votre hôtel est enregistré.",
   "hotelAsk": "Je ne connais pas encore votre hôtel. Vous l'enregistrez dans les réglages ? À l'hôtel, « Je suis ici » suffit.",
   "hotelSet": "Enregistrer mon hôtel",
-  "hotelNote": "Le retour à l'hôtel privilégie peu de correspondances et peu de marche ; après 22 h, un taxi est proposé plutôt qu'une longue marche. Gardé uniquement sur ce téléphone."
+  "hotelNote": "Le retour à l'hôtel privilégie peu de correspondances et peu de marche ; après 22 h, un taxi est proposé plutôt qu'une longue marche. Gardé uniquement sur ce téléphone.",
+  "hotelAir": "De l'aéroport à mon hôtel",
+  "hotelAirQ": "À quel aéroport atterrissez-vous ? Tous les moyens d'aller à l'hôtel, avec prix et durée :",
+  "hotelBest": "Notre conseil : {w}. Choisi selon la durée, les correspondances et la marche ; les autres moyens sont plus bas."
  },
  "content": [
   "Musée",

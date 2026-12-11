@@ -417,6 +417,9 @@ var UI = {
   hotelMine: { tr: 'Otelim', en: 'My hotel' },
   hotelSaved: { tr: 'Otelin kaydedildi.', en: 'Your hotel is saved.' },
   hotelAsk: { tr: 'Otelini henüz bilmiyorum. Ayarlar\'dan kaydeder misin? Otelindeyken "Buradayım" demen yeter.', en: 'I do not know your hotel yet. Can you save it in Settings? Tapping "I am here" at the hotel is enough.' },
+  hotelAir: { tr: 'Havalimanından otelime', en: 'From the airport to my hotel' },
+  hotelAirQ: { tr: 'Hangi havalimanına ineceksin? Otelinize giden tüm yollar, fiyat ve süreyle:', en: 'Which airport do you land at? Every way to your hotel, with price and time:' },
+  hotelBest: { tr: 'Önerimiz: {w}. Süre, aktarma ve yürüyüşe göre seçildi; diğer yollar aşağıda.', en: 'We suggest: {w}. Picked by time, changes and walking; the other ways are below.' },
   hotelSet: { tr: 'Otelimi kaydet', en: 'Save my hotel' },
   hotelNote: { tr: 'Otele dönüşte az aktarma ve kısa yürüyüş seçilir; gece 22:00\'den sonra uzun yürüyüş yerine taksi önerilir. Konumu yalnız bu telefonda saklanır.', en: 'The way back to your hotel has few changes and short walks; after 22:00 a taxi is suggested instead of a long walk. It is kept only on this phone.' },
   tsGetOff: { tr: 'Hazırlan: {s} durağında ineceksin.', en: 'Get ready: you get off at {s}.' },
@@ -2142,7 +2145,15 @@ function renderHotel() {
     (h ? '<button type="button" class="btn small" data-hotel="go">' + esc(t('hotelGo')) + '</button><button type="button" class="btn ghost small" data-hotel="del">' + esc(t('hotelDel')) + '</button>' : '') + '</div>' +
     '<label class="label" for="hotel-pick">' + esc(t('hotelPick')) + '</label><select id="hotel-pick"><option value="">—</option>' +
     list.map(function (p) { return '<option value="' + esc(p.id) + '"' + (h && h.id === p.id ? ' selected' : '') + '>' + esc(tx(p.name)) + '</option>'; }).join('') + '</select>' +
-    '<p class="where">' + esc(t('hotelNote')) + '</p>';
+    '<p class="where">' + esc(t('hotelNote')) + '</p>' +
+    (h ? '<p class="label">' + esc(t('hotelAir')) + '</p><p class="where">' + esc(t('hotelAirQ')) + '</p><div class="row">' +
+      ['ist-havalimani', 'saw-havalimani'].map(function (id) { return '<button type="button" class="btn ghost small" data-hotel="air" data-air="' + id + '">' + esc(tx(place(id).name)) + '</button>'; }).join('') + '</div><div id="hotel-air"></div>' : '');
+}
+// Shown before arrival too: the traveller is not at the airport yet, so the way starts there, not from where they are.
+function airToHotel(id) {
+  var a = place(id), b = place(hotelId()), box = $('hotel-air'); if (!a || !b || !box) return;
+  var best = comfortWay(wayOptions(a, b));
+  box.innerHTML = '<p class="ok">' + esc(t('hotelBest', { w: t(WAY_NAMES[best.mode]) + ' · ' + waySum(best) })) + '</p>' + waysHtml(a, b, best.mode);
 }
 function setHotel(h) { if (h) prefs.hotel = h; else delete prefs.hotel; savePrefs(); renderHotel(); renderTrip(); if (h) toast(t('hotelSaved')); }
 function onHotelClick(e) {
@@ -2151,6 +2162,7 @@ function onHotelClick(e) {
   if (a === 'here') withPos(function () { setHotel({ name: t('hotelMine'), lat: myPos.lat, lng: myPos.lng }); });
   else if (a === 'go') goHotel();
   else if (a === 'del') setHotel(null);
+  else if (a === 'air') airToHotel(b.getAttribute('data-air'));
 }
 function onHotelChange(e) { var p = e.target.id === 'hotel-pick' && place(e.target.value); if (p) setHotel({ id: p.id, name: tx(p.name), lat: p.lat, lng: p.lng }); }
 // The traveller's one answer to "how will you get around?" put on every leg still ahead (from them, if they are in town).
