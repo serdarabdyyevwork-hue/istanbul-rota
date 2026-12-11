@@ -3868,11 +3868,14 @@ function sendReports() {
   function next() {
     var cur = readReports();
     if (!cur.length) return Promise.resolve(0);
-    var r = cur[0];
-    return fetch(ASSIST_URL.replace(/\/$/, '') + '/report', { method: 'POST', headers: headers,
+    var r = cur[0], ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 20000);
+    // A bad mobile connection must not leave the queue stuck at "Sending…" until the app is closed.
+    return fetch(ASSIST_URL.replace(/\/$/, '') + '/report', { method: 'POST', headers: headers, signal: ctl ? ctl.signal : undefined,
       body: JSON.stringify({ text: String(r.text).slice(0, 1000), lang: lang, place: r.place || undefined, at: r.at || r.date }) })
       .then(function (res) {
-        if (!res.ok) throw new Error(res.status);
+        clearTimeout(timer);
+        // 400/413: the server will never take this one; keeping it would block every report after it.
+        if (!res.ok && res.status !== 400 && res.status !== 413) throw new Error(res.status);
         cur = readReports(); cur.shift();
         try { localStorage.setItem('rota-reports', JSON.stringify(cur)); } catch (e) {}
         return next();

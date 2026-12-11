@@ -610,10 +610,10 @@
   // Strong words only ("help" alone is not one: "help me find a café" is no emergency). 7 app languages.
   var SOS_WORDS = /(^|[^a-zа-яё\u0600-\u06ff])(acil|ambulans|112|kaza|yaral|saldır|kalp kriz|bayıl|emergency|ambulance|injured|attacked|heart attack|fainted|call (the )?police|скорая|срочно|помогите|полици|notfall|krankenwagen|polizei|hilfe!|überfall|urgence|au secours|appelez la police|emergencia|ambulancia|socorro|auxilio|llamen a la policía|طوارئ|إسعاف|النجدة|شرطة)/i;
   function sosCheck() {
-    var q = t('catSosQ'); add('', q); playLine(q);
+    var q = t('catSosQ'); add('', q); speakLocal(q);   // not playLine: there is no recording of this sentence
     chips([[t('catSosCall'), function () { location.href = 'tel:112'; }],
       [t('catSosNear'), function () { location.hash = '#yardim'; }],
-      [t('catSosNo'), function () { var ok = t('catSosOk'); add('', ok); playLine(ok); }]]);
+      [t('catSosNo'), function () { var ok = t('catSosOk'); add('', ok); speakLocal(ok); }]]);
   }
   function ask(text) {
     text = (text || '').trim(); if (!text || waiting) return;
