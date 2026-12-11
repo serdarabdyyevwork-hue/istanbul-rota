@@ -491,7 +491,12 @@
   "railOff": "aussteigen",
   "railArrive": "Ankunft {t}",
   "railWalkSeg": "Zu Fuß · {min} Min. ({m} m)",
-  "railChangeSeg": "Umsteigen in {line} · {min} Min. ({m} m)"
+  "railChangeSeg": "Umsteigen in {line} · {min} Min. ({m} m)",
+  "catSosQ": "Ist das ein Notfall? Wenn du wirklich Hilfe brauchst, ruf 112 an; der Anruf ist kostenlos.",
+  "catSosCall": "Ja, 112 anrufen",
+  "catSosNear": "Nächste Hilfe zeigen",
+  "catSosNo": "Nein, kein Notfall",
+  "catSosOk": "Gut, dass es kein Notfall ist. Wie kann ich sonst helfen?"
  },
  "content": [
   "Museum",

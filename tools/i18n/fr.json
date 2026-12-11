@@ -491,7 +491,12 @@
   "railOff": "descendez",
   "railArrive": "Arrivée {t}",
   "railWalkSeg": "À pied · {min} min ({m} m)",
-  "railChangeSeg": "Correspondance vers {line} · {min} min ({m} m)"
+  "railChangeSeg": "Correspondance vers {line} · {min} min ({m} m)",
+  "catSosQ": "Est-ce une urgence ? Si vous avez vraiment besoin d'aide, appelez le 112 ; l'appel est gratuit.",
+  "catSosCall": "Oui, appeler le 112",
+  "catSosNear": "Montrer l'aide la plus proche",
+  "catSosNo": "Non, pas une urgence",
+  "catSosOk": "Tant mieux si ce n'est pas urgent. Comment puis-je aider autrement ?"
  },
  "content": [
   "Musée",

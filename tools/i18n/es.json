@@ -491,7 +491,12 @@
   "railOff": "bájate",
   "railArrive": "Llegada {t}",
   "railWalkSeg": "A pie · {min} min ({m} m)",
-  "railChangeSeg": "Transbordo a {line} · {min} min ({m} m)"
+  "railChangeSeg": "Transbordo a {line} · {min} min ({m} m)",
+  "catSosQ": "¿Es una emergencia? Si de verdad necesitas ayuda, llama al 112; la llamada es gratis.",
+  "catSosCall": "Sí, llamar al 112",
+  "catSosNear": "Mostrar la ayuda más cercana",
+  "catSosNo": "No, no es una emergencia",
+  "catSosOk": "Bien, me alegra que no sea urgente. ¿En qué más te ayudo?"
  },
  "content": [
   "Museo",

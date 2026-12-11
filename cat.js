@@ -607,9 +607,19 @@
     (list || []).forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; if (!i) b.className = 'hot'; b.addEventListener('click', function () { stopMic(); hush(); unlock(); chips(); c[1](); }); box0.appendChild(b); });
     placePanel();
   }
+  // Strong words only ("help" alone is not one: "help me find a café" is no emergency). 7 app languages.
+  var SOS_WORDS = /(^|[^a-zа-яё\u0600-\u06ff])(acil|ambulans|112|kaza|yaral|saldır|kalp kriz|bayıl|emergency|ambulance|injured|attacked|heart attack|fainted|call (the )?police|скорая|срочно|помогите|полици|notfall|krankenwagen|polizei|hilfe!|überfall|urgence|au secours|appelez la police|emergencia|ambulancia|socorro|auxilio|llamen a la policía|طوارئ|إسعاف|النجدة|شرطة)/i;
+  function sosCheck() {
+    var q = t('catSosQ'); add('', q); playLine(q);
+    chips([[t('catSosCall'), function () { location.href = 'tel:112'; }],
+      [t('catSosNear'), function () { location.hash = '#yardim'; }],
+      [t('catSosNo'), function () { var ok = t('catSosOk'); add('', ok); playLine(ok); }]]);
+  }
   function ask(text) {
     text = (text || '').trim(); if (!text || waiting) return;
     add('me', text); chips();
+    // Emergency words get no hidden call: the cat asks first, and only a tap on the first chip dials 112.
+    if (SOS_WORDS.test(text)) { sosCheck(); return; }
     // "Take me to ..." with a place the app knows needs no AI: faster, and it works without internet.
     var w = wantsPlace(text);
     if (w) { asst.msgs.push({ role: 'user', text: text }); if (w.id) go(w.id, wantsMode(w.rest), wantsPref(w.rest)); else whichOne(w); return; }

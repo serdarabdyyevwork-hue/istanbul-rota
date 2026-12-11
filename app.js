@@ -321,6 +321,11 @@ var UI = {
   catAsk: { tr: 'Kediye sor', en: 'Ask the cat' },
   catListening: { tr: 'Seni dinliyorum… Bitirince Gönder’e bas.', en: 'I am listening… Press Send when you are done.' },
   catThinking: { tr: 'Bir bakayım…', en: 'Let me see…' },
+  catSosQ: { tr: 'Acil bir durum mu? Gerçekten yardım gerekiyorsa 112’yi ara; arama ücretsiz.', en: 'Is this an emergency? If you really need help, call 112; the call is free.' },
+  catSosCall: { tr: 'Evet, 112’yi ara', en: 'Yes, call 112' },
+  catSosNear: { tr: 'En yakın yardımı göster', en: 'Show the nearest help' },
+  catSosNo: { tr: 'Hayır, acil değil', en: 'No, not an emergency' },
+  catSosOk: { tr: 'Tamam, iyi ki acil değil. Başka nasıl yardım edeyim?', en: 'Good, I’m glad it’s not urgent. How else can I help?' },
   catMic: { tr: 'Konuş', en: 'Talk' },
   catType: { tr: 'Konuş veya yaz', en: 'Speak or type' },
   catClose: { tr: 'Kapat', en: 'Close' },
@@ -2921,20 +2926,22 @@ function renderSafety() {
   var box = $('safety'); if (!box) return;
   if (!SAFETY) { loadSafety().then(function (d) { if (d) renderSafety(); }); return; }
   var at = safetyPoint(); if (!at) return;
-  var list = SAFETY.points.filter(function (x) { return x[0] === safetyKind; }).map(function (x) { return { n: x[1], lng: x[2], lat: x[3], km: haversineKm(at, { lng: x[2], lat: x[3] }) }; })
-    .sort(function (a, b) { return a.km - b.km; }).slice(0, 4);
+  // One place per kind, the nearest; anything over 5 km away is no real help on foot, so it is left out.
+  var list = SF_KINDS.map(function (k) {
+    var best = null;
+    SAFETY.points.forEach(function (x) { if (x[0] !== k) return; var km = haversineKm(at, { lng: x[2], lat: x[3] }); if (!best || km < best.km) best = { k: k, n: x[1], lng: x[2], lat: x[3], km: km }; });
+    return best;
+  }).filter(function (x) { return x && x.km <= 5; });
   var opts = '<option value="">' + esc(myPos ? t('myLocation') : t('sfFrom')) + '</option>' + DATA.places.slice().sort(function (a, b) { return tx(a.name).localeCompare(tx(b.name), lang); })
     .map(function (p) { return '<option value="' + esc(p.id) + '"' + (safetyAt === p.id || (!safetyAt && !myPos && at.id === p.id) ? ' selected' : '') + '>' + esc(tx(p.name)) + '</option>'; }).join('');
   var cries = ['Yardım edin!', 'Polis çağırın!', 'Ambulans çağırın!', 'Kayboldum'];
-  box.innerHTML = '<div class="sf"><h2>' + esc(t('sfTitle')) + '</h2><div class="chips">' + SF_KINDS.map(function (k) {
-    return '<button type="button" class="chip small" data-sf="' + k + '" aria-pressed="' + (k === safetyKind) + '">' + esc(t('sf_' + k)) + '</button>';
-  }).join('') + '</div><div class="row"><select id="sf-at" aria-label="' + esc(t('sfFrom')) + '">' + opts + '</select><button type="button" class="btn ghost small" data-sfme="1">' + esc(t('sfMe')) + '</button></div>' +
+  box.innerHTML = '<div class="sf"><h2>' + esc(t('sfTitle')) + '</h2><div class="row"><select id="sf-at" aria-label="' + esc(t('sfFrom')) + '">' + opts + '</select><button type="button" class="btn ghost small" data-sfme="1">' + esc(t('sfMe')) + '</button></div>' +
     (list.length ? list.map(function (x, i) {
-      return '<div class="sfrow"><div><b>' + esc(x.n || t('sf_' + safetyKind)) + '</b><small>' + (x.km < 1 ? Math.round(x.km * 100) * 10 + ' m' : num(x.km, 1) + ' km') + '</small></div><div class="hactions">' +
+      return '<div class="sfrow"><div><b>' + esc(t('sf_' + x.k)) + '</b>' + (x.n ? '<span>' + esc(x.n) + '</span>' : '') + '<small>' + (x.km < 1 ? Math.round(x.km * 100) * 10 + ' m' : num(x.km, 1) + ' km') + '</small></div><div class="hactions">' +
         '<a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + x.lat + ',' + x.lng + '">' + esc(t('sfGo')) + '</a>' +
-        '<button type="button" class="btn ghost small" data-sfmap="' + x.lng + ',' + x.lat + '" data-sfname="' + esc(x.n || t('sf_' + safetyKind)) + '">' + esc(t('sfMap')) + '</button></div></div>';
+        '<button type="button" class="btn ghost small" data-sfmap="' + x.lng + ',' + x.lat + '" data-sfname="' + esc(x.n || t('sf_' + x.k)) + '">' + esc(t('sfMap')) + '</button></div></div>';
     }).join('') : '<p class="where">' + esc(t('sfNone')) + '</p>') +
-    (safetyKind === 'pharmacy' ? '<p><a class="link" target="_blank" rel="noopener" href="https://istanbuleczaciodasi.org.tr/nobetci-eczane">' + esc(t('sfDuty')) + '</a></p>' : '') +
+    (list.some(function (x) { return x.k === 'pharmacy'; }) ? '<p><a class="link" target="_blank" rel="noopener" href="https://istanbuleczaciodasi.org.tr/nobetci-eczane">' + esc(t('sfDuty')) + '</a></p>' : '') +
     '<p class="where">' + esc(t('sfNote', { d: fmtDate(SAFETY.updated) })) + '</p>' +
     '<p class="label">' + esc(t('sfSay')) + '</p><div class="chips">' + cries.map(function (c) {
       var ph = allPhrases().filter(function (x) { return x.p.tr === c; })[0];
