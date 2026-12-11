@@ -203,6 +203,12 @@ body.locked #asst-btn, body.locked #locate { display: none; }
 .wc-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 16px; }
 .wc-chips .wk sub { font-size: 11px; font-weight: 700; }
 .wcard small { color: var(--muted); font-size: 13px; }
+.veh { font-size: 15px; margin-inline-end: 2px; }
+/* While led: the trip in short and what to board next, just above the panel. */
+#guide-bar { position: absolute; bottom: 100%; left: 8px; right: 8px; margin-bottom: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.2); display: grid; gap: 6px; font-size: 14px; }
+#guide-bar[hidden] { display: none; }
+#guide-bar p { margin: 0; }
+#guide-bar .gb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .catopt { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; }
 .catopt input { width: 20px; height: 20px; }
 .sf { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; display: grid; gap: 10px; background: var(--bg); }

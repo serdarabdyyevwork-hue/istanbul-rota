@@ -535,7 +535,17 @@
   "wcNext": "nächste: {t}",
   "wcBusSign": "Achte auf diese Anzeige vorne am Bus",
   "wAll": "Alle Optionen",
-  "wSteps": "Schritt für Schritt"
+  "wSteps": "Schritt für Schritt",
+  "vMetro": "U-Bahn",
+  "vTram": "Straßenbahn",
+  "vFuni": "Standseilbahn",
+  "vCable": "Seilbahn",
+  "vTrain": "Zug",
+  "vBus": "Bus",
+  "vMetrobus": "Metrobus",
+  "vMini": "Kleinbus",
+  "vDolmus": "Sammeltaxi",
+  "gbRide": "Steig an {s} Richtung {d} ein ({t}), steig an {e} aus."
  },
  "content": [
   "Museum",

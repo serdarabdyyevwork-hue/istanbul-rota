@@ -535,7 +535,17 @@
   "wcNext": "suivants : {t}",
   "wcBusSign": "Cherchez ceci à l’avant du bus",
   "wAll": "Toutes les options",
-  "wSteps": "Étape par étape"
+  "wSteps": "Étape par étape",
+  "vMetro": "Métro",
+  "vTram": "Tramway",
+  "vFuni": "Funiculaire",
+  "vCable": "Téléphérique",
+  "vTrain": "Train",
+  "vBus": "Bus",
+  "vMetrobus": "Métrobus",
+  "vMini": "Minibus",
+  "vDolmus": "Taxi collectif",
+  "gbRide": "Montez à {s} direction {d} ({t}), descendez à {e}."
  },
  "content": [
   "Musée",

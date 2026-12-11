@@ -298,6 +298,16 @@ var UI = {
   wBus: { tr: 'Google Haritalar’da bak', en: 'See in Google Maps' },
   wSum: { tr: '{m} dk · {km} km', en: '{m} min · {km} km' },
   wMix: { tr: 'Otobüs + metro', en: 'Bus + metro' },
+  vMetro: { tr: 'Metro', en: 'Metro' },
+  vTram: { tr: 'Tramvay', en: 'Tram' },
+  vFuni: { tr: 'Füniküler', en: 'Funicular' },
+  vCable: { tr: 'Teleferik', en: 'Cable car' },
+  vTrain: { tr: 'Tren', en: 'Train' },
+  vBus: { tr: 'Otobüs', en: 'Bus' },
+  vMetrobus: { tr: 'Metrobüs', en: 'Metrobus' },
+  vMini: { tr: 'Minibüs', en: 'Minibus' },
+  vDolmus: { tr: 'Dolmuş', en: 'Shared taxi' },
+  gbRide: { tr: '{s} durağından {d} yönüne bin ({t}), {e} durağında in.', en: 'Board at {s} towards {d} ({t}), get off at {e}.' },
   dMin: { tr: '{m} dk', en: '{m} min' },
   dH: { tr: '{h} sa', en: '{h} h' },
   wXfer: { tr: '{n} aktarma (indirimli)', en: '{n} change(s) (reduced fare)' },
@@ -983,6 +993,7 @@ function exactPos() {
 }
 function inMapArea(p) { return p.lat > 40.8 && p.lat < 41.3 && p.lng > 28.5 && p.lng < 29.45; }
 function guideTo(id, mode, pref) {
+  startCompass();
   var p = place(id);
   if (!p) return Promise.reject(new Error('noplace'));
   if (pref) { prefs.walk = pref; savePrefs(); }
@@ -1005,7 +1016,7 @@ function guideTo(id, mode, pref) {
         guide = { id: id, way: way, line: null, at: Date.now(), steps: [], told: 0 };
         var g = guide;
         return drawGuide(a).then(function () { return tripSteps(a, p, way); }).then(function (steps) {
-          g.steps = steps;
+          g.steps = steps; guideBar();
           return { p: p, a: a, way: way, opts: opts, easy: w[0], short: w[1], walk: walkPref() === 'easy' ? w[0] : w[1], steps: steps };
         });
       });
@@ -1113,7 +1124,7 @@ function drawGuide(a, quiet) {
   return wayFeatures(a, p, guide.way).then(function (fs) {
     if (turn !== railTurn || !map || !map.getSource('rail-route')) return;
     g.line = [];
-    fs.forEach(function (f) { g.line = g.line.concat(f.geometry.coordinates); });
+    fs.forEach(function (f) { if (f.geometry.type === 'LineString') g.line = g.line.concat(f.geometry.coordinates); });
     g.offs = offPoints(g.way);
     var offs = g.offs.map(function (o) { return { type: 'Feature', properties: { off: 1, color: '#1A73E8', n: o.n }, geometry: { type: 'Point', coordinates: o.c } }; });
     railDrawn = true; syncTransit();   // only this trip on the map: the city's other lines made it hard to follow
@@ -1134,11 +1145,6 @@ function offPoints(way) {
   return [];
 }
 // During a trip the ride is one blue dashed line, so it stands out from everything else on the map.
-function tripLook() {
-  if (!map || !map.getLayer('rail-route')) return;
-  map.setPaintProperty('rail-route', 'line-color', trip.on ? (isDark() ? '#8AB4F8' : '#1A73E8') : ['get', 'color']);
-  map.setPaintProperty('rail-route', 'line-dasharray', trip.on ? [2, 1.2] : null);
-}
 function fitGuide(a, p, line) {
   if (!map) return;
   var b = new maplibregl.LngLatBounds([a.lng, a.lat], [a.lng, a.lat]).extend([p.lng, p.lat]);
@@ -1148,17 +1154,32 @@ function fitGuide(a, p, line) {
   if (cp && !cp.hidden) low = Math.max(low, innerHeight - cp.getBoundingClientRect().top);
   fitMap(b, { padding: { top: 96, bottom: Math.max(16, Math.min(Math.round(low) + 100, innerHeight - 240)), left: 40, right: 60 }, maxZoom: 16 });
 }
+var WAY_ICONS = { walk: '🚶', taxi: '🚕', car: '🚗', moto: '🏍️', ferry: '⛴️', air: '🚌' };
+function guideBar() {
+  var el = $('guide-bar');
+  if (!guide || !place(guide.id)) { if (el) el.hidden = true; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'guide-bar'; el.setAttribute('role', 'status'); $('sheet').appendChild(el); }
+  var p = place(guide.id), way = guide.way, pl = myPos ? wayPlan(way, myPos, p, minOf(istNow())) : null, html;
+  if (pl && pl.rides.length) {
+    // The next ride: as many rides as the steps already passed hold.
+    var done = guide.steps.slice(0, guide.told).filter(function (s) { return s.kind === 'ride'; }).length, z = pl.rides[Math.min(done, pl.rides.length - 1)];
+    var dir = z.rail ? rideDirection(railLine(z.rail.line), z.rail.from, z.rail.to) : stopName(z.bus.l.st[z.bus.l.st.length - 1]);
+    html = '<div class="gb-chips">' + wayChips(pl) + '</div><p>' + vehChip(z) + ' <b>' + esc(t(vehicle(z)[1])) + '</b> · ' +
+      esc(t('gbRide', { s: z.from, d: dir || z.to, e: z.to, t: clock(z.dep) })) + '</p>';
+  } else html = '<p><b>' + (WAY_ICONS[way.mode] || '') + ' ' + esc(t(WAY_NAMES[way.mode])) + '</b> · ' + esc(waySum(way)) + '</p>';
+  el.innerHTML = html; el.hidden = false;
+}
 // While walking: leave the drawn line behind by more than 50 m and the rest is worked out again.
 function guideMoved(p) {
   if (!guide) return;
   var d = place(guide.id);
-  if (!d || haversineKm(p, d) < 0.06) { if (d) cat('arrive', d); guide = null; return; }
+  if (!d || haversineKm(p, d) < 0.06) { if (d) cat('arrive', d); guide = null; guideBar(); return; }
   // About a stop ahead (400 m) of where a ride ends: buzz and the cat says where to get off. Underground there is no GPS, so metro rides may stay silent.
   var o = guide.offs && guide.offs[guide.offTold || 0];
   if (o && p.acc <= 60 && haversineKm(p, { lng: o.c[0], lat: o.c[1] }) < 0.4) { guide.offTold = (guide.offTold || 0) + 1; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); cat('turn', t('tsGetOff', { s: o.n })); }
   if (p.acc <= 35) for (var q = guide.told; q < Math.min(guide.steps.length, guide.told + 4); q++) {
     var st = guide.steps[q];
-    if (q && st.at && st.kind !== 'car' && haversineKm(p, { lng: st.at[0], lat: st.at[1] }) < 0.03) { guide.told = q + 1; cat('turn', st.txt); break; }
+    if (q && st.at && st.kind !== 'car' && haversineKm(p, { lng: st.at[0], lat: st.at[1] }) < 0.03) { guide.told = q + 1; cat('turn', st.txt); guideBar(); break; }
   }
   if (guide.way.mode !== 'walk' || !guide.line || guide.line.length < 2 || p.acc > 40 || Date.now() - guide.at < 15000) return;
   var off = Infinity, k = Math.cos(p.lat * Math.PI / 180);
@@ -1382,6 +1403,8 @@ function addOverlays() {
     layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-allow-overlap': true, 'text-ignore-placement': true },
     paint: { 'text-color': tk['on-primary'] } });
   map.addSource('me', { type: 'geojson', data: emptyFC() });
+  map.addImage('cone', coneImage(), { pixelRatio: 2 });
+  map.addLayer({ id: 'me-cone', type: 'symbol', source: 'me', filter: ['has', 'h'], layout: { 'icon-image': 'cone', 'icon-rotate': ['get', 'h'], 'icon-rotation-alignment': 'map', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
   map.addLayer({ id: 'me', type: 'circle', source: 'me', paint: { 'circle-radius': 8, 'circle-color': '#E5484D', 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 3 } });
   // One tap handler for everything we draw. A finger is wide, so look in a box around the tap and take the
   // nearest marker: numbered stops first, then places, then markets, then rail stations (only when nothing else is there).
@@ -1530,23 +1553,88 @@ function saveStreets() {
   try { localStorage.setItem('rota-streets', JSON.stringify(STREETS)); } catch (e) {}
 }
 // Real track geometry between two neighbouring stations, or just the two stations when it is not known.
-function trackBetween(l, p, q) {
-  var best = null;
+// The track between two stations: the shortest way along the line's real track pieces (OSM ways), which are many
+// short pieces, sometimes both tracks, sometimes depot spurs. Piece ends up to 40 m apart are joined (the data was
+// simplified, so touching pieces do not always share a point).
+function trackGraph(l) {
+  if (l._tg) return l._tg;
+  var key = function (c) { return Math.round(c[0] * 2e4) + ',' + Math.round(c[1] * 2e4); };   // about 5 m
+  var pt = function (c) { return { lng: c[0], lat: c[1] }; }, nodes = {}, segs = [], ends = [], grid = {};
+  var node = function (c) { var k = key(c); return nodes[k] || (nodes[k] = { k: k, c: c, e: [] }); };
+  var link = function (a, b, w) { a.e.push({ to: b, w: w }); b.e.push({ to: a, w: w }); };
   (l.geom || []).forEach(function (part) {
-    var near = function (c) {
-      var bi = 0, bd = Infinity;
-      part.forEach(function (x, i) { var d = haversineKm({ lat: c[1], lng: c[0] }, { lat: x[1], lng: x[0] }); if (d < bd) { bd = d; bi = i; } });
-      return { i: bi, d: bd };
-    };
-    var a = near(p), b = near(q);
-    var off = l.id === 'M11' ? 1.2 : 0.4;                                  // one M11 station lies beside the line in the data
-    if (a.d > off || b.d > off || a.i === b.i) return;
-    var seg = part.slice(Math.min(a.i, b.i), Math.max(a.i, b.i) + 1), len = 0;
-    for (var i = 1; i < seg.length; i++) len += haversineKm({ lat: seg[i - 1][1], lng: seg[i - 1][0] }, { lat: seg[i][1], lng: seg[i][0] });
-    if (len > 2.5 * haversineKm({ lat: p[1], lng: p[0] }, { lat: q[1], lng: q[0] }) + 0.3) return;
-    if (!best || a.d + b.d < best.d) best = { d: a.d + b.d, seg: a.i > b.i ? seg.slice().reverse() : seg };
+    var first = null, last = null;
+    for (var i = 1; i < part.length; i++) {
+      var a = node(part[i - 1]), b = node(part[i]), w = haversineKm(pt(a.c), pt(b.c));
+      if (a === b) continue;
+      link(a, b, w); segs.push([a, b, w]); first = first || a; last = b;
+    }
+    if (first) ends.push(first, last);
   });
-  return best ? [p].concat(best.seg, [q]) : [p, q];
+  var cell = function (c) { return Math.floor(c[0] / 0.001) + ':' + Math.floor(c[1] / 0.001); };
+  Object.keys(nodes).forEach(function (k) { var n = nodes[k]; (grid[cell(n.c)] = grid[cell(n.c)] || []).push(n); });
+  ends.forEach(function (n) {
+    var gx = Math.floor(n.c[0] / 0.001), gy = Math.floor(n.c[1] / 0.001);
+    for (var x = gx - 1; x <= gx + 1; x++) for (var y = gy - 1; y <= gy + 1; y++) (grid[x + ':' + y] || []).forEach(function (m) {
+      if (m === n || n.e.some(function (e) { return e.to === m; })) return;
+      var w = haversineKm(pt(n.c), pt(m.c)); if (w <= 0.04) link(n, m, w);
+    });
+  });
+  return (l._tg = { nodes: nodes, segs: segs });
+}
+// Track segments close to p (both tracks, when the line has two): [{a, b, w, t (0..1 from a), c (the point), d (km away)}].
+function onTrack(g, p, off) {
+  var all = [], kx = Math.cos(p[1] * Math.PI / 180);
+  g.segs.forEach(function (s) {
+    var ax = (s[0].c[0] - p[0]) * kx, ay = s[0].c[1] - p[1], bx = (s[1].c[0] - p[0]) * kx, by = s[1].c[1] - p[1];
+    var dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0;
+    var x = ax + t * dx, y = ay + t * dy, d = Math.sqrt(x * x + y * y) * 111.2;
+    if (d <= off) all.push({ a: s[0], b: s[1], w: s[2], t: t, d: d, c: [s[0].c[0] + t * (s[1].c[0] - s[0].c[0]), s[0].c[1] + t * (s[1].c[1] - s[0].c[1])] });
+  });
+  var min = Math.min.apply(null, all.map(function (x) { return x.d; }));
+  return all.filter(function (x) { return x.d <= min + 0.04; });
+}
+function trackBetween(l, p, q, sibling) {
+  var g = trackGraph(l), off = l.id === 'M11' ? 1.2 : 0.4;   // one M11 station lies beside the line in the data
+  var A = onTrack(g, p, off), B = onTrack(g, q, off), straight = haversineKm({ lng: p[0], lat: p[1] }, { lng: q[0], lat: q[1] });
+  if (!A.length || !B.length) return [p, q];
+  var best = Infinity, out = null;
+  // Both stations on one segment.
+  A.forEach(function (x) { B.forEach(function (y) { if (x.a === y.a && x.b === y.b) { var c = Math.abs(x.t - y.t) * x.w + 2 * (x.d + y.d); if (c < best) { best = c; out = [x.c, y.c]; } } }); });
+  // Dijkstra from every close segment near p to every close segment near q (a small heap: a line has a few thousand points).
+  var dist = {}, prev = {}, root = {}, heap = [], goal = {};
+  var push = function (n, d, from, r) {
+    if (n.k in dist && dist[n.k] <= d) return;
+    dist[n.k] = d; prev[n.k] = from; root[n.k] = r; heap.push([d, n]);
+    for (var i = heap.length - 1; i > 0;) { var j = (i - 1) >> 1; if (heap[j][0] <= heap[i][0]) break; var x = heap[i]; heap[i] = heap[j]; heap[j] = x; i = j; }
+  };
+  var pop = function () {
+    var top = heap[0], last = heap.pop();
+    if (heap.length) { heap[0] = last; for (var i = 0; ;) { var l2 = 2 * i + 1, r = l2 + 1, m = i; if (l2 < heap.length && heap[l2][0] < heap[m][0]) m = l2; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; var x = heap[i]; heap[i] = heap[m]; heap[m] = x; i = m; } }
+    return top;
+  };
+  A.forEach(function (x) { push(x.a, x.t * x.w + 2 * x.d, null, x); push(x.b, (1 - x.t) * x.w + 2 * x.d, null, x); });
+  B.forEach(function (y) { (goal[y.a.k] = goal[y.a.k] || []).push({ y: y, add: y.t * y.w + 2 * y.d }); (goal[y.b.k] = goal[y.b.k] || []).push({ y: y, add: (1 - y.t) * y.w + 2 * y.d }); });
+  var limit = 2 * straight + 1, end = null, endY = null;
+  while (heap.length) {
+    var top = pop(), d = top[0], n = top[1];
+    if (d >= best || d > limit) break;
+    if (d > dist[n.k]) continue;
+    (goal[n.k] || []).forEach(function (z) { if (d + z.add < best) { best = d + z.add; end = n; endY = z.y; out = null; } });
+    n.e.forEach(function (e) { push(e.to, d + e.w, n, root[n.k]); });
+  }
+  if (end) {
+    var path = [end.c], k = end; for (; prev[k.k]; k = prev[k.k]) path.unshift(prev[k.k].c);
+    out = [root[k.k].c].concat(path, [endY.c]);
+  }
+  if (out) return [p].concat(out, [q]);
+  // No track for this stretch in the line's own data (M1B lacks some): a line sharing both stations may have it.
+  var near = function (o, c) { return o.stations.some(function (x) { return haversineKm({ lng: x.c[0], lat: x.c[1] }, { lng: c[0], lat: c[1] }) < 0.2; }); };
+  for (var i = 0; !sibling && i < RAIL.lines.length; i++) {
+    var o = RAIL.lines[i];
+    if (o !== l && o.geom && near(o, p) && near(o, q)) { var r = trackBetween(o, p, q, true); if (r.length > 2) return r; }
+  }
+  return [p, q];
 }
 function rideStations(step) {
   var l = railLine(step.line), out = [], i;
@@ -1568,12 +1656,13 @@ function footFeature(a, b) {
   return (guide ? localWalk(a, b).then(function (d) { return d || street('foot', a, b); }) : street('foot', a, b)).then(function (d) { return d ? [lineFeature(d.line, { walk: true })] : []; });
 }
 // The walks around and between the rides of a rail trip.
+function walkFeature(w) { return w[2] ? Promise.resolve([lineFeature([[w[0].lng, w[0].lat], [w[1].lng, w[1].lat]], { walk: true })]) : footFeature(w[0], w[1]); }
 function railWalks(r, a, b) {
   var rides = r.steps.filter(function (x) { return x.ride; }), out = [];
   if (!rides.length) return [];
   var first = rides[0], last = rides[rides.length - 1];
   if (a) out.push([a, ptOf(railLine(first.line).stations[first.from].c)]);
-  r.steps.forEach(function (x) { if (x.walk) out.push([ptOf(nodeStation(x.from).c), ptOf(nodeStation(x.to).c)]); });
+  r.steps.forEach(function (x) { if (x.walk) out.push([ptOf(nodeStation(x.from).c), ptOf(nodeStation(x.to).c), true]); });
   if (b) out.push([ptOf(railLine(last.line).stations[last.to].c), b]);
   return out;
 }
@@ -1595,7 +1684,7 @@ function wayFeatures(a, b, way) {
   if (way.mode === 'rail') {
     var rides = [];
     way.rail.steps.forEach(function (x) { if (x.ride) rides = rides.concat([lineFeature(rideCoords(x), { color: railLine(x.line).color })], railDots(x)); });
-    return Promise.all(railWalks(way.rail, a, b).map(function (w) { return footFeature(w[0], w[1]); }))
+    return Promise.all(railWalks(way.rail, a, b).map(walkFeature))
       .then(function (ws) { return rides.concat.apply(rides, ws); });
   }
   return street('car', a, b).then(function (d) { return d ? [lineFeature(d.line, { color: WAY_COLORS[way.mode] })] : []; });
@@ -2157,7 +2246,7 @@ function busDots(g) {
 }
 function transitFeatures(a, b, way) {
   var seq = waySeq(way, a, b), walks = [];
-  seq.forEach(function (x) { if (x.walk) walks.push(footFeature(x.walk[0], x.walk[1])); if (x.rail) railWalks(x.rail).forEach(function (w) { walks.push(footFeature(w[0], w[1])); }); });
+  seq.forEach(function (x) { if (x.walk) walks.push(footFeature(x.walk[0], x.walk[1])); if (x.rail) railWalks(x.rail).forEach(function (w) { walks.push(walkFeature(w)); }); });
   return Promise.all([loadTransitGeo()].concat(walks)).then(function (r) {
     var out = [];
     seq.forEach(function (x) {
@@ -2374,6 +2463,13 @@ function durHtml(m) {
   m = Math.round(m);
   return m < 60 ? '<b>' + esc(t('dMin', { m: m })) + '</b>' : '<b>' + esc(t('dH', { h: Math.floor(m / 60) })) + '</b><b>' + esc(t('dMin', { m: m % 60 })) + '</b>';
 }
+var VEH = { Metro: ['🚇', 'vMetro'], Tramvay: ['🚊', 'vTram'], 'Füniküler': ['🚞', 'vFuni'], Teleferik: ['🚡', 'vCable'] };
+function vehicle(z) {
+  if (z.rail) { var ty = railLine(z.rail.line).type; return VEH[ty && ty.tr] || ['🚆', 'vTrain']; }
+  var l = z.bus.l;
+  return l.kind === 'b' ? (/^34([A-Z]|$)/.test(l.no) ? ['🚍', 'vMetrobus'] : ['🚌', 'vBus']) : l.kind === 'm' ? ['🚐', 'vMini'] : ['🚐', 'vDolmus'];
+}
+function vehChip(z) { var v = vehicle(z); return '<span class="veh" title="' + esc(t(v[1])) + '" aria-label="' + esc(t(v[1])) + '">' + v[0] + '</span>' + segBadge(z); }
 function segBadge(z) {
   if (z.rail) return lineBadge(railLine(z.rail.line));
   return '<span class="lbadge" style="background:' + LEG_COLORS[z.bus.l.kind] + ';color:#fff">' + esc(z.bus.l.no || '?') + '</span>';
@@ -2385,7 +2481,7 @@ function fareTxt(pl) {
 }
 function wayChips(pl) {
   return pl.segs.map(function (z) {
-    if (z.ride) return segBadge(z);
+    if (z.ride) return vehChip(z);
     return z.change ? '' : '<span class="wk" title="' + esc(t('railWalkSeg', { min: z.min, m: z.m })) + '">🚶<sub>' + z.min + '</sub></span>';
   }).filter(Boolean).join('<span class="rsep" aria-hidden="true">›</span>');
 }
@@ -2420,7 +2516,7 @@ function wayPlanHtml(o, a, b, start, fromName, toName) {
     if (z.rail) {
       var r = z.rail, l = railLine(r.line), dir = rideDirection(l, r.from, r.to), alts = rideAlternatives(r);
       color = l.color;
-      head = lineBadge(l) + alts.map(function (x) { return ' ' + lineBadge(x.line); }).join('') + ' <span>' + esc(tx(l.name)) + '</span>';
+      head = '<b>' + vehicle(z)[0] + ' ' + esc(t(vehicle(z)[1])) + '</b> ' + lineBadge(l) + alts.map(function (x) { return ' ' + lineBadge(x.line); }).join('') + ' <span>' + esc(tx(l.name)) + '</span>';
       sign = dir ? '<div class="sign"><small>' + esc(t('railSignLabel')) + '</small><b><span class="flip">→</span> ' + esc(dir) + '</b>' +
         alts.filter(function (x) { return x.dir && x.dir !== dir; }).map(function (x) { return '<b class="alt">' + esc(t('railOr')) + ' <span class="flip">→</span> ' + esc(x.dir) + '</b>'; }).join('') + '</div>' : '<div class="sign"><b>' + esc(t('railLoop')) + '</b></div>';
       if (!l.loop) for (var k = r.from + (r.from < r.to ? 1 : -1); k !== r.to; k += r.from < r.to ? 1 : -1) between.push(l.stations[k].n);
@@ -2428,7 +2524,7 @@ function wayPlanHtml(o, a, b, start, fromName, toName) {
     } else {
       var g = z.bus;
       color = LEG_COLORS[g.l.kind];
-      head = segBadge(z) + ' <span>' + esc(g.l.name || '') + '</span>';
+      head = '<b>' + vehicle(z)[0] + ' ' + esc(t(vehicle(z)[1])) + '</b> ' + segBadge(z) + ' <span>' + esc(g.l.name || '') + '</span>';
       sign = '<div class="sign"><small>' + esc(t('wcBusSign')) + '</small><b><span class="flip">→</span> ' + esc(stopName(g.l.st[g.l.st.length - 1])) + '</b></div>';
       for (var j = g.k1 + 1; j < g.k2; j++) between.push(stopName(g.l.st[j]));
       hours = z.next.length ? t('wcNext', { t: z.next.map(clock).join(', ') }) : lineTimes(g.l, serviceDay()) ? '' : t('wNoTimes');
@@ -2461,7 +2557,7 @@ function drawRoute(r) {
     wayFeatures(a, b, chosenWay(a, b)).then(function (fs) {
       if (turn !== routeTurn || !map || !overlaysReady) return;
       if (!fs.length) missing++;
-      lines = lines.concat(fs);
+      lines = lines.concat(fs.filter(function (f) { return f.geometry.type === 'LineString'; }));   // stop dots belong to the single-trip view
       map.getSource('route').setData({ type: 'FeatureCollection', features: lines.concat(feats) });
       if (--waiting === 0 && missing && !streetNoted) { streetNoted = true; toast(t('streetOff')); }
     });
@@ -2470,10 +2566,37 @@ function drawRoute(r) {
   pts.forEach(function (c) { b.extend(c); });
   fitMap(b, { padding: mapPadding(), maxZoom: 16 });
 }
-function setMe() {
+// The way the phone points, as a 45° beam from the location dot (like the big map apps).
+function coneImage() {
+  var n = 160, c = document.createElement('canvas'); c.width = c.height = n;
+  var x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n, 0, n / 2, n, n);
+  g.addColorStop(0, 'rgba(229,72,77,0.55)'); g.addColorStop(1, 'rgba(229,72,77,0)');
+  x.fillStyle = g; x.beginPath(); x.moveTo(n / 2, n); x.arc(n / 2, n, n, -Math.PI / 2 - Math.PI / 8, -Math.PI / 2 + Math.PI / 8); x.closePath(); x.fill();
+  return x.getImageData(0, 0, n, n);
+}
+var myHeading = null, compassOn = false, headingAt = 0;
+// Call from a tap: iPhones ask for permission and only allow the question inside one.
+function startCompass() {
+  if (compassOn || !window.DeviceOrientationEvent) return;
+  var go = function () {
+    compassOn = true;
+    var on = function (e) {
+      var h = typeof e.webkitCompassHeading === 'number' ? e.webkitCompassHeading : e.absolute && e.alpha !== null ? 360 - e.alpha : null;
+      if (h === null) return;
+      h = (h + ((screen.orientation && screen.orientation.angle) || 0) + 360) % 360;
+      if (myHeading !== null && Math.abs(((h - myHeading + 540) % 360) - 180) < 3) return;
+      myHeading = h;
+      if (Date.now() - headingAt > 100) { headingAt = Date.now(); setMe(true); }
+    };
+    window.addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', on);
+  };
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(function (r) { if (r === 'granted') go(); }).catch(function () {});
+  else go();
+}
+function setMe(turnOnly) {
   if (!map || !overlaysReady || !myPos) return;
-  map.getSource('me').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [myPos.lng, myPos.lat] } }] });
-  if (!trip.on) cat('here', { lat: myPos.lat, lng: myPos.lng, acc: myPos.acc || 50 });   // on a trip, 'pos' does it
+  map.getSource('me').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: myHeading === null ? {} : { h: myHeading }, geometry: { type: 'Point', coordinates: [myPos.lng, myPos.lat] } }] });
+  if (!trip.on && !turnOnly) cat('here', { lat: myPos.lat, lng: myPos.lng, acc: myPos.acc || 50 });   // on a trip, 'pos' does it
 }
 function locate() {
   if (!navigator.geolocation) { alertSheet(t('locateFail')); return; }
@@ -3166,19 +3289,17 @@ function startTrip(resume) {
     if (document.hidden) return; renderTrip(); cat('tick', { ms: Date.now() - trip.start, meters: trip.meters });
     if (map && map.getLayer('route-off')) map.setPaintProperty('route-off', 'circle-radius', (trip.pulse = !trip.pulse) ? 20 : 11);
   }, 1000);
-  tripLook();
   if (!r) cat('start');
   saveTrip();
   renderTrip();
 }
 function stopTrip() {
-  trip.on = false; guide = null;
+  trip.on = false; guide = null; guideBar();
   if (trip.watchId !== null) navigator.geolocation.clearWatch(trip.watchId);
   trip.watchId = null; trip.metro = null; trip.metroForm = false;
   window.removeEventListener('devicemotion', onMotion);
   if (trip.wake) { trip.wake.release().catch(function () {}); trip.wake = null; }
   clearInterval(trip.timer);
-  tripLook();
   hideNearby();
   try { localStorage.removeItem(TRIP_KEY); } catch (e) {}
   renderTrip();
@@ -3283,7 +3404,7 @@ function hotelBtn() { return '<button type="button" class="btn ghost" data-trip=
 function onTripClick(e) {
   var b = e.target.closest('[data-trip]'); if (!b) return;
   var a = b.getAttribute('data-trip');
-  if (a === 'start') { if (!askWay(true)) startTrip(); }
+  if (a === 'start') { startCompass(); if (!askWay(true)) startTrip(); }
   else if (a === 'stop') stopTrip();
   else if (a === 'hotel') goHotel();
   else if (a === 'follow') { trip.follow = true; if (myPos && map) map.easeTo({ center: [myPos.lng, myPos.lat], padding: mapPadding() }); renderTrip(); }
@@ -4094,7 +4215,6 @@ function addRailLayers() {
     layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 14, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-optional': true },
     paint: { 'text-color': '#1A1A1A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } }, 'places');
   if (railResult && railResult.steps) drawRailRoute(railResult);
-  tripLook();
   addTransitLayers();
   syncTransit();
 }
@@ -4130,7 +4250,7 @@ function drawRailRoute(r) {
   [a, b].forEach(function (p) { if (p) pts.push([p.lng, p.lat]); });
   map.getSource('rail-route').setData({ type: 'FeatureCollection', features: feats });
   // Walks follow the streets; they are added when the server answers.
-  Promise.all(railWalks(r, a, b).map(function (w) { return footFeature(w[0], w[1]); })).then(function (ws) {
+  Promise.all(railWalks(r, a, b).map(walkFeature)).then(function (ws) {
     if (turn !== railTurn || !map || !map.getSource('rail-route')) return;
     map.getSource('rail-route').setData({ type: 'FeatureCollection', features: feats.concat.apply(feats, ws) });
   });
@@ -4368,7 +4488,7 @@ function bind() {
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.tl-node[data-ll]')) { e.preventDefault(); e.target.click(); } });
   window.addEventListener('offline', updateOnline);
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (prefs.theme === 'auto') onThemeChange(); });
-  $('locate').addEventListener('click', locate);
+  $('locate').addEventListener('click', function () { startCompass(); locate(); });
   // Explore and plan lists are re-rendered often, so their buttons use one delegated listener each.
   $('explore-seg').addEventListener('click', function (e) {
     var b = e.target.closest('[data-mode]'); if (!b) return;
