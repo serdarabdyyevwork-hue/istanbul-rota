@@ -49,7 +49,7 @@
   <div id="st-list"></div>
   <h1 style="margin-top:28px">İnternetsiz harita kodları</h1>
   <p class="muted">Abonelik kodu oluştur ve kişiye ver. Süre bitince ya da kodu silince kişinin telefonundaki internetsiz harita silinir (en geç bir gün içinde, internete bağlanınca).</p>
-  <div class="row"><input type="number" id="lc-days" min="1" max="400" value="30" style="width:90px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit" aria-label="Gün"> gün <input type="text" id="lc-note" maxlength="60" placeholder="Not (kime verildi)" style="flex:1;min-width:140px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit"> <button id="lc-new">Kod oluştur</button></div>
+  <div class="row"><select id="lc-days" aria-label="Plan" style="padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit"><option value="3">3 gün</option><option value="7" selected>7 gün</option><option value="14">14 gün</option></select> <input type="text" id="lc-note" maxlength="60" placeholder="Not (kime verildi)" style="flex:1;min-width:140px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit"> <button id="lc-new">Kod oluştur</button></div>
   <div class="row"><button class="ghost" id="lc-load">Kodları getir</button> <span class="muted" id="lc-status"></span></div>
   <div id="lc-list"></div>
 </main>

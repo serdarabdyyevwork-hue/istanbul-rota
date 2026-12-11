@@ -209,13 +209,19 @@ await test('licence codes: owner makes, app checks, wrong ones refused', async (
     list: async ({ prefix }) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().map((name) => ({ name })), list_complete: true }) };
   const e = { ...env, REPORTS: KV, ADMIN_TOKEN: 'gizli-123' };
   const post = (p, b, auth) => handle(new Request('https://w.test' + p, { method: 'POST', headers: { Origin: ORIGIN, ...(auth ? { Authorization: 'Bearer ' + auth } : {}) }, body: JSON.stringify(b) }), e, null);
-  assert.equal((await post('/license/new', { days: 30 })).status, 401);   // not without the owner's password
-  assert.equal((await post('/license/new', { days: 0 }, 'gizli-123')).status, 400);
-  const made = await (await post('/license/new', { days: 30, note: 'Ali' }, 'gizli-123')).json();
+  assert.equal((await post('/license/new', { days: 7 })).status, 401);   // not without the owner's password
+  for (const d of [0, 5, 30]) assert.equal((await post('/license/new', { days: d }, 'gizli-123')).status, 400);   // only the 3, 7, 14-day plans
+  const made = await (await post('/license/new', { days: 14, note: 'Ali' }, 'gizli-123')).json();
   assert.match(made.code, /^[A-HJ-NP-Z2-9]{12}$/);
   const spaced = made.code.slice(0, 4).toLowerCase() + '-' + made.code.slice(4, 8) + ' ' + made.code.slice(8);   // typed by a person
   const ok = await (await post('/license', { code: spaced })).json();
-  assert.equal(ok.ok, true); assert.ok(ok.exp > Date.now() + 29 * 864e5);
+  assert.equal(ok.ok, true); assert.ok(ok.exp > Date.now() + 13 * 864e5);
+  // the paywall: AI and routes refused without a valid code, open with one; voice stays open
+  const pe = { ...e, PAYWALL: 'on' }, ai = (p, lic) => handle(new Request('https://w.test' + p, { method: 'POST', headers: { Origin: ORIGIN, ...(lic ? { 'X-License': lic } : {}) }, body: '{}' }), pe, null);
+  for (const p of ['/chat', '/translate', '/story', '/route']) assert.equal((await ai(p)).status, 402, p);
+  assert.equal((await ai('/chat', 'AAAAAAAAAAAA')).status, 402);
+  assert.notEqual((await ai('/chat', spaced)).status, 402);
+  assert.notEqual((await ai('/tts')).status, 402);
   assert.deepEqual(await (await post('/license', { code: 'AAAAAAAAAAAA' })).json(), { exp: 0, ok: false });
   assert.equal((await post('/license', { code: 'O0O0' })).status, 400);
   store.set('l:' + made.code, JSON.stringify({ exp: Date.now() - 1 }));

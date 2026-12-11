@@ -519,7 +519,13 @@
   "licUntil": "Votre abonnement est valable jusqu'au {d}.",
   "licBad": "Ce code n'est pas valide ou a expiré.",
   "licEnded": "Votre abonnement est terminé, la carte hors ligne a été supprimée. En ligne, la carte fonctionne toujours.",
-  "licNoNet": "Impossible de vérifier le code pour l'instant. Vérifiez votre connexion et réessayez."
+  "licNoNet": "Impossible de vérifier le code pour l'instant. Vérifiez votre connexion et réessayez.",
+  "pwTitle": "Abonnement Aigato",
+  "pwText": "Le chat guide, l'assistant IA et le traducteur, les itinéraires et visites prêts, les lieux clés et la carte hors ligne s'ouvrent avec un abonnement. L'aide d'urgence est toujours gratuite, et vous pouvez caresser le chat.",
+  "pwPlans": "Formules : 3 jours · 7 jours · 14 jours",
+  "pwBuy": "L'achat dans l'app arrive bientôt. Si vous avez un code, saisissez-le ici :",
+  "pwSos": "Urgence et aide",
+  "catLocked": "J'aimerais t'aider, mais il faut un abonnement. Si c'est une urgence, dis-le-moi ; ou caresse-moi, c'est toujours gratuit !"
  },
  "content": [
   "Musée",

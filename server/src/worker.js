@@ -47,7 +47,7 @@ export async function handle(request, env, client) {
   const cors = {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Device, Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Device, X-License, Authorization',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin'
   };
@@ -59,6 +59,9 @@ export async function handle(request, env, client) {
   if (path === '/hit' || path === '/stats') return usage(request, env, path, cors);
   if (path === '/push/sub' || path === '/push/unsub') return pushSub(request, env, path, cors);
   if (path === '/license' || path.startsWith('/license/')) return licenses(request, env, path, cors);
+  // Paid: AI answers, translation, stories and street routes need a valid subscription code (header X-License).
+  // /tts stays open: the cat speaks its emergency lines with it. PAYWALL = "on" in wrangler.toml switches this on.
+  if (env.PAYWALL === 'on' && (path === '/route' || path === '/chat' || path === '/translate' || path === '/story') && !(await licValid(env, request))) return json({ error: 'license' }, 402, cors);
   // Spoken text and street routes.
   // The text and the positions travel in the request body, never in the address (addresses end up in logs).
   if (path === '/tts' || path === '/route') {
@@ -255,6 +258,12 @@ async function reports(request, env, path, cors) {
 // {exp, note, made}; KV drops it 30 days after the end. Until a payment service is chosen the owner makes codes at
 // /yonetim.html (ADMIN_TOKEN) and hands them out. A wrong guess costs a daily count per address (30 a day).
 const LIC_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', LIC_CODE = /^[A-HJ-NP-Z2-9]{12}$/, DAY_MS = 864e5;
+const LIC_PLANS = [3, 7, 14];   // the only plans sold (days)
+async function licValid(env, request) {
+  const code = licCode(request.headers.get('X-License'));
+  if (!env.REPORTS || !LIC_CODE.test(code)) return false;
+  try { const l = JSON.parse((await env.REPORTS.get('l:' + code)) || 'null'); return !!l && l.exp > Date.now(); } catch (e) { return false; }
+}
 const licCode = (s) => String(s || '').toUpperCase().replace(/[\s-]/g, '');
 async function licenses(request, env, path, cors) {
   if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
@@ -271,8 +280,8 @@ async function licenses(request, env, path, cors) {
   { const no = await notAdmin(request, env, cors); if (no) return no; }
   if (path === '/license/new' && request.method === 'POST') {
     let b; try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad_json' }, 400, cors); }
-    const days = Math.round(Number(b && b.days));
-    if (!(days >= 1 && days <= 400)) return json({ error: 'bad_days' }, 400, cors);
+    const days = Number(b && b.days);
+    if (!LIC_PLANS.includes(days)) return json({ error: 'bad_days' }, 400, cors);
     const r = crypto.getRandomValues(new Uint8Array(12));   // 256 is a multiple of 32: every letter equally likely
     const code = Array.from(r, (x) => LIC_ABC[x % 32]).join('');
     const item = { exp: Date.now() + days * DAY_MS, note: typeof b.note === 'string' ? b.note.trim().slice(0, 60) : '', made: new Date().toISOString() };

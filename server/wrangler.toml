@@ -7,6 +7,8 @@ compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
+# "on": AI answers, translation, stories and street routes need a subscription code. "off" opens them to everyone.
+PAYWALL = "on"
 # Which free model answers (Gemini, free tier: about 15 questions a minute and 1000 a day for the whole app).
 # Change here and run "npx wrangler deploy" again. "gemini-flash-latest" answers better but allows fewer a day.
 MODEL = "gemini-flash-lite-latest"

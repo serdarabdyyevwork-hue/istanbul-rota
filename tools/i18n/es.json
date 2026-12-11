@@ -519,7 +519,13 @@
   "licUntil": "Tu suscripción es válida hasta el {d}.",
   "licBad": "Este código no es válido o ha caducado.",
   "licEnded": "Tu suscripción terminó y se borró el mapa sin conexión. Con internet el mapa sigue funcionando.",
-  "licNoNet": "No se pudo comprobar el código ahora. Revisa tu internet e inténtalo de nuevo."
+  "licNoNet": "No se pudo comprobar el código ahora. Revisa tu internet e inténtalo de nuevo.",
+  "pwTitle": "Suscripción a Aigato",
+  "pwText": "El gato guía, el asistente con IA y el traductor, las rutas y tours listos, los lugares clave y el mapa sin conexión se abren con una suscripción. La ayuda de emergencia siempre es gratis, y puedes acariciar al gato.",
+  "pwPlans": "Planes: 3 días · 7 días · 14 días",
+  "pwBuy": "La compra en la app llega pronto. Si tienes un código, escríbelo aquí:",
+  "pwSos": "Emergencia y ayuda",
+  "catLocked": "Me encantaría ayudarte, pero para eso hace falta una suscripción. Si es una emergencia, dímelo; o acaríciame, ¡eso siempre es gratis!"
  },
  "content": [
   "Museo",

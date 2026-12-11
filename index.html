@@ -155,7 +155,14 @@ input[type=range] { width: 100%; accent-color: var(--primary); }
 .status { font-size: 14px; }
 .status.saved { color: var(--primary); font-weight: 600; }
 textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); min-height: 80px; resize: vertical; }
-#lic-code { flex: 1; min-width: 0; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; letter-spacing: .08em; }
+#paywall { position: fixed; inset: 0; z-index: 25; background: var(--bg); color: var(--ink); overflow: auto; padding: calc(var(--top, 0px) + 76px) 20px 40px; }
+#paywall .pw { max-width: 440px; margin: 0 auto; }
+#paywall h2 { margin: 0 0 10px; }
+body.locked .topbar { z-index: 26; }
+body.locked #cat { z-index: 27; }
+body.locked #cat-bubble { z-index: 28; }
+body.locked #asst-btn, body.locked #locate { display: none; }
+#lic-code, #pw-code { flex: 1; min-width: 0; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; letter-spacing: .08em; }
 .ok { color: var(--primary); font-weight: 600; font-size: 14px; margin-top: 8px; }
 .error { background: var(--warn-bg); color: var(--warn-ink); padding: 14px; border-radius: 12px; }
 .seg.two { grid-template-columns: repeat(2, 1fr); margin-bottom: 14px; }
@@ -399,6 +406,7 @@ details.hsec[open] > summary::after { content: "–"; }
     </button>
   </div>
 </header>
+<div id="paywall" hidden></div>
 
 <section class="sheet" id="sheet" data-size="half" aria-label="Bilgi paneli">
   <button class="handle" id="handle" type="button" aria-label="Paneli büyüt veya küçült"><span></span></button>

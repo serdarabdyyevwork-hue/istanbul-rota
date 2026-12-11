@@ -71,12 +71,13 @@
   function spot(s) {
     var top = sheetTop(), right = innerWidth - SIZE - 8, bottom = Math.max(150, top - SIZE + 6);
     var up = Math.min(170, bottom);
+    if (document.body.classList.contains('locked')) up = bottom = innerHeight - SIZE - 8;   // the lock screen fills the top: sit at the bottom, off its buttons
     return { x: s.charAt(1) === 'l' ? 8 : right, y: s.charAt(0) === 't' ? up : bottom };
   }
   function put(nx, ny) { x = nx; y = ny; box.style.transform = 'translate(' + x + 'px,' + y + 'px)'; placeBubble(); }
   function settle() {
     if (!box) return;
-    var room = sheetTop() > 190, open = !panel.hidden;
+    var room = sheetTop() > 190 || document.body.classList.contains('locked'), open = !panel.hidden;   // locked: the sheet is under the lock screen
     box.hidden = !prefs.on || (!room && !open);
     if (box.hidden) { bubble.hidden = true; return; }
     if (open) { placePanel(); return; }
@@ -621,6 +622,8 @@
   function ask(text) {
     text = (text || '').trim(); if (!text || waiting) return;
     add('me', text); chips();
+    // Without a subscription the cat only helps in an emergency (and is petted); everything else waits for a code.
+    if (window.licOk && !licOk() && !SOS_WORDS.test(text)) { var lq = t('catLocked'); add('', lq); speakLocal(lq); return; }
     // "Back to my hotel": the saved hotel, by the comfortable way (app.js comfortWay).
     if (HOTEL_WORDS.test(plainText(text)) && !/istemiyorum|don't|do not|не надо/i.test(text)) {
       asst.msgs.push({ role: 'user', text: text });
@@ -1160,7 +1163,7 @@
   window.RotaCat = {
     start: start, on: function (e, d) { try { on(e, d); } catch (err) { console.warn('cat', err); } }, ask: function (p) { if (!box) return false; open(p); return true; },
     way: function (id, onTrip) { if (!box) return false; askWay(id, onTrip); return true; },
-    prefs: prefs, relabel: relabel, packRow: packRow, review: function (id) { return game.review(id); }, saveReview: function (id, r) { game.saveReview(id, r); }, basket: function () { game.basket(); },
+    prefs: prefs, relabel: relabel, place: function () { if (box) settle(); }, packRow: packRow, review: function (id) { return game.review(id); }, saveReview: function (id, r) { game.saveReview(id, r); }, basket: function () { game.basket(); },
     toggle: function (k, v) { prefs[k] = v; savePrefs(); if (k === 'sound' && !v) { hush(); purr(false); rest(); } if (k === 'on' && !v && !panel.hidden) close(); settle(); },
     _: { hop: hop, mew: mew, set: set, tell: tell, spot: spot, ask: ask, speak: speakFree, game: game, wants: wantsPlace, go: go, begin: begin, onTour: onTour, tour: function () { return tour; }, pack: pack, state: function () { return { mood: mood, slot: slot, x: x, y: y, panel: !panel.hidden, hidden: box.hidden, bubble: bubble.hidden ? null : bubble.textContent, rec: !!rec }; } }
   };

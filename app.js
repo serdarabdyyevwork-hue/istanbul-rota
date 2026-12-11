@@ -427,6 +427,12 @@ var UI = {
   licBad: { tr: 'Bu kod geçerli değil ya da süresi bitmiş.', en: 'This code is not valid or has ended.' },
   licEnded: { tr: 'Aboneliğin bitti; internetsiz harita telefondan silindi. İnternet varken harita çalışmaya devam eder.', en: 'Your subscription has ended, so the offline map was removed. The map still works while you are online.' },
   licNoNet: { tr: 'Kod şu an kontrol edilemedi. İnternetini kontrol edip tekrar dene.', en: 'The code could not be checked now. Check your internet and try again.' },
+  pwTitle: { tr: 'Aigato aboneliği', en: 'Aigato subscription' },
+  pwText: { tr: 'Rehber kedi, yapay zekâ asistanı ve çevirmen, hazır rotalar ve turlar, önemli yerler ve internetsiz harita abonelikle açılır. Acil durum yardımı her zaman ücretsiz; kediyi de okşayabilirsin.', en: 'The guide cat, AI assistant and translator, ready routes and tours, key places and the offline map open with a subscription. Emergency help is always free, and you can pet the cat.' },
+  pwPlans: { tr: 'Planlar: 3 gün · 7 gün · 14 gün', en: 'Plans: 3 days · 7 days · 14 days' },
+  pwBuy: { tr: 'Uygulama içinden satın alma çok yakında. Kodun varsa buraya gir:', en: 'Buying in the app is coming soon. If you have a code, enter it here:' },
+  pwSos: { tr: 'Acil durum ve yardım', en: 'Emergency and help' },
+  catLocked: { tr: 'Sana yardım etmeyi çok isterim, ama bunun için abonelik gerekiyor. Acil bir durumdaysan söyle; ya da beni okşayabilirsin, o hep bedava!', en: 'I would love to help, but that needs a subscription. If it is an emergency, tell me; or you can pet me, that is always free!' },
   hotelSet: { tr: 'Otelimi kaydet', en: 'Save my hotel' },
   hotelNote: { tr: 'Otele dönüşte az aktarma ve kısa yürüyüş seçilir; gece 22:00\'den sonra uzun yürüyüş yerine taksi önerilir. Konumu yalnız bu telefonda saklanır.', en: 'The way back to your hotel has few changes and short walks; after 22:00 a taxi is suggested instead of a long walk. It is kept only on this phone.' },
   tsGetOff: { tr: 'Hazırlan: {s} durağında ineceksin.', en: 'Get ready: you get off at {s}.' },
@@ -2281,22 +2287,36 @@ function licEnforce() {
     return caches.open(MAP_CACHE).then(function (c) { return c.delete(absUrl(MAP_URL)); }).then(function () { mapFile = null; renderMapStatus(); resetMap(); toast(t('licEnded')); });
   });
 }
-function useLicence() {
-  var code = String($('lic-code').value || '').toUpperCase().replace(/[\s-]/g, '');
+// The lock screen: shown without a valid code, except on the emergency page (#yardim), which is always free.
+// The top bar (language, help) and the cat (petting, emergency words) stay above it (CSS body.locked).
+function renderPaywall() {
+  var ok = licOk(), box = $('paywall');
+  if (document.body.classList.contains('locked') === ok) { document.body.classList.toggle('locked', !ok); if (window.RotaCat && RotaCat.place) RotaCat.place(); }
+  box.hidden = ok || location.hash === '#yardim';
+  if (box.hidden || box.getAttribute('data-lang') === lang) return;
+  box.setAttribute('data-lang', lang);
+  box.innerHTML = '<div class="pw"><h2>' + esc(t('pwTitle')) + '</h2><p>' + esc(t('pwText')) + '</p><p><b>' + esc(t('pwPlans')) + '</b></p><p class="where">' + esc(t('pwBuy')) + '</p>' +
+    '<div class="row"><input id="pw-code" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="' + esc(t('licPh')) + '" placeholder="' + esc(t('licPh')) + '"><button type="button" class="btn" id="pw-use">' + esc(t('licUse')) + '</button></div>' +
+    '<p><a class="btn ghost" href="#yardim">' + esc(t('pwSos')) + '</a></p></div>';
+  $('pw-use').addEventListener('click', function () { useLicence('pw-code', 'pw-use'); });
+}
+function useLicence(field, btn) {
+  field = field || 'lic-code'; btn = btn || 'lic-use';
+  var code = String($(field).value || '').toUpperCase().replace(/[\s-]/g, '');
   if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) { toast(t('licBad')); return; }
-  $('lic-use').disabled = true;
+  $(btn).disabled = true;
   licAsk(code).then(function (ok) { if (!ok) toast(t('licBad')); renderMapStatus(); }, function () { toast(t('licNoNet')); })
-    .then(function () { var b = $('lic-use'); if (b) b.disabled = false; });   // gone once a valid code is in
+    .then(function () { var b = $(btn); if (b) b.disabled = false; });   // gone once a valid code is in
 }
 function renderLicence() {
   var l = licGet(), ok = licOk();
   $('lic-box').innerHTML = ok ? '<p class="where">' + esc(t('licUntil', { d: new Date(l.exp).toLocaleDateString(locale()) })) + '</p>' :
     '<p class="where">' + esc(t('licNeed')) + '</p><div class="row"><input id="lic-code" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="' + esc(t('licPh')) + '" placeholder="' + esc(t('licPh')) + '"><button type="button" class="btn small" id="lic-use">' + esc(t('licUse')) + '</button></div>';
-  if (!ok) $('lic-use').addEventListener('click', useLicence);
+  if (!ok) $('lic-use').addEventListener('click', function () { useLicence(); });
 }
 function renderMapStatus() {
   var saved = !!mapFile;
-  renderLicence();
+  renderLicence(); renderPaywall();
   $('map-download').hidden = saved || !licOk();
   $('map-download').disabled = false;
   $('map-download').textContent = t('mapDownload', { s: MAP_MB });
@@ -3291,6 +3311,7 @@ function serverPost(path, body, ms) {
   var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 12000);
   var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
   if (dev) headers['X-Device'] = dev;
+  var lc = licGet(); if (lc) headers['X-License'] = lc.code;   // paid server features
   return fetch(ASSIST_URL.replace(/\/$/, '') + path, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
     .then(function (r) { clearTimeout(timer); if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; } return r; },
       function (e) { clearTimeout(timer); throw e; });
@@ -3373,6 +3394,7 @@ function askServer(path, body) {
   var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
   var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
   if (dev) headers['X-Device'] = dev;
+  var lc = licGet(); if (lc) headers['X-License'] = lc.code;   // paid server features
   return fetch(ASSIST_URL.replace(/\/$/, '') + path, {
     method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined
   }).then(function (r) {
@@ -3388,6 +3410,7 @@ function askStream(body, on) {
   var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 40000);
   var headers = { 'Content-Type': 'application/json' }, dev = deviceId();
   if (dev) headers['X-Device'] = dev;
+  var lc = licGet(); if (lc) headers['X-License'] = lc.code;   // paid server features
   return fetch(ASSIST_URL.replace(/\/$/, '') + '/chat', { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
     if (r.status === 429) return r.json().catch(function () { return {}; }).then(function (b) { throw new Error(b.error === 'busy' ? 'busy' : 'limit'); });
     if (!r.ok) throw new Error('error');
@@ -4009,6 +4032,7 @@ function sendReports() {
   reportSending = true;
   var dev = deviceId(), headers = { 'Content-Type': 'application/json' };
   if (dev) headers['X-Device'] = dev;
+  var lc = licGet(); if (lc) headers['X-License'] = lc.code;   // paid server features
   function next() {
     var cur = readReports();
     if (!cur.length) return Promise.resolve(0);
@@ -4207,6 +4231,8 @@ function start() {
   if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
   // Map first: open it right away (from the saved offline copy when the phone has one).
   loadSavedMap().then(licEnforce).then(ensureMap, ensureMap);
+  window.addEventListener('hashchange', renderPaywall);
+  setInterval(function () { renderPaywall(); if (mapFile && !licOk()) licEnforce(); }, 60000);   // a plan that ends while the app is open
   loadRail();
   sendReports();   // reports written earlier while offline
   var firstOpen = !['rota-hits', 'rota-device', 'rota-visits'].some(function (k) { try { return localStorage.getItem(k) !== null; } catch (e) { return true; } });
