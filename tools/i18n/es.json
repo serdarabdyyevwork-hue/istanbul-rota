@@ -497,7 +497,19 @@
   "catSosNear": "Mostrar la ayuda más cercana",
   "catSosNo": "No, no es una emergencia",
   "catSosOk": "Bien, me alegra que no sea urgente. ¿En qué más te ayudo?",
-  "tsGetOff": "Prepárate: te bajas en {s}."
+  "tsGetOff": "Prepárate: te bajas en {s}.",
+  "hotelH": "Mi hotel",
+  "hotelIs": "Tu hotel guardado: {p}",
+  "hotelNone": "Aún no has guardado un hotel. En el hotel pulsa «Estoy aquí» o elígelo de la lista.",
+  "hotelHere": "Estoy aquí, este es mi hotel",
+  "hotelPick": "O elígelo de la lista",
+  "hotelGo": "Volver a mi hotel",
+  "hotelDel": "Quitar",
+  "hotelMine": "Mi hotel",
+  "hotelSaved": "Tu hotel está guardado.",
+  "hotelAsk": "Aún no sé cuál es tu hotel. ¿Lo guardas en Ajustes? En el hotel basta con pulsar «Estoy aquí».",
+  "hotelSet": "Guardar mi hotel",
+  "hotelNote": "La vuelta al hotel elige pocos transbordos y poco caminar; después de las 22:00 se sugiere un taxi en vez de una caminata larga. Se guarda solo en este teléfono."
  },
  "content": [
   "Museo",

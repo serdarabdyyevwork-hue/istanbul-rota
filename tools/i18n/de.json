@@ -497,7 +497,19 @@
   "catSosNear": "Nächste Hilfe zeigen",
   "catSosNo": "Nein, kein Notfall",
   "catSosOk": "Gut, dass es kein Notfall ist. Wie kann ich sonst helfen?",
-  "tsGetOff": "Mach dich bereit: Du steigst bei {s} aus."
+  "tsGetOff": "Mach dich bereit: Du steigst bei {s} aus.",
+  "hotelH": "Mein Hotel",
+  "hotelIs": "Dein gespeichertes Hotel: {p}",
+  "hotelNone": "Noch kein Hotel gespeichert. Tippe im Hotel auf „Ich bin hier“ oder wähle es aus der Liste.",
+  "hotelHere": "Ich bin hier, das ist mein Hotel",
+  "hotelPick": "Oder aus der Liste wählen",
+  "hotelGo": "Zurück zum Hotel",
+  "hotelDel": "Entfernen",
+  "hotelMine": "Mein Hotel",
+  "hotelSaved": "Dein Hotel ist gespeichert.",
+  "hotelAsk": "Ich kenne dein Hotel noch nicht. Speicherst du es in den Einstellungen? Im Hotel reicht ein Tipp auf „Ich bin hier“.",
+  "hotelSet": "Mein Hotel speichern",
+  "hotelNote": "Der Weg zurück zum Hotel hat wenige Umstiege und kurze Fußwege; nach 22 Uhr wird statt eines langen Fußwegs ein Taxi vorgeschlagen. Nur auf diesem Telefon gespeichert."
  },
  "content": [
   "Museum",

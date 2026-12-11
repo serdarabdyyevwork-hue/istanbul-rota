@@ -29,6 +29,9 @@ try {
   var savedPrefs = JSON.parse(localStorage.getItem('rota-prefs') || '{}');
   if (savedPrefs.palette) prefs.palette = savedPrefs.palette;
   if (savedPrefs.theme) prefs.theme = savedPrefs.theme;
+  if (savedPrefs.walk === 'easy' || savedPrefs.walk === 'short') prefs.walk = savedPrefs.walk;
+  var sh = savedPrefs.hotel;
+  if (sh && isFinite(sh.lat) && isFinite(sh.lng) && typeof sh.name === 'string') prefs.hotel = { id: typeof sh.id === 'string' ? sh.id : undefined, name: sh.name.slice(0, 80), lat: +sh.lat, lng: +sh.lng };
   var savedLang = localStorage.getItem('rota-lang');
   if (APP_LANGS.indexOf(savedLang) >= 0) lang = savedLang;
   // Opened from a web page in another language (yer/<id>.<lang>.html): start in that language and keep it.
@@ -404,6 +407,18 @@ var UI = {
   tsTaxi: { tr: 'Taksiciye şunu göster: {p}', en: 'Show the driver: {p}' },
   tsFrom: { tr: 'Çizgi, sana en yakın bilinen noktadan başlar (tam konumun gönderilmedi).', en: 'The line starts at the closest known point (your exact position was not sent).' },
   tsEnd: { tr: 'Vardın: {p}', en: 'You have arrived: {p}' },
+  hotelH: { tr: 'Otelim', en: 'My hotel' },
+  hotelIs: { tr: 'Kayıtlı otelin: {p}', en: 'Your saved hotel: {p}' },
+  hotelNone: { tr: 'Henüz otel kaydetmedin. Otelindeyken "Buradayım" düğmesine bas ya da listeden seç.', en: 'No hotel saved yet. Tap "I am here" while at your hotel, or pick it from the list.' },
+  hotelHere: { tr: 'Buradayım, burası otelim', en: 'I am here, this is my hotel' },
+  hotelPick: { tr: 'Ya da listeden seç', en: 'Or pick it from the list' },
+  hotelGo: { tr: 'Otelime dön', en: 'Back to my hotel' },
+  hotelDel: { tr: 'Sil', en: 'Remove' },
+  hotelMine: { tr: 'Otelim', en: 'My hotel' },
+  hotelSaved: { tr: 'Otelin kaydedildi.', en: 'Your hotel is saved.' },
+  hotelAsk: { tr: 'Otelini henüz bilmiyorum. Ayarlar\'dan kaydeder misin? Otelindeyken "Buradayım" demen yeter.', en: 'I do not know your hotel yet. Can you save it in Settings? Tapping "I am here" at the hotel is enough.' },
+  hotelSet: { tr: 'Otelimi kaydet', en: 'Save my hotel' },
+  hotelNote: { tr: 'Otele dönüşte az aktarma ve kısa yürüyüş seçilir; gece 22:00\'den sonra uzun yürüyüş yerine taksi önerilir. Konumu yalnız bu telefonda saklanır.', en: 'The way back to your hotel has few changes and short walks; after 22:00 a taxi is suggested instead of a long walk. It is kept only on this phone.' },
   tsGetOff: { tr: 'Hazırlan: {s} durağında ineceksin.', en: 'Get ready: you get off at {s}.' },
   wtSafe: { tr: '"Düz ve rahat" yol az yokuşlu, merdivensiz, adı olan canlı sokakları ve gece ana caddeleri öne alır. Sokak suç verisi yoktur; gece dikkatli ol. Metro derinliği yürüyen merdiven sayısından tahmin edilir.', en: 'The "flat and easy" way prefers gentle, named, lively streets without stairs, and main streets at night. There is no street crime data; take care at night. How deep a metro is, is estimated from its escalators.' },
   cgGoX: { tr: '{p} için yolu haritada çizdim.', en: 'I drew the way to {p} on the map.' },
@@ -2087,6 +2102,7 @@ function chosenWay(a, b) {
   var opts = wayOptions(a, b), pick = plan.modes[legKey(a, b)];
   var by = function (m) { return opts.filter(function (o) { return o.mode === m; })[0]; };
   if (pick && by(pick)) return by(pick);
+  if (isHotel(b)) return comfortWay(opts);
   var walk = by('walk'), rail = by('rail'), taxi = by('taxi'), bus = by('bus');
   if (walk && walk.km <= 2) return walk;
   if (bus && (!rail || bus.min < rail.min)) rail = bus;
@@ -2097,6 +2113,46 @@ function chosenWay(a, b) {
   if (rail && (!taxi || rail.min <= taxi.min * 1.8 + 10 || bus2)) return rail;
   return taxi || walk || opts[0];
 }
+// ---------- My hotel: kept only on this phone; the way back to it puts comfort first ----------
+function hotelId() { var h = prefs.hotel; return h && h.lat ? (h.id && place(h.id) ? h.id : extraPlace(h)) : null; }
+function isHotel(b) { var h = prefs.hotel; return !!(h && b && Math.abs(b.lat - h.lat) < 1e-4 && Math.abs(b.lng - h.lng) < 1e-4); }
+// Few changes, little walking, and at night (22–06 İstanbul time) a taxi rather than a long walk on dark streets.
+function comfortWay(opts) {
+  var by = function (m) { return opts.filter(function (o) { return o.mode === m; })[0]; };
+  var hr = new Date(Date.now() + 108e5).getUTCHours(), night = hr >= 22 || hr < 6, walk = by('walk'), taxi = by('taxi');
+  if (walk && walk.km <= (night ? 0.6 : 1.2)) return walk;
+  var pt = opts.filter(function (o) { return /^(rail|bus|mini|ferry|air)$/.test(o.mode); }).map(function (o) {
+    var changes = o.rail ? o.rail.steps.filter(function (x) { return x.ride; }).length - 1 : o.legs ? o.legs.length - 1 : 0;
+    return { o: o, score: o.min + 10 * changes + (o.mode === 'bus' || o.mode === 'mini' ? 5 : 0) };   // a bus stands in traffic
+  }).sort(function (x, y) { return x.score - y.score; })[0];
+  if (pt && (!taxi || pt.score <= (night ? taxi.min * 1.2 + 5 : taxi.min * 2.5 + 10))) return pt.o;
+  return taxi || (pt && pt.o) || walk || opts[0];
+}
+function goHotel() {
+  var id = hotelId();
+  if (!id) { toast(t('hotelNone')); location.hash = '#ayarlar'; return; }
+  if (window.RotaCat && RotaCat.ask(null)) RotaCat._.go(id);
+  else { location.hash = '#harita'; guideTo(id).catch(function () { toast(t('locateFail')); }); }
+}
+function renderHotel() {
+  var el = $('hotel-set'); if (!el || !DATA) return;
+  var h = prefs.hotel, list = DATA.places.filter(function (p) { return p.cat === 'otel'; }).sort(function (x, y) { return tx(x.name).localeCompare(tx(y.name)); });
+  el.innerHTML = '<h3>' + esc(t('hotelH')) + '</h3><p class="where">' + esc(h ? t('hotelIs', { p: h.name }) : t('hotelNone')) + '</p>' +
+    '<div class="row"><button type="button" class="btn ghost small" data-hotel="here">' + esc(t('hotelHere')) + '</button>' +
+    (h ? '<button type="button" class="btn small" data-hotel="go">' + esc(t('hotelGo')) + '</button><button type="button" class="btn ghost small" data-hotel="del">' + esc(t('hotelDel')) + '</button>' : '') + '</div>' +
+    '<label class="label" for="hotel-pick">' + esc(t('hotelPick')) + '</label><select id="hotel-pick"><option value="">—</option>' +
+    list.map(function (p) { return '<option value="' + esc(p.id) + '"' + (h && h.id === p.id ? ' selected' : '') + '>' + esc(tx(p.name)) + '</option>'; }).join('') + '</select>' +
+    '<p class="where">' + esc(t('hotelNote')) + '</p>';
+}
+function setHotel(h) { if (h) prefs.hotel = h; else delete prefs.hotel; savePrefs(); renderHotel(); renderTrip(); if (h) toast(t('hotelSaved')); }
+function onHotelClick(e) {
+  var b = e.target.closest('[data-hotel]'); if (!b) return;
+  var a = b.getAttribute('data-hotel');
+  if (a === 'here') withPos(function () { setHotel({ name: t('hotelMine'), lat: myPos.lat, lng: myPos.lng }); });
+  else if (a === 'go') goHotel();
+  else if (a === 'del') setHotel(null);
+}
+function onHotelChange(e) { var p = e.target.id === 'hotel-pick' && place(e.target.value); if (p) setHotel({ id: p.id, name: tx(p.name), lat: p.lat, lng: p.lng }); }
 // The traveller's one answer to "how will you get around?" put on every leg still ahead (from them, if they are in town).
 // kind: walk | pt (fastest public transport, a short walk stays a walk) | taxi | car | moto | auto (the app picks each leg).
 function planBy(kind) {
@@ -2878,7 +2934,7 @@ function metroState() {
 function renderTrip() {
   var el = $('trip-panel'); if (!el || !DATA) return;
   if (!trip.on) {
-    el.innerHTML = '<div class="trip"><h3>' + esc(t('tripH')) + '</h3><p class="where">' + esc(t('tripIntro')) + '</p><div class="row"><button type="button" class="btn" data-trip="start">' + esc(t('tripStart')) + '</button></div></div>';
+    el.innerHTML = '<div class="trip"><h3>' + esc(t('tripH')) + '</h3><p class="where">' + esc(t('tripIntro')) + '</p><div class="row"><button type="button" class="btn" data-trip="start">' + esc(t('tripStart')) + '</button>' + hotelBtn() + '</div></div>';
     return;
   }
   var steps = trip.motionOK ? trip.motionSteps : Math.round(trip.meters / 0.75);
@@ -2910,16 +2966,18 @@ function renderTrip() {
   }
   html += '<div class="row">' + (!ms && !trip.metroForm ? '<button type="button" class="btn ghost" data-trip="metro">' + esc(t('metroBtn')) + '</button>' : '') +
     (trip.follow ? '' : '<button type="button" class="btn ghost" data-trip="follow">' + esc(t('follow')) + '</button>') +
-    '<button type="button" class="btn ghost" data-trip="stop">' + esc(t('tripStop')) + '</button></div></div>';
+    hotelBtn() + '<button type="button" class="btn ghost" data-trip="stop">' + esc(t('tripStop')) + '</button></div></div>';
   // Keep the metro form's choices while the panel refreshes every second.
   if (trip.metroForm && !ms && $('m-from') && el.contains($('m-from'))) return;
   el.innerHTML = html;
 }
+function hotelBtn() { return '<button type="button" class="btn ghost" data-trip="hotel">' + esc(t(prefs.hotel ? 'hotelGo' : 'hotelSet')) + '</button>'; }
 function onTripClick(e) {
   var b = e.target.closest('[data-trip]'); if (!b) return;
   var a = b.getAttribute('data-trip');
   if (a === 'start') { if (!askWay(true)) startTrip(); }
   else if (a === 'stop') stopTrip();
+  else if (a === 'hotel') goHotel();
   else if (a === 'follow') { trip.follow = true; if (myPos && map) map.easeTo({ center: [myPos.lng, myPos.lat], padding: mapPadding() }); renderTrip(); }
   else if (a === 'metro') { trip.metroForm = true; $('trip-panel').innerHTML = ''; renderTrip(); }
   else if (a === 'metro-go') {
@@ -3858,6 +3916,7 @@ function renderSettings() {
     $('cat-set').onchange = function (e) { var k = e.target.getAttribute('data-cat'); if (k && k !== 'x') window.RotaCat.toggle(k, e.target.checked); };
     window.RotaCat.relabel();
   }
+  renderHotel();
   $('about').textContent = t('about', { d: fmtDate(DATA.updated) });
 }
 function onThemeChange() {
@@ -4049,6 +4108,8 @@ function bind() {
   Array.prototype.forEach.call($('theme-seg').querySelectorAll('button'), function (el) {
     el.addEventListener('click', function () { prefs.theme = el.getAttribute('data-theme'); savePrefs(); onThemeChange(); });
   });
+  $('hotel-set').addEventListener('click', onHotelClick);
+  $('hotel-set').addEventListener('change', onHotelChange);
   $('report-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var text = $('report-text').value.trim();

@@ -610,6 +610,8 @@
   }
   // Strong words only ("help" alone is not one: "help me find a café" is no emergency). 7 app languages.
   var SOS_WORDS = /(^|[^a-zа-яё\u0600-\u06ff])(acil|ambulans|112|kaza|yaral|saldır|kalp kriz|bayıl|emergency|ambulance|injured|attacked|heart attack|fainted|call (the )?police|скорая|срочно|помогите|полици|notfall|krankenwagen|polizei|hilfe!|überfall|urgence|au secours|appelez la police|emergencia|ambulancia|socorro|auxilio|llamen a la policía|طوارئ|إسعاف|النجدة|شرطة)/i;
+  // "My hotel" in the 7 languages, after plainText (lower case, no accents): "the hotel" alone could be any hotel.
+  var HOTEL_WORDS = /otelim|otelime|my hotel|back to (the )?hotel|мо(й|ему|ем) отел|в отель|mein(em)? hotel|zum hotel|zuruck ins hotel|mon hotel|a l hotel|mi hotel|al hotel|فندقي/;
   function sosCheck() {
     var q = t('catSosQ'); add('', q); speakLocal(q);   // not playLine: there is no recording of this sentence
     chips([[t('catSosCall'), function () { location.href = 'tel:112'; }],
@@ -619,6 +621,13 @@
   function ask(text) {
     text = (text || '').trim(); if (!text || waiting) return;
     add('me', text); chips();
+    // "Back to my hotel": the saved hotel, by the comfortable way (app.js comfortWay).
+    if (HOTEL_WORDS.test(plainText(text)) && !/istemiyorum|don't|do not|не надо/i.test(text)) {
+      asst.msgs.push({ role: 'user', text: text });
+      var hid = window.hotelId && hotelId();
+      if (hid) go(hid); else { var hq = t('hotelAsk'); add('', hq); speakFree(hq); chips([[t('hotelSet'), function () { location.hash = '#ayarlar'; }]]); }
+      return;
+    }
     // Emergency words get no hidden call: the cat asks first, and only a tap on the first chip dials 112.
     if (SOS_WORDS.test(text)) { sosCheck(); return; }
     // "Take me to ..." with a place the app knows needs no AI: faster, and it works without internet.
