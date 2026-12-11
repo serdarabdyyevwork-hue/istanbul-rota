@@ -203,6 +203,30 @@ await test('reports: anyone sends, only the owner reads and deletes; nothing per
   for (let i = 0; i < 9; i++) assert.equal((await handle(req('/report', { text: 'a' }), e, null)).status, 200);
   assert.equal((await handle(req('/report', { text: 'a' }), e, null)).status, 429);   // 10 a day from one address
 });
+await test('licence codes: owner makes, app checks, wrong ones refused', async () => {
+  const store = new Map();
+  const KV = { get: async (k) => store.get(k) ?? null, put: async (k, v) => { store.set(k, v); }, delete: async (k) => { store.delete(k); },
+    list: async ({ prefix }) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().map((name) => ({ name })), list_complete: true }) };
+  const e = { ...env, REPORTS: KV, ADMIN_TOKEN: 'gizli-123' };
+  const post = (p, b, auth) => handle(new Request('https://w.test' + p, { method: 'POST', headers: { Origin: ORIGIN, ...(auth ? { Authorization: 'Bearer ' + auth } : {}) }, body: JSON.stringify(b) }), e, null);
+  assert.equal((await post('/license/new', { days: 30 })).status, 401);   // not without the owner's password
+  assert.equal((await post('/license/new', { days: 0 }, 'gizli-123')).status, 400);
+  const made = await (await post('/license/new', { days: 30, note: 'Ali' }, 'gizli-123')).json();
+  assert.match(made.code, /^[A-HJ-NP-Z2-9]{12}$/);
+  const spaced = made.code.slice(0, 4).toLowerCase() + '-' + made.code.slice(4, 8) + ' ' + made.code.slice(8);   // typed by a person
+  const ok = await (await post('/license', { code: spaced })).json();
+  assert.equal(ok.ok, true); assert.ok(ok.exp > Date.now() + 29 * 864e5);
+  assert.deepEqual(await (await post('/license', { code: 'AAAAAAAAAAAA' })).json(), { exp: 0, ok: false });
+  assert.equal((await post('/license', { code: 'O0O0' })).status, 400);
+  store.set('l:' + made.code, JSON.stringify({ exp: Date.now() - 1 }));
+  assert.equal((await (await post('/license', { code: made.code })).json()).ok, false);   // ended
+  const list = await (await handle(new Request('https://w.test/license/list', { headers: { Origin: ORIGIN, Authorization: 'Bearer gizli-123' } }), e, null)).json();
+  assert.equal(list.licenses.length, 1);
+  assert.deepEqual(await (await post('/license/delete', { code: made.code }, 'gizli-123')).json(), { deleted: 1 });
+  assert.equal((await (await post('/license', { code: made.code })).json()).ok, false);   // taken back
+  for (let i = 0; i < 30; i++) await post('/license', { code: 'BBBBBBBBBBBB' });
+  assert.equal((await post('/license', { code: 'BBBBBBBBBBBB' })).status, 429);   // guessing stops after 30 a day
+});
 await test('missing API key gives a clear 503, not a crash', async () => {
   const r = await handle(req('/chat', chatBody), env, null);
   assert.equal(r.status, 503);

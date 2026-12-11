@@ -420,6 +420,13 @@ var UI = {
   hotelAir: { tr: 'Havalimanından otelime', en: 'From the airport to my hotel' },
   hotelAirQ: { tr: 'Hangi havalimanına ineceksin? Otelinize giden tüm yollar, fiyat ve süreyle:', en: 'Which airport do you land at? Every way to your hotel, with price and time:' },
   hotelBest: { tr: 'Önerimiz: {w}. Süre, aktarma ve yürüyüşe göre seçildi; diğer yollar aşağıda.', en: 'We suggest: {w}. Picked by time, changes and walking; the other ways are below.' },
+  licNeed: { tr: 'İnternetsiz harita aboneliklidir. Abonelik kodunu gir; harita internet varken her zaman ücretsiz.', en: 'The offline map is a subscription. Enter your code; the map is always free while you are online.' },
+  licPh: { tr: 'Abonelik kodu (12 harf/rakam)', en: 'Subscription code (12 letters/digits)' },
+  licUse: { tr: 'Kodu kullan', en: 'Use code' },
+  licUntil: { tr: 'Aboneliğin {d} tarihine kadar geçerli.', en: 'Your subscription is valid until {d}.' },
+  licBad: { tr: 'Bu kod geçerli değil ya da süresi bitmiş.', en: 'This code is not valid or has ended.' },
+  licEnded: { tr: 'Aboneliğin bitti; internetsiz harita telefondan silindi. İnternet varken harita çalışmaya devam eder.', en: 'Your subscription has ended, so the offline map was removed. The map still works while you are online.' },
+  licNoNet: { tr: 'Kod şu an kontrol edilemedi. İnternetini kontrol edip tekrar dene.', en: 'The code could not be checked now. Check your internet and try again.' },
   hotelSet: { tr: 'Otelimi kaydet', en: 'Save my hotel' },
   hotelNote: { tr: 'Otele dönüşte az aktarma ve kısa yürüyüş seçilir; gece 22:00\'den sonra uzun yürüyüş yerine taksi önerilir. Konumu yalnız bu telefonda saklanır.', en: 'The way back to your hotel has few changes and short walks; after 22:00 a taxi is suggested instead of a long walk. It is kept only on this phone.' },
   tsGetOff: { tr: 'Hazırlan: {s} durağında ineceksin.', en: 'Get ready: you get off at {s}.' },
@@ -2252,9 +2259,45 @@ function alertSheet(msg) {
 }
 
 // ---------- Offline map download ----------
+// ---------- Offline map licence: {code, exp, at} in localStorage, checked with the server at most once a day ----------
+// shortcut: offline, the end date is compared with the phone's clock, so a clock set back keeps the map; the next
+// check online corrects it. Fine while codes are handed out by hand; a paid plan may want a signed token.
+function licGet() { try { var l = JSON.parse(localStorage.getItem('rota-lic') || 'null'); return l && typeof l.code === 'string' && isFinite(l.exp) ? l : null; } catch (e) { return null; } }
+function licSet(l) { try { if (l) localStorage.setItem('rota-lic', JSON.stringify(l)); else localStorage.removeItem('rota-lic'); } catch (e) {} }
+function licOk() { var l = licGet(); return !!l && l.exp > Date.now(); }
+// Asks the server; resolves true/false, rejects when it cannot be reached (then nothing changes).
+function licAsk(code) {
+  return serverPost('/license', { code: code }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.ok) licSet({ code: code, exp: d.exp, at: Date.now() }); else if (licGet() && licGet().code === code) licSet(null);
+    return !!d.ok;
+  }, function (e) { if (e.status === 400) { licSet(null); return false; } throw e; });   // other errors: no answer, keep what we have
+}
+// A saved map without a valid licence goes: the subscription has ended (or the code was taken back).
+function licEnforce() {
+  var l = licGet();
+  var check = l && navigator.onLine && Date.now() - (l.at || 0) > 864e5 ? licAsk(l.code).catch(function () {}) : Promise.resolve();
+  return check.then(function () {
+    if (!mapFile || licOk()) { renderMapStatus(); return; }
+    return caches.open(MAP_CACHE).then(function (c) { return c.delete(absUrl(MAP_URL)); }).then(function () { mapFile = null; renderMapStatus(); resetMap(); toast(t('licEnded')); });
+  });
+}
+function useLicence() {
+  var code = String($('lic-code').value || '').toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) { toast(t('licBad')); return; }
+  $('lic-use').disabled = true;
+  licAsk(code).then(function (ok) { if (!ok) toast(t('licBad')); renderMapStatus(); }, function () { toast(t('licNoNet')); })
+    .then(function () { var b = $('lic-use'); if (b) b.disabled = false; });   // gone once a valid code is in
+}
+function renderLicence() {
+  var l = licGet(), ok = licOk();
+  $('lic-box').innerHTML = ok ? '<p class="where">' + esc(t('licUntil', { d: new Date(l.exp).toLocaleDateString(locale()) })) + '</p>' :
+    '<p class="where">' + esc(t('licNeed')) + '</p><div class="row"><input id="lic-code" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="' + esc(t('licPh')) + '" placeholder="' + esc(t('licPh')) + '"><button type="button" class="btn small" id="lic-use">' + esc(t('licUse')) + '</button></div>';
+  if (!ok) $('lic-use').addEventListener('click', useLicence);
+}
 function renderMapStatus() {
   var saved = !!mapFile;
-  $('map-download').hidden = saved;
+  renderLicence();
+  $('map-download').hidden = saved || !licOk();
   $('map-download').disabled = false;
   $('map-download').textContent = t('mapDownload', { s: MAP_MB });
   $('map-remove').hidden = !saved;
@@ -2263,6 +2306,7 @@ function renderMapStatus() {
   $('map-status').textContent = saved ? t('mapSaved') : (mapWasBroken ? t('mapWasBroken') + ' ' : '') + (navigator.onLine ? t('mapOnline') : t('mapNeedDownload'));
 }
 function downloadMap() {
+  if (!licOk()) { renderMapStatus(); return; }
   $('map-download').disabled = true;
   // The file streams straight into the cache (counted on the way for the progress bar), so the ~50 MB
   // never sits in JS memory. The saved copy is read back as a browser-managed Blob, like loadSavedMap does.
@@ -4046,7 +4090,7 @@ function setLang(l) {
     if (map) resetMap();   // map labels follow the chosen language
   }, function () { $('lang-sel').value = lang; toast(UI.loadError[lang] || UI.loadError.en); });
 }
-function updateOnline() { $('offline').hidden = navigator.onLine; if (navigator.onLine && mapFails) { mapFails = 0; resetMap(); } renderMapStatus(); renderAssistant(); sendReports(); sendUse(); }
+function updateOnline() { if (navigator.onLine) licEnforce(); $('offline').hidden = navigator.onLine; if (navigator.onLine && mapFails) { mapFails = 0; resetMap(); } renderMapStatus(); renderAssistant(); sendReports(); sendUse(); }
 
 function bind() {
   $('lang-sel').innerHTML = APP_LANGS.map(function (c) { return '<option value="' + c + '">' + c.toUpperCase() + ' · ' + LANG_LABEL[c] + '</option>'; }).join('');
@@ -4162,7 +4206,7 @@ function start() {
   loadFerry();
   if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
   // Map first: open it right away (from the saved offline copy when the phone has one).
-  loadSavedMap().then(ensureMap, ensureMap);
+  loadSavedMap().then(licEnforce).then(ensureMap, ensureMap);
   loadRail();
   sendReports();   // reports written earlier while offline
   var firstOpen = !['rota-hits', 'rota-device', 'rota-visits'].some(function (k) { try { return localStorage.getItem(k) !== null; } catch (e) { return true; } });

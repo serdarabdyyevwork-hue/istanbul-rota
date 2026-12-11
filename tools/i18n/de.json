@@ -512,7 +512,14 @@
   "hotelNote": "Der Weg zurück zum Hotel hat wenige Umstiege und kurze Fußwege; nach 22 Uhr wird statt eines langen Fußwegs ein Taxi vorgeschlagen. Nur auf diesem Telefon gespeichert.",
   "hotelAir": "Vom Flughafen zu meinem Hotel",
   "hotelAirQ": "An welchem Flughafen landest du? Alle Wege zum Hotel, mit Preis und Dauer:",
-  "hotelBest": "Unser Vorschlag: {w}. Nach Dauer, Umstiegen und Fußweg gewählt; die anderen Wege stehen unten."
+  "hotelBest": "Unser Vorschlag: {w}. Nach Dauer, Umstiegen und Fußweg gewählt; die anderen Wege stehen unten.",
+  "licNeed": "Die Offline-Karte ist ein Abo. Gib deinen Code ein; online ist die Karte immer kostenlos.",
+  "licPh": "Abo-Code (12 Buchstaben/Ziffern)",
+  "licUse": "Code verwenden",
+  "licUntil": "Dein Abo gilt bis {d}.",
+  "licBad": "Dieser Code ist ungültig oder abgelaufen.",
+  "licEnded": "Dein Abo ist abgelaufen, die Offline-Karte wurde entfernt. Online funktioniert die Karte weiter.",
+  "licNoNet": "Der Code konnte gerade nicht geprüft werden. Prüfe dein Internet und versuche es erneut."
  },
  "content": [
   "Museum",

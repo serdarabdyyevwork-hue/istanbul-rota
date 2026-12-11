@@ -58,6 +58,7 @@ export async function handle(request, env, client) {
   if (path === '/review' || path.startsWith('/reviews')) return visitorReviews(request, env, path, cors);
   if (path === '/hit' || path === '/stats') return usage(request, env, path, cors);
   if (path === '/push/sub' || path === '/push/unsub') return pushSub(request, env, path, cors);
+  if (path === '/license' || path.startsWith('/license/')) return licenses(request, env, path, cors);
   // Spoken text and street routes.
   // The text and the positions travel in the request body, never in the address (addresses end up in logs).
   if (path === '/tts' || path === '/route') {
@@ -248,6 +249,49 @@ async function reports(request, env, path, cors) {
     return json({ deleted: keys.length }, 200, cors);
   }
   return json({ error: 'method' }, 405, cors);
+}
+// ---------- Offline map licences ----------
+// A code (12 letters/digits, no look-alikes) unlocks the offline map until its end date. Kept as "l:<code>" →
+// {exp, note, made}; KV drops it 30 days after the end. Until a payment service is chosen the owner makes codes at
+// /yonetim.html (ADMIN_TOKEN) and hands them out. A wrong guess costs a daily count per address (30 a day).
+const LIC_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', LIC_CODE = /^[A-HJ-NP-Z2-9]{12}$/, DAY_MS = 864e5;
+const licCode = (s) => String(s || '').toUpperCase().replace(/[\s-]/g, '');
+async function licenses(request, env, path, cors) {
+  if (!env.REPORTS) return json({ error: 'no_store' }, 503, cors);
+  if (path === '/license') {
+    if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
+    let b; try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad_json' }, 400, cors); }
+    const code = licCode(b && b.code);
+    if (!LIC_CODE.test(code)) return json({ error: 'bad_code' }, 400, cors);
+    if (!(await perDay(env, request, 'lic', 30))) return json({ error: 'limit' }, 429, cors);
+    const l = JSON.parse((await env.REPORTS.get('l:' + code)) || 'null');
+    if (!l) return json({ exp: 0, ok: false }, 200, cors);   // 200: a 404 would look like an older server without this route
+    return json({ exp: l.exp, ok: l.exp > Date.now() }, 200, cors);
+  }
+  { const no = await notAdmin(request, env, cors); if (no) return no; }
+  if (path === '/license/new' && request.method === 'POST') {
+    let b; try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad_json' }, 400, cors); }
+    const days = Math.round(Number(b && b.days));
+    if (!(days >= 1 && days <= 400)) return json({ error: 'bad_days' }, 400, cors);
+    const r = crypto.getRandomValues(new Uint8Array(12));   // 256 is a multiple of 32: every letter equally likely
+    const code = Array.from(r, (x) => LIC_ABC[x % 32]).join('');
+    const item = { exp: Date.now() + days * DAY_MS, note: typeof b.note === 'string' ? b.note.trim().slice(0, 60) : '', made: new Date().toISOString() };
+    await env.REPORTS.put('l:' + code, JSON.stringify(item), { expirationTtl: (days + 30) * 24 * 3600 });
+    return json({ code, ...item }, 200, cors);
+  }
+  if (path === '/license/list' && request.method === 'GET') {
+    const list = await env.REPORTS.list({ prefix: 'l:', limit: 500 });
+    const items = await Promise.all(list.keys.map(async (k) => ({ code: k.name.slice(2), ...JSON.parse((await env.REPORTS.get(k.name)) || '{}') })));
+    return json({ licenses: items, more: !list.list_complete }, 200, cors);
+  }
+  if (path === '/license/delete' && request.method === 'POST') {
+    let b; try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad_json' }, 400, cors); }
+    const code = licCode(b && b.code);
+    if (!LIC_CODE.test(code)) return json({ error: 'bad_code' }, 400, cors);
+    await env.REPORTS.delete('l:' + code);
+    return json({ deleted: 1 }, 200, cors);
+  }
+  return json({ error: 'not_found' }, 404, cors);
 }
 // ---------- Visitors' stars, words and photos ----------
 // A sent one waits under "v:p:" (30 days) until the owner approves it at /yonetim.html (ADMIN_TOKEN). Approved ones

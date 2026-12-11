@@ -512,7 +512,14 @@
   "hotelNote": "Le retour à l'hôtel privilégie peu de correspondances et peu de marche ; après 22 h, un taxi est proposé plutôt qu'une longue marche. Gardé uniquement sur ce téléphone.",
   "hotelAir": "De l'aéroport à mon hôtel",
   "hotelAirQ": "À quel aéroport atterrissez-vous ? Tous les moyens d'aller à l'hôtel, avec prix et durée :",
-  "hotelBest": "Notre conseil : {w}. Choisi selon la durée, les correspondances et la marche ; les autres moyens sont plus bas."
+  "hotelBest": "Notre conseil : {w}. Choisi selon la durée, les correspondances et la marche ; les autres moyens sont plus bas.",
+  "licNeed": "La carte hors ligne est un abonnement. Saisissez votre code ; en ligne, la carte reste gratuite.",
+  "licPh": "Code d'abonnement (12 lettres/chiffres)",
+  "licUse": "Utiliser le code",
+  "licUntil": "Votre abonnement est valable jusqu'au {d}.",
+  "licBad": "Ce code n'est pas valide ou a expiré.",
+  "licEnded": "Votre abonnement est terminé, la carte hors ligne a été supprimée. En ligne, la carte fonctionne toujours.",
+  "licNoNet": "Impossible de vérifier le code pour l'instant. Vérifiez votre connexion et réessayez."
  },
  "content": [
   "Musée",

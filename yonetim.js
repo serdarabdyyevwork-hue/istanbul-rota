@@ -95,3 +95,30 @@ $('st-load').addEventListener('click', function () {
     $('st-status').textContent = d.live === false ? 'Yeni sayılar okunamadı (CF_ANALYTICS_TOKEN eksik ya da "Account Analytics: Read" izni yok); sadece eski günler görünüyor.' : '';
   }).catch(function (e) { $('st-status').textContent = String(e.message) === '401' ? 'Şifre yanlış.' : 'Yüklenemedi.'; });
 });
+
+// ---------- Offline map licence codes ----------
+function lcFail(r) { if (r.status === 401) throw new Error('Şifre yanlış.'); if (!r.ok) throw new Error('Sunucu hatası (' + r.status + ').'); return r.json(); }
+function lcList() {
+  $('lc-status').textContent = 'Yükleniyor…';
+  fetch(SERVER + '/license/list', { headers: headers() }).then(lcFail).then(function (d) {
+    var now = Date.now();
+    $('lc-list').innerHTML = (d.licenses || []).sort(function (a, b) { return b.exp - a.exp; }).map(function (l) {
+      return '<div class="item" style="grid-template-columns:1fr auto"><span><b>' + esc(l.code) + '</b> · ' + (l.exp > now ? 'bitiş ' : 'BİTTİ ') + esc(new Date(l.exp).toLocaleDateString('tr-TR')) +
+        (l.note ? ' · ' + esc(l.note) : '') + '</span><button class="ghost" data-lc="' + esc(l.code) + '">Sil</button></div>';
+    }).join('') || '<p class="muted">Kod yok.</p>';
+    $('lc-status').textContent = '';
+  }).catch(function (e) { $('lc-status').textContent = e.message; });
+}
+$('lc-load').addEventListener('click', lcList);
+$('lc-new').addEventListener('click', function () {
+  try { sessionStorage.setItem('rota-admin', $('pw').value.trim()); } catch (e) {}
+  fetch(SERVER + '/license/new', { method: 'POST', headers: headers(), body: JSON.stringify({ days: Number($('lc-days').value), note: $('lc-note').value }) }).then(lcFail).then(function (d) {
+    $('lc-status').textContent = 'Yeni kod: ' + d.code + ' (' + new Date(d.exp).toLocaleDateString('tr-TR') + ' tarihine kadar)';
+    $('lc-note').value = ''; lcList();
+  }).catch(function (e) { $('lc-status').textContent = e.message; });
+});
+$('lc-list').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-lc]'); if (!b || !confirm(b.getAttribute('data-lc') + ' silinsin mi? Kişinin internetsiz haritası da silinecek.')) return;
+  fetch(SERVER + '/license/delete', { method: 'POST', headers: headers(), body: JSON.stringify({ code: b.getAttribute('data-lc') }) }).then(lcFail).then(lcList)
+    .catch(function (err) { $('lc-status').textContent = err.message; });
+});
