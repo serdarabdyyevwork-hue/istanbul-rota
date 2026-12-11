@@ -216,6 +216,14 @@ await test('licence codes: owner makes, app checks, wrong ones refused', async (
   const spaced = made.code.slice(0, 4).toLowerCase() + '-' + made.code.slice(4, 8) + ' ' + made.code.slice(8);   // typed by a person
   const ok = await (await post('/license', { code: spaced })).json();
   assert.equal(ok.ok, true); assert.ok(ok.exp > Date.now() + 13 * 864e5);
+  let puts = 0; const put0 = KV.put; KV.put = async (k, v, o) => { puts++; return put0(k, v, o); };
+  for (let i = 0; i < 40; i++) assert.equal((await (await post('/license', { code: made.code })).json()).ok, true);   // daily checks of a good code
+  assert.equal(puts, 0); KV.put = put0;   // ... cost no KV write and never hit the 30-a-day guess limit
+  // a paying user is counted by code, not by the hotel Wi-Fi address shared with others
+  const keys = [], pe2 = { ...e, PAYWALL: 'on', ORS_KEY: 'k', GET_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: false }; } } };
+  const rr = (lic) => handle(new Request('https://w.test/route', { method: 'POST', headers: { Origin: ORIGIN, 'CF-Connecting-IP': '1.2.3.4', ...(lic ? { 'X-License': lic } : {}) }, body: JSON.stringify({ m: 'foot', a: [28.97, 41.0], b: [28.98, 41.01] }) }), pe2, null);
+  assert.equal((await rr(spaced)).status, 429);
+  assert.equal(keys.pop(), '/route:lic-' + made.code);
   // the paywall: AI and routes refused without a valid code, open with one; voice stays open
   const pe = { ...e, PAYWALL: 'on' }, ai = (p, lic) => handle(new Request('https://w.test' + p, { method: 'POST', headers: { Origin: ORIGIN, ...(lic ? { 'X-License': lic } : {}) }, body: '{}' }), pe, null);
   for (const p of ['/chat', '/translate', '/story', '/route']) assert.equal((await ai(p)).status, 402, p);

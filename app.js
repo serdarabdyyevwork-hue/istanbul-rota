@@ -2270,6 +2270,8 @@ function alertSheet(msg) {
 // check online corrects it. Fine while codes are handed out by hand; a paid plan may want a signed token.
 function licGet() { try { var l = JSON.parse(localStorage.getItem('rota-lic') || 'null'); return l && typeof l.code === 'string' && isFinite(l.exp) ? l : null; } catch (e) { return null; } }
 function licSet(l) { try { if (l) localStorage.setItem('rota-lic', JSON.stringify(l)); else localStorage.removeItem('rota-lic'); } catch (e) {} }
+// The server refused the code (402): it ended or was taken back. Back to the lock screen at once.
+function licLost() { licSet(null); renderMapStatus(); if (mapFile) licEnforce(); }
 function licOk() { var l = licGet(); return !!l && l.exp > Date.now(); }
 // Asks the server; resolves true/false, rejects when it cannot be reached (then nothing changes).
 function licAsk(code) {
@@ -2281,7 +2283,8 @@ function licAsk(code) {
 // A saved map without a valid licence goes: the subscription has ended (or the code was taken back).
 function licEnforce() {
   var l = licGet();
-  var check = l && navigator.onLine && Date.now() - (l.at || 0) > 864e5 ? licAsk(l.code).catch(function () {}) : Promise.resolve();
+  // A "checked" date in the future (set by hand in the browser) counts as never checked.
+  var check = l && navigator.onLine && (Date.now() - (l.at || 0) > 864e5 || l.at > Date.now() + 6e4) ? licAsk(l.code).catch(function () {}) : Promise.resolve();
   return check.then(function () {
     if (!mapFile || licOk()) { renderMapStatus(); return; }
     return caches.open(MAP_CACHE).then(function (c) { return c.delete(absUrl(MAP_URL)); }).then(function () { mapFile = null; renderMapStatus(); resetMap(); toast(t('licEnded')); });
@@ -3313,7 +3316,7 @@ function serverPost(path, body, ms) {
   if (dev) headers['X-Device'] = dev;
   var lc = licGet(); if (lc) headers['X-License'] = lc.code;   // paid server features
   return fetch(ASSIST_URL.replace(/\/$/, '') + path, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
-    .then(function (r) { clearTimeout(timer); if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; } return r; },
+    .then(function (r) { clearTimeout(timer); if (r.status === 402) licLost(); if (!r.ok) { var e = new Error('http'); e.status = r.status; throw e; } return r; },
       function (e) { clearTimeout(timer); throw e; });
 }
 function onHelpClick(e) {
@@ -3399,6 +3402,7 @@ function askServer(path, body) {
     method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined
   }).then(function (r) {
     clearTimeout(timer);
+    if (r.status === 402) licLost();
     if (r.status === 429) return r.json().catch(function () { return {}; }).then(function (b) { throw new Error(b.error === 'busy' ? 'busy' : 'limit'); });
     if (!r.ok) throw new Error('error');
     return r.json();
@@ -3412,6 +3416,7 @@ function askStream(body, on) {
   if (dev) headers['X-Device'] = dev;
   var lc = licGet(); if (lc) headers['X-License'] = lc.code;   // paid server features
   return fetch(ASSIST_URL.replace(/\/$/, '') + '/chat', { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+    if (r.status === 402) licLost();
     if (r.status === 429) return r.json().catch(function () { return {}; }).then(function (b) { throw new Error(b.error === 'busy' ? 'busy' : 'limit'); });
     if (!r.ok) throw new Error('error');
     // An older server answers in one piece.

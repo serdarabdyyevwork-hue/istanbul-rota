@@ -61,7 +61,10 @@ export async function handle(request, env, client) {
   if (path === '/license' || path.startsWith('/license/')) return licenses(request, env, path, cors);
   // Paid: AI answers, translation, stories and street routes need a valid subscription code (header X-License).
   // /tts stays open: the cat speaks its emergency lines with it. PAYWALL = "on" in wrangler.toml switches this on.
-  if (env.PAYWALL === 'on' && (path === '/route' || path === '/chat' || path === '/translate' || path === '/story') && !(await licValid(env, request))) return json({ error: 'license' }, 402, cors);
+  if (env.PAYWALL === 'on' && (path === '/route' || path === '/chat' || path === '/translate' || path === '/story')) {
+    if (!(await licValid(env, request))) return json({ error: 'license' }, 402, cors);
+    paidBy.set(request, licCode(request.headers.get('X-License')));   // limits below count this paying user, not the hotel Wi-Fi
+  }
   // Spoken text and street routes.
   // The text and the positions travel in the request body, never in the address (addresses end up in logs).
   if (path === '/tts' || path === '/route') {
@@ -272,9 +275,16 @@ async function licenses(request, env, path, cors) {
     let b; try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad_json' }, 400, cors); }
     const code = licCode(b && b.code);
     if (!LIC_CODE.test(code)) return json({ error: 'bad_code' }, 400, cors);
-    if (!(await perDay(env, request, 'lic', 30))) return json({ error: 'limit' }, 429, cors);
+    // Only wrong guesses are counted (30 a day per address): every phone checks its code daily, and a write per
+    // check would spend the free plan's 1000 KV writes a day that every feature shares.
+    const failKey = await dayKey(request, 'lic');
+    let tried = 0; try { tried = Number(await env.REPORTS.get(failKey)) || 0; } catch (e) { /* KV down: still check */ }
+    if (tried >= 30) return json({ error: 'limit' }, 429, cors);
     const l = JSON.parse((await env.REPORTS.get('l:' + code)) || 'null');
-    if (!l) return json({ exp: 0, ok: false }, 200, cors);   // 200: a 404 would look like an older server without this route
+    if (!l) {
+      try { await env.REPORTS.put(failKey, String(tried + 1), { expirationTtl: 2 * 24 * 3600 }); } catch (e) { /* write limit reached */ }
+      return json({ exp: 0, ok: false }, 200, cors);   // 200: a 404 would look like an older server without this route
+    }
     return json({ exp: l.exp, ok: l.exp > Date.now() }, 200, cors);
   }
   { const no = await notAdmin(request, env, cors); if (no) return no; }
@@ -285,7 +295,8 @@ async function licenses(request, env, path, cors) {
     const r = crypto.getRandomValues(new Uint8Array(12));   // 256 is a multiple of 32: every letter equally likely
     const code = Array.from(r, (x) => LIC_ABC[x % 32]).join('');
     const item = { exp: Date.now() + days * DAY_MS, note: typeof b.note === 'string' ? b.note.trim().slice(0, 60) : '', made: new Date().toISOString() };
-    await env.REPORTS.put('l:' + code, JSON.stringify(item), { expirationTtl: (days + 30) * 24 * 3600 });
+    try { await env.REPORTS.put('l:' + code, JSON.stringify(item), { expirationTtl: (days + 30) * 24 * 3600 }); }
+    catch (e) { return json({ error: 'busy' }, 503, cors); }   // daily KV write limit reached: try again tomorrow
     return json({ code, ...item }, 200, cors);
   }
   if (path === '/license/list' && request.method === 'GET') {
@@ -374,7 +385,9 @@ async function visitorReviews(request, env, path, cors) {
 // typed and a visitor's own position are never stored. Only a miss costs an API call, so only misses are limited.
 // Limits count per address Cloudflare saw: X-Device is chosen by the phone, so a new one each time would never be limited.
 // The device id is only used where there is no address (local tests).
+const paidBy = new WeakMap();   // request -> its checked licence code
 function clientOf(request) {
+  if (paidBy.has(request)) return 'lic-' + paidBy.get(request);
   const ip = request.headers.get('CF-Connecting-IP');
   return ip ? 'ip-' + (ip.includes(':') ? v6net(ip) : ip) : 'd-' + (String(request.headers.get('X-Device') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64) || 'unknown');
 }
@@ -417,9 +430,11 @@ async function notAdmin(request, env, cors) {
 // shortcut: KV counts a little late when many requests come at once, so a burst can pass the cap by a few; fine for spam.
 async function perDay(env, request, kind, max) {
   const key = await dayKey(request, kind);
-  const sent = Number(await env.REPORTS.get(key)) || 0;
-  if (sent >= max) return false;
-  await env.REPORTS.put(key, String(sent + 1), { expirationTtl: 2 * 24 * 3600 });
+  try {
+    const sent = Number(await env.REPORTS.get(key)) || 0;
+    if (sent >= max) return false;
+    await env.REPORTS.put(key, String(sent + 1), { expirationTtl: 2 * 24 * 3600 });
+  } catch (e) { /* KV cannot count now: the per-minute limits still hold */ }
   return true;
 }
 const CACHE_TTL = 30 * 24 * 3600;
