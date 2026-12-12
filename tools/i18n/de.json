@@ -545,7 +545,8 @@
   "vMetrobus": "Metrobus",
   "vMini": "Kleinbus",
   "vDolmus": "Sammeltaxi",
-  "gbRide": "Steig an {s} Richtung {d} ein ({t}), steig an {e} aus."
+  "gbRide": "Steig an {s} Richtung {d} ein ({t}), steig an {e} aus.",
+  "inSt": "Umsteigen im Bahnhof"
  },
  "content": [
   "Museum",

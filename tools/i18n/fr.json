@@ -545,7 +545,8 @@
   "vMetrobus": "Métrobus",
   "vMini": "Minibus",
   "vDolmus": "Taxi collectif",
-  "gbRide": "Montez à {s} direction {d} ({t}), descendez à {e}."
+  "gbRide": "Montez à {s} direction {d} ({t}), descendez à {e}.",
+  "inSt": "Correspondance dans la station"
  },
  "content": [
   "Musée",
